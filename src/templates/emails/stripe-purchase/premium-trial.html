@@ -1,787 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <style>
-        @media screen {
-            @font-face {
-                font-family: "SF Pro Rounded";
-                font-weight: 600;
-                font-style: normal;
-                src: url(https://d1t11jpd823i7r.cloudfront.net/font/SF-Pro-Rounded-Bold.otf)
-            }
-            @font-face {
-                font-family: "SF Pro Rounded";
-                font-weight: 400;
-                font-style: normal;
-                src: url(https://d1t11jpd823i7r.cloudfront.net/font/SF-Pro-Rounded-Regular.otf)
-            }
-        }
-        @media only screen and (max-width:650px) {
-            table p {
-                font-size: 16px;
-            }
-            table h1 {
-                font-size: 20px;
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <style>
+    body {
+      font-size: 16px; color: #333; line-height: 1.5;font-family: Arial, Helvetica, sans-serif;
+    }
+    .body {
+      max-width: 350px;
+      margin: 0 auto;
+    }
+    img{display: inline-block;vertical-align: middle;max-width: 100%;}
+    .page-title {margin: 0;color: #008CFF;text-align: center;font-size: 24px;font-style: normal;font-weight: 800;line-height: 1.2;}
+    .inner-table {margin: 0 16px;}
+    .box-title {text-align: center;font-size: 20px;font-weight: 700;line-height: 1.2;}
+    .box-desc {margin-top: 0;font-size: 16px;list-style: none;padding-left: 0;}
+    .box-desc li {margin-bottom: 8px;}
+    .button {display: table;margin: 0 auto;background: #008CFF;color: #fff;text-align: center;width: 270px;height: 44px;border-radius: 30px;font-size: 17px;text-transform: uppercase;text-decoration: none;font-weight: 600;}
+    .button span {display: table-cell;vertical-align: middle;}
+    .small-text {font-size: 12px;}
+    .greeting-text {font-size: 18px;}
+    @media only screen and (max-width:650px) {
+      table p {
+        font-size: 16px;
+      }
+      table h1 {
+        font-size: 20px;
+      }
 
-            table button {
-                font-size: 16px;
-            }
-        }
-        @media only screen and (max-width: 600px) {
-            .all {
-                width: 355px !important;
-            }
-            .no-mobile {
-                text-indent: -99999em !important;
-                display: none !important;
-            }
-            .mobile-only {
-                text-indent: 0 !important;
-                display: block !important;
-                height: auto !important;
-                visibility: visible !important;
-                overflow: visible !important;
-                max-height: none !important;
-            }
-        }
-    </style>
+      table button {
+        font-size: 16px;
+      }
+    }
+    @media only screen and (max-width: 640px) {
+      .all {
+        width: 355px !important;
+      }
+      .desktop {
+        display: none !important;
+      }
+    }
+    @media (min-width: 641px) {
+      body {
+        font-size: 18px;
+      }
+      .body {
+        max-width: 650px;
+      }
+      .mobile {
+        display: none !important;
+      }
+      .page-title {font-size: 40px;}
+      .inner-table {margin: 0 48px;}
+      .button {font-size: 18px; height: 50px;}
+      .box-title {font-size: 24px;text-align: left;}
+      .small-text {font-size: 14px;}
+      .box {display: flex;}
+      .box-content {width: 55%;}
+      .box-content.left {padding-right: 30px;}
+      .box-content.right {padding-left: 30px;}
+      .box-desc {font-size: 16px;}
+      .greeting-text {font-size: 16px;}
+    }
+  </style>
 </head>
 <body>
-    <div class="no-mobile" style="background:#F1F1F1;">
-        <table class="body" style="background:#F1F1F1!important;border-collapse:collapse;border-spacing:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;height:100%;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;width:100%">
-            <tr class="spacer" style="height: 30px;"></tr>
-            <tr style="padding:0;text-align:left;vertical-align:top">
-                <td  class="center" align="center" valign="top" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;hyphens:auto;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
-                  <center data-parsed style="width:100%">
-                    <div class="container" style="width: 100%;max-width: 650px;padding-bottom: 24px;background: #FFF;">
-                        <table class="desktop fullwidth" style="max-width: 100%;width: 650px;">
-                            <tbody class="fullwidth">
-                                <tr class="layout">
-                                    <th></th>
-                                    <th></th>
-                                    <th></th>
-                                </tr>
-                                <tr class="icon">
-                                    <td class="center" colspan="3" style="width: 30%;text-align: center;;" align="center">
-                                        <img src="https://d1t11jpd823i7r.cloudfront.net/email/pre-header-trial.png" style="width:650px;max-width: 100%;" alt="ELSA">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="20"></tr>
-                                <tr class="title">
-                                    <td class="center" colspan="3" style="text-align: center;">
-                                        <span style="color: #008CFF;text-align: center;font-family: 'SF Pro Rounded';font-size: 40px;font-style: normal;font-weight: 700;line-height: normal;">
-                                        Thank you for joining
-                                        <br>
-                                        ELSA Premium
-                                    </span>
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="32"></tr>
-                                <tr class="greeting">
-                                    <td colspan="3">
-                                        <p class="left" style="color: #333;
-                                        font-family:'SF Pro Rounded';
-                                        font-size: 18px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 28px;
-                                        margin: 0;
-                                        padding: 0 48px;">
-                                            Hi there,
-                                            <br>
-                                            <br>
-                                            Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
-                                            <br>
-                                            <br>
-                                            Your free 7-day trial of ELSA Premium starts on <b>{{ start_trial_date }}</b> and will allow you to access special features on ELSA Premium including:
-                                            </p>
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="32"></tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="pro">
-                                    <td class="image center" style="width: 30%;padding-left: 48px;">
-                                        <img style="width: 200px;" src="https://d1t11jpd823i7r.cloudfront.net/email/pre-elsa-pre.png" alt="ELSA PRO">
-                                    </td>
-                                    <td class="text pd-l-40" colspan="2" style="padding-left: 32px;padding-right: 48px;">
-                                        <h1 style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 24px;
-                                        font-style: normal;
-                                        font-weight: 600;
-                                        line-height: normal;">Keep taking advantage of all ELSA’s learning tools</h1>
-                                        <ul style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 18px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 28px; /* 155.556% */">
-                                            <li>7,100+ bite-sized lessons</li>
-                                            <li>Detailed analysis of your <br>speaking score</li>
-                                            <li>Customized learning plans</li>
-                                            <li>Personal progress tracking</li>
-                                        </ul>
-                                        <a class="button"  target="_blank" href="https://elsa.onelink.me/XqyY/OpenELSAApp">
-                                            <button style="width: 200px;height: 48px;border-radius: 123px; border:none;
-                                            color: #FFF;
-                                            text-align: center;
-                                            font-family: 'SF Pro Rounded';
-                                            font-size: 20px;
-                                            font-style: normal;
-                                            font-weight: 700;
-                                            line-height: normal;
-                                            text-transform: uppercase;
-                                            max-width: 380px;
-                                            width: 100%;
-                                            height: 44px;
-                                            display: inline-block;
-                                            /* background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%); */
-                                            background-image: url('https://d1t11jpd823i7r.cloudfront.net/email/pro-btn.png');
-                                            background-repeat: no-repeat;
-                                            background-size: 100% 100%;
-                                            ">
-                                                Learn with Ease
-                                            </button>
-                                        </a>
-                                    </td>
-                                    
-                                </tr>
-                                <tr class="spacer" height="12"></tr>
-                                <tr>
-                                    <td colspan="4" style="padding: 0 48px;">
-                                        <hr style="opacity: 0.2;">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="ai">
-                                    <td class="text center pd-r-40" colspan="2" style="padding-right: 28px;padding-left: 48px;">
-                                        <h1 style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 24px;
-                                        font-style: normal;
-                                        font-weight: 600;
-                                        line-height: normal;">
-                                            Practice English in conversation with ELSA AI
-                                        </h1>
-                                        <p style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 18px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 28px; /* 155.556% */">
-                                            ELSA AI is your personal AI tutor. You can dive into real-life roleplaying scenarios or create your own to practice everyday conversations, just like with a real person.
-                                            <br>
-                                            <br>
-                                            Get started with 
-                                            <a href="https://www.youtube.com/watch?v=wCZADv5a6h8">
-                                                a quick tutorial video here.
-                                            </a>
-                                        </p>
-                                        <a rel="noopener" class="button"  target="_blank" href="https://elsa.onelink.me/XqyY/PREELSAAI">
-                                            <button style="width: 200px;height: 48px;border-radius: 123px; border:none;
-                                            color: #FFF;
-                                            text-align: center;
-                                            font-family: 'SF Pro Rounded';
-                                            font-size: 20px;
-                                            font-style: normal;
-                                            font-weight: 700;
-                                            line-height: normal;
-                                            text-transform: uppercase; /* 133.333% */
-                                            text-decoration: none;
-                                            max-width: 380px;
-                                            width: 100%;
-                                            height: 44px;
-                                            display: inline-block;
-                                            background-image: url('https://d1t11jpd823i7r.cloudfront.net/email/pro-btn.png');
-                                            background-repeat: no-repeat;
-                                            background-size: 100% 100%;
-                                            ">
-                                                Meet ELSA AI
-                                            </button>
-                                        </a>
-                                    </td>
-                                    <td class="image center" style="width: 30%;text-align: center;padding-right: 48px;">
-                                        <img style="width: 200px;"  src="https://d1t11jpd823i7r.cloudfront.net/email/pre-elsa-ai.png" alt="">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="12"></tr>
-                                <tr>
-                                    <td colspan="4" style="padding: 0 48px;">
-                                        <hr style="opacity: 0.2;">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="pro">
-                                    <td class="image center" style="width: 30%;padding-left: 48px;">
-                                        <img style="width:200px" src="https://d1t11jpd823i7r.cloudfront.net/email/pre-elsa-sa.png" alt="ELSA PRO">
-                                    </td>
-                                    <td class="text pd-l-40" colspan="2" style="padding-left: 28px;padding-right: 48px;">
-                                        <h1 style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 24px;
-                                        font-style: normal;
-                                        font-weight: 600;
-                                        line-height: normal;">Get Live Feedback With Speech Analyzer</h1>
-                                        <p style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 18px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 28px; /* 155.556% */">
-                                            Speech Analyzer provide a full analysis of your speech in 5 main aspects with comprehensive feedback, score reports and score conversion. The application is ideal for calls, presentations, test preps or interview practice.
-                                            <br>
-                                            <br>
-                                            Get started with 
-                                            <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g">
-                                                a quick tutorial video here.
-                                            </a>
-                                        </p>
-                                        <a class="button"  target="_blank" href="https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_paid_confirmation"><button style="width: 200px;height: 48px;border-radius: 123px; border:none;
-                                            color: #FFF;
-                                            text-align: center;
-                                            font-family: 'SF Pro Rounded';
-                                            font-size: 20px;
-                                            font-style: normal;
-                                            font-weight: 700;
-                                            line-height: normal;
-                                            text-transform: uppercase;
-                                            max-width: 380px;
-                                            width: 100%;
-                                            height: 44px;
-                                            display: inline-block;
-                                            /* background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%); */
-                                            background-image: url('https://d1t11jpd823i7r.cloudfront.net/email/pro-btn.png');
-                                            background-repeat: no-repeat;
-                                            background-size: 100% 100%;
-                                            ">Try Speech Analyzer</button></a>
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="12"></tr>
-                                <tr>
-                                    <td colspan="4" style="padding: 0 48px;">
-                                        <hr style="opacity: 0.2;">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="footer">
-                                    <td class="text" colspan="3">
-                                        <p class="left" style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 14px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 22px;
-                                        padding: 16px 48px;
-                                        margin: 0;">
-                                            Your {{membership_name}} subscription will start on <b>{{end_trial_date}}</b>. If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
-                                            <br>
-                                            <br>
-                                            For instructions on how to cancel subscriptions, please visit our FAQ page
-                                            <a href="https://elsaspeak.com/faqs/how-to-cancel-elsa-subscriptions/" target="_blank">here</a>. 
-                                            <br>
-                                            <br>
-                                            If you encounter any problems, please send us a message at 
-                                            <a href="mailto:support@elsanow.io" target="_blank">support@elsanow.io</a> 
-                                            and our dedicated team will be happy to help!
-                                            <br>
-                                            <br>
-                                            Happy learning!
-                                            <br>
-                                            The ELSA team
-                                        </p>
-                                    </td>
-                                </tr>
-                            </tbody>   
-                        </table> 
-                        <table class="fullwidth" style="width: 100%;padding: 0 48px;">
-                            <tr class="spacer" style="height: 16px;"></tr>
+  <div style="background:#F1F1F1;">
+    <table class="body" style="background:#F1F1F1!important;border-collapse:collapse;border-spacing:0;color:#424853;font-family:Arial, Helvetica, sans-serif;font-weight:400;padding:0;text-align:left;vertical-align:top;width:100%">
+      <tr class="desktop" style="height: 30px;"></tr>
+      <tr class="mobile" style="height: 10px;"></tr>
+      <tr style="padding:0;text-align:left;vertical-align:top">
+        <td  class="center" align="center" valign="top" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;color:#424853;font-weight:400;hyphens:auto;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
+          <div class="container" style="width: 100%;padding-bottom: 24px;background: #FFF;">
+            <table class="fullwidth" style="width: 100%;">
+              <tbody class="fullwidth">
+                <tr class="layout">
+                  <th></th>
+                  <th></th>
+                  <th></th>
+                </tr>
+                <tr class="icon">
+                  <td class="center" colspan="3" style="width: 30%;text-align: center;;" align="center">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/email/pre-header-upgrade.png" style="display: block;width: 100%;" alt="ELSA">
+                  </td>
+                </tr>
+                <tr class="spacer" height="20"></tr>
+                <tr>
+                  <td>
+                    <table class="inner-table" style="border-collapse:collapse;border-spacing:0;">
+                      <tr class="title">
+                        <td class="center" colspan="2" style="text-align: center;">
+                          <h1 class="page-title">Thank you for joining<br>ELSA Premium</h1>
+                        </td>
+                      </tr>
+                      <tr class="desktop" height="32"></tr>
+                      <tr class="mobile" height="12"></tr>
+                      <tr>
+                        <td colspan="2">
+                          <p class="greeting-text">
+                            Hi there,<br><br>Get ready to experience a whole new way of learning English: smarter, faster, and tailored just for you!<br><br>Your free 7-day trial of ELSA Premium starts on {{ start_trial_date }}, giving you full access to these game-changing features:
+                          </p>
+                        </td>
+                      </tr>
+                      <tr class="desktop" height="14"></tr>
+                      <tr class="pro">
+                        <td colspan="2">
+                          <table style="border-collapse:collapse;border-spacing:0;">
                             <tr>
-                                <td>
-                                    <p class="center" 
-                                    style="color: #B3B3B3;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 14px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 22px;margin: 0;text-align:left">Sent with 
-                                        <span style="color:red">♥</span> 
-                                        from ELSA
-                                        <br>
-                                        <span style="color:#B3B3B3">📍121 Day Street, San Francisco, CA 94131</span>
-                                    </p>
-                                </td>
-                                <td>
-                                    <div class="share-button" style="text-align: right;">
-                                        <a rel="noopener noreferrer" href="https://www.facebook.com/elsaspeak" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/facebook-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://www.instagram.com/elsa_speak/" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/instagram-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://twitter.com/elsa_speak?lang=en" style="margin-right: 14px;text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/x-email.png">
-                                            </a>
-                                        <a rel="noopener noreferrer" href="https://www.tiktok.com/@elsaspeak?lang=en" style="margin-right: 14px;text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/tiktok-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://www.youtube.com/@ELSAspeakglobal" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/youtube-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://discord.gg/elsa-community-s-server-1049332068724781106" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/discord-email.png">
-                                        </a>
-                                    </div>
-                                </td>
+                              <td>
+                                <div class="box">
+                                  <div class="desktop" style="width: 45%;">
+                                    <img src="https://content-media.elsanow.co/_extras_/nova-email/nova_image-ai.jpg" alt="ELSA AI">
+                                  </div>
+                                  <div class="box-content right">
+                                    <h2 class="box-title">Unlock your English potential with AI Learning</h2>
+                                    <figure class="mobile" style="margin: 0;text-align: center;"><img src="https://content-media.elsanow.co/_extras_/nova-email/nova_image-ai.jpg" alt="ELSA AI" width="240"></figure>
+                                    <ul class="box-desc" style="line-height: 1.6;">
+                                      <li>• Hyper-personalized learning paths based on your goals and level</li>
+                                      <li>• Real-life conversations with AI coaching</li>
+                                      <li>• Bilingual tutoring and custom accents</li>
+                                      <li>• Instant feedback and lessons that adapt as you progress</li>
+                                    </ul>
+                                    <a class="button" style="color: #fff;" target="_blank" href="https://elsa.onelink.me/XqyY/OpenELSAApp"><span>Learn with Ease</span></a>
+                                  </div>
+                                </div>
+                              </td>
                             </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
+                          </table>
+                        </td>
+                      </tr>
+                      <tr class="spacer" height="24"></tr>
+                      <tr>
+                        <td colspan="2" style="padding: 0 48px;">
+                          <hr style="opacity: 0.2;">
+                        </td>
+                      </tr>
+                      <tr class="ai"><td colspan="2">
+                        <table style="border-collapse:collapse;border-spacing:0;">
+                          <tr>
+                            <td>
+                              <div class="box">
+                                <div class="box-content left">
+                                  <h2 class="box-title">Improve faster with Live Feedback & Speech Analyzer</h2>
+                                  <figure class="mobile" style="margin: 0 0 -30px;text-align: center;"><img src="https://content-media.elsanow.co/_extras_/nova-email/nova_email-sa.jpg" alt="ELSA SA"></figure>
+                                  <ul class="box-desc" style="line-height: 1.6;">
+                                    <li>• Pinpoints areas of improvement in pronunciation, fluency, grammar, vocabulary and intonation</li>
+                                    <li>• Comprehensive feedback, score reports and score conversion</li>
+                                    <li>• Perfect for calls, presentations, exams and interviews</li>
+                                  </ul>
+                                  <a class="button" style="color: #fff;" target="_blank" href="https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_paid_confirmation"><span>TRY SPEECH ANALYZER</span></a>
+                                </div>
+                                <div class="desktop" style="width: 45%;">
+                                  <img src="https://content-media.elsanow.co/_extras_/nova-email/nova_email-sa.jpg" alt="ELSA SA">
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
                         </table>
-                        <table style="width: 100%;padding: 0 48px;">
-                            <tr>
-                                <td>
-                                    <hr style="opacity: 0.2;">
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                            <tr>
-                                <td>
-                                    <p style="color: #B3B3B3;
-                                    text-align: center;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 14px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 22px;
-                                    margin: 0;">  
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/terms/" target="_blank">
-                                            Terms & Conditions
-                                        </a>
-                                        |
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/privacy/" target="_blank">
-                                            Privacy Policy
-                                        </a>
-                                        <br>
-                                        Explore ELSA:
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/english-for-companies/homepage?utm_source=crm&utm_medium=email&utm_campaign=forbusiness&utm_content=footer" target="_blank">
-                                            For Business
-                                        </a>
-                                        | 
-                                        <a style="    color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/english-for-schools/homepage?utm_source=crm&utm_medium=email&utm_campaign=forschools&utm_content=footer" target="_blank">
-                                            For Schools
-                                        </a>
-                                        <br>
-                                        Download ELSA on: 
-                                        <a style="    color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886" target="_blank">
-                                            App Store
-                                        </a>
-                                        | 
-                                        <a style="    color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en&gl=US" target="_blank">
-                                            Google Play
-                                        </a>
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                            <tr>
-                                <td>
-                                    <p style="color: #B3B3B3;
-                                    text-align: center;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 14px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 22px;
-                                    margin: 0;">
-                                        Need assistance or have queries about ELSA app?
-                                        <br>
-                                        Please read our 
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/faqs/#topic-92" target="_blank">
-                                            FAQs
-                                        </a>
-                                        or reach out to 
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="mailto:support@elsanow.io" target="_blank">
-                                            support@elsanow.io
-                                        </a>
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                            <tr>
-                                <td>
-                                    <p style="color: #B3B3B3;
-                                    text-align: center;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 14px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 22px;
-                                    margin: 0;">
-                                        You've received this email as a valued user of the ELSA app.
-                                        <br>
-                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                  </center>
-                </td>
-            </tr>
-         </table>
-    </div>
-    <div class="mobile-only" style="background:#F1F1F1;; display:none">
-        <table class="body" style="background:#F1F1F1!important;border-collapse:collapse;border-spacing:0;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;height:100%;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;width:100%">
-            <tr class="spacer" style="height: 10px;"></tr>
-            <tr style="padding:0;text-align:left;vertical-align:top">
-            <td  class="center" align="center" valign="top" style="-moz-hyphens:auto;-webkit-hyphens:auto;border-collapse:collapse!important;color:#424853;font-family:SF Pro Rounded,Arial,sans-serif;font-size:14px;font-weight:400;hyphens:auto;line-height:24px;margin:0;padding:0;text-align:left;vertical-align:top;word-wrap:break-word">
-                <center data-parsed style="width:100%">
-                    <div class="container" style="width: 100%;
-                    max-width: 350px;
-                    padding-bottom: 16px;
-                    background: #FFF;">
-
-                        <table class="mobile fullwidth" style="width: 100%;">
-                            <tbody class="fullwidth">
-                                <tr class="layout">
-                                    <th></th>
-                                </tr>
-                                
-                                <tr class="icon">
-                                    <td class="center" colspan="2" style="text-align: center;" align="center">
-                                        <img src="https://d1t11jpd823i7r.cloudfront.net/email/pre-header-trial.png" style="width:650px;max-width: 100%;" alt="ELSA">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="12"></tr>
-                                <tr class="title">
-                                    <td class="center" colspan="2" style="text-align: center;" align="center">
-                                        <span style="color: #008CFF;text-align: center;font-family: 'SF Pro Rounded';font-size: 24px;font-style: normal;font-weight: 700;line-height: normal;">
-                                            Thank you for joining
-                                            <br>
-                                            ELSA Premium
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="greeting">
-                                    <td colspan="3">
-                                        <p class="left" style="color: #333;
-                                        font-family:'SF Pro Rounded';
-                                        font-size: 14px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 22px;
-                                        margin: 0;
-                                        padding: 0 16px;">
-                                            Hi there,
-                                            <br>
-                                            <br>
-                                            Congratulations on starting your journey to strengthen your English speaking skills with ELSA!
-                                            <br>
-                                            <br>
-                                            Your free 7-day trial of ELSA Premium starts on <b>{{ start_trial_date }}</b> and will allow you to access special features on ELSA Premium including:
-                                        </p>
-                                    </td>
-                                    
-                                </tr>
-                                <tr class="spacer" height="16"></tr>
-                                <tr class="ai">
-                                    <td class="text center" colspan="1" style="text-align: center;padding: 0 16px" align="center">
-                                        <h1 style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 20px;
-                                        font-style: normal;
-                                        font-weight: 600;
-                                        line-height: normal;">Practice English in conversation with ELSA AI</h1>
-                                        <p style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 16px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 28px;">ELSA AI is your personal AI tutor. You can dive into real-life roleplaying scenarios or create your own to practice everyday conversations, just like with a real person.
-                                        <br><br>Get started with <a href="https://www.youtube.com/watch?v=wCZADv5a6h8">a quick tutorial video here.</a></p>
-                                    </td>
-                                    
-                                </tr>
-                                <tr class="spacer" height="20"></tr>
-                                <tr class="ai">
-                                    <td class="image center" style="width: 30%;text-align: center;" align="center">
-                                        <img  style="width: 200px;" src="https://d1t11jpd823i7r.cloudfront.net/email/pre-elsa-ai.png" alt="">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="20"></tr>
-                                <tr class="ai">
-                                    <td class="text center" colspan="1" style="text-align: center;" align="center">
-                                        <a rel="noopener" class="button"  target="_blank" href="https://elsa.onelink.me/XqyY/PREELSAAI" ><button style="width: 200px;height: 48px;border-radius: 123px; border:none;
-                                            color: #FFF;
-                                            text-align: center;
-                                            font-family: 'SF Pro Rounded';
-                                            font-size: 20px;
-                                            font-style: normal;
-                                            font-weight: 700;
-                                            line-height: normal;
-                                            text-transform: uppercase;
-                                            width: 240px;
-                                            height: 48px;
-                                            display: inline-block;/* background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%); */
-                                            background-image: url('https://d1t11jpd823i7r.cloudfront.net/email/pro-btn.png');
-                                            background-repeat: no-repeat;
-                                            background-size: 100% 100%;">Meet ELSA AI</button></a>
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="12"></tr>
-                                <tr>
-                                    <td style="padding: 0 16px;">
-                                        <hr style="opacity: 0.2;">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="ai">
-                                    <td class="text center" colspan="1" style="text-align: center;padding: 0 16px" align="center">
-                                        <h1 style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 24px;
-                                        font-style: normal;
-                                        font-weight: 600;
-                                        line-height: normal;">Get Live Feedback With Speech Analyzer</h1>
-                                        <p style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 16px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 28px; /* 155.556% */">
-                                            Speech Analyzer provide a full analysis of your speech in 5 main aspects with comprehensive feedback, score reports and score conversion. The application is ideal for calls, presentations, test preps or interview practice.
-                                            <br>
-                                            <br>
-                                            Get started with 
-                                            <a href="https://www.youtube.com/watch?v=4uLZpmUzc-g">
-                                                a quick tutorial video here.
-                                            </a>
-                                        </p>
-                                    </td>
-                                    
-                                </tr>
-                                <tr class="spacer" height="20"></tr>
-                                <tr class="pro">
-                                    <td class="image center" style="width: 30%;text-align: center;" align="center">
-                                        <img style="width: 200px"  src="https://d1t11jpd823i7r.cloudfront.net/email/pre-elsa-sa.png" alt="ELSA PRO">
-                                    </td>                        
-                                </tr>
-                                <tr class="spacer" height="20"></tr>
-                                <tr class="pro">
-                                    <td class="image center" style="width: 30%;text-align: center;" align="center">
-                                        <a rel="noopener" class="button" target="_blank" href="https://elsa.onelink.me/XqyY/OpenELSAApp" ><button style="
-                                            width: 200px;height: 48px;border-radius: 123px; border:none;
-                                            color: #FFF;
-                                            text-align: center;
-                                            font-family: 'SF Pro Rounded';
-                                            font-size: 18px;
-                                            font-style: normal;
-                                            font-weight: 700;
-                                            line-height: normal;
-                                            text-transform: uppercase;
-                                            width: 240px;
-                                            height: 48px;
-                                            display: inline-block;/* background: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%); */
-                                            background-image: url('https://d1t11jpd823i7r.cloudfront.net/email/pro-btn.png');
-                                            background-repeat: no-repeat;
-                                            background-size: 100% 100%;">Try Speech Analyzer</button></a>
-                                    </td>                        
-                                </tr>
-                                <tr class="spacer" height="12"></tr>
-                                <tr>
-                                    <td style="padding: 0 16px;">
-                                        <hr style="opacity: 0.2;">
-                                    </td>
-                                </tr>
-                                <tr class="spacer" height="24"></tr>
-                                <tr class="footer">
-                                    <td class="text" colspan="3">
-                                        <p class="left" style="color: #333;
-                                        font-family: 'SF Pro Rounded';
-                                        font-size: 12px;
-                                        font-style: normal;
-                                        font-weight: 400;
-                                        line-height: 18px;
-                                        padding: 8px 16px;
-                                        margin: 0;">
-                                            Your {{membership_name}} subscription will start on <b>{{end_trial_date}}</b>. If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.
-                                            <br>
-                                            <br>
-                                            For instructions on how to cancel subscriptions, please visit our FAQ page
-                                            <a href="https://elsaspeak.com/faqs/how-to-cancel-elsa-subscriptions/" target="_blank">here</a>.
-                                            <br>
-                                            <br>
-                                            If you encounter any problems, please send us a message at 
-                                            <a href="mailto:support@elsanow.io" target="_blank">support@elsanow.io</a> 
-                                            and our dedicated team will be happy to help!
-                                            <br>
-                                            <br>
-                                            Happy learning!
-                                            <br>
-                                            The ELSA team
-                                        </p>
-                                    </td>
-                                </tr>
-                            </tbody>   
-                        </table>
-                        <table class="fullwidth" style="width: 100%;padding: 0 16px;">
-                            <tr class="spacer" style="height: 16px;"></tr>
-                            <tr>
-                                <td>
-                                    <p class="center" 
-                                    style="color: #B3B3B3;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 12px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 18px;margin: 0;text-align:center">Sent with 
-                                        <span style="color:red">♥</span> 
-                                        from ELSA
-                                        <br>
-                                        <span style="color:#B3B3B3">📍121 Day Street, San Francisco, CA 94131</span>
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 8px;"></tr>
-                            <tr>
-                                <td>
-                                    <div class="share-button" style="text-align: center;">
-                                        <a rel="noopener noreferrer" href="https://www.facebook.com/elsaspeak" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/facebook-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://www.instagram.com/elsa_speak/" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/instagram-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://twitter.com/elsa_speak?lang=en" style="margin-right: 14px;text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/x-email.png">
-                                            </a>
-                                        <a rel="noopener noreferrer" href="https://www.tiktok.com/@elsaspeak?lang=en" style="margin-right: 14px;text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/tiktok-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://www.youtube.com/@ELSAspeakglobal" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/youtube-email.png">
-                                        </a>
-                                        <a rel="noopener noreferrer" href="https://discord.gg/elsa-community-s-server-1049332068724781106" style="margin-right: 14px; text-decoration: none;" target="_blank">
-                                            <img src="https://d1t11jpd823i7r.cloudfront.net/email/discord-email.png">
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                        </table>
-                        <table style="width: 100%;padding: 0 16px;">
-                            <tr>
-                                <td>
-                                    <hr style="opacity: 0.2;">
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                            <tr>
-                                <td>
-                                    <p style="color: #B3B3B3;
-                                    text-align: center;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 12px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 18px;
-                                    margin: 0;">  
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/terms/" target="_blank">
-                                            Terms & Conditions
-                                        </a>
-                                        |
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/privacy/" target="_blank">
-                                            Privacy Policy
-                                        </a>
-                                        <br>
-                                        Explore ELSA:
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/english-for-companies/homepage?utm_source=crm&utm_medium=email&utm_campaign=forbusiness&utm_content=footer" target="_blank">
-                                            For Business
-                                        </a>
-                                        | 
-                                        <a style="    color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/english-for-schools/homepage?utm_source=crm&utm_medium=email&utm_campaign=forschools&utm_content=footer" target="_blank">
-                                            For Schools
-                                        </a>
-                                        <br>
-                                        Download ELSA on: 
-                                        <a style="    color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886" target="_blank">
-                                            App Store
-                                        </a>
-                                        | 
-                                        <a style="    color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en&gl=US" target="_blank">
-                                            Google Play
-                                        </a>
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                            <tr>
-                                <td>
-                                    <p style="color: #B3B3B3;
-                                    text-align: center;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 12px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 18px;
-                                    margin: 0;">
-                                        Need assistance or have queries about ELSA app?
-                                        <br>
-                                        Please read our 
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="https://elsaspeak.com/en/faqs/#topic-92" target="_blank">
-                                            FAQs
-                                        </a>
-                                        or reach out to 
-                                        <a style="color: #B3B3B3;
-                                        text-decoration-line: underline;" href="mailto:support@elsanow.io" target="_blank">
-                                            support@elsanow.io
-                                        </a>
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr class="spacer" style="height: 24px;"></tr>
-                            <tr>
-                                <td>
-                                    <p style="color: #B3B3B3;
-                                    text-align: center;
-                                    font-family: 'SF Pro Rounded';
-                                    font-size: 12px;
-                                    font-style: normal;
-                                    font-weight: 400;
-                                    line-height: 18px;
-                                    margin: 0;">
-                                        You've received this email as a valued user of the ELSA app.
-                                        <br>
-                                        <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
-                                        text-decoration-line: underline;"></a> 
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </center>
-            </td>
-            </tr>
-        </table>
-    </div>
+                      </tr>
+                      <tr class="spacer" height="12"></tr>
+                      <tr>
+                        <td colspan="2">
+                          <hr style="opacity: 0.2;">
+                        </td>
+                      </tr>
+                      <tr class="spacer" height="24"></tr>
+                      <tr class="footer">
+                        <td class="text" colspan="2">
+                          <p class="small-text">To ensure you have the latest version of ELSA and full access to all Premium features, please reinstall the app. For detailed instructions, check out our <a style="color: #008dff;" href="https://elsaspeak.com/en/faqs2/" target="_blank">FAQs here</a> or contact our support team at support@elsanow.io.</p>
+                          <p class="small-text" style="font-size: 14px;">Your {{membership_name}} subscription will start on <b>{{end_trial_date}}</b>. If you wish to stop your recurring payment, you can cancel your subscription anytime before <b>{{end_trial_date}}</b> to ensure you are not charged.</p>
+                          <p class="small-text">For more details on how to cancel the subscriptions, click <a style="color: #008dff;" href="https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid" target="_blank">here</a> for Android and <a style="color: #008dff;" href="https://support.apple.com/en-vn/HT202039" target="_blank">here</a> for Apple.</p>
+                          <p class="small-text">Happy learning!<br>The ELSA team</p>
+                        </td>
+                      </tr>
+                      <tr class="spacer" style="height: 16px;"></tr>
+                      <tr>
+                        <td>
+                          <p class="center" 
+                          style="color: #B3B3B3;
+                          font-family: Arial, Helvetica, sans-serif;
+                          font-size: 14px;
+                          font-style: normal;
+                          font-weight: 400;
+                          line-height: 22px;margin: 0;text-align:left">Sent with 
+                            <span style="color:red">♥</span> 
+                            from ELSA
+                            <br>
+                            <span style="color:#B3B3B3">📍121 Day Street, San Francisco, CA 94131</span>
+                          </p>
+                        </td>
+                        <td>
+                          <div class="share-button" style="text-align: right;">
+                            <a rel="noopener noreferrer" href="https://www.facebook.com/elsaspeak" style="margin-right: 14px; text-decoration: none;" target="_blank">
+                              <img src="https://d1t11jpd823i7r.cloudfront.net/email/facebook-email.png">
+                            </a>
+                            <a rel="noopener noreferrer" href="https://www.instagram.com/elsa_speak/" style="margin-right: 14px; text-decoration: none;" target="_blank">
+                              <img src="https://d1t11jpd823i7r.cloudfront.net/email/instagram-email.png">
+                            </a>
+                            <a rel="noopener noreferrer" href="https://twitter.com/elsa_speak?lang=en" style="margin-right: 14px;text-decoration: none;" target="_blank">
+                              <img src="https://d1t11jpd823i7r.cloudfront.net/email/x-email.png">
+                              </a>
+                            <a rel="noopener noreferrer" href="https://www.tiktok.com/@elsaspeak?lang=en" style="margin-right: 14px;text-decoration: none;" target="_blank">
+                              <img src="https://d1t11jpd823i7r.cloudfront.net/email/tiktok-email.png">
+                            </a>
+                            <a rel="noopener noreferrer" href="https://www.youtube.com/@ELSAspeakglobal" style="margin-right: 14px; text-decoration: none;" target="_blank">
+                              <img src="https://d1t11jpd823i7r.cloudfront.net/email/youtube-email.png">
+                            </a>
+                            <a rel="noopener noreferrer" href="https://discord.gg/elsa-community-s-server-1049332068724781106" style="margin-right: 14px; text-decoration: none;" target="_blank">
+                              <img src="https://d1t11jpd823i7r.cloudfront.net/email/discord-email.png">
+                            </a>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr class="spacer" style="height: 24px;"></tr>
+                      <tr>
+                        <td colspan="2">
+                          <hr style="opacity: 0.2;">
+                        </td>
+                      </tr>
+                      <tr class="spacer" style="height: 24px;"></tr>
+                      <tr>
+                        <td colspan="2">
+                          <p style="color: #B3B3B3;
+                          text-align: center;
+                          font-size: 14px;
+                          font-style: normal;
+                          font-weight: 400;
+                          line-height: 22px;
+                          margin: 0;">  
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://elsaspeak.com/en/terms/" target="_blank">
+                              Terms & Conditions
+                            </a>
+                            |
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://elsaspeak.com/en/privacy/" target="_blank">
+                              Privacy Policy
+                            </a>
+                            <br>
+                            Explore ELSA:
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://elsaspeak.com/en/english-for-companies/homepage?utm_source=crm&utm_medium=email&utm_campaign=forbusiness&utm_content=footer" target="_blank">
+                              For Business
+                            </a>
+                            | 
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://elsaspeak.com/en/english-for-schools/homepage?utm_source=crm&utm_medium=email&utm_campaign=forschools&utm_content=footer" target="_blank">
+                              For Schools
+                            </a>
+                            <br>
+                            Download ELSA on: 
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://apps.apple.com/us/app/elsa-learn-and-speak-english/id1083804886" target="_blank">
+                              App Store
+                            </a>
+                            | 
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en&gl=US" target="_blank">
+                              Google Play
+                            </a>
+                          </p>
+                        </td>
+                      </tr>
+                      <tr class="spacer" style="height: 24px;"></tr>
+                      <tr>
+                        <td colspan="2">
+                          <p style="color: #B3B3B3;
+                          text-align: center;
+                          font-family: Arial, Helvetica, sans-serif;
+                          font-size: 14px;
+                          font-style: normal;
+                          font-weight: 400;
+                          line-height: 22px;
+                          margin: 0;">
+                            Need assistance or have queries about ELSA app?
+                            <br>
+                            Please read our 
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="https://elsaspeak.com/en/faqs/#topic-92" target="_blank">
+                              FAQs
+                            </a>
+                            or reach out to 
+                            <a style="color: #B3B3B3;
+                            text-decoration-line: underline;" href="mailto:support@elsanow.io" target="_blank">
+                              support@elsanow.io
+                            </a>
+                          </p>
+                        </td>
+                      </tr>
+                      <tr class="spacer" style="height: 24px;"></tr>
+                      <tr>
+                        <td colspan="2">
+                          <p style="color: #B3B3B3;
+                          text-align: center;
+                          font-family: Arial, Helvetica, sans-serif;
+                          font-size: 14px;
+                          font-style: normal;
+                          font-weight: 400;
+                          line-height: 22px;
+                          margin: 0;">
+                            You've received this email as a valued user of the ELSA app.
+                            <br>
+                            <a href="<%asm_global_unsubscribe_url%>" style="color: #B3B3B3;
+                            text-decoration-line: underline;"></a> 
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </tbody>   
+            </table> 
+          </div>
+        </td>
+      </tr>
+     </table>
+  </div>
 </body>
 </html>

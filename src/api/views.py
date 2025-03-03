@@ -45,6 +45,7 @@ from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 from influencers.models import Partnership, PartnershipNew
+from elsawebsite.utils import gsheet
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -767,6 +768,8 @@ class LandingPageB2BView(BaseLandingPageView):
                       "utm_content",
                       "utm_term"]
         ads_kwargs = {key: query_dict.get(key, "") for key in ads_params}
+        if ads_kwargs["utm_source"] == "":
+            ads_kwargs["utm_source"] = json_data.get("utm_source", "")
         hubspot_tool = HubSpotTool()
         company_obj = None
 
@@ -865,11 +868,11 @@ class LandingPageB2BView(BaseLandingPageView):
 
             if company_obj is not None:
                 company_id = "" #company_obj.id
-                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
-                                              company_size, job_title, contact_email, country, phone_number, message,
-                                              type_of_contact, lead_source, promotion_package, job_function,
-                                              website_url, fanpage_url, distributor_experience,
-                                              contact_id, company_id, need=need, industry=industry)
+                # self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
+                #                               company_size, job_title, contact_email, country, phone_number, message,
+                #                               type_of_contact, lead_source, promotion_package, job_function,
+                #                               website_url, fanpage_url, distributor_experience,
+                #                               contact_id, company_id, need=need, industry=industry)
             country_locale = 'Global'
             mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
             if "japan" in country.lower() or phone_number.startswith("81"):
@@ -893,11 +896,11 @@ class LandingPageB2BView(BaseLandingPageView):
             """
         else:
             # In case the contact already exist
-            self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
-                                          company_size, job_title, contact_email, country, phone_number, message,
-                                          type_of_contact, lead_source, promotion_package, job_function, website_url,
-                                          fanpage_url, distributor_experience,
-                                          contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+            # self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
+            #                               company_size, job_title, contact_email, country, phone_number, message,
+            #                               type_of_contact, lead_source, promotion_package, job_function, website_url,
+            #                               fanpage_url, distributor_experience,
+            #                               contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
             json_resp = {
                 "success": False,
                 "msg": "Contact already exists"
@@ -965,8 +968,11 @@ class LandingPageB2BView(BaseLandingPageView):
         html_content = htmly.render(email_fill_dict)
         email.send_mail_v3_async(
             to_addrs=[contact_email], subject=subject,
-            text_body=text_content, html_body=html_content
+            text_body=text_content, html_body=html_content, cc_to_b2bsupport=False
         )
+
+    def post_to_gsheet_hubspot(self, *args, **kwargs):
+        gsheet.post_to_gsheet_hubspot(*args, **kwargs)
 
     def hubspot_new_company_and_contact(self, hubspot_tool, company_name, client_email, client_full_name, client_phone_number, job_title,
                                         message, ads_kwargs={}, company_kwargs={}, contact_kwargs={}, cross_object={}):
@@ -994,6 +1000,16 @@ class LandingPageB2BView(BaseLandingPageView):
         except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
             logger.exception('hubspot error')
             try:
+                self.post_to_gsheet_hubspot(company_name=company_name,
+                    client_email=client_email,
+                    client_full_name=client_full_name,
+                    client_phone_number=client_phone_number,
+                    job_title=job_title,
+                    message=message,
+                    ads_kwargs=ads_kwargs,
+                    company_kwargs=company_kwargs,
+                    contact_kwargs=contact_kwargs,
+                    cross_object=cross_object)
                 _ = json.loads(ee.body)
             except:
                 raise ee
@@ -1838,29 +1854,29 @@ class RequestAPIKey(LandingPageB2BView):
             if json_resp is not None:
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
-            if company_obj is not None:
-                company_id = "" #company_obj.id
-                self.send_email_to_support(company_name=company_name,
-                                           contact_name=name,
-                                           contact_email=contact_email,
-                                           contact_phone_number=phone_number,
-                                           note=detail_inquiry,
-                                           plan=plan,
-                                           country=country,
-                                           contact_id=contact_id,
-                                           company_id=company_id)
-            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Greetings from ELSA! We’ve got your inquiry")
+            # if company_obj is not None:
+            #     company_id = "" #company_obj.id
+            #     self.send_email_to_support(company_name=company_name,
+            #                                contact_name=name,
+            #                                contact_email=contact_email,
+            #                                contact_phone_number=phone_number,
+            #                                note=detail_inquiry,
+            #                                plan=plan,
+            #                                country=country,
+            #                                contact_id=contact_id,
+            #                                company_id=company_id)
+            # self.send_email_to_client(contact_name=name, contact_email=contact_email, subject="Greetings from ELSA! We’ve got your inquiry")
         else:
             # In case the contact already exist
-            self.send_email_to_support(company_name=company_name,
-                                       contact_name=name,
-                                       contact_email=contact_email,
-                                       contact_phone_number=phone_number,
-                                       note=detail_inquiry,
-                                       plan=plan,
-                                       country=country,
-                                       contact_id=contact_id,
-                                       _type="Duplicated")
+            # self.send_email_to_support(company_name=company_name,
+            #                            contact_name=name,
+            #                            contact_email=contact_email,
+            #                            contact_phone_number=phone_number,
+            #                            note=detail_inquiry,
+            #                            plan=plan,
+            #                            country=country,
+            #                            contact_id=contact_id,
+            #                            _type="Duplicated")
             json_resp = {
                 "success": False,
                 "error_code": "CONTACT_EXISTS"

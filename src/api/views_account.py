@@ -195,15 +195,18 @@ class LoginView(View):
                 external_id = res['profile']['external_id']
                 self.set_user({'id': external_id})
                 user_email = email
-                if request_type == 'fb_login' or request_type == 'apple_login':
+                if res['profile'].get('email'):
+                    user_email = res['profile']['email']
+                elif request_type == 'fb_login' or request_type == 'apple_login':
                     user = None
                     try:
                         user = self._get_elsa_user_by_id(external_id)
                     except:
                         msg = build_message(function_name='login_api_post', step_purpose='get user by id')
                         ELSALog().critical(msg, extra={'message': 'Exception', 'external_id': external_id})
-                    if user and user['email']:
+                    if user and user.get('email'):
                         user_email = user['email']
+                        res['profile']['email'] = user_email
                 if not user_email:
                     msg = build_message(function_name='login_api_post', step_purpose='get user email')
                     ELSALog().warning(msg, extra={'message': 'No available email', 'external_id': external_id})
@@ -217,7 +220,7 @@ class LoginView(View):
                     ELSALog().critical(msg, extra={'message': 'Empty session_token'})
                     return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
                 return HttpResponse(json.dumps(
-                    {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token,
+                    {'msg': 'Welcome to Elsa!', 'server': server, 'session_token': session_token, 'profile': res['profile'],
                      'user_id': external_id, 'user_email': user_email}), content_type='application/json', status=201)
             except:
                 msg = build_message(function_name='login_api_post',

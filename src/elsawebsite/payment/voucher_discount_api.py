@@ -611,7 +611,7 @@ class DiscountAPI(BaseLeadView):
             if len(external_vouchers) > 0 and len(external_vouchers[0]) > 0:
                 data['external_vouchers'].append({
                     'provider': data_dict.get('external_provider', 'gotit'),
-                    'vouchers': external_vouchers,
+                    'vouchers': list(set(external_vouchers)),
                     'total_amount': 0,
                 })
         return data

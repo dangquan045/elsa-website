@@ -2015,7 +2015,6 @@ msgstr "This is my first time using an English learning application on a smartph
 msgid "Lessons cover 44 English Languague Sounds and Various  Topics"
 msgstr "Lessons cover 44 English Languague Sounds and Various Topics"
 
-#, fuzzy
 msgid "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 msgstr "A charge of %(intro_price)s will apply today. After that a recurring charge of %(price)s will apply for next billing dates starting on <span class=\"date\"></span>. You may cancel at any time. By clicking 'Subscribe’, you agree to our <a target=\"_blank\" href=\"https://elsaspeak.com/terms\">Terms of Service</a> and authorize this recurring charge."
 
@@ -2790,3 +2789,204 @@ msgstr "What’s in it for you?"
 
 msgid "Why this deal is perfect for you?"
 msgstr "Why this deal is perfect for you?"
+
+msgid "ai_role_play"
+msgstr "AI role-play"
+
+msgid "advanced_ai_coach"
+msgstr "Advanced AI coach"
+
+msgid "live_ai_feedback_progress_tracking"
+msgstr "Live AI feedback & progress tracking"
+
+msgid "%(number_of_lesson)s bite_sized_lessons"
+msgstr "%(number_of_lesson)s bite-sized lessons"
+
+msgid "personalized_ai_learning_path"
+msgstr "Personalized AI learning path"
+
+msgid "bilingual_ai_tutor"
+msgstr "Bilingual AI tutor"
+
+msgid "guided_practice"
+msgstr "Guided practice <small>Interviews, Presentations, Exams</small>"
+
+msgid "transcripts_vocabulary_suggestions"
+msgstr "Transcripts & vocabulary suggestions"
+
+msgid "all_certificate_courses"
+msgstr "IELTS, TOEFL, TOEIC, Oxford, EIKEN, Pearson PTE, U.S. Citizenship"
+
+msgid "all_certificate_courses_included"
+msgstr "All certificate courses included"
+
+msgid "ads_free"
+msgstr "Ads free"
+
+msgid "hyper_personalized_learning_path"
+msgstr "Hyper-personalized Learning Path"
+
+msgid "hyper_personalized_learning_path_subtitle"
+msgstr "Build a study plan tailored just for you, with exciting games and challenges"
+
+msgid "hyper_personalized_learning_path_desc"
+msgstr "Create a personalized learning path based on your goals and level. Our adaptive system adjusts to your progress, letting you learn at your own pace and confidently improve your communication skills."
+
+msgid "learn_with_fun_and_interactive_games"
+msgstr "Learn with fun and interactive games"
+
+msgid "learn_with_fun_and_interactive_games_subtitle"
+msgstr "Turn your lessons into new challenges that make learning enjoyable and rewarding"
+
+msgid "learn_with_fun_and_interactive_games_desc"
+msgstr "Game-based lessons with points, levels, and leaderboards turn study time into a motivating learning experience. Practice key skills like grammar, vocabulary, pronunciation, conversation, and word stress in an engaging environment."
+
+msgid "choose_your_accent_and_speaking_style"
+msgstr "Choose Your Accent and Speaking Style"
+
+msgid "choose_your_accent_and_speaking_style_subtitle"
+msgstr "Speak English the way you prefer"
+
+msgid "choose_your_accent_and_speaking_style_desc"
+msgstr "Select from a variety of accents – American, British, Australian, and more. Customize voice gender and tone to match your preferences. This helps you confidently connect with people from different cultures."
+
+msgid "bilingual_ai_tutor_subtitle"
+msgstr "Learn English through your native language"
+
+msgid "bilingual_ai_tutor_desc"
+msgstr "This feature allows you to understand explanations and difficult words in your native language, boosting your confidence in English from the start."
+
+msgid "real_time_feedback_to_track_your_growth"
+msgstr "Real-time Feedback to Track Your Growth"
+
+msgid "real_time_feedback_to_track_your_growth_subtitle"
+msgstr "Get instant feedback and monitor your progress to see how much you improve"
+
+msgid "real_time_feedback_to_track_your_growth_desc"
+msgstr "Receive real-time corrections to improve your fluency, intonation, pronunciation, grammar, and vocabulary. Track your progress with detailed performance data and CEFR-level predictions from A1 (Beginner) to C1 (Advanced)."
+
+msgid "liu_jianjun_review_title"
+msgstr "ELSA has been key in improving my English pronunciation and fluency."
+
+msgid "liu_jianjun_review_desc"
+msgstr "ELSA’s tailored feedback helped me focus on specific pronunciation challenges. Real-life scenarios, like business conversations, made my learning more relevant and practical, boosting my confidence and clarity in professional settings."
+
+msgid "yuliia_sukhovii_review_title"
+msgstr "I never spoke English at work or in my personal life until 2022."
+
+msgid "yuliia_sukhovii_review_desc"
+msgstr "I started learning English as a refugee living with an American family after my country was attacked. I’m so glad I found ELSA – it helped me communicate without fear, even though I still make mistakes. Thank you, ELSA team, for all your great work!"
+
+msgid "mauro_gnassi_review_title"
+msgstr "I chose ELSA for its free trial to see if it fit my goals – and it did!"
+
+msgid "mauro_gnassi_review_desc"
+msgstr "The AI-powered conversation practice was so helpful, I upgraded to the lifetime version right away. Now I communicate clearly with native speakers, and can’t wait to talk to them whenever I get a chance."
+
+msgid "valfran_de_almeida_review_title"
+msgstr "ELSA has helped me achieve my goals!"
+
+msgid "valfran_de_almeida_review_desc"
+msgstr "ELSA taught me how to pronounce words correctly and gave me practical feedback to improve my intonation. The app’s visual cues also made learning pronunciation clearer and more enjoyable."
+
+msgid "aki_downing_review_title"
+msgstr "I love how accurate the AI is in identifying and correcting my pronunciation."
+
+msgid "aki_downing_review_desc"
+msgstr "Thanks to ELSA, I feel more confident speaking English in professional settings. I now sound more natural in meetings and with my students. The bite-sized lessons fit my busy schedule, letting me practice anytime and see real progress."
+
+msgid "ayaka_tsukahara_review_title"
+msgstr "From 70% to 80% in one year with ELSA!"
+
+msgid "ayaka_tsukahara_review_desc"
+msgstr "In just a year, my score rose by 13%! Moving from intermediate to advanced isn’t easy, but ELSA’s voice recognition is more accurate than other apps and pinpoints exactly where I need to improve."
+
+msgid "francisco_alfonso_turga_review_title"
+msgstr "ELSA is improving my pronunciation and listening skills."
+
+msgid "francisco_alfonso_turga_review_desc"
+msgstr "The app’s fun tools and the chance to compete with people from all over the world keep me motivated. The exercises have boosted my listening skills, and now I feel more confident speaking English."
+
+msgid "gavriil_biryulin_review_title"
+msgstr "I practice 100 minutes a day, and the app’s motivating statistics keep me on track."
+
+msgid "gavriil_biryulin_review_desc"
+msgstr "I love the AI dialogues! After 75 hours of practice, I’m still only about 20% through the lessons – I’m constantly discovering new skills and excited to see more advanced content from the website added to the app."
+
+msgid "eugene_batura_review_title"
+msgstr "ELSA Speak has transformed my English and boosted my confidence!"
+
+msgid "eugene_batura_review_desc"
+msgstr "The app’s design makes it easy to stay motivated and track my progress. I was surprised how much focusing on pronunciation improved my listening skills, too. I’m making faster progress than I ever did with traditional methods."
+
+msgid "stefano_del_furia_review_title"
+msgstr "One of the most useful features is how the app analyzes my initial language level and creates a personalized learning path."
+
+msgid "stefano_del_furia_review_desc"
+msgstr "I speak into the microphone and get instant feedback on areas to improve. The realistic conversations with AI let me practice without fear of being judged – it’s totally boosted my speaking confidence!"
+
+msgid "product_hero_title"
+msgstr "Meet the New ELSA:<br>The world’s smartest Personal English AI Coach"
+
+msgid "product_video_title"
+msgstr "Discover the ultimate AI-powered English coach"
+
+msgid "product_video_subtitle"
+msgstr "Real-world conversations. Real-time personalized feedback. Real Progress."
+
+msgid "access_all_advanced_features"
+msgstr "Access all advanced features"
+
+msgid "unlock_tailored_learning_paths"
+msgstr "Unlock tailored learning paths"
+
+msgid "take_your_english_skills_to_the_next_level"
+msgstr "Take your English skills to the next level"
+
+msgid "product_testimonial_title"
+msgstr "Loved by 50 Millions Worldwide"
+
+msgid "product_testimonial_subtitle"
+msgstr "See what our users are saying about their English journey with ELSA."
+
+msgid "try_premium_now"
+msgstr "Try Premium now"
+
+msgid "real_life_role_plays_and_conversations"
+msgstr "Real-life role-plays and conversations"
+
+msgid "real_time_personalized_ai_feedback"
+msgstr "Real-time & Personalized AI Feedback"
+
+msgid "product_pricing_title"
+msgstr "Choose your plan"
+
+msgid "product_pricing_subtitle"
+msgstr "Advance your conversational English skills with flexible plans that suit your needs"
+
+msgid "inf_nova_hero_title"
+msgstr "Your Always-On AI Coach"
+
+msgid "inf_nova_hero_point1"
+msgstr "Get instant feedback"
+
+msgid "inf_nova_hero_point2"
+msgstr "Practice real conversations with our AI"
+
+msgid "inf_nova_hero_point3"
+msgstr "Fun, bite-sized lessons and games"
+
+msgid "inf_nova_hero_btn"
+msgstr "Get Premium"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Your account is associated with an organization. Please contact your organization's administrator for assistance instead of making an individual purchase."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Your account is associated with an organization, so you cannot redeem a voucher directly. Please contact your organization's administrator for access and further assistance."
+
+msgid "classic_user_warning_message_title"
+msgstr "You’re getting an upgrade!"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, the world’s most advanced AI tutor, now offers a personalized study plan tailored to your proficiency level, job role and interests, with lessons delivered in your native language. Get real-time feedback on grammar, fluency, and pronunciation to improve faster. Buy now and join millions of learners mastering English communication every day!"

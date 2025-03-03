@@ -40,9 +40,7 @@
             font-style: normal;
             src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Heavy.ttf');
         }
-    </style>
 
-    <style>
         .note {
             display: flex;
             flex-direction: row !important;
@@ -95,6 +93,17 @@
             font-weight: 500;
             line-height: 32px;
         }
+        .classic-user-warning {
+            display: none;
+            margin-bottom: 20px;
+            color: #da2121;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        .classic-user-warning h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
     </style>
 {% endblock %}
 {% block content %}
@@ -130,6 +139,10 @@
                             <i class="elsa-icon icon-close"></i>
                         </button>
                         <div class="elsa-upgrade-container">
+                            <div class="classic-user-warning js-classic-user-warning">
+                                <h3>🎉 {% trans "classic_user_warning_message_title" %} 🎉</h3>
+                                <p>{% trans "classic_user_warning_message_content" %} 🚀</p>
+                            </div>
                             <div class="elsa-payment-method row">
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <label for="card-element" id="sub-title-label"></label>

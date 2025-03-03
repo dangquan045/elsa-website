@@ -1,0 +1,78 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<section class="elsa-feature {{ info.nova_feature.theme|default:'dark' }}">
+  <div class="container">
+    <h2 class="title">{% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium?</span>{% endblocktrans %}</h2>
+    <div class="elsa-feature__container">
+      <div class="feature-slider js-feature-slider">
+        <div class="elsa-slider__item"><img src="https://content-media.elsanow.co/_extras_/nova_feature/learning-path.png" width="320" height="1104" alt="Lộ trình học cá nhân hoá"></div>
+        <div class="elsa-slider__item"><img src="https://content-media.elsanow.co/_extras_/nova_feature/gamification.png" width="320" height="1104" alt="Xây dựng các bài học dưới dạng Trò chơi"></div>
+        <div class="elsa-slider__item"><img src="https://content-media.elsanow.co/_extras_/nova_feature/choose-accent.png" width="320" height="1104" alt="Lựa chọn giọng điệu và khẩu âm"></div>
+        <div class="elsa-slider__item"><img src="https://content-media.elsanow.co/_extras_/nova_feature/bilingual-AI-tutor.png" width="320" height="1104" alt="Chế độ gia sư song ngữ"></div>
+        <div class="elsa-slider__item"><img src="https://content-media.elsanow.co/_extras_/nova_feature/instand-feedback1.png" width="320" height="1104" alt="Giao tiếp thực tế và phản hồi chi tiết"></div>
+      </div>
+      <div class="feature-nav">
+        <ul class="feature-nav__list js-feature-nav">
+          <li data-slide="1" class="active">
+            <div class="feature-nav__wrap">
+              <div class="feature-nav__icon feature-nav__icon--user"></div>
+              <div class="feature-nav__content">
+                <h3 class="feature-title">{% trans "hyper_personalized_learning_path" %}</h3>
+                <p class="feature-description">{% trans "hyper_personalized_learning_path_subtitle" %}</p>
+                <p class="feature-detail">{% trans "hyper_personalized_learning_path_desc" %}</p>
+              </div>
+              <div class="feature-nav__collapse"></div>
+            </div>
+          </li>
+          <li data-slide="2">
+            <div class="feature-nav__wrap">
+              <div class="feature-nav__icon feature-nav__icon--gamming"></div>
+              <div class="feature-nav__content">
+                <h3 class="feature-title">{% trans "learn_with_fun_and_interactive_games" %}</h3>
+                <p class="feature-description">{% trans "learn_with_fun_and_interactive_games_subtitle" %}</p>
+                <p class="feature-detail">{% trans "learn_with_fun_and_interactive_games_desc" %}</p>
+              </div>
+              <div class="feature-nav__collapse"></div>
+            </div>
+          </li>
+          <li data-slide="3">
+            <div class="feature-nav__wrap">
+              <div class="feature-nav__icon feature-nav__icon--sound"></div>
+              <div class="feature-nav__content">
+                <h3 class="feature-title">{% trans "choose_your_accent_and_speaking_style" %}</h3>
+                <p class="feature-description">{% trans "choose_your_accent_and_speaking_style_subtitle" %}</p>
+                <p class="feature-detail">{% trans "choose_your_accent_and_speaking_style_desc" %}</p>
+              </div>
+              <div class="feature-nav__collapse"></div>
+            </div>
+          </li>
+          <li data-slide="4">
+            <div class="feature-nav__wrap">
+              <div class="feature-nav__icon feature-nav__icon--translate"></div>
+              <div class="feature-nav__content">
+                <h3 class="feature-title">{% trans "bilingual_ai_tutor" %}</h3>
+                <p class="feature-description">{% trans "bilingual_ai_tutor_subtitle" %}</p>
+                <p class="feature-detail">{% trans "bilingual_ai_tutor_desc" %}</p>
+              </div>
+              <div class="feature-nav__collapse"></div>
+            </div>
+          </li>
+          <li data-slide="5">
+            <div class="feature-nav__wrap">
+              <div class="feature-nav__icon feature-nav__icon--messages"></div>
+              <div class="feature-nav__content">
+                <h3 class="feature-title">{% trans "real_time_feedback_to_track_your_growth" %}</h3>
+                <p class="feature-description">{% trans "real_time_feedback_to_track_your_growth_subtitle" %}</p>
+                <p class="feature-detail">{% trans "real_time_feedback_to_track_your_growth_desc" %}</p>
+              </div>
+              <div class="feature-nav__collapse"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="text-center"><button class="btn-cta-benefit" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});">{% trans "SAVE ON PREMIUM TODAY" %}</button></div>
+  </div>
+</section>

@@ -131,7 +131,7 @@ var sendAppsFlyerEvent = (eventName, productType=null, userId=null, userAccess=n
     }  
 };
 
-var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, authType=null, amount=null, errorCode=null, errorMessage=null, loginOption=null) => {
+var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, authType=null, amount=null, errorCode=null, errorMessage=null, loginOption=null, novaMode=null) => {
     try {
         const device_type = getDeviceType();
         const site_code = window.location.pathname.split("/")[2] || window.location.pathname.split("/")[1];
@@ -168,6 +168,9 @@ var sendGTMEvent = (eventName, productType=null, userId=null, userAccess=null, a
         }
         if (promocode) {
             event_properties.promocode = promocode;
+        }
+        if (novaMode != null) {
+            event_properties.nova_node = novaMode;
         }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({

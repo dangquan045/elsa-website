@@ -161,7 +161,7 @@ urlpatterns += i18n_patterns(
     # ----------------------------------------------------------------------------------------
     url("^promembership/",  RedirectView.as_view(pattern_name='product', permanent=True)),  # a link on home page
     url(r"^elsa-pro$",  RedirectView.as_view(pattern_name='product', permanent=True)),
-    url(r"^product$", landing_views_promotion.MainPro.as_view(), name="product"),
+    url(r"^product/?$", landing_views_promotion.MainPro.as_view(), name="product"),
     # url(r"^elsa-pro/(?P<referral_id>.*)/$", promotion_views.ElsaProView.as_view(), name="elsa-pro"),
     # url(r"^new-package$", landing_views_vn.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
     # ----------------------------------------------------------------------------------------

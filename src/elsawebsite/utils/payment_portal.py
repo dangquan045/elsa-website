@@ -1450,12 +1450,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
         if " and " not in membership and lead_source == "VNCO_SHOPEEPAY":
             for package_name in settings.SHOPEE_PROMO_PACKAGES_ALLOWED:
                 if package_name in membership:
-                    if "one_year_credit" in membership:
-                        request_data["promo_ids"] = "PRO_1Y"
-                    elif "one_year_credit_premium" in membership:
+                    if "one_year_credit_premium" in membership or "one_year_credit_nova_premium" in membership:
                         request_data["promo_ids"] = "PRE_1Y"
-                    elif "lifetime_membership" in membership:
-                        request_data["promo_ids"] = "PRO_LT"
                     break
 
     headers = {

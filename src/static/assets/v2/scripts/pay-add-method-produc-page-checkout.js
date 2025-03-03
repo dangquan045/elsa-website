@@ -185,6 +185,14 @@ var showPayErrorAlert = function (message) {
     }, 4000);
 }
 
+var classicUserWarning = function () {
+    var session_token = getActiveSession();
+    let nova_mode = session_token.profile?.nova_mode;
+    if (!nova_mode) {
+        $('.js-classic-user-warning').show();
+    }
+};
+
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
         trackingError({errorMessage: 'Missing login/signup popup'});
@@ -245,8 +253,8 @@ var showLoginModal = function () {
         "session_id" : session_id
     };
     dataLayer.push({'event': 'logEvent', 'eventType': eventType, 'eventProperties': eventProperties});
-    
-    if (!session_token) {
+    const is_b2b =  is_b2b_user();
+    if (!session_token || is_b2b) {
         $("#js-elsa-upgrade").modal("hide");
         $("#js-elsa-signup").modal("show");
         if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
@@ -353,5 +361,6 @@ $("document").ready(function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     $(".select-plan").on("click", showLoginModal);
+    classicUserWarning();
 });
 

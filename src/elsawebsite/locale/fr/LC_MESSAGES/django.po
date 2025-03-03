@@ -3330,3 +3330,204 @@ msgstr "Quels avantages pour vous ?"
 
 msgid "Why this deal is perfect for you?"
 msgstr "Pourquoi choisir Premium ?"
+
+msgid "ai_role_play"
+msgstr "Rôleplays de l'IA"
+
+msgid "advanced_ai_coach"
+msgstr "Coach IA avancé"
+
+msgid "live_ai_feedback_progress_tracking"
+msgstr "Feedback en direct de l'IA et suivi des progrès"
+
+msgid "%(number_of_lesson)s bite_sized_lessons"
+msgstr "Plus de %(number_of_lesson)s leçons en petits morceaux"
+
+msgid "personalized_ai_learning_path"
+msgstr "Parcours d'apprentissage personnalisé par l'IA"
+
+msgid "bilingual_ai_tutor"
+msgstr "Tuteur IA bilingue"
+
+msgid "guided_practice"
+msgstr "Pratique guidée <small>Entretiens, Présentations, Examens</small>"
+
+msgid "transcripts_vocabulary_suggestions"
+msgstr "Transcriptions et suggestions de vocabulaire"
+
+msgid "all_certificate_courses"
+msgstr "IELTS, TOEFL, TOEIC, Oxford, EIKEN, Pearson PTE, citoyenneté américaine"
+
+msgid "all_certificate_courses_included"
+msgstr "Tous les cours de certification inclus"
+
+msgid "ads_free"
+msgstr "Sans publicité"
+
+msgid "hyper_personalized_learning_path"
+msgstr "Parcours d'apprentissage hyper-personnalisé"
+
+msgid "hyper_personalized_learning_path_subtitle"
+msgstr "Élaborez un plan d'étude sur mesure pour vous, avec des jeux et des défis passionnants."
+
+msgid "hyper_personalized_learning_path_desc"
+msgstr "Créez un parcours d'apprentissage personnalisé basé sur vos objectifs et votre niveau. Notre système adaptatif s'ajuste à votre progression, vous permettant d'apprendre à votre rythme et d'améliorer vos compétences en communication en toute confiance."
+
+msgid "learn_with_fun_and_interactive_games"
+msgstr "Apprenez avec des jeux amusants et interactifs"
+
+msgid "learn_with_fun_and_interactive_games_subtitle"
+msgstr "Transformez vos leçons en nouveaux défis qui rendent l'apprentissage agréable et gratifiant"
+
+msgid "learn_with_fun_and_interactive_games_desc"
+msgstr "Des leçons basées sur le jeu avec des points, des niveaux et des classements transforment le temps d'étude en une expérience d'apprentissage motivante. Pratiquez des compétences clés telles que la grammaire, le vocabulaire, la prononciation, la conversation et l'accentuation des mots dans un environnement engageant."
+
+msgid "choose_your_accent_and_speaking_style"
+msgstr "Choisissez votre accent et style de parole"
+
+msgid "choose_your_accent_and_speaking_style_subtitle"
+msgstr "Parlez anglais comme vous le préférez"
+
+msgid "choose_your_accent_and_speaking_style_desc"
+msgstr "Sélectionnez parmi une variété d'accents – américain, britannique, australien et plus encore. Personnalisez le genre et le ton de la voix pour correspondre à vos préférences. Cela vous aide à vous connecter en toute confiance avec des personnes de différentes cultures."
+
+msgid "bilingual_ai_tutor_subtitle"
+msgstr "Apprenez l'anglais à travers votre langue maternelle"
+
+msgid "bilingual_ai_tutor_desc"
+msgstr "Cette fonctionnalité vous permet de comprendre les explications et les mots difficiles dans votre langue maternelle, renforçant ainsi votre confiance en anglais dès le début."
+
+msgid "real_time_feedback_to_track_your_growth"
+msgstr "Retour d'information en temps réel pour suivre votre croissance"
+
+msgid "real_time_feedback_to_track_your_growth_subtitle"
+msgstr "Obtenez des commentaires instantanés et suivez vos progrès pour voir à quel point vous vous améliorez"
+
+msgid "real_time_feedback_to_track_your_growth_desc"
+msgstr "Recevez des corrections en temps réel pour améliorer votre fluidité, intonation, prononciation, grammaire et vocabulaire. Suivez vos progrès avec des données de performance détaillées et des prévisions de niveau CECR de A1 (Débutant) à C1 (Avancé)."
+
+msgid "liu_jianjun_review_title"
+msgstr "ELSA a été essentielle pour améliorer ma prononciation et ma fluidité en anglais."
+
+msgid "liu_jianjun_review_desc"
+msgstr "Les retours personnalisés d'ELSA m'ont aidé à me concentrer sur des défis de prononciation spécifiques. Des scénarios réels, comme des conversations d'affaires, ont rendu mon apprentissage plus pertinent et pratique, renforçant ma confiance et ma clarté dans des contextes professionnels."
+
+msgid "yuliia_sukhovii_review_title"
+msgstr "Je n'ai jamais parlé anglais au travail ou dans ma vie personnelle avant 2022."
+
+msgid "yuliia_sukhovii_review_desc"
+msgstr "J'ai commencé à apprendre l'anglais en tant que réfugié vivant avec une famille américaine après que mon pays ait été attaqué. Je suis tellement content d'avoir trouvé ELSA – cela m'a aidé à communiquer sans peur, même si je fais encore des erreurs. Merci, équipe ELSA, pour tout votre excellent travail !"
+
+msgid "mauro_gnassi_review_title"
+msgstr "J'ai choisi ELSA pour son essai gratuit afin de voir si cela correspondait à mes objectifs – et c'était le cas !"
+
+msgid "mauro_gnassi_review_desc"
+msgstr "La pratique de conversation alimentée par l'IA était si utile que je suis passé à la version à vie immédiatement. Maintenant, je communique clairement avec des locuteurs natifs et j'ai hâte de leur parler dès que j'en ai l'occasion."
+
+msgid "valfran_de_almeida_review_title"
+msgstr "ELSA m'a aidé à atteindre mes objectifs !"
+
+msgid "valfran_de_almeida_review_desc"
+msgstr "ELSA m'a appris à prononcer les mots correctement et m'a donné des retours pratiques pour améliorer mon intonation. Les indices visuels de l'application ont également rendu l'apprentissage de la prononciation plus clair et plus agréable."
+
+msgid "aki_downing_review_title"
+msgstr "J'adore la précision de l'IA pour identifier et corriger ma prononciation."
+
+msgid "aki_downing_review_desc"
+msgstr "Grâce à ELSA, je me sens plus confiant pour parler anglais dans des contextes professionnels. Je parais maintenant plus naturel lors des réunions et avec mes élèves. Les leçons en petits morceaux s'adaptent à mon emploi du temps chargé, me permettant de pratiquer à tout moment et de voir de réels progrès."
+
+msgid "ayaka_tsukahara_review_title"
+msgstr "De 70 % à 80 % en un an avec ELSA !"
+
+msgid "ayaka_tsukahara_review_desc"
+msgstr "En seulement un an, mon score a augmenté de 13 % ! Passer du niveau intermédiaire à avancé n'est pas facile, mais la reconnaissance vocale d'ELSA est plus précise que d'autres applications et indique exactement où je dois m'améliorer."
+
+msgid "francisco_alfonso_turga_review_title"
+msgstr "ELSA améliore ma prononciation et mes compétences d'écoute."
+
+msgid "francisco_alfonso_turga_review_desc"
+msgstr "Les outils amusants de l'application et la compétition avec des gens du monde entier me motivent. Les exercices ont amélioré mes compétences d'écoute, et maintenant je me sens plus confiant pour parler anglais."
+
+msgid "gavriil_biryulin_review_title"
+msgstr "Je pratique 100 minutes par jour, et les statistiques motivantes de l'application me gardent sur la bonne voie."
+
+msgid "gavriil_biryulin_review_desc"
+msgstr "J'adore les dialogues IA ! Après 75 heures de pratique, je n'ai encore terminé qu'environ 20 % des leçons – je découvre constamment de nouvelles compétences et j'ai hâte de voir plus de contenu avancé du site ajouté à l'application."
+
+msgid "eugene_batura_review_title"
+msgstr "ELSA Speak a transformé mon anglais et renforcé ma confiance en moi !"
+
+msgid "eugene_batura_review_desc"
+msgstr "Le design de l'application facilite le maintien de la motivation et le suivi de mes progrès. J'ai été surpris de voir à quel point me concentrer sur la prononciation a également amélioré mes compétences d'écoute. Je progresse plus rapidement que jamais avec les méthodes traditionnelles."
+
+msgid "stefano_del_furia_review_title"
+msgstr "L'une des fonctionnalités les plus utiles est la façon dont l'application analyse mon niveau de langue initial et crée un parcours d'apprentissage personnalisé."
+
+msgid "stefano_del_furia_review_desc"
+msgstr "Je parle dans le microphone et reçois un retour instantané sur les points à améliorer. Les conversations réalistes avec l'IA me permettent de m'exercer sans crainte d'être jugé – cela a totalement renforcé ma confiance en moi pour parler !"
+
+msgid "product_hero_title"
+msgstr "Découvrez la nouvelle ELSA:<br>Le coach d'anglais personnel le plus intelligent au monde"
+
+msgid "product_video_title"
+msgstr "Découvrez le coach d'anglais ultime propulsé par l'IA"
+
+msgid "product_video_subtitle"
+msgstr "Conversations réelles. Retour personnalisé en temps réel. Progrès réel."
+
+msgid "access_all_advanced_features"
+msgstr "Accédez à toutes les fonctionnalités avancées"
+
+msgid "unlock_tailored_learning_paths"
+msgstr "Débloquez des parcours d'apprentissage personnalisés"
+
+msgid "take_your_english_skills_to_the_next_level"
+msgstr "Améliorez vos compétences en anglais au niveau supérieur"
+
+msgid "product_testimonial_title"
+msgstr "Apprécié par 50 millions de personnes dans le monde"
+
+msgid "product_testimonial_subtitle"
+msgstr "Découvrez ce que nos utilisateurs disent de leur parcours en anglais avec ELSA."
+
+msgid "try_premium_now"
+msgstr "Essayez Premium maintenant"
+
+msgid "real_life_role_plays_and_conversations"
+msgstr "Jeux de rôle et conversations réelles"
+
+msgid "real_time_personalized_ai_feedback"
+msgstr "Retour d'information en temps réel et personnalisé par IA"
+
+msgid "product_pricing_title"
+msgstr "Choisissez votre plan"
+
+msgid "product_pricing_subtitle"
+msgstr "Améliorez vos compétences en anglais conversationnel avec des plans flexibles adaptés à vos besoins"
+
+msgid "inf_nova_hero_title"
+msgstr "Votre coach IA toujours disponible"
+
+msgid "inf_nova_hero_point1"
+msgstr "Obtenez un retour instantané"
+
+msgid "inf_nova_hero_point2"
+msgstr "Pratiquez de vraies conversations avec notre IA"
+
+msgid "inf_nova_hero_point3"
+msgstr "Des cours et des jeux amusants et concis"
+
+msgid "inf_nova_hero_btn"
+msgstr "Obtenez Premium"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Votre compte est associé à une organisation. Veuillez contacter l'administrateur de votre organisation pour obtenir de l'aide au lieu de faire un achat individuel."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Votre compte est associé à une organisation, vous ne pouvez donc pas échanger un bon directement. Veuillez contacter l'administrateur de votre organisation pour obtenir un accès et une assistance supplémentaire."
+
+msgid "classic_user_warning_message_title"
+msgstr "Vous bénéficiez d'une mise à niveau !"
+
+msgid "classic_user_warning_message_content"
+msgstr "ELSA, le tuteur IA le plus avancé au monde, propose désormais un plan d'étude personnalisé adapté à votre niveau de compétence, votre rôle professionnel et vos intérêts, avec des leçons dispensées dans votre langue maternelle. Recevez des commentaires en temps réel sur la grammaire, la fluidité et la prononciation pour progresser plus rapidement. Achetez maintenant et rejoignez des millions d'apprenants maîtrisant la communication en anglais chaque jour !"

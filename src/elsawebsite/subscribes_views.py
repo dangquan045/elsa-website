@@ -133,11 +133,15 @@ class ProcessView(BaseLandingView):
             return self.error_case(request, response)
 
         try:
-            session_token = json.loads(response.text)['session']
+            data = json.loads(response.text)
+            session_token = data['session']
             if session_token.strip() == '':
                 logger.warning('Login return empty session')
                 return redirect('subscribes-process')
-            session_context = {"server": server, "session_token": session_token}
+            profile = data.get('profile', {})
+            is_b2b = profile.get('is_b2b_user', False)
+            nova_mode = profile.get('nova_mode', False)
+            session_context = {"server": server, "session_token": session_token, "is_b2b": is_b2b, "nova_mode": nova_mode}
             return self.after_login(request, template=template_redeem, context=session_context)
         except:
             logger.exception('Login return empty session')

@@ -78,6 +78,17 @@
                 margin-bottom: 20px;
             }
         }
+        .classic-user-warning {
+            color: #194702;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .classic-user-warning h3 {
+            font-size: 1.125em;
+            font-weight: 600;
+            color: inherit;
+            margin-bottom: 5px;
+        }
     </style>
     {% if captcha %}
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -98,6 +109,11 @@
                     <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
                     <div id="redeem-voucher-screen">
                         <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
+                        {% if is_b2b %}
+                            <p style="color: #e65100; font-weight: bold;">
+                                {% trans "b2b_user_cannot_redeem" %}
+                            </p>
+                        {% else %}
                         <h3 style="color: black;"><strong>{% trans 'Have a voucher? Redeem it here!' %}</strong></h3>
                         <p style="color: red; font-weight: bold;">{{ error }}</p>
                         <form action="/app/activate-voucher-code" method="post" id="frm">
@@ -105,11 +121,20 @@
                                 <input type="hidden" name="g-recaptcha-version" value="2">
                                 <input type="hidden" name="server" value={{ server }}>
                                 <input type="hidden" name="session_token" value={{ session_token }}>
+                                <input type="hidden" name="is_b2b" value={{ is_b2b }}>
+                                <input type="hidden" name="nova_mode" value={{ nova_mode }}>
                                 <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
                                 <input type="text" class="form-control" name="voucher" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
                             </div>
                             <button class='screen-btn g-recaptcha' data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onSubmit' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
+                            {% if not nova_mode %}
+                            <div class="classic-user-warning">
+                                <h3>🎉 {% trans "classic_user_warning_message_title" %} 🎉</h3>
+                                <p>{% trans "classic_user_warning_message_content" %} 🚀</p>
+                            </div>
+                            {% endif %}
                         </form>
+                        {% endif %}
                     </div>
                     <div id="result-screen">
                         {% if note %}

@@ -149,15 +149,24 @@ body {
     color:#478DFF;
 }
 #body-section-9 .section__text .btn-cta {
+    display: inline-flex;
+    align-items: center;
     border-radius: 123px;
-    background: var(--Blue, linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%));
+    background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
     color: white;
-    width: 17em;
-    height: 3.5em;
+    padding: 0 1.5em;
+    height: 3.2em;
     font-size: 1.125em;
     font-weight: 600;
     margin-top: 0.65em;
     border: none;
+}
+#body-section-9 .section__text .btn-cta.outline {
+    margin-left: 8px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #29F4FF;
+    text-decoration: none !important;
 }
 #countdown {
     position: absolute;
@@ -395,7 +404,7 @@ td {
     padding-top: 3rem;
 }
 #body-section-3 {
-    height: 855px;
+    display: block;
     background-image: url('https://d1t11jpd823i7r.cloudfront.net/pro-subscription/testimonial-bg-pre.png');
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -470,7 +479,6 @@ td {
     font-size: 2rem;
     line-height: 3.75rem;
     padding-top: 3.4rem;
-    position: absolute;
     color: white;
 }
 #body-section-4 h2 {
@@ -602,12 +610,22 @@ tr:first-child {
 .footer-float {
     float:right;
 }
-#body-section-3 .container-fluid {
-    position: absolute;
-    padding-top: 9rem;
-}
 #body-section-3 picture {
     height: 920px;
+}
+#body-section-3 .subtitle {
+    color: #fff;
+    font-size: 1.25em;
+    margin-bottom: 1em;
+    line-height: 1.4;
+    padding: 0 10px;
+    margin-top: -1.5em;
+}
+@media (min-width: 768px) {
+    #body-section-3 .subtitle {
+        margin-top: 0;
+        font-size: 1.5em;
+    }
 }
 .double-quote {
     width:auto !important;

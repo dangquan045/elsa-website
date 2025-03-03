@@ -3,41 +3,29 @@ Thank you for joining ELSA Premium!
 
 Hi there,
 
-Get the most out of ELSA AI and your Premium membership by using the features below:
+We’re excited to have you onboard! Enjoy Premium access to our latest AI-driven features, designed to create a unique learning journey for you:
 
-Keep taking advantage of all ELSA's learning tools
-    - 7,100+ bite-sized lessons
-    - Detailed analysis of your speaking score
-    - Customized learning plans
-    - Personal progress tracking
+Unlock your English potential with AI Learning
+    - Hyper-personalized learning paths based on your goals and level
+    - Real-life conversations with AI coaching
+    - Bilingual tutoring and custom accents
+    - Instant feedback and lessons that adapt as you progress
 
     LEARN WITH EASE [https://elsa.onelink.me/XqyY/OpenELSAApp]
 
 
-Practice English in conversation with ELSA AI
-    ELSA AI is your personal AI tutor. You can dive into real-life roleplaying scenarios or create your own to practice everyday conversations, just like with a real person.
+Improve faster with Live Feedback & Speech Analyzer
+    - Pinpoints areas of improvement in pronunciation, fluency, grammar, vocabulary, and intonation
+    - Comprehensive feedback, score reports, and score conversion
+    - Perfect for calls, presentations, exams, and interviews
 
-    Get started with a quick tutorial video here [https://www.youtube.com/watch?v=wCZADv5a6h8]
+    TRY SPEECH ANALYZER [https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_paid_confirmation]
 
-    MEET ELSA AI [https://elsa.onelink.me/XqyY/PREELSAAI]
-
-
-Get Live Feedback With Speech Analyzer
-
-    Speech Analyzer provides a full analysis of your speech in 5 main aspects with comprehensive feedback, score reports and score conversion. The application is ideal for calls, presentations, test preps or interview practice.
-
-    Get started with a quick tutorial video here [https://www.youtube.com/watch?v=4uLZpmUzc-g]
-
-    TRY SPEECH ANALYZER [https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_trial_confirmation]
-
-{% if end_date %} Keep in mind, your ELSA Premium access will expire on {{ end_date }}.{% endif %}
+To ensure you have the latest version of ELSA and full access to all Premium features, please reinstall the app. For detailed instructions, check out our FAQs here [https://elsaspeak.com/en/faqs2/] or contact our support team at support@elsanow.io.
 
 If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
 
 For instructions on how to cancel subscriptions, please visit our FAQ page here [https://elsaspeak.com/faqs/how-to-cancel-elsa-subscriptions/].
-
-If you encounter any problems, please send us a message at support@elsanow.io
-and our dedicated team will be happy to help!
 
 Happy learning!
 The ELSA team

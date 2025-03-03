@@ -35,9 +35,10 @@
     <noscript>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     </noscript>
-    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=20241205" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=20250117" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=20241205">
+        <link rel="stylesheet" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=20250117">
     </noscript>
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -56,24 +57,34 @@
     <script>
         {% include "promo_campaigns/influencer/js/appsflyer.js" %}
     </script>
-    <style type="text/css">
-        {% include "promo_campaigns/main/css/compare.css" %}
+    <style>
+        .btn-cta-benefit {
+            border-radius: 2.2em;
+            width:  fit-content;
+            margin: auto;
+            padding: 0.8em 2.5em;
+            border: none;
+            background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+            color: white;
+            font-size: 1.125em;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.33;
+            z-index: 2;
+        }
+        @media (min-width: 768px) {
+            .btn-cta-benefit {
+                font-size: 1.5em;
+            }
+        }
+        {% include "promo_campaigns/main/css/elsa-ai.css" %}
+        {% include "promo_campaigns/growth/css/nova_comparison.css" %}
+        {% include "promo_campaigns/growth/css/nova_feature.css" %}
         {% include "promo_campaigns/main/css/hero-banner.css" %}
-        {% include "promo_campaigns/main/css/benefit.css" %}
-        {% include "promo_campaigns/main/css/benefit-courses.css" %}
-        {% include "promo_campaigns/main/css/benefit-pro.css" %}
-        {% include "promo_campaigns/main/css/benefit-ai.css" %}
-        {% include "promo_campaigns/main/css/benefit-sa.css" %}
         {% include "promo_campaigns/main/css/back-to-top.css" %}
     </style>
-    <style type="text/css">
-        {% include "promo_campaigns/main/css/compare-mb.css" %}
+    <style>
         {% include "promo_campaigns/main/css/hero-banner-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-courses-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-pro-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-ai-mb.css" %}
-        {% include "promo_campaigns/main/css/benefit-sa-mb.css" %}
     </style>
     <style>
         /* .td {
@@ -121,13 +132,15 @@
 <body class="">
     {% include "promo_campaigns/main/nav.html" %}
     {% include "promo_campaigns/main/section/hero_banner.html" %}
+    {% include "promo_campaigns/main/section/video-intro.html" %}
 
     {% block Compare %}{% endblock %}
     {% block Pricing %}{% endblock %}
-    {% include "promo_campaigns/main/section/benefit.html" %}
+    {% include "promo_campaigns/growth/nova_feature.html" %}
 
 <section id="body-section-3" class="text-center">
-    <h2>{% trans 'Anybody Can Speak English Confidently' %}</h2>
+    <h2>{% trans 'product_testimonial_title' %}</h2>
+    <h3 class="subtitle">{% trans 'product_testimonial_subtitle' %}</h3>
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-12">
@@ -228,6 +241,7 @@
         {% include "promo_campaigns/main/section/back-to-top.html" %}
     </div>
 </section>
+
 <section id="body-section-9" class="text-center">
     <div class="row elsa-pro-sec">
         <div class="col-lg-12 col-md-12 col-sm-12 d-flex">
@@ -238,25 +252,27 @@
                         <p>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM11.8047 5.5286C12.0651 5.78895 12.0651 6.21106 11.8047 6.4714L7.13807 11.1381C6.87772 11.3984 6.45561 11.3984 6.19526 11.1381L3.5286 8.47141C3.26825 8.21106 3.26825 7.78895 3.5286 7.5286C3.78894 7.26825 4.21106 7.26825 4.4714 7.5286L6.66667 9.72386L10.8619 5.5286C11.1223 5.26825 11.5444 5.26825 11.8047 5.5286Z" fill="white"/>
-                            </svg> {% trans 'Unlimited access to ELSA AI' %}
+                            </svg> {% trans 'access_all_advanced_features' %}
                         </p>
                         <p>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM11.8047 5.5286C12.0651 5.78895 12.0651 6.21106 11.8047 6.4714L7.13807 11.1381C6.87772 11.3984 6.45561 11.3984 6.19526 11.1381L3.5286 8.47141C3.26825 8.21106 3.26825 7.78895 3.5286 7.5286C3.78894 7.26825 4.21106 7.26825 4.4714 7.5286L6.66667 9.72386L10.8619 5.5286C11.1223 5.26825 11.5444 5.26825 11.8047 5.5286Z" fill="white"/>
-                          </svg> {% trans 'Get access to Speech Analyzer' %}
+                          </svg> {% trans 'unlock_tailored_learning_paths' %}
                         </p>
                         <p>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M8 16C12.4183 16 16 12.4183 16 8C16 3.58172 12.4183 0 8 0C3.58172 0 0 3.58172 0 8C0 12.4183 3.58172 16 8 16ZM11.8047 5.5286C12.0651 5.78895 12.0651 6.21106 11.8047 6.4714L7.13807 11.1381C6.87772 11.3984 6.45561 11.3984 6.19526 11.1381L3.5286 8.47141C3.26825 8.21106 3.26825 7.78895 3.5286 7.5286C3.78894 7.26825 4.21106 7.26825 4.4714 7.5286L6.66667 9.72386L10.8619 5.5286C11.1223 5.26825 11.5444 5.26825 11.8047 5.5286Z" fill="white"/>
-                          </svg> {% trans 'Pro Benefits' %}
+                          </svg> {% trans 'take_your_english_skills_to_the_next_level' %}
                         </p>
                         <button class="btn-cta" onclick="document.getElementById('body-section-b').scrollIntoView({ behavior: 'smooth'});">{% trans 'Start Free 7-Day Trial' %}</button>  
+                        <a class="btn-cta outline" href="/en/ai/">{% trans 'Experience ELSA' %} AI</a>  
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
+{% include "promo_campaigns/main/section/stats.html" %}
 <section id="body-section-10">
     <div class="row footer-section">
         <div class="col-lg-4 col-md-12 col-sm-12">
@@ -305,10 +321,7 @@
         </div>
         <div class="col-lg-2 col-md-6 col-sm-6 col-xs-6 col-6">
             <p class="footer-text">{% trans 'For Individuals' %}</p>
-            <!-- <p class="footer-sub-text"><a href="https://elsaspeak.com/" target="_blank">ELSA for Individuals</a></p> -->
-            <p class="footer-sub-text"><a href="#body-section-b">{% trans 'ELSA Subscriptions' %}</a></p>
-            <!-- <p class="footer-sub-text"><a href="#body-section-b">{% trans 'ELSA as a Gift' %}</a></p> -->
-            <!-- <p class="footer-sub-text"><a href="https://elsaspeak.com/elsa-instant" target="_blank">ELSA Instant<span><br>(Chrome plug-in)</span></a></p> -->
+            <p class="footer-sub-text"><a href="#pricing">{% trans 'ELSA Subscriptions' %}</a></p>
         </div>
         <div class="col-lg-2 col-md-6 col-sm-6 col-xs-6 col-6">
             <p class="footer-text">{% trans 'For Organizations' %}</p>
@@ -392,7 +405,8 @@
     </div>
 </footer>
 {% include "pieces/loader.html" %}
-<script src="{% static "assets/v2/scripts/pro-sub/jquery-3.6.0.min.js" %}?t=1539184848"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/jquery.lazy.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/pro-sub/owl.carousel.min.js" %}?t=1539184848"></script>
@@ -406,26 +420,41 @@
         $(document).on('click', function () {
             $('.collapse').collapse('hide');
         });
-        $('#slider').on('slide.bs.carousel', function () {
-            var toIndex = $('div.active').index();
-            var selected = $('.item-' + toIndex);
-            selected.removeClass("back-ground-active");
-            selected.find('.title-item').removeClass("title-active");
-            selected.find('.slider-text').css("opacity", 0.8);
-            selected.find('.icon-active').hide();
-            selected.find('.icon-inactive').show();
-        });
-        /*
-        $('#slider').on('slid.bs.carousel', function () {
-            var fromIndex = $('div.active').index();
-            var selected = $('.item-' + fromIndex);
-            selected.addClass("back-ground-active");
-            selected.find('.title-item').addClass('title-active');
-            selected.find('.slider-text').css("opacity", 1);
-            selected.find('.icon-active').show();
-            selected.find('.icon-inactive').hide();
-        });
-        */
+        if ($('.js-feature-slider').length) {
+            $('.js-feature-slider').slick({
+                autoplay: true,
+                autoplaySpeed: 5000,
+                infinite: true,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                fade: true,
+                arrows: false,
+                dots: false,
+                pauseOnFocus: false,
+                pauseOnHover: false,
+                responsive: [
+                {
+                    breakpoint: 767,
+                    settings: {
+                    arrows: true,
+                    },
+                },
+                ],
+            });
+
+            $('.js-feature-nav li').on('click', function () {
+                const slideIndex = $(this).data('slide');
+                $('.js-feature-nav li').removeClass('active');
+                $('.js-feature-slider').slick('slickGoTo', slideIndex - 1);
+                $(this).addClass('active');
+            });
+
+            $('.js-feature-slider').on('afterChange', function (event, slick, currentSlide) {
+                $('.js-feature-nav li').removeClass('active');
+                const targetItem = $('.js-feature-nav li').eq(currentSlide);
+                targetItem.addClass('active');
+            });
+        }
         $(function () {
             $('.lazy').Lazy();
         });

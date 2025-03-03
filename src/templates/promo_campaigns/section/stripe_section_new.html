@@ -35,6 +35,8 @@
     var USER_EXTERNAL_ID = "{{ uid|default:"" }}";
     var USER_EMAIL = "{{ email|default:"" }}";
     var STRIPE_VERSION = "{{ stripe_version|default:"" }}";
+
+    var B2B_USERS_IS_NOT_ALLOW_PAYMENT_MESSAGE = "{% blocktrans %}b2b_user_cannot_purchase{% endblocktrans %}";
 </script>
 
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
@@ -56,21 +58,21 @@
     {% endif %}
 {% endif %}
 <script defer src="/api/hmacapi.js"></script>
-<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=0.3.2"></script>
+<script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=1.0.3"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
 <script defer src="{% static "assets/v2/scripts/support_v1.js" %}?v=0.6.0"></script>
-<script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.6.1"></script>
+<script defer src="{% static "assets/v2/scripts/support_v2.js" %}?v=0.6.3"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.14"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.16"></script>
 
 {% elif query_json and query_json.for_qa_only %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.14"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-guest-checkout.js" %}?v=0.16"></script>
 
 {% else %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.7"></script>
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=0.16"></script>
 
 {% endif %}
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>

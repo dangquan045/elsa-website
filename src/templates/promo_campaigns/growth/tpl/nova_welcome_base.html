@@ -1,0 +1,504 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description"
+          content="ELSA's team of world class English Speaking coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="keywords"
+          content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="Elsa Super Sale!">
+    <!-- <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png"> -->
+
+
+    <meta name="google-site-verification" content=""/>
+    <title>ELSA {{ deal_name }} </title>
+    <link rel="preload" as="image" href="https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png">
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/owl.carousel.min.css" %}?t=1539184901"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927"></noscript>
+    <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20250116" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20250116"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20241205" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/welcome-pricing.css" %}?t=20241205"></noscript>
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,700&display=swap&amp;subset=latin-ext,vietnamese"></noscript>
+    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
+    {% if info.show_sa_benefit %}
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112022" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/sa-section.css" %}?t=10112022"></noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    {% endif %}
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184854"></script>
+    <link rel="stylesheet" media="print" onload="this.onload=null;this.removeAttribute('media');" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184963">
+    <!-- no-JS fallback -->
+    <noscript>
+      <link rel="stylesheet" href="{% static "assets/v2/styles/elsa-icon.css" %}?t=1539184963">
+    </noscript>
+
+    {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+        
+    {% endif %}
+    <style>
+      {% include "promo_campaigns/growth/css/nova_feature.css" %}
+    </style>
+    <style>
+        .td {
+            width: 655px;
+        }
+  
+        .welcome-header-bg {
+            background: url({{info.section_background_desktop|default:"https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-new.png"}});
+            /* background-size: 100% 100%; */
+            background-size: cover;
+            background-repeat: no-repeat;
+            padding: 4rem;
+            height: 32vw;
+        }
+        @media (max-width: 768px) {
+          .welcome-header-bg {
+              background: url({{info.section_background_mobile|default:"https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-m.png"}});
+              background-size: cover;
+              background-repeat: no-repeat;
+              /* min-height: 720px; */
+              height: 100vw;
+          }
+          
+        }
+        .hide {
+            display: None !important;
+        }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (min-width: 575px) {
+            #body-section {
+              height: 420px;
+            }
+          }
+      {% else %}
+        @media (min-width: 575px) {
+            #body-section {
+              height: 570px;
+            }
+          }
+      {% endif %}
+      {% if package_count == 1 %}
+        @media (max-width: 575px) {
+          #body-section {
+            height: 570px;
+          }
+        }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (max-width: 575px) {
+            #body-section {
+              height: 420px;
+            }
+          }
+        {% endif %}
+      {% else %}
+        @media (max-width: 575px) {
+          #body-section {
+            height: 850px;
+          }
+        }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (max-width: 575px) {
+            #body-section {
+              height: 740px;
+            }
+          }
+        {% endif %}
+      {% endif %}
+      {% if lang == 'ja' %}
+      .slider-img {
+            height: 1441px;
+          }
+      {% endif %}
+      {% if lang == 'vi' %}
+      .vn-padder {
+            padding:2rem 2rem;
+          }
+      {% endif %}
+      .btn-cta-benefit {
+        border-radius: 2.2em;
+        width:  fit-content;
+        margin: auto;
+        padding: 0.8em 2.5em;
+        border: none;
+        background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+        color: white;
+        font-size: 1.125em;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1.33;
+        z-index: 2;
+    }
+    @media (min-width: 768px) {
+        .btn-cta-benefit {
+            font-size: 1.5em;
+        }
+    }
+  </style>
+  {% if info.show_nova_comparison %}
+  <style>
+    {% include "promo_campaigns/growth/css/nova_comparison.css" %}
+  </style>
+  {% endif %}
+  {% block CustomStyle %}{% endblock %}
+</head>
+<body class="">
+<body>
+    <div class="welcome-header-bg">
+        <div class="row">
+            <div class="col-lg-12">
+                <a href="/">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" alt="logo"/>
+                </a>
+            </div>
+            <div class="col-lg-12">
+                <h1 style="color:{{ info.title_text_color }}"><span id="uname"></span>{{ content.banner_title|safe }}</h1>
+            </div>
+            <div class="col-lg-12">
+                {% if content.banner_subtitle %}
+                <p style="color:{{ info.title_text_color }}">{{content.banner_subtitle|safe}}</p>
+                {% else %}
+                <p>{% trans "Let's improve your <br>English pronunciation instantly!" %}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <section id="pricing-section" class="text-center">
+      {% block PricingBoxes %}{% endblock %}
+    </section>
+    {% if info.show_campaign_explain and content.campaign_explain %}
+      {% include "promo_campaigns/growth/nova_campaign_explain.html" %}
+    {% endif %}
+
+    {% if info.show_nova_comparison %}
+      {% include "promo_campaigns/growth/nova_comparison.html" %}
+    {% endif %}
+    
+    <div class="nova"></div>
+    {% include "promo_campaigns/growth/nova_feature.html" %}
+    
+    {% include "promo_campaigns/growth/nova_testimonial.html" %}
+
+    <section id="body-section-4" class="text-center">
+        <h2>{% trans "Join millions speaking English more confidently with ELSA" %}</h2>
+        <div class="row text-center text-white join m-0">
+            <div class="col-lg-3 col-md-3 join-box">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/stars.svg" style="aspect-ratio: auto 152 / 24;" width="152" alt="5 stars" />
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.rating_point %}
+                    {{ elsa_info.rating_point|default:'4.5' |safe }} {% trans 'Stars' %}
+                  {% else %}
+                      4.5 {% trans 'Stars' %}
+                  {% endif %}
+                </p>
+                <p class="join-box-sub-text">{% trans "Average rating" %}</p>
+            </div>
+            <div class="col-lg-3 col-md-3 join-box">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/rating.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Trophy" />
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.number_of_rating_users_short %}
+                      {{ elsa_info.number_of_rating_users_short|default:'460K' |safe}}+ {% trans 'Ratings' %}
+                  {% else %}
+                      460K+ {% trans 'Ratings' %}
+                  {% endif %}
+                </p>
+                <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
+            </div>
+            <div class="col-lg-3 col-md-3 join-box">
+                <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/downloads.svg" style="aspect-ratio: auto 24 / 24;" width="24" alt="Download" />
+                <p class="join-box-text">
+                  {% if elsa_info and elsa_info.number_of_downloads_short %}
+                      {{ elsa_info.number_of_downloads_short|default:'40M' |safe}}+ {% trans 'Downloads' %}
+                  {% else %}
+                      40M+ {% trans 'Downloads' %}
+                  {% endif %}
+                </p>
+                <p class="join-box-sub-text">{% trans "On iOS and Google Play" %}</p>
+            </div>
+        </div>
+        <div class="row justify-content-center m-0">
+            <div class="col-lg-6 col-md-12">
+                <a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/appstore.svg" style="aspect-ratio: auto 205 / 69;" alt="AppStore"  class="appstore" alt=""/>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android">
+                    <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/playstore.svg" style="aspect-ratio: auto 205 / 69;" alt="PlayStore"  class="googleplay" alt=""/>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {% include "promo_campaigns/growth/pro-LT-only-popup.html" %}
+
+<input type="hidden" name="paypal_code" value="{{ paypal_code }}">
+<input type="hidden" name="discount_code" value="{{ discount_code }}">
+<input type="hidden" name="online_code" value="{{ discount_code }}">
+<input type="hidden" name="lead_source" value="{{ lead_source }}">
+<input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
+<input type="hidden" name="utm_source" value="{{ utm_source }}">
+<!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bg">
+            <div class="row m-0">
+                <div class="col-lg-2 col-md-2 col-sm-12 footer-text-center">
+                    <a class="keep-param" href="/b2b/homepage" id="footer-nav-home">
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/logo_elsa_2.svg" width="143" height="80" alt="logo"/>
+                    </a>
+                </div>
+                <div class="col-lg-5 col-md-6 col-sm-12 footer-text-center">
+                    <p>{% trans "The best way to improve your English speaking skills" %}</p>
+                </div>
+                <div class="col-lg-5 col-md-4 col-sm-12 footer-text-center">
+                    <p class="footer-float pl-0">
+                      {% now 'Y' as year %}
+                      {% blocktrans %}Copyright ©{{ year }} ELSA. All Rights Reserved{% endblocktrans %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+{% include "pieces/loader.html" %}
+{{ prices|json_script:"json" }}
+{{ info|json_script:"json_info" }}
+{{ content|json_script:"json_content" }}
+<script>
+    const True = true;
+    const False = false;
+    const prices = JSON.parse(document.getElementById('json').textContent);
+    const info = JSON.parse(document.getElementById('json_info').textContent);
+    const content = JSON.parse(document.getElementById('json_content').textContent);
+    {% autoescape off %}
+    const lang = "{{lang}}";
+    var LANGUAGE_CODE = "{{lang|default:'en'}}";
+    const order_description = {{ order_description|default:'{}' }};
+    {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code|default:''}}";
+    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
+    var ENVIRON = "{{environ|default:'PROD'}}";
+    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var pageId = "{{page_id|default:''|safe}}";
+    var country = "{{country|default:'US'}}";
+    var media_source_app = "{{info.media_source_app|default_if_none:''}}";
+    var upgrade_rule = "{{info.upgrade_rule|default_if_none:'premium_only'|default:'premium_only'}}";
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
+<script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
+
+<script>
+  $(function() {
+    if ($('.js-feature-slider').length) {
+      $('.js-feature-slider').slick({
+        autoplay: true,
+        autoplaySpeed: 5000,
+        infinite: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        fade: true,
+        arrows: false,
+        dots: false,
+        pauseOnFocus: false,
+        pauseOnHover: false,
+        responsive: [
+          {
+            breakpoint: 767,
+            settings: {
+              arrows: true,
+            },
+          },
+        ],
+      });
+
+      $('.js-feature-nav li').on('click', function () {
+        const slideIndex = $(this).data('slide');
+        $('.js-feature-nav li').removeClass('active');
+        $('.js-feature-slider').slick('slickGoTo', slideIndex - 1);
+        $(this).addClass('active');
+      });
+
+      $('.js-feature-slider').on('afterChange', function (event, slick, currentSlide) {
+        $('.js-feature-nav li').removeClass('active');
+        const targetItem = $('.js-feature-nav li').eq(currentSlide);
+        targetItem.addClass('active');
+      });
+    }
+  });
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function () {
+            $('.name').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                    'label': 'card_name'
+                });
+            });
+            $('#login-form').find('input').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                });
+            });
+            $('#signup-form').find('input').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                });
+            });
+            $('.btn-cta').click(function () {
+                var packageText = jQuery(this).data('type');
+                gtag('event', 'click', {
+                    'event_category': 'CTA click',
+                    'event_label': $.trim(packageText),
+                    'value': $.trim(packageText)
+                });
+            });
+            (function () {
+                const second = 1000,
+                    minute = second * 60,
+                    hour = minute * 60,
+                    day = hour * 24;
+                if (info.countdown_option == 'magic_countdown') {
+                    var date = new Date();
+                    var endDate = date.setHours(23, 59, 59, 999);
+                } else {
+                    var endDate = info.countdown_end_date;
+                }
+                let countDown = new Date(endDate).getTime(),
+                    x = setInterval(function () {
+                        let now = new Date().getTime(),
+                            distance = countDown - now;
+                        if (distance > 0) {
+                            var element = document.getElementById("days");
+                            if (typeof (element) != 'undefined' && element != null) {
+                                document.getElementById("days").innerText = ('0' + Math.floor(distance / (day))).slice(-2);
+                                document.getElementById("hours").innerText = ('0' + Math.floor((distance % (day)) / (hour))).slice(-2);
+                                document.getElementById("minutes").innerText = ('0' + Math.floor((distance % (hour)) / (minute))).slice(-2);
+                            }
+                        }
+                        //do something later when date is reached
+                        if (distance == 0) {
+                            clearInterval(x);
+                            location.reload();
+                        }
+                        //seconds
+                    }, 0)
+            }());
+        })
+    });
+</script>
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function () {
+    $(window).scroll(function () {
+      $('#body-section-2').removeClass('d-none')
+      $('#body-section-3').removeClass('d-none')
+
+      $('#slider').on('slide.bs.carousel', function () {
+          toIndex = $('div.active').index();
+          $('.item-' + toIndex).removeClass("back-ground-active");
+          $('.item-' + toIndex).find('.title-item').removeClass("title-active");
+          $('.item-' + toIndex).find('.icon-active').hide();
+          $('.item-' + toIndex).find('.icon-inactive').show();
+      });
+
+      $('#slider').on('slid.bs.carousel', function () {
+          fromIndex = $('div.active').index();
+          $('.item-' + fromIndex).addClass("back-ground-active");
+          $('.item-' + fromIndex).find('.title-item').addClass('title-active');
+          $('.item-' + fromIndex).find('.icon-active').show();
+          $('.item-' + fromIndex).find('.icon-inactive').hide();
+      });
+
+      $('.item-slide-width').click(function () {
+          $('.item-slide-width').removeClass('back-ground-active')
+          $('.item-slide-width').find('.title-item').removeClass("title-active");
+          $('.item-slide-width').find('.icon-active').hide();
+          $('.item-slide-width').find('.icon-inactive').show();
+          $(this).addClass('back-ground-active')
+          $(this).find('.title-item').addClass('title-active');
+          $(this).find('.icon-active').show();
+          $(this).find('.icon-inactive').hide();
+          $('.owl-carousel').trigger('next.owl.carousel');
+          $('.owl-carousel').trigger('to.owl.carousel', 2)
+      });
+
+      $("#testimonial-slider").owlCarousel({
+          items: 4,
+          itemsDesktop: [1600, 3],
+          itemsDesktopSmall: [1100, 2],
+          itemsMobile: [576, 1],
+          navigation: true,
+          navigationText: ["", ""],
+          pagination: true,
+          autoPlay: true
+      });
+    });
+  });
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function () {
+            $(document).on('click', function () {
+                $('.collapse').collapse('hide');
+            });
+
+            $(function () {
+                $('.lazy').Lazy();
+            });
+
+            $("#benefits-slider").owlCarousel({
+                items: 1,
+                autoPlay: true,
+                autoWidth: true,
+                loop: true,
+                animateOut: 'fadeOut'
+            });
+
+            $("#benefits-mobile-slider").owlCarousel({
+                items: 1,
+                autoPlay: true,
+                loop: true
+            });
+
+            var getRawParams = function (name) {
+                var match = RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
+                return match && decodeURIComponent(match[1]);
+            }
+            var name = getRawParams('username');
+            if (name && name.length > 0) {
+                $('#uname').html(name + ', ');
+            }
+        });
+    });
+</script>
+
+{% block Payment %}{% endblock %}
+</body>
+
+</html>

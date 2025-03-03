@@ -113,6 +113,9 @@
                     <div class="col-xs-12">
                         <p id="apply-discount-message" style="display: none;color: red;"></p>
                     </div>
+                    <div class="col-xs-12">
+                        <p style="color: #f7712c;">Bạn đang lựa chọn gói học của ELSA với nhiều tính năng mới nhất được cập nhật vào năm 2025</p>
+                    </div>
                 </div>
                 <hr>
                 <div class="row" style="padding-top: 12px;padding-bottom: 8px;">
@@ -153,6 +156,9 @@
             {% if allow_sms_viettel %}
                 {% include "vn/payment/section/sms_viettel.html" %}
             {% endif %}
+            <div class="row">
+                {% include "vn/payment/section/b2b_notice.html" %}
+            </div>
             <div class="row">
                 <div class="col-xs-12" style="text-align: center;">
                     <button id="paynow" class="btn" onclick="payment.Order()"

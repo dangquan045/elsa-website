@@ -65,7 +65,7 @@ class GrowthLandingPage(BaseLandingView):
             if today < config.effective.date() or today > config.expire.date():
                 return HttpResponseNotFound('<h1>Promotion ended or not started</h1>')
                 # raise ValueError(f'Inactive url! {today}, {config.effective} {config.expire}')
-            if config.info.get('countdown_end_date') and today >= datetime.strptime(config.info.get('countdown_end_date'), '%m/%d/%Y').date():
+            if config.info.get('countdown_end_date') and today >= datetime.strptime(config.info.get('countdown_end_date')[:10], '%m/%d/%Y').date():
                 distance_status = 0
             else:
                 distance_status = 1
@@ -82,8 +82,12 @@ class GrowthLandingPage(BaseLandingView):
                 logging.exception("set lang")
             # print(f'[country] {country} [user_language] {user_language}')
             template = self.template
-            if config.info.get('template') == 'welcome':
+            if 'welcome' in config.info.get('template'):
                 template = 'promo_campaigns/growth/welcome_global.html'
+                if 'nova' in config.info.get('template'):
+                    template = 'promo_campaigns/growth/tpl/nova_welcome_global.html'
+            elif 'nova' in config.info.get('template'):
+                template = 'promo_campaigns/growth/tpl/seasonal_nova_global.html'
 
             if country.lower() == 'vn':
                 if config.info.get('use_vietnam_local_payment'):

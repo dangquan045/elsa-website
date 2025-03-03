@@ -3460,3 +3460,18 @@ msgstr "Apa keuntungan bagi Anda?"
 #, fuzzy
 msgid "Why this deal is perfect for you?"
 msgstr ""
+
+msgid "inf_nova_hero_btn"
+msgstr "Dapatkan Premium"
+
+msgid "b2b_user_cannot_purchase"
+msgstr "Akun Anda terhubung dengan organisasi. Silakan hubungi administrator organisasi Anda untuk mendapatkan bantuan daripada melakukan pembelian individu."
+
+msgid "b2b_user_cannot_redeem"
+msgstr "Akun Anda terhubung dengan organisasi, jadi Anda tidak dapat menukarkan voucher secara langsung. Silakan hubungi administrator organisasi Anda untuk mendapatkan akses dan bantuan lebih lanjut."
+
+msgid "classic_user_warning_message_title"
+msgstr ""
+
+msgid "classic_user_warning_message_content"
+msgstr ""

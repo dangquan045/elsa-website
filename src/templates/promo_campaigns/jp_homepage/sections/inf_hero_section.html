@@ -1,0 +1,215 @@
+{% load static %}
+<style>
+    .banner {
+        background-color: #221C69;
+        padding: 20px 0 60px;
+        text-align: center;
+        color: white;
+    }
+    .banner__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1220px;
+        margin: 0 auto;
+        flex-direction: row-reverse;
+    }
+    .banner__image-container {
+        flex: 0 0 47%;
+    }
+    .banner__image {
+        width: 100%;
+        border-radius: 10px;
+        position: relative;
+        top: 60px;
+    }
+    .banner__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+    .banner__content .logo-img {
+        width: 177px;
+    }
+    .banner__title {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: #f4f4f4;
+    }
+    .banner__text {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: left;
+        margin-bottom: 26px;
+        margin-top: 16px;
+        color: #FFFFFF;
+        z-index: 2;
+    }
+    .banner__text span:first-child, .banner__text span:nth-child(3), .banner__text span:nth-child(7){
+        font-size: 55px;
+    }
+    .banner__text span:nth-child(2) {
+        font-size: 96px;
+    }
+    
+    .banner__text span:last-child, .banner__text span:nth-child(6){
+        font-size: 64px;
+    }
+    .banner__button {
+        background: #FF6464;
+        color: #fff !important;
+        font-size: 18px;
+        height:60px;
+        padding: 0 76px;
+        width: max-content;
+        font-weight: 700;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        text-decoration: none;
+        border: none;
+        border-radius: 48px;
+        margin-bottom: 44px;
+        transition: background-color 0.3s ease;
+    }
+    .banner__button span {
+        font-size: 20px;
+    }
+    .banner__button:hover {
+        background-color: #f92c2c;
+    }
+    .banner__numbers {
+        width: 100%;
+    }
+    .banner__mobile {
+        display: none !important;
+    }
+    .green-line1 {
+        width: 78%;
+        height: 20px;
+        flex-shrink: 0;
+        background: #12CE66;
+        position: absolute;
+        bottom: 345px;
+    }
+    .green-line2 {
+        width: 63%;
+        height: 20px;
+        flex-shrink: 0;
+        background: #12CE66;
+        position: absolute;
+        bottom: 455px;
+    }
+    
+    @media (max-width: 1220px) {
+        .banner__container {
+            max-width: 992px;
+        } 
+        .green-line1 {
+            width: 97%;
+            bottom: 327px;
+        }
+        .green-line2 {
+            width: 78%;
+            bottom: 437px;
+        }
+    }
+    
+    @media (max-width: 992px) {
+        .banner__container {
+            max-width: 768px;
+        } 
+        .banner__text {
+            font-size: 36px;
+        }
+        .banner__text span:first-child, .banner__text span:nth-child(3), .banner__text span:nth-child(7){
+            font-size: 46px;
+        }
+        .banner__text span:nth-child(2) {
+            font-size: 83px;
+        }
+        .banner__text span:last-child, .banner__text span:nth-child(6){
+            font-size: 53px;
+        }
+        .banner__image-container {
+            flex: 0 0 40%;
+        }
+        .green-line1 {
+            width: 93%;
+            bottom: 295px;
+        }
+        .green-line2 {
+            width: 75%;
+            bottom: 388px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .banner__mobile {
+            display: flex !important;
+        }
+        .banner__desktop {
+            display: none !important;
+        }
+        .banner {
+            padding: 36px 0;
+        }
+        .banner__container {
+            flex-direction: column-reverse;
+        } 
+        .banner__image-container {
+            flex: 0 0 100%;
+        }
+        .banner__text {
+            font-size: 36px !important;
+            margin: 0;
+        }
+        .banner__text span:first-child, .banner__text span:nth-child(3), .banner__text span:nth-child(7){
+            font-size: 36px;
+        }
+        .banner__text span:nth-child(2) {
+            font-size: 64px;
+        }
+        .banner__text span:last-child, .banner__text span:nth-child(6){
+            font-size: 36px;
+        }
+        .banner__content .logo-img {
+            width: 129px;
+        }
+        .banner__image {
+            top: 0;
+            width: 230px;
+        }
+        .banner__button {
+            font-size: 16px;
+            padding: 0 40px;
+            margin-bottom: 10px;
+        }
+        .banner__button span {
+            font-size: 18px;
+        }
+        .banner__numbers {
+            width: 346px;
+            margin-bottom: 32px;
+        }
+    }
+    </style>
+    
+    <section class="banner">
+        <div class="banner__container">
+            <a href="javascript:;" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});" class="banner__button banner__mobile">今すぐ <span>ELSA Premium</span> をはじめる</a>
+            <img class="banner__numbers banner__mobile" src="{% static "assets/img/jp_homepage/hero.png" %}">
+            <div class="banner__image-container">
+                <img src="https://content-media.elsanow.co/_extras_/homepage/jp-hero-image.png" alt="ELSA - AI English conversation app" class="banner__image">
+            </div>
+            <div class="banner__content">
+                <div class="green-line1 banner__desktop"></div>
+                <div class="green-line2 banner__desktop"></div>
+                <p class="banner__text"><span>月</span><span>2,316</span><span>円</span><span>で</span><br><span>英会話受け放題</span><span>を</span><br><span>実現しました。</span></p>
+                <a href="javascript:;" onclick="document.getElementById('pricing').scrollIntoView({ behavior: 'smooth'});" class="banner__button banner__desktop">今すぐ <span>ELSA Premium</span> をはじめる</a>
+                <img class="banner__numbers banner__desktop" src="{% static "assets/img/jp_homepage/hero.png" %}">
+            </div>
+        </div>
+    </section>
