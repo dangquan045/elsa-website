@@ -5,7 +5,10 @@ from django.conf import settings
 from django.http import JsonResponse, HttpResponse
 from django.views import View
 from elsawebsite.utils import zoho
+from datetime import datetime, timezone, timedelta
 from elsawebsite.utils.affiliate_tracking import get_class_cpql
+import pytz
+from elsawebsite.utils import s3
 
 logger = logging.getLogger(__name__)
 
@@ -79,3 +82,96 @@ class SubformPackages(View):
             except:
                 package_data = {}
         return JsonResponse(package_data)
+    
+class SearchIchannelsLeads(View):
+    def get(self, request):
+        try:
+            _date_start = request.GET.get('date_start')
+            _date_end = request.GET.get('date_end')
+            if not _date_start and not _date_end:
+                _date_end = datetime.now(timezone.utc).replace(tzinfo=pytz.utc).replace(microsecond=0)
+                _date_start = _date_end - timedelta(days=1)
+                date_start = _date_start.isoformat()
+                date_end = _date_end.isoformat()
+            else:
+                date_start = self.format_iso_date(_date_start)
+                date_end = self.format_iso_date(_date_end)
+
+            res_search_lead = zoho.search_ichannels_lead(date_start, date_end)
+            res_search_deal = zoho.search_ichannels_deal(date_start, date_end)
+            package_data = s3.get_subform_packages()
+            lead_orders =  []
+            deal_orders =  []
+
+            if res_search_lead:
+                res_lead_data = json.loads(res_search_lead)
+                if len(res_lead_data["data"]):
+                    for lead in res_lead_data["data"]:
+                        if lead["$converted_detail"].get("deal") is None:
+                            if " and " in lead.get("Package", ""):
+                                lead_res = zoho.cache_get_lead_by_lead_id(lead["id"])
+                                lead_info = json.loads(lead_res)["data"][0]
+                                order_infomation = lead_info.get("Order_Information", [])
+                                amount = "|".join([str(item.get("Price")) for item in order_infomation])
+                                gname = "|".join([item.get("Package_Name") for item in order_infomation])
+                                gno = "|".join([list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))] for item in order_infomation])
+                            else:
+                                amount = str(lead.get("Amount"))
+                                gname = lead.get("Package_Name")
+                                package_name = lead.get("Package").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
+                                gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
+                                gname = lead.get("Package_Name")
+
+                            order_item = {
+                                "date": lead.get("Created_Time"),
+                                "gid": lead.get("invite_id", ""),
+                                "oid": lead["id"],
+                                "order_status": "1" if "E2" in lead.get("CRM_Reason_V2") else "2",
+                                "amount": amount,
+                                "gname": gname,
+                                "deal_stage": None,
+                                "gno": gno,
+                                "country": lead.get("Country"),
+                            }
+                            lead_orders.append(order_item)
+
+            if res_search_deal:
+                res_deal_data = json.loads(res_search_deal)
+                if len(res_deal_data["data"]):
+                    for deal in res_deal_data["data"]:
+                        if " and " in deal.get("Package", ""):
+                            deal_res = zoho.cache_get_deal_from_deal_zoho(deal["id"])
+                            deal_info = json.loads(deal_res)["data"][0]
+                            order_infomation = deal_info.get("Order_Information", [])
+                            amount = "|".join([str(item.get("Price")) for item in order_infomation])
+                            gname = "|".join([item.get("Package_Name") for item in order_infomation])
+                            gno = "|".join([list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))] for item in order_infomation])
+                        else:
+                            amount = str(deal.get("Amount"))
+                            gname = deal.get("Package_sold")
+                            package_name = deal.get("Package").split("1 x")[1] if "1 x" in deal.get("Package") else deal.get("Package")
+                            gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
+                            gname = deal.get("Package_Name")
+                        order_item = {
+                            "date": deal.get("Created_Time"),
+                            "gid": deal.get("invite_id", ""),
+                            "oid": deal["id"],
+                            "order_status": "1" if "E2" in deal.get("CRM_Reason_V2") else "2",
+                            "amount": amount,
+                            "gname": gname,
+                            "gno": gno,
+                            "deal_stage": deal.get("Stage"),
+                            "country": deal.get("Country"),
+                        }
+                        deal_orders.append(order_item)
+                    # print(f"list order: {deal_orders}")
+            return JsonResponse((lead_orders + deal_orders), safe=False)
+        except Exception as e:
+            raise e
+            # return JsonResponse({"message": str(e)})
+    
+    def format_iso_date(self, input_date: str):
+        date_obj = datetime.strptime(input_date, "%Y-%m-%d")
+        utc_date = date_obj.replace(tzinfo=pytz.UTC)
+        my_date = utc_date + timedelta(hours=23, minutes=59, seconds=59)
+        return my_date.isoformat()

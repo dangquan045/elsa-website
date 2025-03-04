@@ -547,6 +547,25 @@ def get_lead_from_deal_zoho(record_id='', deal_info={}):
         deal_info = get_deal_from_deal_zoho(record_id)
     return deal_info.get('crm_lead_id')
 
+# @pf.run_async_in_thread
+def search_ichannels_lead(date_start = None, date_end = None):
+    if date_start and date_end:
+        try:
+            crm_client = crm_client_handler()
+            response = crm_client.LEADS.search_lead(criteria=f'((Created_Time_C3:greater_than:{date_start})and(Created_Time_C3:less_equal:{date_end})and(Lead_Source:equals:TW_AFF_ICHANNELS))')
+            return response.text
+        except:
+            return {}
+
+# @pf.run_async_in_thread
+def search_ichannels_deal(date_start = None, date_end = None):
+    if date_start and date_end:
+        try:
+            crm_client = crm_client_handler()
+            response = crm_client.DEALS.search_deal(criteria=f'((Created_Time_C3:greater_than:{date_start})and(Created_Time_C3:less_equal:{date_end})and(Lead_Source:equals:TW_AFF_ICHANNELS))')
+            return response.text
+        except:
+            return {}
 
 @fake_zoho
 def get_info_from_contact_zoho(contact_id):
