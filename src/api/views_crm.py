@@ -117,7 +117,7 @@ class SearchIchannelsLeads(View):
                                 gno = "|".join([list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))] for item in order_infomation])
                             else:
                                 amount = str(lead.get("Amount"))
-                                gname = lead.get("Package")
+                                gname = lead.get("Package_Name")
                                 package_name = lead.get("Package").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
                                 gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
                                 gname = lead.get("Package_Name")
@@ -148,7 +148,7 @@ class SearchIchannelsLeads(View):
                             gno = "|".join([list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))] for item in order_infomation])
                         else:
                             amount = str(deal.get("Amount"))
-                            gname = deal.get("Package_Name")
+                            gname = deal.get("Package_sold")
                             package_name = deal.get("Package").split("1 x")[1] if "1 x" in deal.get("Package") else deal.get("Package")
                             gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
                             gname = deal.get("Package_Name")
