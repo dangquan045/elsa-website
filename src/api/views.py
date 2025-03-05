@@ -946,16 +946,17 @@ class LandingPageB2BView(BaseLandingPageView):
         except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
             logger.exception('hubspot error')
             try:
-                self.post_to_gsheet_hubspot(company_name=company_name,
-                    client_email=client_email,
-                    client_full_name=client_full_name,
-                    client_phone_number=client_phone_number,
-                    job_title=job_title,
-                    message=message,
-                    ads_kwargs=ads_kwargs,
-                    company_kwargs=company_kwargs,
-                    contact_kwargs=contact_kwargs,
-                    cross_object=cross_object)
+                if cross_object["lead_source"] == "GoogleSEM":
+                    self.post_to_gsheet_hubspot(company_name=company_name,
+                        client_email=client_email,
+                        client_full_name=client_full_name,
+                        client_phone_number=client_phone_number,
+                        job_title=job_title,
+                        message=message,
+                        ads_kwargs=ads_kwargs,
+                        company_kwargs=company_kwargs,
+                        contact_kwargs=contact_kwargs,
+                        cross_object=cross_object)
                 _ = json.loads(ee.body)
             except:
                 raise ee
