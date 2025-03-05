@@ -673,6 +673,7 @@ class LocationWardView(View):
 class LandingPageB2BView(BaseLandingPageView):
     email_template_folder = 'emails/elsa-b2b'
     receiver_email = "b2bsupport@elsanow.io"
+    channel_partner_mails = ["quynh.luu@elsanow.io", "duc.tran@elsanow.io"]
     if settings.ELSA_STAGE in ('development', 'staging'):
         receiver_email = "staging-b2bsupport@elsanow.io"
     email_subject = "New MQL from B2B landing page"
@@ -811,68 +812,15 @@ class LandingPageB2BView(BaseLandingPageView):
 
         if not contact_id:
             # In case the contact does not exist
-            logger.info(f"Hubspot lead with informations: email: {contact_email}, phone: {phone_number},"
-                        f"{ads_kwargs}, {cross_object}")
-            company_obj, json_resp = self.hubspot_new_company_and_contact(hubspot_tool=hubspot_tool,
-                                                                          company_name=organization_name,
-                                                                          client_email=contact_email,
-                                                                          client_full_name=name,
-                                                                          client_phone_number=phone_number,
-                                                                          job_title=job_title,
-                                                                          message=message,
-                                                                          ads_kwargs=ads_kwargs,
-                                                                          company_kwargs=company_kwargs,
-                                                                          contact_kwargs=contact_kwargs,
-                                                                          cross_object=cross_object)
-            """
-            # TODO: remove
-            try:
-                company_obj = hubspot_tool.create_new_company_and_contact(
-                    company_name=organization_name,
-                    client_email=contact_email,
-                    client_full_name=name,
-                    client_phone_number=phone_number,
-                    job_title=job_title,
-                    message=message,
-                    ads_kwargs=ads_kwargs,
-                    company_kwargs=company_kwargs,
-                    contact_kwargs=contact_kwargs,
-                    cross_object=cross_object,
-                )
-            except DuplicateDataError as e:
-                json_resp = {
-                    "success": False,
-                    "error_code": "DUPLICATE_COMPANY",
-                    "msg": str(e)
-                }
-                return HttpResponse(status=400, content=json.dumps(json_resp))
-            except (b2bcrm.contacts.exceptions.ApiException, b2bcrm.companies.exceptions.ApiException) as ee:
-                logger.exception('hubspot error')
-                try:
-                    _ = json.loads(ee.body)
-                except:
-                    raise ee
-                if _.get('category'):
-                    json_resp = {
-                        "success": False,
-                        "error_code": _.get('category'),
-                        "msg": _.get('message')
-                    }
-                    return HttpResponse(status=400, content=json.dumps(json_resp))
-                else:
-                    raise ee
-            """
+            logger.info(f"Hubspot lead with informations: email: {contact_email}, phone: {phone_number}," f"{ads_kwargs}, {cross_object}")
+            company_obj, json_resp = self.hubspot_new_company_and_contact(hubspot_tool=hubspot_tool, company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=message, ads_kwargs=ads_kwargs, company_kwargs=company_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
 
             if json_resp is not None:
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
-            if company_obj is not None:
-                company_id = "" #company_obj.id
-                # self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
-                #                               company_size, job_title, contact_email, country, phone_number, message,
-                #                               type_of_contact, lead_source, promotion_package, job_function,
-                #                               website_url, fanpage_url, distributor_experience,
-                #                               contact_id, company_id, need=need, industry=industry)
+            if ads_kwargs["utm_source"] == "channel_partner":
+                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id, "", need=need, industry=industry)
+
             country_locale = 'Global'
             mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
             if "japan" in country.lower() or phone_number.startswith("81"):
@@ -896,11 +844,9 @@ class LandingPageB2BView(BaseLandingPageView):
             """
         else:
             # In case the contact already exist
-            # self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner,
-            #                               company_size, job_title, contact_email, country, phone_number, message,
-            #                               type_of_contact, lead_source, promotion_package, job_function, website_url,
-            #                               fanpage_url, distributor_experience,
-            #                               contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+            if ads_kwargs["utm_source"] == "channel_partner":
+                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+
             json_resp = {
                 "success": False,
                 "msg": "Contact already exists"
@@ -950,7 +896,7 @@ class LandingPageB2BView(BaseLandingPageView):
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject if _type == "New" else self.duplicate_email_subject
         email.send_mail_v3_async(
-            to_addrs=[self.receiver_email], subject=subject, text_body=text_content,
+            to_addrs=self.channel_partner_mails, subject=subject, text_body=text_content,
             html_body=html_content
         )
 
