@@ -8,6 +8,7 @@ from elsawebsite.utils import zoho
 from datetime import datetime, timezone, timedelta
 from elsawebsite.utils.affiliate_tracking import get_class_cpql
 import pytz
+import urllib.parse
 from elsawebsite.utils import s3
 
 logger = logging.getLogger(__name__)
@@ -86,8 +87,8 @@ class SubformPackages(View):
 class SearchIchannelsLeads(View):
     def get(self, request):
         try:
-            _date_start = request.GET.get('date_start')
-            _date_end = request.GET.get('date_end')
+            _date_start = request.GET.get('start_time')
+            _date_end = request.GET.get('end_time')
             if not _date_start and not _date_end:
                 _date_end = datetime.now(timezone.utc).replace(tzinfo=pytz.utc).replace(microsecond=0)
                 _date_start = _date_end - timedelta(days=1)
@@ -112,28 +113,40 @@ class SearchIchannelsLeads(View):
                                 lead_res = zoho.cache_get_lead_by_lead_id(lead["id"])
                                 lead_info = json.loads(lead_res)["data"][0]
                                 order_infomation = lead_info.get("Order_Information", [])
-                                amount = "|".join([str(item.get("Price")) for item in order_infomation])
-                                gname = "|".join([item.get("Package_Name") for item in order_infomation])
-                                gno = "|".join([list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))] for item in order_infomation])
+                                if len(order_infomation) > 0:
+                                    amount = "|".join([str(item.get("Price")) for item in order_infomation])
+                                    gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
+                                    gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
+                                else:
+                                    amount = gname = gno = ""
                             else:
                                 amount = str(lead.get("Amount"))
-                                gname = lead.get("Package_Name")
-                                package_name = lead.get("Package").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
-                                gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
-                                gname = lead.get("Package_Name")
+                                package_name = lead.get("Package", "").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
+                                _gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
+                                gno = urllib.parse.quote(_gno) if _gno else ""
+                                _gname = lead.get("Package_Name", "")
+                                gname = urllib.parse.quote(_gname) if _gname else ""
 
-                            order_item = {
-                                "date": lead.get("Created_Time"),
-                                "gid": lead.get("invite_id", ""),
-                                "oid": lead["id"],
-                                "order_status": "1" if "E2" in lead.get("CRM_Reason_V2") else "2",
-                                "amount": amount,
-                                "gname": gname,
-                                "deal_stage": None,
-                                "gno": gno,
-                                "country": lead.get("Country"),
-                            }
-                            lead_orders.append(order_item)
+                            datetime_str = lead.get("Created_Time")
+                            dt = datetime.fromisoformat(datetime_str)
+                            formatted_datetime = dt.strftime('%Y-%m-%d %H:%M:%S')
+                            order_item = [
+                                formatted_datetime, #date
+                                lead.get("invite_id", ""), #gid
+                                lead["id"], #oid
+                                "1" if "E2" in lead.get("CRM_Reason_V2") else "2", #order_status
+                                amount, #amount
+                                "2217_2", #bid
+                                "", #unique
+                                "", #other
+                                "" if lead.get("Country") == "" else ("THB" if lead.get("Country") == "Thailand" else "TWD"), #unit
+                                "", #msub1
+                                "", #msub2
+                                "", #msub3
+                                gno, #gno
+                                gname, #gname
+                            ]
+                            lead_orders.append(",".join(order_item))
 
             if res_search_deal:
                 res_deal_data = json.loads(res_search_deal)
@@ -143,29 +156,40 @@ class SearchIchannelsLeads(View):
                             deal_res = zoho.cache_get_deal_from_deal_zoho(deal["id"])
                             deal_info = json.loads(deal_res)["data"][0]
                             order_infomation = deal_info.get("Order_Information", [])
-                            amount = "|".join([str(item.get("Price")) for item in order_infomation])
-                            gname = "|".join([item.get("Package_Name") for item in order_infomation])
-                            gno = "|".join([list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))] for item in order_infomation])
+                            if len(order_infomation):
+                                amount = "|".join([str(item.get("Price")) for item in order_infomation])
+                                gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
+                                gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
+                            else:
+                                amount = gname = gno = ""
                         else:
                             amount = str(deal.get("Amount"))
-                            gname = deal.get("Package_sold")
-                            package_name = deal.get("Package").split("1 x")[1] if "1 x" in deal.get("Package") else deal.get("Package")
-                            gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
-                            gname = deal.get("Package_Name")
-                        order_item = {
-                            "date": deal.get("Created_Time"),
-                            "gid": deal.get("invite_id", ""),
-                            "oid": deal["id"],
-                            "order_status": "1" if "E2" in deal.get("CRM_Reason_V2") else "2",
-                            "amount": amount,
-                            "gname": gname,
-                            "gno": gno,
-                            "deal_stage": deal.get("Stage"),
-                            "country": deal.get("Country"),
-                        }
-                        deal_orders.append(order_item)
+                            package_name = deal.get("Package", "").split("1 x")[1] if "1 x" in deal.get("Package") else deal.get("Package")
+                            gno = urllib.parse.quote(package_name.strip()) if package_name.strip() in package_data else urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(package_name.strip())])
+                            gname = urllib.parse.quote(deal.get("Package_Name", deal.get("Package_sold", "")))
+                        
+                        datetime_str = deal.get("Created_Time")
+                        dt = datetime.fromisoformat(datetime_str)
+                        formatted_datetime = dt.strftime('%Y-%m-%d %H:%M:%S')
+                        order_item = [
+                            formatted_datetime, #date
+                            deal.get("invite_id", ""), #gid
+                            deal["id"], #oid
+                            "1" if "E2" in deal.get("CRM_Reason_V2") else "2", #order_status
+                            amount, #amount
+                            "2217_1", #bid
+                            "", #unique
+                            "", #other
+                            "" if lead.get("Country") == "" else ("THB" if lead.get("Country") == "Thailand" else "TWD"), #unit
+                            "", #msub1
+                            "", #msub2
+                            "", #msub3
+                            gno, #gno
+                            gname, #gname
+                        ]
+                        deal_orders.append(",".join(order_item))
                     # print(f"list order: {deal_orders}")
-            return JsonResponse((lead_orders + deal_orders), safe=False)
+            return HttpResponse("\n".join(lead_orders + deal_orders), content_type="text/plain")
         except Exception as e:
             raise e
             # return JsonResponse({"message": str(e)})
