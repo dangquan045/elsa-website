@@ -109,6 +109,7 @@ class SearchIchannelsLeads(View):
                 if len(res_lead_data["data"]):
                     for lead in res_lead_data["data"]:
                         if lead["$converted_detail"].get("deal") is None:
+                            bid = ["2217_2"]
                             if " and " in lead.get("Package", ""):
                                 lead_res = zoho.cache_get_lead_by_lead_id(lead["id"])
                                 lead_info = json.loads(lead_res)["data"][0]
@@ -117,6 +118,7 @@ class SearchIchannelsLeads(View):
                                     amount = "|".join([str(item.get("Price")) for item in order_infomation])
                                     gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
                                     gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
+                                    bid = bid * len(order_infomation)
                                 else:
                                     amount = gname = gno = ""
                             else:
@@ -136,7 +138,7 @@ class SearchIchannelsLeads(View):
                                 lead["id"], #oid
                                 "1" if "E2" in lead.get("CRM_Reason_V2") else "2", #order_status
                                 amount, #amount
-                                "2217_2", #bid
+                                "|".join(bid), #bid
                                 "", #unique
                                 "", #other
                                 "" if lead.get("Country") == "" else ("THB" if lead.get("Country") == "Thailand" else "TWD"), #unit
@@ -152,14 +154,16 @@ class SearchIchannelsLeads(View):
                 res_deal_data = json.loads(res_search_deal)
                 if len(res_deal_data["data"]):
                     for deal in res_deal_data["data"]:
+                        bid = ["2217_1"]
                         if " and " in deal.get("Package", ""):
                             deal_res = zoho.cache_get_deal_from_deal_zoho(deal["id"])
                             deal_info = json.loads(deal_res)["data"][0]
                             order_infomation = deal_info.get("Order_Information", [])
-                            if len(order_infomation):
+                            if len(order_infomation) > 0:
                                 amount = "|".join([str(item.get("Price")) for item in order_infomation])
                                 gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
                                 gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
+                                bid = bid * len(order_infomation)
                             else:
                                 amount = gname = gno = ""
                         else:
@@ -177,7 +181,7 @@ class SearchIchannelsLeads(View):
                             deal["id"], #oid
                             "1" if "E2" in deal.get("CRM_Reason_V2") else "2", #order_status
                             amount, #amount
-                            "2217_1", #bid
+                            "|".join(bid), #bid
                             "", #unique
                             "", #other
                             "" if lead.get("Country") == "" else ("THB" if lead.get("Country") == "Thailand" else "TWD"), #unit
