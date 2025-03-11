@@ -183,7 +183,7 @@ CORS_ORIGIN_WHITELIST = [
     "https://la-stag.elsaspeak.com",
     "https://hk-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
-    "https://phuhuynhcongnghe.com",
+    "https://admin-stg.elsaspeak.biz",
     "https://partner.elsaspeak.com",
     "https://dashboard-stag.elsaspeak.biz",
     "https://checkout-stag.elsanow.co",
