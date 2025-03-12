@@ -2,6 +2,7 @@ import logging
 from elsawebsite.landing_views import LandingPageByLanguage
 from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.website import CURRENCY_BY_LANG
+from django.shortcuts import redirect
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +100,10 @@ class LandingPageInf(LandingPageByLanguage):
 
     def _get_memberships(self, request):
         return self.memberships_lang.get(request.LANGUAGE_CODE, self.memberships)
+    
+    def get(self, request):
+        print('helllllo')
+        return redirect('https://vn.elsaspeak.com', permanent=True)
 
 
 @elsa_cache
