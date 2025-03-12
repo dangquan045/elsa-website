@@ -471,6 +471,8 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
     }
     # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)
     jwt_payload = jwt.encode(payload_data, settings.MY2C2P_VIETNAM_SECRET, algorithm="HS256", headers=header_data)
+    if isinstance(jwt_payload, bytes):
+        jwt_payload = jwt_payload.decode('utf-8')
     response = requests.post(settings.MY2C2P_ENDPOINT, json={'payload': jwt_payload})
     try:
         res = response.json()
@@ -539,6 +541,8 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
     }
     # jwt_payload = jwt_encode(settings.MY2C2P_VIETNAM_SECRET, header_data, payload_data)
     jwt_payload = jwt.encode(payload_data, settings.MY2C2P_INDO_SECRET, algorithm="HS256", headers=header_data)
+    if isinstance(jwt_payload, bytes):
+        jwt_payload = jwt_payload.decode('utf-8')
     response = requests.post(settings.MY2C2P_ID_ENDPOINT, json={'payload': jwt_payload})
     try:
         res = response.json()
