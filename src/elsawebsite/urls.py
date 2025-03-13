@@ -17,6 +17,7 @@ import logging
 
 from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls import url, include
+from django.urls import path
 from django.contrib import admin
 from django.http.response import HttpResponseRedirectBase, HttpResponseGone
 
@@ -166,8 +167,7 @@ urlpatterns += i18n_patterns(
     # url(r"^new-package$", landing_views_vn.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
     # ----------------------------------------------------------------------------------------
 
-    url(r"^inf$", landing_views_aff.LandingPageInf.as_view(), name="inf"),
-    url(r"^inf/$", landing_views_aff.LandingPageInf.as_view(), name="inf"),
+    path("inf/", RedirectView.as_view(url="https://vn.elsaspeak.com", permanent=False), name="inf_redirect"),
     url(r"^base/inf$", landing_views_aff.LandingPageBaseInf.as_view(), name="base_inf"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
     url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
