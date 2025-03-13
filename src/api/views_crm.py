@@ -108,47 +108,46 @@ class SearchIchannelsLeads(View):
                 res_lead_data = json.loads(res_search_lead)
                 if len(res_lead_data["data"]):
                     for lead in res_lead_data["data"]:
-                        if lead["$converted_detail"].get("deal") is None:
-                            bid = ["2217_2"]
-                            if " and " in lead.get("Package", ""):
-                                lead_res = zoho.cache_get_lead_by_lead_id(lead["id"])
-                                lead_info = json.loads(lead_res)["data"][0]
-                                order_infomation = lead_info.get("Order_Information", [])
-                                if len(order_infomation) > 0:
-                                    amount = "|".join([str(item.get("Price")) for item in order_infomation])
-                                    gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
-                                    gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
-                                    bid = bid * len(order_infomation)
-                                else:
-                                    amount = gname = gno = ""
+                        bid = ["2217_2"]
+                        if " and " in lead.get("Package", ""):
+                            lead_res = zoho.cache_get_lead_by_lead_id(lead["id"])
+                            lead_info = json.loads(lead_res)["data"][0]
+                            order_infomation = lead_info.get("Order_Information", [])
+                            if len(order_infomation) > 0:
+                                amount = "|".join([str(item.get("Price")) for item in order_infomation])
+                                gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
+                                gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
+                                bid = bid * len(order_infomation)
                             else:
-                                amount = str(lead.get("Amount"))
-                                package_name = lead.get("Package", "").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
-                                _gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
-                                gno = urllib.parse.quote(_gno) if _gno else ""
-                                _gname = lead.get("Package_Name", "")
-                                gname = urllib.parse.quote(_gname) if _gname else ""
+                                amount = gname = gno = ""
+                        else:
+                            amount = str(lead.get("Amount"))
+                            package_name = lead.get("Package", "").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
+                            _gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
+                            gno = urllib.parse.quote(_gno) if _gno else ""
+                            _gname = lead.get("Package_Name", "")
+                            gname = urllib.parse.quote(_gname) if _gname else ""
 
-                            datetime_str = lead.get("Created_Time")
-                            dt = datetime.fromisoformat(datetime_str)
-                            formatted_datetime = dt.strftime('%Y-%m-%d %H:%M:%S')
-                            order_item = [
-                                formatted_datetime, #date
-                                lead.get("invite_id", ""), #gid
-                                lead["id"], #oid
-                                "1" if "E2" in lead.get("CRM_Reason_V2") else "2", #order_status
-                                amount, #amount
-                                "|".join(bid), #bid
-                                "", #unique
-                                "", #other
-                                "" if lead.get("Country") == "" else ("THB" if lead.get("Country") == "Thailand" else "TWD"), #unit
-                                "", #msub1
-                                "", #msub2
-                                "", #msub3
-                                gno, #gno
-                                gname, #gname
-                            ]
-                            lead_orders.append(",".join(order_item))
+                        datetime_str = lead.get("Created_Time")
+                        dt = datetime.fromisoformat(datetime_str)
+                        formatted_datetime = dt.strftime('%Y-%m-%d %H:%M:%S')
+                        order_item = [
+                            formatted_datetime, #date
+                            lead.get("invite_id", ""), #gid
+                            lead["id"], #oid
+                            "1" if "E2" in lead.get("CRM_Reason_V2") else "2", #order_status
+                            amount, #amount
+                            "|".join(bid), #bid
+                            "", #unique
+                            "", #other
+                            "VND", #unit
+                            "", #msub1
+                            "", #msub2
+                            "", #msub3
+                            gno, #gno
+                            gname, #gname
+                        ]
+                        lead_orders.append(",".join(order_item))
 
             if res_search_deal:
                 res_deal_data = json.loads(res_search_deal)
@@ -178,13 +177,13 @@ class SearchIchannelsLeads(View):
                         order_item = [
                             formatted_datetime, #date
                             deal.get("invite_id", ""), #gid
-                            deal["id"], #oid
-                            "1" if "E2" in deal.get("CRM_Reason_V2") else "2", #order_status
+                            deal.get("crm_lead_id"), #oid
+                            "1" if deal.get("Stage") == "Closed Won" else "2", #order_status
                             amount, #amount
                             "|".join(bid), #bid
                             "", #unique
                             "", #other
-                            "" if lead.get("Country") == "" else ("THB" if lead.get("Country") == "Thailand" else "TWD"), #unit
+                            "VND", #unit
                             "", #msub1
                             "", #msub2
                             "", #msub3
