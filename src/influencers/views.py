@@ -84,6 +84,9 @@ class InfluencerView(BaseLandingView):
             if template in ['promo_campaigns/influencer/new_influencer_bogosa_template.html', 'promo_campaigns/influencer/premium.html', 'promo_campaigns/influencer/new_influencer_template.html', 'promo_campaigns/influencer/new_influencer_template_checkout.html'] and catalog_json_tracking.get('SiteCode') not in ('welbox', 'relo-club', 'benefit-station'):
                 nova_lp = configuration().get('release', {}).get('lp_nova_redirection', 'https://elsaspeak.com/inf/general-nova-lp/')
                 return redirect(f'{nova_lp}?cache=no&lead_source={lead_source}', permanent=True)
+
+            if template in ['vn/new_index_to_discount_affiliate_vn.html']:
+                return redirect('https://vn.elsaspeak.com', permanent=True)
             """
             if template in ['promo_campaigns/influencer/new_influencer_template_jp.html', 'pages/weblio_smart_button-new.html']:
                 nova_jp_lp = configuration().get('release', {}).get('jp_lp_nova_redirection', 'https://elsaspeak.com/inf/general-nova-jp-lp/')
