@@ -25,6 +25,19 @@ function selectOriginPackage(package) {
     selectPackageGeneral(package)
 }
 
+function savePaypalForm(data) {
+    localStorage.setItem('paypalForm', JSON.stringify(data));
+}
+
+function getPaypalForm() {
+    const paypalForm = localStorage.getItem('paypalForm');
+    if (!paypalForm) {
+        return {}
+    }
+    
+    return JSON.parse(paypalForm);
+}
+
 
 function selectPackageGeneral(package) {
     var membership = package;
@@ -103,6 +116,13 @@ function selectPackageGeneral(package) {
     $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
 
     $('#stripe-form input[name="item_name"]').val(membership);
+
+    const paypalForm = {
+        membership: $('#paypal-form input[name="item_name"]').val(),
+        amount: $('#paypal-form input[name="amount"]').val(),
+        currency_code: $('#paypal-form input[name="currency_code"]').val(),
+    }
+    savePaypalForm(paypalForm);
 }
 
 function selectInfPackage(package) {
@@ -233,7 +253,9 @@ var goToCheckoutPage = function() {
         base_payment_url = 'https://elsaspeak.com'
     }
     // base_payment_url = 'http://localhost:5000'
-    membershipSelected = $('#paypal-form input[name="item_name"]').val();;
+    // membershipSelected = $('#paypal-form input[name="item_name"]').val();;
+    const paypalForm = getPaypalForm();
+    const membershipSelected = paypalForm?.membership;
     var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected;
     location.href = url
 }
@@ -256,7 +278,8 @@ var showLoginModal = function () {
     const is_b2b =  is_b2b_user();
     if (!session_token || is_b2b) {
         $("#js-elsa-upgrade").modal("hide");
-        $("#js-elsa-signup").modal("show");
+        // $("#js-elsa-signup").modal("show");
+        window.location.href = 'https://id-stg.elsanow.co?redirectUrl=https://web-stag.elsanow.co/en/product';
         if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
     } else {
         $("#js-elsa-signup").modal('hide');
@@ -362,5 +385,7 @@ $("document").ready(function () {
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     $(".select-plan").on("click", showLoginModal);
     classicUserWarning();
+
+    $('#paypal-form input[name="item_name"]').change((e) => console.log("$('#paypal-form input[name=\"item_name\"]') changed"))
 });
 
