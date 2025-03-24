@@ -581,7 +581,7 @@ class DiscountAPI(BaseLeadView):
             # TODO: raise error on staging if missing discount_code
             'discount_code': data_dict.get('discount_code', self.prefix_default),
             'lead_source': data_dict.get('lead_source', ''),
-            'membership': data_dict.get('membership') or 'lifetime_membership',
+            'membership': data_dict.get('membership') or None,
             'price': float(data_dict.get('price', 0)),
             'name': data_dict.get('name', ''),
             'email': data_dict.get('email', ''),
@@ -619,6 +619,8 @@ class DiscountAPI(BaseLeadView):
     def post(self, request):
         data = self.get_data(request.POST, request)
         if not data['combo']:
+            if data['membership'] is None:
+                return HttpResponse('The package invalid', status=400)
             memberships = self.break_memberships(data['membership'])
             for key in memberships:
                 if key not in PACKAGES:
