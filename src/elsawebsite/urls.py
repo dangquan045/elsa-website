@@ -167,7 +167,7 @@ urlpatterns += i18n_patterns(
     # url(r"^new-package$", landing_views_vn.ElsaVNSPECIALNEWPRICE.as_view(), name="vn-special-new"),
     # ----------------------------------------------------------------------------------------
 
-    path("inf/", RedirectView.as_view(url="https://vn.elsaspeak.com", permanent=False), name="inf_redirect"),
+    path("inf/", RedirectView.as_view(url="https://elsaspeak.com", permanent=False), name="inf_redirect"),
     url(r"^base/inf$", landing_views_aff.LandingPageBaseInf.as_view(), name="base_inf"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
     url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
