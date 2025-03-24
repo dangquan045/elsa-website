@@ -152,8 +152,17 @@ class SearchIchannelsLeads(View):
 
             if res_search_deal:
                 res_deal_data = json.loads(res_search_deal)
-                ratio_res = requests.get(f"{settings.DOMAIN}/config/get/global")
-                ratio = ratio_res.json().get("TWDVND", "777")
+                try:
+                    headers = {
+                        "Content-Type": "application/json"
+                    }
+                    response = requests.get(f"{settings.DOMAIN}/config/get/global", headers)
+                    ratio = 777
+                    if response.status_code == 200:
+                        ratio = response.json().get("TWDVND", 777)
+                except Exception as e:
+                    pass
+
                 if len(res_deal_data["data"]):
                     for deal in res_deal_data["data"]:
                         bid = ["2217_1"]
