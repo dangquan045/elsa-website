@@ -10,6 +10,7 @@ from elsawebsite.utils.affiliate_tracking import get_class_cpql
 import pytz
 import urllib.parse
 from elsawebsite.utils import s3
+import requests
 
 logger = logging.getLogger(__name__)
 
@@ -135,12 +136,12 @@ class SearchIchannelsLeads(View):
                             formatted_datetime, #date
                             lead.get("invite_id", ""), #gid
                             lead["id"], #oid
-                            "1" if "E2" in lead.get("CRM_Reason_V2") else "2", #order_status
-                            amount, #amount
+                            "0", #order_status
+                            "", #amount
                             "|".join(bid), #bid
                             "", #unique
                             "", #other
-                            "VND", #unit
+                            "", #unit
                             "", #msub1
                             "", #msub2
                             "", #msub3
@@ -151,6 +152,8 @@ class SearchIchannelsLeads(View):
 
             if res_search_deal:
                 res_deal_data = json.loads(res_search_deal)
+                ratio_res = requests.get(f"{settings.DOMAIN}/config/get/global")
+                ratio = ratio_res.json().get("TWDVND", "777")
                 if len(res_deal_data["data"]):
                     for deal in res_deal_data["data"]:
                         bid = ["2217_1"]
@@ -159,14 +162,14 @@ class SearchIchannelsLeads(View):
                             deal_info = json.loads(deal_res)["data"][0]
                             order_infomation = deal_info.get("Order_Information", [])
                             if len(order_infomation) > 0:
-                                amount = "|".join([str(item.get("Price")) for item in order_infomation])
+                                amount = "|".join([str(item.get("Price")/ratio) for item in order_infomation])
                                 gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
                                 gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
                                 bid = bid * len(order_infomation)
                             else:
                                 amount = gname = gno = ""
                         else:
-                            amount = str(deal.get("Amount"))
+                            amount = str(deal.get("Amount")/ratio)
                             package_name = deal.get("Package", "").split("1 x")[1] if "1 x" in deal.get("Package") else deal.get("Package")
                             gno = urllib.parse.quote(package_name.strip()) if package_name.strip() in package_data else urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(package_name.strip())])
                             gname = urllib.parse.quote(deal.get("Package_Name", deal.get("Package_sold", "")))
@@ -177,13 +180,13 @@ class SearchIchannelsLeads(View):
                         order_item = [
                             formatted_datetime, #date
                             deal.get("invite_id", ""), #gid
-                            deal.get("crm_lead_id"), #oid
-                            "1" if deal.get("Stage") == "Closed Won" else "2", #order_status
+                            deal.get("Invoice_ID"), #oid
+                            "0", #order_status
                             amount, #amount
                             "|".join(bid), #bid
                             "", #unique
                             "", #other
-                            "VND", #unit
+                            "TWD", #unit
                             "", #msub1
                             "", #msub2
                             "", #msub3
