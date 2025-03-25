@@ -189,7 +189,7 @@ class SearchIchannelsLeads(View):
                         order_item = [
                             formatted_datetime, #date
                             deal.get("invite_id", ""), #gid
-                            deal.get("Invoice_ID"), #oid
+                            deal.get("Invoice_ID", deal.get("crm_lead_id")), #oid
                             "0", #order_status
                             amount, #amount
                             "|".join(bid), #bid
