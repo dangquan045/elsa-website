@@ -123,7 +123,7 @@ class SearchIchannelsLeads(View):
                                 amount = gname = gno = ""
                         else:
                             amount = str(lead.get("Amount"))
-                            package_name = lead.get("Package", "").split("1 x")[1] if "1 x" in lead.get("Package") else lead.get("Package")
+                            package_name = lead.get("Package", "").split(" x ")[1] if " x " in lead.get("Package") else lead.get("Package")
                             _gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
                             gno = urllib.parse.quote(_gno) if _gno else ""
                             _gname = lead.get("Package_Name", "")
@@ -179,7 +179,7 @@ class SearchIchannelsLeads(View):
                                 amount = gname = gno = ""
                         else:
                             amount = str(deal.get("Amount")/ratio)
-                            package_name = deal.get("Package", "").split("1 x")[1] if "1 x" in deal.get("Package") else deal.get("Package")
+                            package_name = deal.get("Package", "").split(" x ")[1] if " x " in deal.get("Package") else deal.get("Package")
                             gno = urllib.parse.quote(package_name.strip()) if package_name.strip() in package_data else urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(package_name.strip())])
                             gname = urllib.parse.quote(deal.get("Package_Name", deal.get("Package_sold", "")))
                         
