@@ -176,7 +176,7 @@ class BasePayment(View, Converter):
 
     def send_email(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
-            subject, from_email = 'Welcome to ELSA Speak', settings.EMAIL_HOST_USER
+            subject = 'Welcome to ELSA Speak'
             to_list = [parse.unquote(to_email), self.to_email]
             plaintext_file, htmly_file = self.get_email_template(name, to_email, voucher_list, discount_code, country, **kwargs)
             plaintext = get_template(plaintext_file)
