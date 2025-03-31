@@ -34,6 +34,7 @@ urlpatterns = [
     url(r"^webhook-zoho", views.WebhookZoho.as_view(), name="webhook-zoho"),
     url(r"^cod_stage_change_event", views.ZohoCODStageChange.as_view(), name="cod_stage_change_event"),
     url(r"^elsab2bsolution$", ratelimit(key='ip', method='POST', rate='10/m', block=True)(views.LandingPageB2BView.as_view()), name="elsab2bsolution"),
+    url(r"^hs-add-contact$", ratelimit(key='ip', method='POST', rate='10/m', block=True)(views.HubspotAddNewContact.as_view()), name="hubspot_add_contact"),
     url(r"^b2b/paypal$", views_b2b_payment.CheckPaypal.as_view(), name="elsa-b2b-paypal"),
     url(r"^b2b/checkout$", views_b2b_payment.Paypal.as_view(), name="elsa-b2b-checkout"),
     url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
