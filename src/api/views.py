@@ -820,7 +820,7 @@ class LandingPageB2BView(BaseLandingPageView):
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
             if ads_kwargs["utm_source"] == "channel_partner":
-                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id, "", need=need, industry=industry)
+                self.send_email_to_b2bsupport(self.channel_partner_mails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id, "", need=need, industry=industry)
 
             country_locale = 'Global'
             mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
@@ -846,7 +846,10 @@ class LandingPageB2BView(BaseLandingPageView):
         else:
             # In case the contact already exist
             if ads_kwargs["utm_source"] == "channel_partner":
-                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+                self.send_email_to_b2bsupport(self.channel_partner_mails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+            if lead_source == "Website / Landing page" and sub_lead_source == "business":
+                to_emails = ["han.vo@elsanow.io"]
+                self.send_email_to_b2bsupport(to_emails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
 
             json_resp = {
                 "success": False,
@@ -860,7 +863,7 @@ class LandingPageB2BView(BaseLandingPageView):
         }
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
-    def send_email_to_b2bsupport(self, portal_type, organization_name, name, expected_number_of_learner,
+    def send_email_to_b2bsupport(self, to_emails, portal_type, organization_name, name, expected_number_of_learner,
                                  company_size, job_title, contact_email, country, phone_number, message,
                                  type_of_contact, lead_source, promotion_package, job_function, website_url,
                                  fanpage_url, distributor_experience, contact_id,
@@ -897,7 +900,7 @@ class LandingPageB2BView(BaseLandingPageView):
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject if _type == "New" else self.duplicate_email_subject
         email.send_mail_v3_async(
-            to_addrs=self.channel_partner_mails, subject=subject, text_body=text_content,
+            to_addrs=to_emails, subject=subject, text_body=text_content,
             html_body=html_content
         )
 
