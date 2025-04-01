@@ -42,12 +42,12 @@ from combo.models import Combo
 from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
-from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper, HubspotAPI
+from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper, HubspotAPI, settings as hs_settings
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 from influencers.models import Partnership, PartnershipNew
 from elsawebsite.utils import gsheet
 
-HUBSPOT_ACCESS_TOKEN = settings.HUBSPOT_ACCESS_TOKEN
+HUBSPOT_ACCESS_TOKEN = hs_settings.HUBSPOT_ACCESS_TOKEN
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
@@ -986,6 +986,8 @@ class HubspotAddNewContact(LandingPageB2BView):
         name = json_data.get('name', '')
         organization_name = json_data.get('organization_name', '')
         number_of_learners = json_data.get('number_of_learners', '')
+        number_of_employees = json_data.get('number_of_employees', '')
+        number_of_students = json_data.get('number_of_students', '')
         company_size = json_data.get('organization_size', '')
         phone_number = json_data.get('phone')
         country = json_data.get('country', '')
@@ -1012,6 +1014,8 @@ class HubspotAddNewContact(LandingPageB2BView):
             "need": need,
             "company_size": company_size,
             "number_of_learners": number_of_learners,
+            "number_of_employees": number_of_employees,
+            "number_of_students": number_of_students
         }
 
         cross_object = {

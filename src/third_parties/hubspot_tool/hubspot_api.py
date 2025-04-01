@@ -1,8 +1,6 @@
 import logging
-import json
 import requests
 from django.conf import settings
-from django.http import HttpResponse, JsonResponse
 from .settings import HUBSPOT_ACCESS_TOKEN
 logger = logging.getLogger(__name__)
 
@@ -12,9 +10,6 @@ class HubspotAPI:
         "Content-Type": "application/json"
     }
     base_url = settings.HUBSPOT_API_URL
-
-    def __init__(self):
-        pass
 
     def search_contact_by_email(self, email: str) -> list:
         if not email:
@@ -97,7 +92,8 @@ class HubspotAPI:
                 if response.status_code == 201:
                     contact = response.json()
                 else:
-                    contact = None
+                    logger.error(f"Could not create contact. {response.text}")
+                    raise ValueError(response.text)
             except Exception as e:
                 raise e
         else:
