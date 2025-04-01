@@ -42,11 +42,12 @@ from combo.models import Combo
 from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
-from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper
+from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper, HubspotAPI, settings as hs_settings
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
 from influencers.models import Partnership, PartnershipNew
 from elsawebsite.utils import gsheet
 
+HUBSPOT_ACCESS_TOKEN = hs_settings.HUBSPOT_ACCESS_TOKEN
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
 
@@ -819,7 +820,7 @@ class LandingPageB2BView(BaseLandingPageView):
                 return HttpResponse(status=400, content=json.dumps(json_resp))
 
             if ads_kwargs["utm_source"] == "channel_partner":
-                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id, "", need=need, industry=industry)
+                self.send_email_to_b2bsupport(self.channel_partner_mails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id, "", need=need, industry=industry)
 
             country_locale = 'Global'
             mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
@@ -845,7 +846,10 @@ class LandingPageB2BView(BaseLandingPageView):
         else:
             # In case the contact already exist
             if ads_kwargs["utm_source"] == "channel_partner":
-                self.send_email_to_b2bsupport(portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+                self.send_email_to_b2bsupport(self.channel_partner_mails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
+            if lead_source == "Website / Landing page" and sub_lead_source == "business":
+                to_emails = ["han.vo@elsanow.io"]
+                self.send_email_to_b2bsupport(to_emails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
 
             json_resp = {
                 "success": False,
@@ -859,7 +863,7 @@ class LandingPageB2BView(BaseLandingPageView):
         }
         return HttpResponse(status=200, content=json.dumps(json_resp))
 
-    def send_email_to_b2bsupport(self, portal_type, organization_name, name, expected_number_of_learner,
+    def send_email_to_b2bsupport(self, to_emails, portal_type, organization_name, name, expected_number_of_learner,
                                  company_size, job_title, contact_email, country, phone_number, message,
                                  type_of_contact, lead_source, promotion_package, job_function, website_url,
                                  fanpage_url, distributor_experience, contact_id,
@@ -896,7 +900,7 @@ class LandingPageB2BView(BaseLandingPageView):
         html_content = htmly.render(email_fill_dict)
         subject = self.email_subject if _type == "New" else self.duplicate_email_subject
         email.send_mail_v3_async(
-            to_addrs=self.channel_partner_mails, subject=subject, text_body=text_content,
+            to_addrs=to_emails, subject=subject, text_body=text_content,
             html_body=html_content
         )
 
@@ -969,6 +973,79 @@ class LandingPageB2BView(BaseLandingPageView):
                 return None, json_resp
             else:
                 raise ee
+
+
+class HubspotAddNewContact(LandingPageB2BView):
+    def post(self, request):
+        request_data = request.body
+        try:
+            json_data = json.loads(request_data)
+        except json.JSONDecodeError as e:
+            json_data = request.POST
+        if not json_data:
+            return HttpResponse(status=400, content='No data!')
+        
+        contact_email = json_data.get('email')
+        name = json_data.get('name', '')
+        organization_name = json_data.get('organization_name', '')
+        number_of_learners = json_data.get('number_of_learners', '')
+        number_of_employees = json_data.get('number_of_employees', '')
+        number_of_students = json_data.get('number_of_students', '')
+        company_size = json_data.get('organization_size', '')
+        phone_number = json_data.get('phone')
+        country = json_data.get('country', '')
+        job_title = json_data.get('job_title') or 'optional'
+        note = json_data.get('note') or ''
+        need = json_data.get('need') or ''
+        _lead_source = json_data.get("lead_source", "Landing pages")
+        lead_source = lead_source_mapper(_lead_source)
+        sub_lead_source = json_data.get("sub_lead_source", "")
+
+        # ads params
+        search = json_data.get('search', self.get_referrer(request))
+        query_dict = self.search_to_json(search)
+        ads_params = ['utm_source',
+                      'utm_medium',
+                      'utm_campaign',
+                      'utm_content',
+                      'utm_term']
+        ads_kwargs = {key: query_dict.get(key, '') for key in ads_params}
+        if ads_kwargs['utm_source'] == '':
+            ads_kwargs['utm_source'] = json_data.get('utm_source', '')
+
+        contact_kwargs = {
+            "need": need,
+            "company_size": company_size,
+            "number_of_learners": number_of_learners,
+            "number_of_employees": number_of_employees,
+            "number_of_students": number_of_students
+        }
+
+        cross_object = {
+            "country_dropdown": country,
+            "lead_source": lead_source,
+            "sub_lead_source": sub_lead_source
+        }
+
+        hubspotAPI = HubspotAPI()
+        contact_id = hubspotAPI.get_contact_id(contact_email)
+        if contact_id is None:
+            contact = hubspotAPI.create_new_contact(company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=note, ads_kwargs=ads_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
+            country_locale = 'Global'
+            mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
+            if "japan" in country.lower() or phone_number.startswith("81"):
+                country_locale = "Japan"
+                mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
+
+            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject=mail_subject, country=country_locale)
+            return HttpResponse(content=json.dumps({"success": True, "msg": "Contact added"}))
+        else:
+            json_resp = {
+                "success": False,
+                "msg": "Contact already exists"
+            }
+
+            return HttpResponse(status=400, content=json.dumps(json_resp))
 
 
 class ShopeePayStatus(View):
