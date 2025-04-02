@@ -158,7 +158,7 @@ class GrowthLandingPage(BaseLandingView):
             logging.warning("Failed to retrieve page with id %s" % url_id)
             return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
         except Exception as e:
-            logging.exception("Failed to retrieve page with id %s" % url_id)
+            logging.exception(f"Failed to retrieve page with id {url_id}.\n{str(e)}")
             if str(e) == 'Missing price setting!':
                 return HttpResponseNotFound('<h1>Missing price setting!</h1>')
             return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
