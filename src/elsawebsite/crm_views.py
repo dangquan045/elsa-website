@@ -222,6 +222,22 @@ class BaseLeadView(BasePaymentMultiVN):
             message.append('wrong_phone_format')
 
         return {'validate_status': validate_status, 'message': message}
+    
+    @staticmethod
+    def validate_form_name(name):
+        message = []
+        validate_status = True
+        if len(name) == 0:
+            validate_status = False
+            message.append('Name is empty')
+        elif len(name) > 40:
+            validate_status = False
+            message.append('Your name is too long!')
+        elif len(name.split('.')) > 1:
+            validate_status = False
+            message.append('Your name is invalid!')
+
+        return {'validate_status': validate_status, 'message': message}
 
     def handle_registration_form(self, request):
         """
@@ -267,15 +283,13 @@ class BaseLeadView(BasePaymentMultiVN):
         site_code = request.POST.get('site_code', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         discount_code = request.POST.get('discount_code', self.prefix_default)
-        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)",
-                                                             _email) else _email
-        # validating_result = self.validate_form(phone, name)
-        # if not validating_result['status']:
-        #     url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, validating_result)
-        #     return HttpResponseRedirect(url)
-        #
-        # if currency != 'vnd':
-        #     raise ValueError(f"Sorry, the currency '{currency}' is not supported")
+        _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", _email) else _email
+        
+        if lead_source.strip() == "LP24B":
+            validating_result = self.validate_form_name(name)
+            if not validating_result.get('validate_status'):
+                url = request.META.get('HTTP_REFERER')
+                return HttpResponse(','.join(validating_result.get('message')))
 
         request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         while request_id in EXCHANGE_CRM_MEM:
