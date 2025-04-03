@@ -82,18 +82,19 @@ class GrowthLandingPage(BaseLandingView):
                 logging.exception("set lang")
             # print(f'[country] {country} [user_language] {user_language}')
             template = self.template
-            if 'welcome' in config.info.get('template'):
-                template = 'promo_campaigns/growth/welcome_global.html'
-                if 'nova' in config.info.get('template'):
-                    template = 'promo_campaigns/growth/tpl/nova_welcome_global.html'
-            elif 'nova' in config.info.get('template'):
-                template = 'promo_campaigns/growth/tpl/seasonal_nova_global.html'
+            if config.info.get('template') is not None:
+                if 'welcome' in config.info.get('template'):
+                    template = 'promo_campaigns/growth/welcome_global.html'
+                    if 'nova' in config.info.get('template'):
+                        template = 'promo_campaigns/growth/tpl/nova_welcome_global.html'
+                elif 'nova' in config.info.get('template'):
+                    template = 'promo_campaigns/growth/tpl/seasonal_nova_global.html'
 
-            if country.lower() == 'vn':
-                if config.info.get('use_vietnam_local_payment'):
-                    template = 'promo_campaigns/growth/growth_vn.html'
-                    if config.info.get('template') == 'welcome':
-                        template = 'promo_campaigns/growth/welcome_vn.html'
+                if country.lower() == 'vn':
+                    if config.info.get('use_vietnam_local_payment'):
+                        template = 'promo_campaigns/growth/growth_vn.html'
+                        if config.info.get('template') == 'welcome':
+                            template = 'promo_campaigns/growth/welcome_vn.html'
 
             packages = config.info.get('pricing_boxes_setting')
 
