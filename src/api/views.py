@@ -848,7 +848,7 @@ class LandingPageB2BView(BaseLandingPageView):
             if ads_kwargs["utm_source"] == "channel_partner":
                 self.send_email_to_b2bsupport(self.channel_partner_mails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
             if lead_source == "Website / Landing page" and sub_lead_source == "business":
-                to_emails = ["han.vo@elsanow.io"]
+                to_emails = ["han.vo@elsanow.io", "thuytrang.nguyen@elsanow.io"]
                 self.send_email_to_b2bsupport(to_emails, portal_type, organization_name, name, expected_number_of_learner, company_size, job_title, contact_email, country, phone_number, message, type_of_contact, lead_source, promotion_package, job_function, website_url, fanpage_url, distributor_experience, contact_id='', company_id='', _type="Duplicated", need=need, industry=industry)
 
             json_resp = {
