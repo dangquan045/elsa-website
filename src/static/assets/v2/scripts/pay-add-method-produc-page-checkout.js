@@ -344,7 +344,7 @@ var getSessionEmailOrEmailPaymentForm = function () {
         var email = getEmailPaymentForm()
     }
 
-    return email
+    return email || ''
 
 }
 
@@ -353,7 +353,7 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
     if (!email) {
         var email = getEmailPaymentForm()
     }
-    return email
+    return email || ''
 }
 
 

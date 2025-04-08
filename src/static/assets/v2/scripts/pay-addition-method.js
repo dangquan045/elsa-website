@@ -367,7 +367,7 @@ var getSessionEmailOrEmailPaymentForm = function () {
         var email = getEmailPaymentForm()
     }
 
-    return email
+    return email || ''
 
 }
 
@@ -376,7 +376,7 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
     if (!email) {
         email = getEmailPaymentForm();
     }
-    return email
+    return email || ''
 }
 
 // HANDLE ACCOUNT PAY
