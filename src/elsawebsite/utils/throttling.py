@@ -23,7 +23,8 @@ SENSITIVE_URLS = [
 ]
 
 SKIP_LOG_URLS = [
-    '/api/proxy/pronounce/'
+    '/api/proxy/pronounce/',
+    '/api/affwefaascs.js'
 ]
 
 

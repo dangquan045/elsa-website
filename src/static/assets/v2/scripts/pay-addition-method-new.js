@@ -23,6 +23,7 @@ var resetPackageSelected = function () {
 }
 
 var showPayErrorAlert = function (message) {
+    // TODO: Handle redirect to login page/modal if session is expired.
     $('#pay-error').show();
     $('#pay-error').text(message);
     setTimeout(function () {
