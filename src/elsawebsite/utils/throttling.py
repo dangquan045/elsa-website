@@ -30,7 +30,7 @@ SKIP_LOG_URLS = [
 def real_ip(request, log=False):
     try:
         if log and request.META.get("RAW_URI") not in SKIP_LOG_URLS:
-            logger.info(f'Header {request.META}')
+            # logger.info(f'Header {request.META}')
             request_body = ''
             try:
                 request_body = re.sub(r'"password":"[^"]+"', '"password":*****', request.body.decode())
@@ -51,24 +51,24 @@ def real_ip(request, log=False):
                                 f'[POST: {post_data}] |'
                                 f'[BODY: {request_body}] |'
                                 f'[METHOD: {request.method}]')
-                else:
-                    logger.info(f''
-                                # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
-                                f'[RAW_URI: {request.META.get("RAW_URI")}] | '
-                                f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
-                                f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
-                                f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
-                                f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
-                                f'[GET: {get_data}] |'
-                                f'[POST: {post_data}] |'
-                                f'[METHOD: {request.method}]')
+                # else:
+                #     logger.info(f''
+                #                 # f'REMOTE_ADDR {request.META.get("REMOTE_ADDR")}  '
+                #                 f'[RAW_URI: {request.META.get("RAW_URI")}] | '
+                #                 f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
+                #                 f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
+                #                 f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
+                #                 f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}] |'
+                #                 f'[GET: {get_data}] |'
+                #                 f'[POST: {post_data}] |'
+                #                 f'[METHOD: {request.method}]')
             except:
                 logger.exception('log api')
-                logger.info(f'[RAW_URI: {request.META.get("RAW_URI")}] | '
-                            f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
-                            f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
-                            f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
-                            f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}]')
+                # logger.info(f'[RAW_URI: {request.META.get("RAW_URI")}] | '
+                #             f'[HTTP_CF_CONNECTING_IP {request.META.get("HTTP_CF_CONNECTING_IP")}] | '
+                #             f'[HTTP_X_FORWARDED_FOR: {request.META.get("HTTP_X_FORWARDED_FOR")}] | '
+                #             f'[AGENT: {request.META.get("HTTP_USER_AGENT")}] |'
+                #             f'[Cf-Ipcountry: {request.META.get("HTTP_CF_IPCOUNTRY")}]')
         if 'HTTP_CF_CONNECTING_IP' in request.META:
             return request.META.get('HTTP_CF_CONNECTING_IP')
         elif 'HTTP_X_FORWARDED_FOR' in request.META:
