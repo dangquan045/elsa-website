@@ -62,8 +62,10 @@ var showModal = function () {
     if (email) {
         $("#js-elsa-upgrade #email").val(email)
         $("#email-form-group").hide()
+        $('.header-text .email').text(email);
     } else {
-        $("#email-form-group").show()
+        $("#email-form-group").show();
+        $('.header-text').hide();
     }
 };
 
