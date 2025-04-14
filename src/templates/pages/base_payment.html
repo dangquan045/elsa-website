@@ -58,11 +58,13 @@
                 content_name: method
             });
         } else {
+            const event_id = 'Purchase_325175681738700_{{ order_no }}'
             fbq('track', 'Purchase', {
                 value: amt,
                 currency: currency.toUpperCase(),
                 content_type: content_type,
-                content_name: method
+                content_name: method,
+                event_id: event_id
             });
         }
     }

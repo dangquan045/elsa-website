@@ -958,6 +958,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "lead_source_config": {
                               "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
                           },
+                          "order_no": order_id,
                           "message": extra_error_message,
                           "email": c_email,
                           "phone": c_phone,
