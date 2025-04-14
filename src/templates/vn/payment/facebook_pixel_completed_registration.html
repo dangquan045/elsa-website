@@ -27,8 +27,13 @@
 {% elif payment_method == 'LaterPayment' %}
     <script defer>fbq('trackCustom', 'LaterPayment')</script>
 {% else %}
-    <script defer>        
-        const event_id = 'CompleteRegistration_325175681738700_{{ phone }}';
+    <script defer>
+        const date = new Date();
+        const hour = date.getHours();
+        const day = date.getDate();
+        const month = date.getMonth() + 1;
+        const year = date.getFullYear();
+        const event_id = 'CompleteRegistration_325175681738700_{{ phone }}' + day + month + year;
         {% if price and currency %}
         fbq('track', 'CompleteRegistration',
             {
