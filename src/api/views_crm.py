@@ -104,6 +104,7 @@ class SearchIchannelsLeads(View):
             package_data = s3.get_subform_packages()
             lead_orders =  []
             deal_orders =  []
+            current_datetime = datetime.now(timezone.utc)
 
             if res_search_lead:
                 res_lead_data = json.loads(res_search_lead)
@@ -134,7 +135,6 @@ class SearchIchannelsLeads(View):
                         except AttributeError:
                             dt = datetime.strptime(datetime_str, "%Y-%m-%dT%H:%M:%S%z")
                         time_to_check = dt + timedelta(days=30)
-                        current_datetime = datetime.now(timezone.utc)
                         if time_to_check < current_datetime:
                             deal_convert = lead.get("Converted_Deal", None)
                             if deal_convert and deal_convert.get("id"):
@@ -202,7 +202,6 @@ class SearchIchannelsLeads(View):
                         except AttributeError:
                             dt = datetime.strptime(datetime_str, "%Y-%m-%dT%H:%M:%S%z")
                         time_to_check = dt + timedelta(days=30)
-                        current_datetime = datetime.now(timezone.utc)
                         if time_to_check < current_datetime:
                             if deal_stage == "Closed Won":
                                 cps_status = "1" # Success
