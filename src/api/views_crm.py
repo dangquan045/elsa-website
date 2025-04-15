@@ -115,14 +115,12 @@ class SearchIchannelsLeads(View):
                             lead_info = json.loads(lead_res)["data"][0]
                             order_infomation = lead_info.get("Order_Information", [])
                             if len(order_infomation) > 0:
-                                amount = "|".join([str(item.get("Price")) for item in order_infomation])
                                 gname = "|".join([urllib.parse.quote(item.get("Package_Name")) for item in order_infomation])
                                 gno = "|".join([urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(item.get("Package_Name"))]) for item in order_infomation])
                                 bid = bid * len(order_infomation)
                             else:
-                                amount = gname = gno = ""
+                                gname = gno = ""
                         else:
-                            amount = str(lead.get("Amount"))
                             package_name = lead.get("Package", "").split(" x ")[1] if " x " in lead.get("Package") else lead.get("Package")
                             _gno = package_name.strip() if package_name.strip() in package_data else list(package_data.keys())[list(package_data.values()).index(package_name.strip())]
                             gno = urllib.parse.quote(_gno) if _gno else ""
@@ -130,13 +128,26 @@ class SearchIchannelsLeads(View):
                             gname = urllib.parse.quote(_gname) if _gname else ""
 
                         datetime_str = lead.get("Created_Time")
-                        dt = datetime.fromisoformat(datetime_str)
+                        status = "0" # Undefined
+                        try:
+                            dt = datetime.fromisoformat(datetime_str)
+                        except AttributeError:
+                            dt = datetime.strptime(datetime_str, "%Y-%m-%dT%H:%M:%S%z")
+                        time_to_check = dt + timedelta(days=30)
+                        current_datetime = datetime.now(timezone.utc)
+                        if time_to_check < current_datetime:
+                            deal_convert = lead.get("Converted_Deal", None)
+                            if deal_convert and deal_convert.get("id"):
+                                status = "1" # Success
+                            else:
+                                status = "2" # Fail
+
                         formatted_datetime = dt.strftime('%Y-%m-%d %H:%M:%S')
                         order_item = [
                             formatted_datetime, #date
                             lead.get("invite_id", ""), #gid
                             lead["id"], #oid
-                            "0", #order_status
+                            status, #order_status
                             "", #amount
                             "|".join(bid), #bid
                             "", #unique
@@ -183,14 +194,26 @@ class SearchIchannelsLeads(View):
                             gno = urllib.parse.quote(package_name.strip()) if package_name.strip() in package_data else urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(package_name.strip())])
                             gname = urllib.parse.quote(deal.get("Package_Name", deal.get("Package_sold", "")))
                         
+                        cps_status = "0" # Undefined
                         datetime_str = deal.get("Created_Time")
-                        dt = datetime.fromisoformat(datetime_str)
+                        deal_stage = deal.get("Stage")
+                        try:
+                            dt = datetime.fromisoformat(datetime_str)
+                        except AttributeError:
+                            dt = datetime.strptime(datetime_str, "%Y-%m-%dT%H:%M:%S%z")
+                        time_to_check = dt + timedelta(days=30)
+                        current_datetime = datetime.now(timezone.utc)
+                        if time_to_check < current_datetime:
+                            if deal_stage == "Closed Won":
+                                cps_status = "1" # Success
+                            else:
+                                cps_status = "2" # Fail
                         formatted_datetime = dt.strftime('%Y-%m-%d %H:%M:%S')
                         order_item = [
                             formatted_datetime, #date
                             deal.get("invite_id", ""), #gid
                             deal.get("Invoice_ID", deal.get("crm_lead_id")), #oid
-                            "0", #order_status
+                            cps_status, #order_status
                             amount, #amount
                             "|".join(bid), #bid
                             "", #unique
