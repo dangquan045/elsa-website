@@ -76,6 +76,7 @@ class HubspotAPI:
             contact = {
                 "properties": {
                     "email": client_email,
+                    "company": company_name,
                     "firstname": first_name,
                     "lastname": last_name,
                     "mobilephone": client_phone_number,
@@ -95,6 +96,7 @@ class HubspotAPI:
                     logger.error(f"Could not create contact. {response.text}")
                     raise ValueError(response.text)
             except Exception as e:
+                logger.exception(e)
                 raise e
         else:
             contact = contacts[0]
