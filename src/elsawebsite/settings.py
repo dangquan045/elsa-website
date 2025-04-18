@@ -645,7 +645,7 @@ if ELSA_STAGE == 'production':
         '143.92.76.2',
     ]
 SHOPEE_METHOD = 'shopee'
-SHOPEE_PROMO_PACKAGES_ALLOWED = ['one_year_credit', 'one_year_credit_premium']
+SHOPEE_PROMO_PACKAGES_ALLOWED = ['one_month_credit_premium', 'three_months_credit_premium', 'one_year_credit_premium']
 PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
 MY2C2P_VIETNAM_METHOD = '2cp2'
 MY2C2P_ENDPOINT = os.getenv('MY2C2P_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
