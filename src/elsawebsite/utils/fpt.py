@@ -69,8 +69,9 @@ def login_to_fpt(retry=0):
         # Retry until success, don't know how long to wait
         logger.warning('login to sms server fail, retrying')
         if retry == 3:
-            email.send_mail(settings.ADMIN_MAILS, 'Urgent! login to sms server fail', f'number of retry: {retry}',
-                            bcc_to_admins=False)
+            # email.send_mail(settings.ADMIN_MAILS, 'Urgent! login to sms server fail', f'number of retry: {retry}',
+            #                 bcc_to_admins=False)
+            logger.exception('login to sms server fail, number of retry: %s', retry)
         time.sleep(3 + round(random.random(), 3))
         login_attempts.clear()
         return login_to_fpt(retry=retry+1)
