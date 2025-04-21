@@ -1,6 +1,9 @@
+import base64
 import datetime
 import json
 import logging
+from typing import Dict, Optional, Tuple
+from urllib.parse import urlparse
 import gspread
 import os
 import requests
@@ -321,3 +324,114 @@ class ElsaInstantView(View):
 class WordEventView(View):
     def get(self, request):
         return render(request, 'pages/word-event/index.html')
+
+
+class UniversalSigninRedirectView(View):
+
+    @classmethod
+    def _unauthorized_redirect(cls, request):
+        from_url = request.GET.get('from_url', '/')
+        return HttpResponseRedirect(from_url)
+    
+    @classmethod
+    def _decode_auth_data(cls, encoded_auth_data: str) -> Optional[Dict]:
+        try:
+            return json.loads(base64.b64decode(encoded_auth_data.replace('"', '')).decode("utf-8"))
+        except:
+            return None
+        
+    @classmethod
+    def _get_user_profile(cls, access_token: str):
+        resp = requests.get(
+            f'{settings.BE_HOST}/user/api/v1/account',
+            headers={
+                'x-session-token': access_token,
+                "Accept": "application/json"
+            }
+        )
+
+        return resp.json()
+    
+    @classmethod
+    def _get_user_entitlement(cls, access_token: str):
+        resp = requests.get(
+            f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
+            headers={
+                'x-session-token': access_token,
+                "Accept": "application/json"
+            }
+        )
+
+        return resp.json()
+        
+    @classmethod
+    def _get_product_template_data(cls, request, access_token):
+        next_url = request.GET.get('from_url', '/')
+        selected_package = request.GET.get('selected_package')
+        discount_code = request.GET.get('discount_code', '')
+
+        user_profile = cls._get_user_profile(access_token)
+        
+        
+        user_entitlement = cls._get_user_entitlement(access_token)
+        user_tier = user_entitlement.get('tier', {})
+        user_tier_code = user_tier.get('code', 'free')
+        user_tier_expire_at = user_tier.get('expire_at')
+
+        data = {
+            'is_b2b_user': user_profile.get('is_b2b_user'),
+            'nova_mode': user_profile.get('nova_mode'),
+            'access_token': access_token,
+            'user_id': user_profile.get('external_id'),
+            'email': user_profile.get('email'),
+            'type': 'login'
+        }
+        
+        if (
+            selected_package == 'lifetime_membership_ai_role_play_sa' and not (
+                user_tier_code == 'pro' and not user_tier_expire_at
+            )
+        ):
+            return next_url, data
+        
+        if user_tier_code == 'free':
+            next_url = f"/payment/stripe/checkout?discount_code={discount_code}&membership={selected_package}"
+            return next_url, data
+        
+        next_url = f"/en/profile"
+        return next_url, data
+        
+    
+    @classmethod
+    def _get_template_data(cls, request, access_token) -> Optional[Tuple[str, Dict]]:
+        template_data = None
+        from_url = request.GET.get('from_url', '/')
+        redirect_url = from_url
+
+        from_url_obj = urlparse(from_url)
+
+        if from_url_obj.path == '/en/product':
+            redirect_url, template_data = cls._get_product_template_data(request, access_token)
+
+        return redirect_url, template_data
+
+    def get(self, request, *args, **kwargs):
+        encoded_auth_data = request.COOKIES.get('auth_data', None)
+
+        if not encoded_auth_data:
+            return self._unauthorized_redirect(request)
+
+        decoded_auth_data = self._decode_auth_data(encoded_auth_data)
+        if not decoded_auth_data:
+            return self._unauthorized_redirect(request)
+        
+        access_token = decoded_auth_data.get('access_token')
+        template_data = self._get_template_data(request, access_token)
+        if not template_data:
+            return self._unauthorized_redirect(request)
+        
+        redirect_url, data = template_data
+        request.session['template_data'] = data
+
+        return HttpResponseRedirect(redirect_url)
+    
