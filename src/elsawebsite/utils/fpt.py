@@ -74,7 +74,7 @@ def login_to_fpt(retry=0):
             logger.exception('login to sms server fail, number of retry: %s', retry)
         time.sleep(3 + round(random.random(), 3))
         login_attempts.clear()
-        return login_to_fpt(retry=retry+1)
+        # return login_to_fpt(retry=retry+1)
     finally:
         login_attempts.clear()
         logger.info('login sms server finish')
