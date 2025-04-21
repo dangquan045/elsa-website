@@ -64,7 +64,7 @@ def login_to_fpt(retry=0):
     login_attempts.append(1)
     logger.info('attempt login to sms server')
     try:
-        return "get_token"#()
+        return get_token()
     except Exception:
         # Retry until success, don't know how long to wait
         logger.warning('login to sms server fail, retrying')
