@@ -314,6 +314,17 @@
     {% include "promo_campaigns/main/pro_stripe_checkout.html" %}
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script type="text/javascript">
+
+        $('document').ready(() => {
+            saveSessionInfo(
+                "{{universal_data.access_token}}", 
+                "{{universal_data.user_id}}", 
+                "{{universal_data.email}}", 
+                "{{universal_data.type}}", 
+                "{{universal_data.nova_mode}}"
+            );
+        });
+
         const queryString = window.location.search;
         const urlParams = new URLSearchParams(queryString);
         {% autoescape off %}

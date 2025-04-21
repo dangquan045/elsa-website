@@ -106,7 +106,8 @@ urlpatterns = [
     url(r"^redeem$", RedeemPromoCodeRedirectTo.as_view(), name="redeem"),
     url(r"^ja/$", influencer_views.JapanHomePageView.as_view(), name="home-ja"),
     url(r"^en/$", views.Home.as_view(), name="home-en"),
-    url(r"^$", views.Home.as_view(), name="home")
+    url(r"^$", views.Home.as_view(), name="home"),
+    url(r"^universal_signin_callback", views.UniversalSigninRedirectView.as_view(), name="universal_signin_callback")
 ]
 
 

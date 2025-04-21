@@ -774,12 +774,15 @@ class StripeNotify(BaseStripePayment):
 
 class StripeCheckout(BaseLandingView):
     def get(self, request):
+        universal_signin_data = request.session.get('template_data')
+
         page_template = 'pages/payment/stripe/checkout.html'
         return render(request, page_template, {
             'environ': settings.ENVIRON,
             'prices': self.get_prices(request), # base on self.prefix
             'configuration_global': configuration(),
             'query_json': self.get_query_json(request),
+            'universal_data': universal_signin_data
         })
 
 
