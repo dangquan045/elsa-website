@@ -1351,20 +1351,24 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 product_types=self.get_product_types(package_dict))
 
                 if phone and customer_country == 'VN' and 'lifetime_membership_ai_role_play_sa' not in membership:
-                    for _membership, _voucher_list in self.voucher_dict.items():
-                        fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
-                                        phone, str(_membership), method)
-                    for _membership, _voucher_list in self.external_codes.items():
-                        if _membership == settings.YOLA_KEY_NAME:
-                            try:
-                                format_phone = utils.SMS.format_vn_phone(phone)
-                                if format_phone:
-                                    utils.SMS.send_sms(format_phone,
-                                                    f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
-                            except:
-                                pass
-                        # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
-                        #                 phone, str(_membership), method)  # confuse users
+                    try:
+                        for _membership, _voucher_list in self.voucher_dict.items():
+                            fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                                            phone, str(_membership), method)
+                        for _membership, _voucher_list in self.external_codes.items():
+                            if _membership == settings.YOLA_KEY_NAME:
+                                try:
+                                    format_phone = utils.SMS.format_vn_phone(phone)
+                                    if format_phone:
+                                        utils.SMS.send_sms(format_phone,
+                                                        f"ELSA kinh gui ma kich hoat YOLA: {','.join(_voucher_list)}")
+                                except:
+                                    pass
+                            # fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
+                            #                 phone, str(_membership), method)  # confuse users
+                    except Exception as e:
+                        logger.exception(f'send_to_fpt({customer_name}, {customer_email}, {voucher_list}, {phone}, {membership}, {method})')
+                        pass
             
             if method == "shopee":
                 co_funding = payment_info.get("data", {}).get("co_funding", None)
