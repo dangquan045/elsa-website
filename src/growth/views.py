@@ -1,4 +1,6 @@
+import base64
 import json
+from typing import Any, Dict, Optional
 
 from django.conf import settings
 from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
@@ -6,7 +8,8 @@ from django.db import IntegrityError
 from django.shortcuts import render
 from django.utils.translation import ugettext_lazy
 from django.views import View
-from django.http import HttpResponseNotFound, HttpResponse
+from django.http import HttpResponseNotFound, HttpResponse, HttpResponseRedirect
+import requests
 
 from api.models_cache import HtmlCacheKeys
 from configuration.data import get_elsa_info, configuration
@@ -47,6 +50,62 @@ class GrowthLandingPage(BaseLandingView):
         'ES': 'es',
     }
     template = 'promo_campaigns/growth/growth_global.html'
+
+    PRO_PRODUCT_TYPES = [
+        'elsa_pro',
+        'elsa_speak'
+    ]
+
+    PRO_PRODUCTS = [
+        'lifetime_membership',
+        'one_month_credit',
+        'one_year_credit',
+        'six_months_credit',
+        'three_months_credit',
+        'two_years_credit'
+    ]
+
+    @classmethod
+    def _decode_auth_data(cls, encoded_auth_data: str) -> Optional[Dict]:
+        try:
+            return json.loads(base64.b64decode(encoded_auth_data.replace('"', '')).decode("utf-8"))
+        except:
+            return None
+        
+    @classmethod
+    def _get_user_profile(cls, access_token: str):
+        resp = requests.get(
+            f'{settings.BE_HOST}/user/api/v1/account',
+            headers={
+                'x-session-token': access_token,
+                "Accept": "application/json"
+            }
+        )
+
+        return resp.json()
+    
+    @classmethod
+    def _get_user_entitlement(cls, access_token: str):
+        resp = requests.get(
+            f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
+            headers={
+                'x-session-token': access_token,
+                "Accept": "application/json"
+            }
+        )
+
+        return resp.json()
+    
+    @classmethod
+    def _get_selected_package_product_type(cls, product_type, selected_package):
+        if selected_package in product_type:
+            return product_type.get(selected_package)
+        
+        if isinstance(selected_package, str) and 'premium' in selected_package:
+            return 'premium'
+        
+        return None
+
 
     def get_language_code(self, request, country):
         lang = self.lang_by_country.get(country, request.LANGUAGE_CODE)
@@ -131,6 +190,42 @@ class GrowthLandingPage(BaseLandingView):
 
             if pricing_boxes_setting.get('lifetime_membership_combo_elsa_pro_ai_role_play_sa'):
                 benefit_product_type = 'combo_lt_cb'
+            
+            auth_data = {}
+            encoded_auth_data = request.COOKIES.get('auth_data', None)
+            selected_package = request.GET.get('selected_package')
+            is_universal_signin_callback = request.GET.get('from_source') == 'universal_signin'
+
+            if encoded_auth_data:
+                decoded_auth_data = self._decode_auth_data(encoded_auth_data)
+                if decoded_auth_data:
+                    access_token = decoded_auth_data.get('access_token')
+
+                    user_profile = self._get_user_profile(access_token)
+                    user_entitlement = self._get_user_entitlement(access_token)
+
+                    user_tier = user_entitlement.get('tier', {})
+                    user_tier_code = user_tier.get('code', 'free')
+                    user_tier_expire_at = user_tier.get('expire_at')
+
+                    if user_tier_code == 'pro' or user_tier_code == 'premium':
+                        selected_package_product_type = self._get_selected_package_product_type(product_type, selected_package)
+                        if (
+                            config.info.get('upgrade_rule') != 'premium_only' or 
+                            selected_package_product_type not in self.PRO_PRODUCT_TYPES or
+                            selected_package not in self.PRO_PRODUCTS
+                        ):
+                            return HttpResponseRedirect("/en/profile")
+                    
+                    auth_data = {
+                        'is_b2b_user': user_profile.get('is_b2b_user'),
+                        'nova_mode': user_profile.get('nova_mode'),
+                        'access_token': access_token,
+                        'user_id': user_profile.get('external_id'),
+                        'email': user_profile.get('email'),
+                        'type': 'login'
+                    }
+                
             context = {
                 'elsa_info': get_elsa_info(),
                 'prices': prices,
@@ -151,6 +246,8 @@ class GrowthLandingPage(BaseLandingView):
                 'benefit_product_type': benefit_product_type,
                 'configuration_global': configuration(),
                 'query_json': self.get_query_json(request),
+                'auth_data': auth_data,
+                'is_universal_signin_callback': is_universal_signin_callback
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }
