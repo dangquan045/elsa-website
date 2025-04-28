@@ -2990,3 +2990,15 @@ msgstr "You’re getting an upgrade!"
 
 msgid "classic_user_warning_message_content"
 msgstr "ELSA, the world’s most advanced AI tutor, now offers a personalized study plan tailored to your proficiency level, job role and interests, with lessons delivered in your native language. Get real-time feedback on grammar, fluency, and pronunciation to improve faster. Buy now and join millions of learners mastering English communication every day!"
+
+msgid "advanced_feedback"
+msgstr "Advanced Feedback"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "Bilingual Mode & Instant Translation"
+
+msgid "accent_voice_selection"
+msgstr "Accent & Voice Selection"
+
+msgid "nova_comparison_sa"
+msgstr "Speech Analyzer (Web) <small>Practice for meetings, interviews, presentations and more</small>"
