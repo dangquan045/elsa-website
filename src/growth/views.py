@@ -220,7 +220,7 @@ class GrowthLandingPage(BaseLandingView):
                             selected_package not in self.PRO_PRODUCTS
                         ):
                             logger.info(' --------------------- redirect to profile ----------------------- ')
-                            return HttpResponseRedirect("/en/profile")
+                            return HttpResponseRedirect("https://web-stag.elsanow.co/en/profile")
                     
                     auth_data = {
                         'is_b2b_user': user_profile.get('is_b2b_user'),
