@@ -191,14 +191,17 @@ class GrowthLandingPage(BaseLandingView):
             if pricing_boxes_setting.get('lifetime_membership_combo_elsa_pro_ai_role_play_sa'):
                 benefit_product_type = 'combo_lt_cb'
             
+
+            logger.info(' --------------------- HANDLE UNIVERSAL_SIGNIN CALLBACK ----------------------- ')
             auth_data = {}
             encoded_auth_data = request.COOKIES.get('auth_data', None)
             selected_package = request.GET.get('selected_package')
-            is_universal_signin_callback = request.GET.get('from_source') == 'universal_signin'
 
             if encoded_auth_data:
+                logger.info(' --------------------- encoded_auth_data ----------------------- ')
                 decoded_auth_data = self._decode_auth_data(encoded_auth_data)
                 if decoded_auth_data:
+                    logger.info(' --------------------- decoded_auth_data ----------------------- ')
                     access_token = decoded_auth_data.get('access_token')
 
                     user_profile = self._get_user_profile(access_token)
@@ -209,12 +212,14 @@ class GrowthLandingPage(BaseLandingView):
                     user_tier_expire_at = user_tier.get('expire_at')
 
                     if user_tier_code == 'pro' or user_tier_code == 'premium':
+                        logger.info(' --------------------- user_tier_code is pro or premium ----------------------- ')
                         selected_package_product_type = self._get_selected_package_product_type(product_type, selected_package)
                         if (
                             config.info.get('upgrade_rule') != 'premium_only' or 
                             selected_package_product_type not in self.PRO_PRODUCT_TYPES or
                             selected_package not in self.PRO_PRODUCTS
                         ):
+                            logger.info(' --------------------- redirect to profile ----------------------- ')
                             return HttpResponseRedirect("/en/profile")
                     
                     auth_data = {
@@ -225,6 +230,8 @@ class GrowthLandingPage(BaseLandingView):
                         'email': user_profile.get('email'),
                         'type': 'login'
                     }
+            
+            logger.info(' --------------------- STOP HANDLE UNIVERSAL_SIGNIN CALLBACK ----------------------- ')
                 
             context = {
                 'elsa_info': get_elsa_info(),
@@ -247,7 +254,6 @@ class GrowthLandingPage(BaseLandingView):
                 'configuration_global': configuration(),
                 'query_json': self.get_query_json(request),
                 'auth_data': auth_data,
-                'is_universal_signin_callback': is_universal_signin_callback
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }

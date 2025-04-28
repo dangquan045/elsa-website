@@ -69,7 +69,6 @@ var showModal = function () {
 
 var handleRedirectLogin = function () {
     const params = {
-        'from_url': window.location.href,
         'selected_package': localStorage.getItem('selected_package')
     }
 
@@ -77,12 +76,11 @@ var handleRedirectLogin = function () {
 
     const queryString = new URLSearchParams(params).toString()
     const redirectParams = window.location.search ? window.location.search + `&${queryString}` : `?${queryString}`
-    const redirectUrl = encodeURIComponent(`${window.location.origin}/universal_signin_callback${redirectParams}`)
+    const redirectUrl = encodeURIComponent(`${window.location.origin}${window.location.pathname}${redirectParams}`)
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
-        // baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
-        baseUniversalSigninUrl = 'http://localhost:8000'
+        baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
     window.location.href = `${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,apple,google,facebook&app_id=crm&ref=${window.location.href}&selected_package=${localStorage.getItem('selected_package')}`
@@ -301,4 +299,12 @@ $("document").ready(function () {
     } else {
         $(".select-plan").on("click", showLoginModal);
     }
+
+    setTimeout(() => {
+        var session_token = getSessionToken();
+        var is_b2b =  is_b2b_user();
+        if (session_token && !is_b2b) {
+            afterLoginCallback();
+        }
+    }, 200)
 });
