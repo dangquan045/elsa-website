@@ -8,7 +8,6 @@ from django.urls import resolve
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from threading import Semaphore
-from django.conf import settings
 import os
 from django.db import close_old_connections
 
@@ -17,9 +16,9 @@ CPU = os.cpu_count() or 1
 ESTIMATED_WAIT_RATIO = 0.8 / 0.2    # wait_time / compute_time
 COMPUTED_MAX_WORKERS = int(CPU * (1 + ESTIMATED_WAIT_RATIO))
 # Use setting override if provided, else use computed value
-MAX_WORKERS = getattr(settings, 'BACKGROUND_THREAD_POOL_SIZE', COMPUTED_MAX_WORKERS)
+MAX_WORKERS = int(os.getenv('BACKGROUND_THREAD_POOL_SIZE', COMPUTED_MAX_WORKERS))
 # Total permitted background tasks (running + queued)
-MAX_PENDING = getattr(settings, 'BACKGROUND_MAX_PENDING_TASKS', MAX_WORKERS * 5)
+MAX_PENDING = int(os.getenv('BACKGROUND_MAX_PENDING_TASKS', MAX_WORKERS * 5))
 _executor = ThreadPoolExecutor(max_workers=MAX_WORKERS)
 _semaphore = Semaphore(MAX_PENDING)
 
