@@ -1,13 +1,31 @@
 import logging
-import random
-import uuid
-from time import time, sleep
-from functools import wraps
-from threading import Thread
-from multiprocessing import Process
-from django.core.mail import EmailMultiAlternatives
-from django.urls import resolve
-import requests
+from concurrent.futures import ThreadPoolExecutor
+from threading import Semaphore
+from django.conf import settings
+import os
+from django.db import close_old_connections
+
+# Configure thread pool and semaphore for background tasks
+CPU = os.cpu_count() or 1
+ESTIMATED_WAIT_RATIO = 0.8 / 0.2    # wait_time / compute_time
+COMPUTED_MAX_WORKERS = int(CPU * (1 + ESTIMATED_WAIT_RATIO))
+# Use setting override if provided, else use computed value
+MAX_WORKERS = getattr(settings, 'BACKGROUND_THREAD_POOL_SIZE', COMPUTED_MAX_WORKERS)
+# Total permitted background tasks (running + queued)
+MAX_PENDING = getattr(settings, 'BACKGROUND_MAX_PENDING_TASKS', MAX_WORKERS * 5)
+_executor = ThreadPoolExecutor(max_workers=MAX_WORKERS)
+_semaphore = Semaphore(MAX_PENDING)
+
+def _thread_wrapper(func, args, kwargs):
+    try:
+        close_old_connections()
+        print(f'Function {func.__name__} is called in a separated thread')
+        func(*args, **kwargs)
+    except Exception:
+        logger = logging.getLogger(__name__)
+        logger.exception("Background task failed")
+    finally:
+        close_old_connections()
 
 
 def how_long(func):
@@ -135,23 +153,32 @@ exception_catch = create_exception_catch_decorator()
 
 def create_run_async_decorator(thread_or_process='thread'):
     def run_async(func):
-        """
-        Make function run in a separate thread/process (asynchronously).
-        :param func: decorated function to run in new thread. Make sure that the function can run in thread/process
-        and be thread-safe/process-safe
-        :return: function that start a new thread/process and call decorated function in that thread/process
-        """
-
         @wraps(func)
         def wrapper(*args, **kwargs):
             if thread_or_process != 'thread':
                 print(f'Function {func.__name__} is called in a separated process')
-                func_ = Process(target=func, args=args, kwargs=kwargs)
-            else:
-                print(f'Function {func.__name__} is called in a separated thread')
-                func_ = Thread(target=func, args=args, kwargs=kwargs)
-            func_.start()
-            return func_
+                proc = Process(target=func, args=args, kwargs=kwargs)
+                proc.start()
+                return proc
+            # thread-based async with pool and semaphore
+            if not _semaphore.acquire(blocking=False):
+                logger = logging.getLogger(__name__)
+                logger.error(f"[BG] too many background tasks (>{MAX_PENDING}), rejecting {func.__name__}")
+                return None
+            logger = logging.getLogger(__name__)
+            # monitoring: log submission state
+            queued = _executor._work_queue.qsize()
+            active = len(_executor._threads)
+            logger.info(f"[BG] submit {func.__name__} queued={queued} active={active}/{_executor._max_workers}")
+            future = _executor.submit(_thread_wrapper, func, args, kwargs)
+            # release semaphore and log on completion
+            def _callback(_f):
+                _semaphore.release()
+                q = _executor._work_queue.qsize()
+                a = len(_executor._threads)
+                logger.info(f"[BG] complete {func.__name__} queued={q} active={a}/{_executor._max_workers}")
+            future.add_done_callback(_callback)
+            return future
         return wrapper
     return run_async
 
