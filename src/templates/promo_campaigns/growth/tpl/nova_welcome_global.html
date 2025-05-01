@@ -168,6 +168,11 @@
             "{{auth_data.type}}", 
             "{{auth_data.nova_mode}}"
         );
+
+        const selectedPackage = "{{selected_package}}";
+        if (selectedPackage) {
+            $('#stripe-form input[name="item_name"]').val(selectedPackage);
+        }
     });
 </script>
 {%endblock%}

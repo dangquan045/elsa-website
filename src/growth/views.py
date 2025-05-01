@@ -34,7 +34,7 @@ def to_date(s):
         return x
 
 
-@elsa_cache
+# @elsa_cache
 class GrowthLandingPage(BaseLandingView):
     http_method_names = ['get']
     lang_by_country = {
@@ -220,7 +220,7 @@ class GrowthLandingPage(BaseLandingView):
                             selected_package not in self.PRO_PRODUCTS
                         ):
                             logger.info(' --------------------- redirect to profile ----------------------- ')
-                            return HttpResponseRedirect("https://google.com")
+                            return HttpResponseRedirect("/en/profile")
                     
                     auth_data = {
                         'is_b2b_user': user_profile.get('is_b2b_user'),
@@ -254,6 +254,7 @@ class GrowthLandingPage(BaseLandingView):
                 'configuration_global': configuration(),
                 'query_json': self.get_query_json(request),
                 'auth_data': auth_data,
+                'selected_package': request.GET.get("selected_package")
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }

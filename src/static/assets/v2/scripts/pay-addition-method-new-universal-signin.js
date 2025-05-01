@@ -68,6 +68,8 @@ var showModal = function () {
 };
 
 var handleRedirectLogin = function () {
+    saveSessionInfo(null, null, null, null, null);
+
     const params = {
         'selected_package': localStorage.getItem('selected_package')
     }
