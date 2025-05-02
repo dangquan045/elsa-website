@@ -195,12 +195,19 @@ def create_run_async_decorator(thread_or_process='thread', fallback_mode='reject
                 # reject mode: drop and return None
                 logger.error(msg)
                 return None
-            # measure actual task size in bytes (fn name + args + kwargs)
-            task_size = len(pickle.dumps((func.__qualname__, args, kwargs)))
-            # monitoring: log submission state with real task size
+            # measure task size, skip if unserializable
+            try:
+                raw = pickle.dumps((func.__qualname__, args, kwargs))
+                task_size = len(raw)
+            except Exception as e:
+                logger.warning(f"[BG] could not pickle args for {func.__name__}: {e}")
+                task_size = None
             queued = _executor._work_queue.qsize()
-            active = len(_executor._threads)
-            logger.info(f"[BG] submit {func.__name__} queued={queued} active={active}/{_executor._max_workers} size={task_size}B")
+            # log submission with optional size
+            info_msg = f"[BG] submit {func.__name__} queued={queued} active={_active_count}/{_executor._max_workers}"
+            if task_size is not None:
+                info_msg += f" size={task_size}B"
+            logger.info(info_msg)
             from time import time as _time
             submit_ts = _time()
             future = _executor.submit(_thread_wrapper, func, args, kwargs, submit_ts)
