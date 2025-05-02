@@ -191,17 +191,13 @@ class GrowthLandingPage(BaseLandingView):
             if pricing_boxes_setting.get('lifetime_membership_combo_elsa_pro_ai_role_play_sa'):
                 benefit_product_type = 'combo_lt_cb'
             
-
-            logger.info(' --------------------- HANDLE UNIVERSAL_SIGNIN CALLBACK ----------------------- ')
             auth_data = {}
             encoded_auth_data = request.COOKIES.get('auth_data', None)
             selected_package = request.GET.get('selected_package')
 
             if encoded_auth_data:
-                logger.info(' --------------------- encoded_auth_data ----------------------- ')
                 decoded_auth_data = self._decode_auth_data(encoded_auth_data)
                 if decoded_auth_data:
-                    logger.info(' --------------------- decoded_auth_data ----------------------- ')
                     access_token = decoded_auth_data.get('access_token')
 
                     user_profile = self._get_user_profile(access_token)
@@ -241,9 +237,7 @@ class GrowthLandingPage(BaseLandingView):
                         'email': user_profile.get('email'),
                         'type': 'login'
                     }
-            
-            logger.info(' --------------------- STOP HANDLE UNIVERSAL_SIGNIN CALLBACK ----------------------- ')
-                
+                            
             context = {
                 'elsa_info': get_elsa_info(),
                 'prices': prices,
