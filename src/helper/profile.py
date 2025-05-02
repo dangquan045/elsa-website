@@ -3,35 +3,50 @@ import uuid
 from time import time, sleep
 from functools import wraps
 from multiprocessing import Process
+from threading import Lock
 from django.core.mail import EmailMultiAlternatives
 from django.urls import resolve
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from threading import Semaphore
 import os
+import pickle
 from django.db import close_old_connections
+from .queue_size import get_max_workers, get_max_pending, ESTIMATED_WAIT_RATIO
 
-# Configure thread pool and semaphore for background tasks
-CPU = os.cpu_count() or 1
-ESTIMATED_WAIT_RATIO = 0.8 / 0.2    # wait_time / compute_time
-COMPUTED_MAX_WORKERS = int(CPU * (1 + ESTIMATED_WAIT_RATIO))
-# Use setting override if provided, else use computed value
-MAX_WORKERS = int(os.getenv('BACKGROUND_THREAD_POOL_SIZE', COMPUTED_MAX_WORKERS))
+MAX_WORKERS = get_max_workers()
 # Total permitted background tasks (running + queued)
-MAX_PENDING = int(os.getenv('BACKGROUND_MAX_PENDING_TASKS', MAX_WORKERS * 5))
+MAX_PENDING = get_max_pending()
 _executor = ThreadPoolExecutor(max_workers=MAX_WORKERS)
 _semaphore = Semaphore(MAX_PENDING)
+# track number of actively running tasks
+_active_count = 0
+_active_lock = Lock()
+logger = logging.getLogger(__name__)
 
-def _thread_wrapper(func, args, kwargs):
+
+def _thread_wrapper(func, args, kwargs, submit_ts):
+    # track active running tasks
+    global _active_count
+    with _active_lock:
+        _active_count += 1
+    start_ts = time()
+    wait_time = start_ts - submit_ts
     try:
         close_old_connections()
-        print(f'Function {func.__name__} is called in a separated thread')
+        logger.info(f'Function {func.__name__} is called in a separated thread')
         func(*args, **kwargs)
     except Exception:
-        logger = logging.getLogger(__name__)
         logger.exception("Background task failed")
     finally:
         close_old_connections()
+        # task finished, decrement active count
+        with _active_lock:
+            _active_count -= 1
+        end_ts = time()
+        run_time = end_ts - start_ts
+        ratio = wait_time / run_time if run_time > 0 else float('inf')
+        logger.info(f"[BG] task {func.__name__} wait={wait_time:.2f}s run={run_time:.2f}s ratio={ratio:.2f}")
 
 
 def how_long(func):
@@ -157,7 +172,7 @@ def create_exception_catch_decorator(exception_cls=Exception, custom_exception=N
 exception_catch = create_exception_catch_decorator()
 
 
-def create_run_async_decorator(thread_or_process='thread'):
+def create_run_async_decorator(thread_or_process='thread', fallback_mode='reject'):
     def run_async(func):
         @wraps(func)
         def wrapper(*args, **kwargs):
@@ -168,16 +183,27 @@ def create_run_async_decorator(thread_or_process='thread'):
                 return proc
             # thread-based async with pool and semaphore
             if not _semaphore.acquire(blocking=False):
-                logger = logging.getLogger(__name__)
-                logger.error(f"[BG] too many background tasks (>{MAX_PENDING}), rejecting {func.__name__}")
+                msg = f"[BG] too many background tasks (>{MAX_PENDING}), mode={fallback_mode} for {func.__name__}"
+                if fallback_mode == 'sync':
+                    logger.warning(msg)
+                    # execute synchronously in request thread
+                    try:
+                        return func(*args, **kwargs)
+                    except Exception:
+                        logger.exception(f"[BG] sync execution failed for {func.__name__}")
+                    return None
+                # reject mode: drop and return None
+                logger.error(msg)
                 return None
-            logger = logging.getLogger(__name__)
-            # monitoring: log submission state
+            # measure actual task size in bytes (fn name + args + kwargs)
+            task_size = len(pickle.dumps((func.__qualname__, args, kwargs)))
+            # monitoring: log submission state with real task size
             queued = _executor._work_queue.qsize()
             active = len(_executor._threads)
-            logger.info(f"[BG] submit {func.__name__} queued={queued} active={active}/{_executor._max_workers}")
-            future = _executor.submit(_thread_wrapper, func, args, kwargs)
-            # release semaphore and log on completion
+            logger.info(f"[BG] submit {func.__name__} queued={queued} active={active}/{_executor._max_workers} size={task_size}B")
+            from time import time as _time
+            submit_ts = _time()
+            future = _executor.submit(_thread_wrapper, func, args, kwargs, submit_ts)
             def _callback(_f):
                 _semaphore.release()
                 q = _executor._work_queue.qsize()
@@ -189,7 +215,8 @@ def create_run_async_decorator(thread_or_process='thread'):
     return run_async
 
 
-run_async_in_thread = create_run_async_decorator(thread_or_process='thread')
+run_async_in_thread = create_run_async_decorator(thread_or_process='thread', fallback_mode='sync')  # for web request
+run_async_in_thread_reject_mode = create_run_async_decorator(thread_or_process='thread', fallback_mode='reject')  # for non‑critical cron job (or web request if we have a custom‐metrics HPA (or KEDA) based on CPU queue size)
 run_async_in_process = create_run_async_decorator(thread_or_process='process')
 
 

@@ -6,6 +6,7 @@ from api import views, views_internal, views_cron, views_campaign, views_report,
     views_proxy, views_payment_integration, views_payment_check, views_crm, views_healthcheck, views_redis
 from api.views_assets import HMACJS, HMACJSCreator, HMACJSV2
 from influencers import views as influencer_views
+from helper import views as helper_views
 
 
 urlpatterns = [
@@ -121,6 +122,7 @@ urlpatterns = [
     url(r"^request-api-key$", views.RequestAPIKey.as_view(), name="request-api-key"),
     url(r"^application-form$", views.ApplicationForm.as_view(), name="application-form"),
     # -------------------------------
+    url("__bg_queue_status__/", helper_views.bg_queue_status, name="background-queue-status"),
     url(r"^get-redis$", login_required(views_redis.GetRedisValue.as_view()), name="get-redis"),
     url(r"^del-redis$", login_required(views_redis.DelRedisValue.as_view()), name="del-redis"),
     url(r"^check-ratio$", login_required(views.GetRatio.as_view()), name="check-ratio"),
