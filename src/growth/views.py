@@ -211,16 +211,27 @@ class GrowthLandingPage(BaseLandingView):
                     user_tier_code = user_tier.get('code', 'free')
                     user_tier_expire_at = user_tier.get('expire_at')
 
-                    if user_tier_code == 'pro' or user_tier_code == 'premium':
-                        logger.info(' --------------------- user_tier_code is pro or premium ----------------------- ')
-                        selected_package_product_type = self._get_selected_package_product_type(product_type, selected_package)
-                        if (
-                            config.info.get('upgrade_rule') != 'premium_only' or 
-                            selected_package_product_type not in self.PRO_PRODUCT_TYPES or
-                            selected_package not in self.PRO_PRODUCTS
-                        ):
-                            logger.info(' --------------------- redirect to profile ----------------------- ')
-                            return HttpResponseRedirect("/en/profile")
+                    if selected_package:
+                        is_redirect_to_profile_page = True
+                        if selected_package == 'lifetime_membership_ai_role_play_sa':
+                            if user_tier_code == 'pro' and not user_tier_expire_at:
+                                # Show CRM page
+                                pass
+                            else:
+                                # Show CRM page - showProLtOnlyModal();
+                                is_redirect_to_profile_page = False
+                        else:
+                            if user_tier_code == 'pro' or user_tier_code == 'premium':
+                                if config.info.get('upgrade_rule') == 'premium_only':
+                                    selected_package_product_type = self._get_selected_package_product_type(product_type, selected_package)
+                                    if selected_package_product_type in self.PRO_PRODUCT_TYPES:
+                                        # Show CRM page
+                                        is_redirect_to_profile_page = False
+                                    if selected_package in self.PRO_PRODUCTS:
+                                        is_redirect_to_profile_page = False
+                                        
+                                if is_redirect_to_profile_page:
+                                    return HttpResponseRedirect("/en/profile")
                     
                     auth_data = {
                         'is_b2b_user': user_profile.get('is_b2b_user'),

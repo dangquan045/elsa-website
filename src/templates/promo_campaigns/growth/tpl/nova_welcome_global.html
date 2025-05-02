@@ -169,7 +169,7 @@
             "{{auth_data.nova_mode}}"
         );
 
-        const selectedPackage = "{{selected_package}}";
+        const selectedPackage = {% if selected_package %}"{{ selected_package }}"{% else %}null{% endif %};
         if (selectedPackage) {
             $('#stripe-form input[name="item_name"]').val(selectedPackage);
         }

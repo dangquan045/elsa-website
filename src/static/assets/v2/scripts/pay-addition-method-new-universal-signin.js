@@ -70,14 +70,12 @@ var showModal = function () {
 var handleRedirectLogin = function () {
     saveSessionInfo(null, null, null, null, null);
 
-    const params = {
-        'selected_package': localStorage.getItem('selected_package')
-    }
-
     if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
 
-    const queryString = new URLSearchParams(params).toString()
-    const redirectParams = window.location.search ? window.location.search + `&${queryString}` : `?${queryString}`
+    const queryStringObj = Object.fromEntries(new URLSearchParams(window.location.search))
+    queryStringObj['selected_package'] = localStorage.getItem('selected_package')
+
+    const redirectParams = `?${(new URLSearchParams(queryStringObj)).toString()}`
     const redirectUrl = encodeURIComponent(`${window.location.origin}${window.location.pathname}${redirectParams}`)
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
@@ -105,11 +103,39 @@ var showLoginModal = function () {
     }
 }
 
+function getCookieByKey(key) {
+    const name = key + "=";
+    const decodedCookie = decodeURIComponent(document.cookie);
+    const cookies = decodedCookie.split(';');
+  
+    for (let cookie of cookies) {
+      cookie = cookie.trim();
+      if (cookie.startsWith(name)) {
+        return cookie.substring(name.length);
+      }
+    }
+  
+    return null; // Return null if the cookie is not found
+  }
+
 var logoutAndShowLoginModal = function () {
     removeSessionInfo();
     $('#pay-conflict-error').hide();
     $("#js-elsa-upgrade").modal("hide");
-    $("#js-elsa-signup").modal("show");
+
+    let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
+    if (ENVIRON != 'PROD') {
+        baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
+    }
+
+    const authData = getCookieByKey("auth_data");
+    if (authData) {
+        const redirectUrl = encodeURIComponent(window.location.href)
+        const logoutRedirectUrl = encodeURIComponent(`${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,google,apple,facebook`)
+        window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${logoutRedirectUrl}`
+    }
+
+    // $("#js-elsa-signup").modal("show");
 }
 
 var showProLtOnlyModal = function () {
@@ -305,7 +331,9 @@ $("document").ready(function () {
     setTimeout(() => {
         var session_token = getSessionToken();
         var is_b2b =  is_b2b_user();
-        if (session_token && !is_b2b) {
+        const selectedPackage = $('#stripe-form input[name="item_name"]').val();
+        if (session_token && !is_b2b && selectedPackage) {
+            selectOriginPackage(selectedPackage);
             afterLoginCallback();
         }
     }, 200)
