@@ -174,8 +174,9 @@
         );
 
         const selectedPackage = {% if selected_package %}"{{ selected_package }}"{% else %}null{% endif %};
-        if (selectedPackage) {
-            document.querySelector('#stripe-form input[name="item_name"]')?.value = selectedPackage;
+        const stripeFormInput = document.querySelector('#stripe-form input[name="item_name"]')
+        if (selectedPackage && stripeFormInput) {
+            stripeFormInput.value = selectedPackage;
         }
     });
 </script>
