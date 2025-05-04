@@ -62,8 +62,10 @@ var showModal = function () {
     if (email) {
         $("#js-elsa-upgrade #email").val(email)
         $("#email-form-group").hide()
+        $('.header-text .email').text(email);
     } else {
         $("#email-form-group").show()
+        $('.header-text').hide();
     }
 };
 
@@ -119,7 +121,6 @@ function getCookieByKey(key) {
   }
 
 var logoutAndShowLoginModal = function () {
-    setLoadingStatus(true)
     removeSessionInfo();
     $('#pay-conflict-error').hide();
     $("#js-elsa-upgrade").modal("hide");
@@ -131,9 +132,10 @@ var logoutAndShowLoginModal = function () {
 
     const authData = getCookieByKey("auth_data");
     if (authData) {
+        setLoadingStatus(true)
         saveSessionInfo(null, null, null, null, null);
         const redirectUrl = encodeURIComponent(window.location.href)
-        const logoutRedirectUrl = encodeURIComponent(`${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,google,apple,facebook`)
+        const logoutRedirectUrl = encodeURIComponent(`${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&ref=${window.location.href}&authMethods=email,google,apple,facebook`)
         window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${logoutRedirectUrl}`
     }
 
