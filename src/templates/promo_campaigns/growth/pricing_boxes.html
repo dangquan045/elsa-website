@@ -78,8 +78,12 @@
                       {% else %} 
                         {% if info.display_type == "intro" %}
                           <p class="plan-price-2"> {{ intro_price|intcomma:False|currency:prices.currency }}</p>
-                        {% else %}  
-                          <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                        {% else %}
+                          {% if settings.discount_type == "exchange_price" %}
+                            <p class="plan-price-2"> {{ discount_price|subtract:exchange_price_value|intcomma:False|currency:prices.currency }}</p>
+                          {% else %}
+                            <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                          {% endif %} 
                         {% endif %} 
                       {% endif %} 
                     {% else %} 
@@ -94,7 +98,11 @@
                     <div class="col-lg-12 ">
                       {% if intro_percent == 0 and discount_percent == 0 %}
                       {% else %}
-                      <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                        {% if settings.discount_type == "exchange_price" %}
+                        <p class="plan-price-strike">{{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                        {% else %}
+                        <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                        {% endif %} 
                       {% endif %} 
                     </div>
                   {% endif %}
