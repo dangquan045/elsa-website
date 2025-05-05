@@ -3348,3 +3348,15 @@ msgstr "您將獲得升級！"
 
 msgid "classic_user_warning_message_content"
 msgstr "ELSA，全球最先進的AI導師，現在提供根據您的熟練程度、工作角色和興趣量身定制的個性化學習計劃，並以您的母語提供課程。獲得有關語法、流利度和發音的即時反饋，以更快地提高。立即購買並加入每天掌握英語交流的數百萬學習者！"
+
+msgid "advanced_feedback"
+msgstr "進階反饋"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "雙語模式與即時翻譯"
+
+msgid "accent_voice_selection"
+msgstr "口音與語音選擇"
+
+msgid "nova_comparison_sa"
+msgstr "語音分析器 (網頁) <small>練習會議、面試、簡報等</small>"

@@ -3002,3 +3002,15 @@ msgstr "您正在获得升级！"
 
 msgid "classic_user_warning_message_content"
 msgstr "ELSA，全球最先进的AI导师，现在提供根据您的熟练程度、工作角色和兴趣量身定制的个性化学习计划，并以您的母语提供课程。获得有关语法、流利度和发音的实时反馈，以更快地提高。立即购买并加入每天掌握英语交流的数百万学习者！"
+
+msgid "advanced_feedback"
+msgstr "高级反馈"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "双语模式和即时翻译"
+
+msgid "accent_voice_selection"
+msgstr "口音与语音选择"
+
+msgid "nova_comparison_sa"
+msgstr "语音分析器 (Web) <small>练习会议、面试、演讲等</small>"

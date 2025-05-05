@@ -19,26 +19,21 @@ msgstr "Nous ne pouvons pas trouver votre compte. Veuillez réessayer plus tard.
 msgid "Fail to login with facebook, please try again!"
 msgstr "Échec de la connexion avec Facebook, veuillez réessayer."
 
-#, fuzzy
 msgid "Missing email or password"
 msgstr "E-mail ou mot de passe manquant"
 
 msgid "Email already exists. Please sign in."
 msgstr "Cet e-mail existe déjà. Veuillez vous connecter."
 
-#, fuzzy
 msgid "Please try again without special characters in your password."
 msgstr "Veuillez réessayer sans caractères spéciaux dans votre mot de passe."
 
-#, fuzzy
 msgid "Losing session, please login again!"
 msgstr "Session expirée, veuillez vous reconnecter !"
 
-#, fuzzy
 msgid "Invalid captcha"
 msgstr "CAPTCHA INVALIDE"
 
-#, fuzzy
 msgid "Missing voucher"
 msgstr "Bon manquant"
 
@@ -51,7 +46,6 @@ msgstr "Vous avez déjà échangé un code de bon récemment. Vous ne pouvez pas
 msgid "Invalid Code or expired %(voucher)s"
 msgstr "Le code %(voucher)s est invalide ou expiré."
 
-#, fuzzy
 msgid "Voucher %(voucher)s has been redeemed. If you need support, please contact support@elsanow.io"
 msgstr "Le bon %(voucher)s a été utilisé. Si vous avez besoin d'assistance, veuillez contacter support@elsanow.io"
 
@@ -64,104 +58,81 @@ msgstr "Code invalide"
 msgid "Invalid email/password"
 msgstr "E-mail ou mot de passe invalide"
 
-#, fuzzy
 msgid "Welcome to Elsa!"
 msgstr "Bienvenue chez Elsa!"
 
-#, fuzzy
 msgid "Missing email"
 msgstr "E-mail manquant"
 
-#, fuzzy
 msgid "Invalid Email Address"
 msgstr "Adresse e-mail invalide"
 
-#, fuzzy
 msgid "Only humans allowed!"
 msgstr "SEULEMENT LES HUMAINS AUTORISÉS!"
 
 msgid "A link to download your data has been sent to your email"
 msgstr "Un lien pour télécharger vos données a été envoyé à votre adresse e-mail."
 
-#, fuzzy
 msgid "Your account was successfully deleted. If you changed your mind, please sign up again."
 msgstr "Votre compte a été supprimé avec succès. Si vous avez changé d'avis, veuillez vous inscrire à nouveau."
 
-#, fuzzy
 msgid "Your account was not deleted. Please try again."
 msgstr "Votre compte n'a pas été supprimé. Veuillez réessayer."
 
-#, fuzzy
 msgid "Wrong number! Please try again!"
 msgstr "MAUVAIS NUMÉRO ! Veuillez réessayer !"
 
-#, fuzzy
 msgid "Lack of information"
 msgstr "Manque d'information"
 
-#, fuzzy
 msgid "Please confirm you are not a robot"
 msgstr "Veuillez confirmer que vous n'êtes pas un robot"
 
 msgid "Thank you for submission. Please check your email and follow instruction to get free voucher"
 msgstr "Merci pour votre soumission. Veuillez vérifier votre e-mail et suivre les instructions pour obtenir un bon gratuit."
 
-#, fuzzy
 msgid "This email already got a voucher. You can not get more with it. Thanks!"
 msgstr "Cet e-mail a déjà reçu un bon. Vous ne pouvez pas en obtenir plus avec. Merci!"
 
-#, fuzzy
 msgid "This phone already got a voucher. You can not get more with it. Thanks!"
 msgstr "Ce téléphone a déjà obtenu un bon. Vous ne pouvez pas en obtenir d'autres. Merci!"
 
 msgid "Your email is invalid!"
 msgstr "Votre e-mail est invalide!"
 
-#, fuzzy
 msgid "Your phone is invalid!"
 msgstr "VOTRE TÉLÉPHONE EST INVALIDE!"
 
-#, fuzzy
 msgid "Server Error"
 msgstr "ERREUR DU SERVEUR"
 
-#, fuzzy
 msgid "English"
 msgstr "Anglais"
 
-#, fuzzy
 msgid "表示言語"
 msgstr "LANGUE D'AFFICHAGE"
 
-#, fuzzy
 msgid "Tiếng Việt"
 msgstr "Vietnamien"
 
-#, fuzzy
 msgid "bahasa Indonesia"
 msgstr "Bahasa Indonésie"
 
-#, fuzzy
 msgid "ภาษาไทย Thailand"
 msgstr "Thaï Thaïlande"
 
-#, fuzzy
 msgid "Indian"
 msgstr "Inde"
 
-#, fuzzy
 msgid "Español"
 msgstr "Espagnol"
 
-#, fuzzy
 msgid "Brazilian"
 msgstr "Brésilien"
 
-#, fuzzy
 msgid "Portuguese"
 msgstr "Portugais"
 
-#, fuzzy
 msgid "American"
 msgstr "Américain"
 
@@ -3531,3 +3502,15 @@ msgstr "Vous bénéficiez d'une mise à niveau !"
 
 msgid "classic_user_warning_message_content"
 msgstr "ELSA, le tuteur IA le plus avancé au monde, propose désormais un plan d'étude personnalisé adapté à votre niveau de compétence, votre rôle professionnel et vos intérêts, avec des leçons dispensées dans votre langue maternelle. Recevez des commentaires en temps réel sur la grammaire, la fluidité et la prononciation pour progresser plus rapidement. Achetez maintenant et rejoignez des millions d'apprenants maîtrisant la communication en anglais chaque jour !"
+
+msgid "advanced_feedback"
+msgstr "Retour d'information avancé"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "Mode bilingue & traduction instantanée"
+
+msgid "accent_voice_selection"
+msgstr "Sélection de l'accent et de la voix"
+
+msgid "nova_comparison_sa"
+msgstr "Analyseur de discours (Web) <small>Exercez-vous pour des réunions, des entretiens, des présentations et plus encore</small>"

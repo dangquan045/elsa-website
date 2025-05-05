@@ -3475,3 +3475,15 @@ msgstr ""
 
 msgid "classic_user_warning_message_content"
 msgstr ""
+
+msgid "advanced_feedback"
+msgstr "Umpan Balik Tingkat Lanjut"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "Mode Bilingual & Terjemahan Instan"
+
+msgid "accent_voice_selection"
+msgstr "Pemilihan Aksen & Suara"
+
+msgid "nova_comparison_sa"
+msgstr "Speech Analyzer (Web) <small> Latihan untuk rapat, wawancara, presentasi, dan banyak lagi </small>"
