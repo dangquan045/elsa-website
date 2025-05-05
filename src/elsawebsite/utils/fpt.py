@@ -7,7 +7,6 @@ import json
 import logging
 from django.conf import settings
 from dhl.models import Shipment
-from elsawebsite.utils import email
 from helper import profile as pf
 logger = logging.getLogger(__name__)
 
@@ -15,97 +14,129 @@ __all__ = ['send_to_fpt', 'send_to_fpt_cod', 'FPT']
 _next_login_time = (datetime.now() + timedelta(seconds=3000)).strftime('%Y%m%d-%H:%M:%S')
 
 
-def get_token(retry=0):
+_fpt_token = None
+
+def get_token():
+    """
+    Get a token from FPT SMS server.
+    Returns a valid token string if successful.
+    Raises an exception if unable to get a token for any reason.
+    No retry logic is handled here - retries should be managed by the caller.
+    """
     global _next_login_time
     fpt_login_url = settings.SMS_SERVICE_URL + '/api/v1/login'
     body = {"email": settings.SMS_SERVER_EMAIL, "password": settings.SMS_SERVER_PASSWORD}
     try:
         response = requests.post(fpt_login_url, json=body)
-        logger.info(f'sms server response status {response.status_code}')
-        logger.info(f'{fpt_login_url} {response.headers} {response.text}')
-        if response.status_code == 429:  # know how long to wait
-            logger.warning(f'Too many login to sms server {response.headers}, could be lockout')
-            if retry < 3:
-                retry_after = int(response.headers.get('retry-after', 1)) + round(random.random(), 3)
-                logger.info(f'Retry login sms server after {retry_after} seconds')
-                time.sleep(retry_after)  # sleep for headers['Retry-After']
-                return get_token(retry=retry + 1)
+
         res = response.json()
         if res['status'] == 'success':
             token = res['data']['token']
-            try:
-                _expire = max(int(res['data'].get('expires_in', 3600)) - 600, 10)
-                _next_login_time = (datetime.now() + timedelta(seconds=_expire)).strftime('%Y%m%d-%H:%M:%S')
-            except:
-                pass
+            _expire = max(int(res['data'].get('expires_in', 3600)), 10)
+            _next_login_time = (datetime.now() + timedelta(seconds=_expire)).strftime('%Y%m%d-%H:%M:%S')
+            logger.info(f'GET /api/v1/login: Token retrieved successfully, expires at: {_next_login_time}')
             return token
         else:
-            raise ValueError('Can not login to sms server')
+            raise ValueError('Cannot get access_token from fpt-sms service')
     except json.decoder.JSONDecodeError as jde:
-        logger.warning('login to sms server fail, response can not be serialize')
+        logger.exception('GET /api/v1/login: Cannot decode JSON response')
         raise jde
     except Exception as e:
-        logger.exception('login to sms server')
+        logger.exception('GET /api/v1/login: Failed to get access_token from fpt-sms service')
         raise e
 
+def get_fpt_token():
+    """
+    Get FPT token with safeguards against None token returns.
+    Returns the token if successful, or None if token retrieval failed.
+    """
+    global _fpt_token
+    if _fpt_token is None or _next_login_time < datetime.now().strftime('%Y%m%d-%H:%M:%S'):
+        token = login_to_fpt()
+        if token:  # Only update global token if we got a valid one
+            _fpt_token = token
+    return _fpt_token
 
+# Track login attempts to prevent concurrent login operations
 login_attempts = []
+# Maximum number of retries before giving up
+MAX_RETRIES = 3
 
 
 def login_to_fpt(retry=0):
-    global login_attempts
+    """
+    Login to FPT SMS service with improved retry logic and error handling.
+    Returns token string if successful, None if failed after maximum retries.
+    """
+    global login_attempts, _fpt_token
+    
+    # If other threads are already trying to login, wait for them
     if len(login_attempts) > 0:
+        wait_start = datetime.now()
         while len(login_attempts) > 0:
-            logger.info('waiting for loging in sms server')
-            time.sleep(1 + round(random.random(), 3))
-        logger.info('finish waiting for loging in sms server')
-        return _fpt_token
+            logger.info('Waiting for other process to get access_token request.')
+            # Add timeout to prevent deadlock (30 seconds max wait)
+            if (datetime.now() - wait_start).total_seconds() > 30:
+                logger.warning('Timed out waiting for other get access_token attempts.')
+                break
+            time.sleep(1 + round(random.random(), 3)) 
+        logger.info('Finished waiting for other process to get access_token request.')
+        if _fpt_token is not None:
+            return _fpt_token
 
+    # Check if maximum retries reached
+    if retry >= MAX_RETRIES:
+        logger.error(f'Maximum retry attempts: ({MAX_RETRIES}) reached. Giving up.')
+        return None
+
+    # Track this login attempt
     login_attempts.append(1)
-    logger.info('attempt login to sms server')
+    logger.info(f'Attempt to get access_token from fpt-sms ({retry+1}/{MAX_RETRIES})')
+    
     try:
-        return get_token()
-    except Exception:
-        # Retry until success, don't know how long to wait
-        logger.warning('login to sms server fail, retrying')
-        if retry == 3:
-            # email.send_mail(settings.ADMIN_MAILS, 'Urgent! login to sms server fail', f'number of retry: {retry}',
-            #                 bcc_to_admins=False)
-            logger.exception('login to sms server fail, number of retry: %s', retry)
-        time.sleep(3 + round(random.random(), 3))
+        token = get_token()
         login_attempts.clear()
-        # return login_to_fpt(retry=retry+1)
-    finally:
+        return token
+    except Exception as e:
+        # Clear before sleeping to let other threads try
         login_attempts.clear()
-        logger.info('login sms server finish')
 
-if settings.ELSA_STAGE != 'development':
-    _fpt_token = login_to_fpt()
+        # Use exponential backoff with jitter for retrying, capping at 30 seconds
+        wait_time = min(3 * (2 ** retry) + round(random.random(), 3),30) 
+        logger.warning(f'Failed to get access_token from fpt-sms. Retrying in {wait_time} seconds ...')
+        time.sleep(wait_time)
+    
+    # Try again with incremented retry counter if we haven't reached the max
+    if retry < MAX_RETRIES - 1:
+        return login_to_fpt(retry=retry+1)
+    return None
 
 
 def cal_fpt_sms_api(api_path, body, retry=0):
     global _fpt_token
-    if _next_login_time < datetime.now().strftime('%Y%m%d-%H:%M:%S'):
-        _fpt_token = login_to_fpt()
-    headers = {"Authorization": 'Bearer %s' % _fpt_token}
-    url = f'{settings.SMS_SERVICE_URL}/{api_path}'
-    response = requests.post(url, headers=headers, json=body)
-    if response.status_code == 401:
-        _fpt_token = login_to_fpt()
-        if retry < 3:
-            return cal_fpt_sms_api(api_path, body, retry=retry + 1)
-        else:
-            logger.warning('Retry sms server api unsuccessful')
-    elif response.status_code == 429:
-        logger.warning(f'Too many requests to sms server {response.headers}')
-        if retry < 3:
-            retry_after = int(response.headers.get('retry-after', 1)) + round(random.random(), 3)
-            logger.info(f'Retry sms server api after {retry_after} seconds')
-            time.sleep(retry_after)  # sleep for headers['Retry-After']
-            return cal_fpt_sms_api(api_path, body, retry=retry + 1)
-        else:
-            logger.warning('Retry sms server api unsuccessful')
 
+    headers = {"Authorization": f'Bearer {get_fpt_token()}'}
+    url = f'{settings.SMS_SERVICE_URL}/{api_path}'
+    logger.info(f'POST {url}: {body}')
+    response = requests.post(url, headers=headers, json=body)
+
+    if response.status_code == 401:
+        logger.warning(f'Unauthorized access to fpt-sms service. Token may have expired. Retrying with new token request ...')
+        _fpt_token = None
+        if retry < MAX_RETRIES - 1:
+            return cal_fpt_sms_api(api_path, body, retry=retry + 1)
+        else:
+            logger.error(f'Failed after {MAX_RETRIES} attempts on POST {url}: {body} ')
+            return response
+    elif response.status_code == 429:        
+        if retry < MAX_RETRIES - 1:
+            retry_after = int(response.headers.get('retry-after', 1)) + round(random.random(), 3)
+            logger.warning(f'Too many requests to fpt-sms service. Retrying in {retry_after} seconds ...')
+            time.sleep(retry_after)
+            return cal_fpt_sms_api(api_path, body, retry=retry + 1)
+        else:
+            logger.error(f'Failed after {MAX_RETRIES} attempts on POST {url}: {body} ')
+            return response
     return response
 
 
