@@ -1,0 +1,125 @@
+
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<div id="pricing" class="row plans-list m-0{% if distance_status == 0 or info.countdown_option == 'no_countdown' %} pt-3 {% endif %}">
+    {% if info.pricing_boxes_setting.free_trial %}
+      <!-- free trial -->
+      <div class="col-lg-8 col-md-10 col-sm-12">
+        <div class="plan-box mt-4">
+          <div class="row">
+            <div class="col-lg-12  mt-48">
+              {% if info.pricing_boxes_setting.free_trial.thumbnail %}
+              <img src="{{ info.pricing_boxes_setting.free_trial.thumbnail }}" class="lazy plan-elsa-img" alt="">
+              {% else %}
+              <img src="https://d1t11jpd823i7r.cloudfront.net/dlp/plan-elsa-pro.svg" class="lazy plan-elsa-img" alt="">
+              {% endif %}
+            </div>
+            <div class="col-lg-12 ">
+              <p class="plan-elsa-pro-title">{{ content.pricing_boxes.free_trial.trial_title }}</p>
+            </div>
+            <div class="col-lg-12 ">
+              <p class="plan-info">{{ content.pricing_boxes.free_trial.terms|safe }}</p>
+            </div>
+            <div class="col-lg-12 ">
+              <a class="plan-button-blue select-plan btn-cta" data-type="{{ info.pricing_boxes_setting.free_trial.package }}" onclick="selectOriginPackage('{{ info.pricing_boxes_setting.free_trial.package }}')">{{ content.pricing_boxes.free_trial.button_text }}</a>
+            </div>
+          </div>
+        </div>  
+      </div>
+    {% else %}
+    <div class="col-md-10 col-sm-12 col-lg-10 col-12">
+      <div class="row">
+        {% for membership in info.pricing_boxes_setting  %}
+          {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership intro_percent=prices.first_cycle_percent|get_item:membership discount_percent=prices.discount_percent|get_item:membership package=order_description|get_item:membership %}
+            <div class="col-lg-6 col-md-6 col-sm-6">
+              <div class="plan-box">
+                <div class="row" {% if distance_status == 1 and settings.show_discount %}{% else %}style="padding-top: 70px;"{% endif %} >
+                  {% if distance_status == 1 and settings.show_discount %}
+                    <div class="col-lg-12  mt-16">
+                      {% if settings.compared_to and settings.compared_to != "" %}
+                        {% with compare_price=prices.base_prices|get_item:settings.compared_to %}
+                          <p class="plan-offer">{{ discount_price|division:settings.number_of_month | compare_monthly_prices:compare_price }}% OFF</p>
+                        {% endwith %}
+                    {% else %} 
+                      {% if info.display_type == "intro" %}
+                        {% if intro_percent > 0 %}
+                          <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
+                        {% else %} 
+                          <div style="height: 48px"></div>
+                        {% endif %} 
+                      {% else %} 
+                        {% if discount_percent > 0 %}
+                        <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
+                        {% else %} 
+                          <div style="height: 48px"></div>
+                        {% endif %} 
+                      {% endif %} 
+                    {% endif %} 
+                    </div>
+                    {% if texts.box_title != "" %}
+                      <div class="col-lg-12">
+                        <p class="plan-best">{{ texts.box_title }}</p>
+                      </div>
+                    {% endif %}
+                  {% endif %} 
+                  <div class="col-lg-12">
+                    <p class="plan-duration">{{ texts.discount_title|default:package }}</p>
+                  </div>
+                  <div class="col-lg-12 ">
+                    {% if distance_status == 1 and settings.show_discount  %}
+                      {% if settings.price_per and settings.price_per == "m" %}
+                        {% if info.display_type == "intro" %}
+                          <p class="plan-price blue"> {{ intro_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/month</span></p>
+                        {% else %}
+                          <p class="plan-price blue"> {{ discount_price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/month</span></p>
+                        {% endif %} 
+                      {% else %} 
+                        {% if info.display_type == "intro" %}
+                          <p class="plan-price-2"> {{ intro_price|intcomma:False|currency:prices.currency }}</p>
+                        {% else %}
+                          {% if settings.discount_type == "exchange_price" %}
+                            <p class="plan-price-2"> {{ discount_price|subtract:exchange_price_value|intcomma:False|currency:prices.currency }}</p>
+                          {% else %}
+                            <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                          {% endif %} 
+                        {% endif %} 
+                      {% endif %} 
+                    {% else %} 
+                      {% if settings.price_per and settings.price_per == "m" %}
+                        <p class="plan-price">{{ price|division:settings.number_of_month |intcomma:False|currency:prices.currency}}<span>/month</span> </p>
+                      {% else %} 
+                        <p class="plan-price-2">{{ price|intcomma:False|currency:prices.currency }}</p>
+                      {% endif %} 
+                    {% endif %} 
+                  </div>
+                  {% if distance_status == 1 and settings.show_discount and info.display_type != "comparing" and info.display_type != "intro" %}
+                    <div class="col-lg-12 ">
+                      {% if intro_percent == 0 and discount_percent == 0 %}
+                      {% else %}
+                        {% if settings.discount_type == "exchange_price" %}
+                        <p class="plan-price-strike">{{ discount_price|intcomma:False|currency:prices.currency }}</p>
+                        {% else %}
+                        <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                        {% endif %} 
+                      {% endif %} 
+                    </div>
+                  {% endif %}
+                  <div class="col-lg-12 ">
+                    <a class="select-plan {% if distance_status == 1 and settings.show_discount %}plan-button-blue{% else %}plan-button-white{% endif %} btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectOriginPackage('{{membership}}')">{{ texts.button_text|default:"Claim My Offer" }}</a>
+                  </div>
+                  <div class="col-lg-12 ">
+                    {% with base_price=price|intcomma:False|currency:prices.currency discount_price=discount_price|intcomma:False|currency:prices.currency %}
+                      <p class="plan-info">{% string_replace texts.terms 'base_price' base_price 'discount_price' discount_price %}</p>
+                    {% endwith %}
+                  </div>
+                </div>
+              </div>
+            </div>      
+          {% endwith %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
