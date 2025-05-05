@@ -135,9 +135,8 @@ class GrowthLandingPage(BaseLandingView):
                 _currency = prices.get('currency', 'usd')
                 try:
                     response = requests.get(f'{settings.BE_HOST}/product-catalog/v1/exchange-prices/elsa_speak/lifetime?currency={_currency}')
-                    response.raise_for_status() # Raise an exception for bad status codes (4xx or 5xx)
+                    response.raise_for_status()
                     exchange_price_data = response.json()
-                    # Get the value, default to 0 if missing or not a valid number
                     potential_value = exchange_price_data.get('exchange_price')
                     if isinstance(potential_value, (int, float)):
                         exchange_price_value = potential_value

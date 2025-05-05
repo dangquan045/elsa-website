@@ -36,33 +36,35 @@
             <div class="col-lg-6 col-md-6 col-sm-6">
               <div class="plan-box">
                 <div class="row" {% if distance_status == 1 and settings.show_discount %}{% else %}style="padding-top: 70px;"{% endif %} >
-                  {% if distance_status == 1 and settings.show_discount %}
+                  {% if distance_status == 1 and not settings.hide_discount_percent %}
                     <div class="col-lg-12  mt-16">
                       {% if settings.compared_to and settings.compared_to != "" %}
                         {% with compare_price=prices.base_prices|get_item:settings.compared_to %}
-                          <p class="plan-offer">{{ discount_price|division:settings.number_of_month | compare_monthly_prices:compare_price }}% OFF</p>
+                          <p class="plan-offer plan-offer--compare">{{ discount_price|division:settings.number_of_month | compare_monthly_prices:compare_price }}% OFF</p>
                         {% endwith %}
-                    {% else %} 
-                      {% if info.display_type == "intro" %}
-                        {% if intro_percent > 0 %}
-                          <p class="plan-offer">{{ intro_percent|floatformat:"0" }}% OFF</p>
-                        {% else %} 
-                          <div style="height: 48px"></div>
-                        {% endif %} 
                       {% else %} 
-                        {% if discount_percent > 0 %}
-                        <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
+                        {% if info.display_type == "intro" %}
+                          {% if intro_percent > 0 %}
+                            <p class="plan-offer plan-offer--intro">{{ intro_percent|floatformat:"0" }}% OFF</p>
+                          {% else %} 
+                            <div style="height: 48px"></div>
+                          {% endif %} 
                         {% else %} 
-                          <div style="height: 48px"></div>
+                          {% if discount_percent > 0 %}
+                          <p class="plan-offer">{{ discount_percent|floatformat:"0" }}% OFF</p>
+                          {% else %} 
+                            <div style="height: 48px"></div>
+                          {% endif %} 
                         {% endif %} 
                       {% endif %} 
-                    {% endif %} 
                     </div>
                     {% if texts.box_title != "" %}
                       <div class="col-lg-12">
                         <p class="plan-best">{{ texts.box_title }}</p>
                       </div>
                     {% endif %}
+                  {% else %}
+                    <div style="height: 40px">&nbsp;</div>
                   {% endif %} 
                   <div class="col-lg-12">
                     <p class="plan-duration">{{ texts.discount_title|default:package }}</p>
