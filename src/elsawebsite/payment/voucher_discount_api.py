@@ -807,7 +807,6 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
                                                              )
 class DiscountAPIPaypalBrazilOrder(DiscountAPIPaypalBrazil):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
-        amt = int(new_price) # Decimal amounts are not supported for this currency. Passing a decimal amount will throw an error. (https://developer.paypal.com/api/nvp-soap/currency-codes/)
         crm_id = data["crm_id"]
         if not crm_id or crm_id == 'false':
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
@@ -816,7 +815,7 @@ class DiscountAPIPaypalBrazilOrder(DiscountAPIPaypalBrazil):
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
-        return payment_portal.generate_brazil_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
+        return payment_portal.generate_brazil_paypal_params(data['crm_id'], data['membership'], new_price, data['currency'],
                                                              order_description,
                                                              data['discount_code'], data['email'], data['phone'],
                                                              data['name'],
