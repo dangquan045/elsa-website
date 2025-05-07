@@ -32,7 +32,8 @@ from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
-    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak
+    My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak, \
+    PaypalBrazilTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -555,6 +556,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
             if is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-tw.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-tw.html'
+        elif country == 'BR':
+            plaintext_file = f'{self.email_template_folder}/voucher-br.txt'
+            htmly_file = f'{self.email_template_folder}/voucher-br.html'
         elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA' or country == 'All':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-sea.html'
@@ -582,6 +586,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/thank-you-sea.html'
         elif country == 'TW' or country == 'HK':
             page_template = 'pages/payment/new-tw.html'
+        elif country == 'BR':
+            page_template = 'pages/payment/new-br.html'
         elif method == settings.MY2C2P_INDO_METHOD or country == 'ID' or discount_code in ('IDTEL'):
             page_template = 'pages/payment/new-id.html'
         else:
@@ -865,7 +871,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='',
                 country='VN', is_upgrade=False, **kwargs):
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'HKD' if country == 'HK' else 'VND'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'HKD' if country == 'HK' else 'BRL' if country == 'BR' else 'VND'
         extra_error_message = ''
         if c_phone and country == 'VN':
             format_phone = utils.SMS.format_vn_phone(c_phone)
@@ -1176,6 +1182,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 except:
                     logger.exception('payment convert hkd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'brl':
+                try:
+                    _ratio = configuration().get('BRLVND') or settings.CRM_BRL_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert hkd to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
@@ -1470,6 +1483,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 vnd_amount = int(amount * _ratio)
             except:
                 logger.exception('payment convert sgd to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        elif currency_check == 'brl':
+            try:
+                _ratio = configuration().get('BRLVND') or settings.CRM_BRL_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert brl to vnd')
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
         else:
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
@@ -2762,6 +2782,13 @@ class PaypalHongkongReturn(PaypalVietnamReturn):
     _default_currency = 'HKD'
     _default_discount_code = 'HKTELHK'
     _thank_you_slug = 'paypal-hk'
+
+class PaypalBrazilReturn(PaypalVietnamReturn):
+    _tweak = PaypalBrazilTweak
+    _country_code = 'BR'
+    _default_currency = 'BRL'
+    _default_discount_code = 'BRTELBR'
+    _thank_you_slug = 'paypal-br'
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,

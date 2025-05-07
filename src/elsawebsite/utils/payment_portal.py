@@ -23,7 +23,8 @@ from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
-    My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder, PaypalHongkongOrder
+    My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder, PaypalHongkongOrder, \
+    PaypalBrazilOrder
 
 logger = logging.getLogger(__name__)
 
@@ -332,6 +333,11 @@ class PaypalSeaTweak(VNTweak):
 
 class PaypalHongkongTweak(VNTweak):
     _model = PaypalHongkongOrder
+    _prefix = settings.PAYPAL_VIETNAM_METHOD
+
+
+class PaypalBrazilTweak(VNTweak):
+    _model = PaypalBrazilOrder
     _prefix = settings.PAYPAL_VIETNAM_METHOD
 
 
@@ -702,6 +708,71 @@ def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_de
                                          }
                                          )
     return_url = f"{settings.DOMAIN}/payment/thank-you/taiwan-paypal?order_no={order_no}"
+
+    payload = {
+        "intent": "CAPTURE",
+        "purchase_units": [
+            {
+                "amount": {
+                    "currency_code": currency,
+                    "value": amount
+                },
+                "invoice_id": order_no
+            }
+        ],
+        "payment_source": {
+            "paypal": {
+                "experience_context": {
+                    "payment_method_preference": "IMMEDIATE_PAYMENT_REQUIRED",
+                    "brand_name": "ELSA Company Limited",
+                    "locale": "vi-VN",
+                    "landing_page": "LOGIN",
+                    "user_action": "PAY_NOW",
+                    "return_url": return_url,
+                }
+            }
+        }
+    }
+    paypal_order_id = create_paypal_order(data=payload)
+
+    return {
+        'id': paypal_order_id
+    }
+
+def generate_brazil_paypal_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False, **kwargs):
+    is_upgrade = kwargs.get('is_upgrade', False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
+    session = PaypalBrazilTweak.combine_info(crm_id, membership, name, phone, email, data_type,
+                                              discount_code, price_reducing_code,
+                                              lead_source)
+    order_no = PaypalBrazilTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.PAYPAL_VIETNAM_METHOD,
+                                             "is_upgrade": is_upgrade,
+                                             "user_id": user_id,
+                                             "site_code": site_code,
+                                         }
+                                         )
+    return_url = f"{settings.DOMAIN}/payment/thank-you/paypal-br?order_no={order_no}"
 
     payload = {
         "intent": "CAPTURE",
