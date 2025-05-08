@@ -243,7 +243,7 @@ def add_discount_price(str, price):
 @register.filter
 def subtract(value1, value2):
     try:
-        return round(value1 - value2)
+        return round((value1 - value2), 2)
     except Exception:
         return ''
 
