@@ -2779,3 +2779,15 @@ msgstr "Hesabınız bir organizasyonla ilişkilendirilmiştir. Bireysel satın a
 
 msgid "b2b_user_cannot_redeem"
 msgstr "Hesabınız bir organizasyonla ilişkilendirilmiştir, bu nedenle doğrudan bir kuponu kullanamazsınız. Erişim ve daha fazla yardım için lütfen organizasyonunuzun yöneticisiyle iletişime geçin."
+
+msgid "advanced_feedback"
+msgstr "İleri Düzey Geri Bildirim"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "İki Dilli Mod & Anında Çeviri"
+
+msgid "accent_voice_selection"
+msgstr "Aksan ve Ses Seçimi"
+
+msgid "nova_comparison_sa"
+msgstr "Konuşma Analizörü (Web) <small>Toplantılar, mülakatlar, sunumlar ve daha fazlası için pratik yapın</small>"

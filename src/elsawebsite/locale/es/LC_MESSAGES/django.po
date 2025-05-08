@@ -2989,3 +2989,15 @@ msgstr "¡Estás recibiendo una actualización!"
 
 msgid "classic_user_warning_message_content"
 msgstr "ELSA, el tutor de IA más avanzado del mundo, ahora ofrece un plan de estudio personalizado adaptado a tu nivel de competencia, rol laboral e intereses, con lecciones impartidas en tu idioma nativo. Obtén retroalimentación en tiempo real sobre gramática, fluidez y pronunciación para mejorar más rápido. ¡Compra ahora y únete a millones de estudiantes que dominan la comunicación en inglés todos los días!"
+
+msgid "advanced_feedback"
+msgstr "Retroalimentación avanzada"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "Modo bilingüe y traducción instantánea"
+
+msgid "accent_voice_selection"
+msgstr "Selección de acento y voz"
+
+msgid "nova_comparison_sa"
+msgstr "Analizador de voz (Web) <small>Practica para reuniones, entrevistas, presentaciones y más</small>"

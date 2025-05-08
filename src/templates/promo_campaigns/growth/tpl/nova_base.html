@@ -169,14 +169,14 @@
     {% include "promo_campaigns/growth/css/nova_feature.css" %}
   </style>
   {% endif %}
-  {% if info.show_nova_comparison %}
+  {% if info.show_nova_comparison or info.nova_show_pro_pre_comparison %}
   <style>
     {% include "promo_campaigns/growth/css/nova_comparison.css" %}
   </style>
   {% endif %}
   {% block CustomStyle %}{% endblock %}
 </head>
-<body>
+<body class="nova-seasonal-tpl">
     <div class="header-bg">
         <h1 style="color:{{ info.title_text_color }}">
             <span id="uname"></span>{{ content.banner_title|safe }}
@@ -215,6 +215,10 @@
 
     {% if info.show_nova_comparison %}
       {% include "promo_campaigns/growth/nova_comparison.html" %}
+    {% endif %}
+
+    {% if info.nova_show_pro_pre_comparison %}
+      {% include "promo_campaigns/growth/nova_pro-pre_comparison.html" %}
     {% endif %}
     
     {% if info.nova_feature.enable %}

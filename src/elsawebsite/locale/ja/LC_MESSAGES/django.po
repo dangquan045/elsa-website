@@ -2990,3 +2990,15 @@ msgstr "アップグレードを受けています！"
 
 msgid "classic_user_warning_message_content"
 msgstr "世界で最も進んだAIチューターであるELSAは、あなたの熟練度、職務、興味に合わせた個別の学習プランを提供し、母国語でのレッスンを行います。文法、流暢さ、発音に関するリアルタイムのフィードバックを受けて、より速く上達しましょう。今すぐ購入して、毎日英語コミュニケーションをマスターしている何百万もの学習者に参加しましょう！"
+
+msgid "advanced_feedback"
+msgstr "高度なフィードバック"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "バイリンガルモード & 即時翻訳"
+
+msgid "accent_voice_selection"
+msgstr "アクセントと音声の選択"
+
+msgid "nova_comparison_sa"
+msgstr "音声解析（ウェブ） <small>会議、面接、プレゼンテーションなどの練習</small>"
