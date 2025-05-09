@@ -78,7 +78,7 @@ def currency(value, _currency):
     # return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
     currencies_json = get_currency_json()
     try:
-        currencies_json['usd']["symbol"] = 'US$'
+        currencies_json['usd']["symbol"] = '$'
     except:
         pass
     currency_obj = currencies_json.get(_currency)

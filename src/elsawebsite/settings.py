@@ -174,14 +174,6 @@ CORS_ORIGIN_WHITELIST = [
     "https://backend-vn-website.elsanow.io",
     "https://elsaspeak.blog",
     "http://cms-elsa.elsanow.io",
-    "https://vn-stag.elsaspeak.com",
-    "https://id-stag.elsaspeak.com",
-    "https://tw-stag.elsaspeak.com",
-    "https://ph-stag.elsaspeak.com",
-    "https://sg-stag.elsaspeak.com",
-    "https://my-stag.elsaspeak.com",
-    "https://la-stag.elsaspeak.com",
-    "https://hk-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://admin-stg.elsaspeak.biz",
     "https://partner.elsaspeak.com",
@@ -193,6 +185,7 @@ CORS_ORIGIN_WHITELIST = [
 ]
 
 CORS_ORIGIN_REGEX_WHITELIST = [
+    r"^https://[a-z]{2}-stag\.elsaspeak\.com$",
     r"^https://\w+\.elsaspeak\.com$",
     r"^https://\w+\.elsaspeak\.biz$",
     r"^https://\w+\.elsanow\.io$",
@@ -712,5 +705,6 @@ CRM_TWD_VND_RATIO = 768.57
 CRM_PHP_VND_RATIO = 440.74
 CRM_SGD_VND_RATIO = 18343.15
 CRM_HKD_VND_RATIO = 3247.67
+CRM_BRL_VND_RATIO = 4566.51
 YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
 SMS_ALPHANUMERIC_SENDER_IDS = os.getenv('SMS_ALPHANUMERIC_SENDER_IDS', 'ELSASPEAK')

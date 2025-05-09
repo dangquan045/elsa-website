@@ -590,7 +590,7 @@ class BaseLeadView(BasePaymentMultiVN):
         query_dict = self.get_query_dict(request)
         post_data = request.POST.dict()
         referrer_url = post_data.get('referrer-url', None)
-        if referrer_url is None:
+        if referrer_url is None and 'localhost' not in request.META.get('HTTP_REFERER', ''):
             referrer_url = request.META.get('HTTP_REFERER')
         post_data['referrer-url'] = referrer_url
 
