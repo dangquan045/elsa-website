@@ -59,13 +59,22 @@
             });
         } else {
             const event_id = 'Purchase_325175681738700_{{ order_no }}'
-            fbq('track', 'Purchase', {
-                value: amt,
-                currency: currency.toUpperCase(),
-                content_type: content_type,
-                content_name: method,
-                event_id: event_id
-            });
+            if (currency.toUpperCase() === 'VND' && event_id.includes('325175681738700')) {
+                fbq('track', 'Purchase', {
+                    value: amt,
+                    currency: currency.toUpperCase(),
+                    content_type: content_type,
+                    content_name: method,
+                    event_id: event_id
+                });
+            } else {
+                fbq('track', 'Purchase', {
+                    value: amt,
+                    currency: currency.toUpperCase(),
+                    content_type: content_type,
+                    content_name: method
+                });
+            }
         }
     }
     function tiktokEvent(amt, currency, is_trial, method, is_global=false) {
