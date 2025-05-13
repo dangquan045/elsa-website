@@ -34,6 +34,7 @@ from elsawebsite.settings import CRM_DEAL_CACHE_KEY_PREFIX, CRM_LEAD_CACHE_KEY_P
 from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
 from .utils.website import get_time
+from observability.otel import start_span, capture_exception
 
 DEFAULT_PREFIX = 'VNTEL'
 logger = logging.getLogger(__name__)
@@ -258,8 +259,9 @@ class BaseLeadView(BasePaymentMultiVN):
             try:
                 membership_dict = json.loads(membership_dict_raw)
                 membership = BasePaymentMultiVN.join_memberships(membership_dict)
-            except:
+            except Exception as e:
                 logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+                capture_exception(e)
         membership = membership or 'one_year_credit_premium'
         combo_obj = None
         if combo:
@@ -364,8 +366,9 @@ class BaseLeadView(BasePaymentMultiVN):
         try:
             logger.info(f"Sync lead to database {lead.id}")
             lead.save()
-        except:
+        except Exception as e:
             logger.error(f"Fail sync lead to database {lead.id}")
+            capture_exception(e)
 
         return lead
 
@@ -441,6 +444,7 @@ class BaseLeadView(BasePaymentMultiVN):
                 is_fake = False
             except Exception as e:
                 logger.exception(f'create crm lead fail - request_id {request_id}')
+                capture_exception(e)
                 is_fake = True
             self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
                                     wtls=request.POST.get('web_tracking_lead_source', ''),

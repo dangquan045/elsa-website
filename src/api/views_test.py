@@ -43,10 +43,10 @@ class Error(View):
         self.set_user({'email': 'hung.vu@elsanow.io', 'id': 'hung.vu', 'username': 'hung vu'})
         try:
             division_by_zero = 1 / 0
-        except:
+        except Exception as e:
             extra_info = {
                 'anything': 'useful'
             }
             msg = build_message(function_name='division_by_zero', step_purpose='test exception',
                                 message='it may be a typo error')
-            ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
+            ELSALog().critical(msg, extra=extra_info, slack=True, db=False, exp=e)

@@ -51,20 +51,20 @@ class LoginView(View):
                 captcha_response = requests.post(CAPTCHA_URL, params=values)
                 result = json.loads(captcha_response.text)['success']
                 return result
-        except:
+        except Exception as e:
             msg = build_message(function_name='login_api_post',
                                 step_purpose='Check captcha')
-            ELSALog().warning(msg, extra={'captcha_token': token})
+            ELSALog().warning(msg, extra={'captcha_token': token}, exp=e)
         return True
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):
         try:
             data = json.loads(request.body.decode('utf-8'))
-        except:
+        except Exception as e:
             # logger.exception(f'login api - request.body: {request.body}')
             msg = build_message(function_name='login_api_post', step_purpose='Convert request.body into JSON')
-            ELSALog().warning(msg, extra={'request.body': request.body})
+            ELSALog().warning(msg, extra={'request.body': request.body}, exp=e)
             json_resp = {
                 "success": False,
                 "error_code": "INVALID_DATA",
@@ -182,10 +182,10 @@ class LoginView(View):
             # except:
             #     logger.exception('logging issue')
             response = requests.post(LOGIN_URL, headers=headers, json=body)
-        except:
+        except Exception as e:
             # logger.exception(f'Fail to request login server')
             msg = build_message(function_name='login_api_post', step_purpose='call BE login api')
-            ELSALog().critical(msg, extra={'message': 'exception on api call'})
+            ELSALog().critical(msg, extra={'message': 'exception on api call'}, exp=e)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
 
         if response.status_code == 200:
@@ -201,9 +201,9 @@ class LoginView(View):
                     user = None
                     try:
                         user = self._get_elsa_user_by_id(external_id)
-                    except:
+                    except Exception as e:
                         msg = build_message(function_name='login_api_post', step_purpose='get user by id')
-                        ELSALog().critical(msg, extra={'message': 'Exception', 'external_id': external_id})
+                        ELSALog().critical(msg, extra={'message': 'Exception', 'external_id': external_id}, exp=e)
                     if user and user.get('email'):
                         user_email = user['email']
                         res['profile']['email'] = user_email
@@ -360,7 +360,7 @@ class SignUp(LoginView):
     def post(self, request):
         try:
             data = json.loads(request.body.decode('utf-8'))
-        except:
+        except Exception as e:
             # logger.exception(f'signup api - request.body: {request.body}')
             json_resp = {
                 "success": False,
@@ -368,7 +368,7 @@ class SignUp(LoginView):
                 "msg": "Invalid data. Please try to signup again!"
             }
             msg = build_message(function_name='signup_api_post', step_purpose='parsing data')
-            ELSALog().warning(msg, extra={'request data': request.body})
+            ELSALog().warning(msg, extra={'request data': request.body}, exp=e)
             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
 
         if 'lang' in data:
@@ -482,9 +482,9 @@ class SignUp(LoginView):
             #     logger.warning(f"Signup {SIGNUP_URL}, headers {headers} body {log_body}")
 
             response = requests.post(SIGNUP_URL, headers=headers, json=body)
-        except:
+        except Exception as e:
             msg = build_message(function_name='signup_api_post', step_purpose='call BE login api')
-            ELSALog().critical(msg, extra={'message': 'exception on api call'})
+            ELSALog().critical(msg, extra={'message': 'exception on api call'}, exp=e)
             return HttpResponse(json.dumps({'msg': sorry_message}), content_type='application/json', status=501)
         # print(f"Signup {SIGNUP_URL}, {headers} response:  {response.status_code}, {response.text}")
         # https://elsacorp.atlassian.net/browse/PLAT-1094
