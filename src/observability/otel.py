@@ -15,10 +15,10 @@ from opentelemetry.sdk.trace.sampling import Sampler, SamplingResult, Decision, 
 from opentelemetry.trace import SpanKind, Link, TraceState
 from opentelemetry.util.types import Attributes
 from sentry_sdk import capture_exception as sentry_capture_exception, start_span as sentry_start_span
-
+import logging
 from .utils import feature_flag_manager
+logger = logging.getLogger(__name__)
 
-print("------------- OpenTelemetry is initializing -------------")
 class DroppingSampler(Sampler):
     def __init__(self, predicates: List[Callable[[str], bool]]):
         self.predicates = predicates
@@ -98,7 +98,9 @@ def capture_exception(e: Exception):
 
 # This function is called in the main.py file to set up OpenTelemetry
 def setup_otel():
+    logger.info("OpenTelemetry is initializing")
     if feature_flag_manager.is_signoz_enabled():
+        logger.info("Signoz otel integration is enabled")
         # Set up metrics
         metrics.set_meter_provider(
             MeterProvider(
