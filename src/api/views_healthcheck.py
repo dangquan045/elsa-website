@@ -19,11 +19,11 @@ class AvailableAPI(View):
         self.set_user({'username': 'webteam@elsanow.io'})
         try:
             return self.available()
-        except:
+        except Exception as e:
             extra_info = {
                 'issue': 'exception'
             }
-            ELSALog().critical(self.message, extra=extra_info, slack=True, db=False)
+            ELSALog().critical(self.message, extra=extra_info, slack=True, db=False, exp=e)
             return JsonResponse('Exception')
 
 

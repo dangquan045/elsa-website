@@ -83,14 +83,14 @@ scenarios = [
 def add_new_user_licenses(client_id, user_id):
     try:
         APIClient.count_licences(client_id)
-    except:
+    except Exception as e:
         msg = build_message(function_name='add_new_user_licenses', step_purpose='update client datatable')
-        ELSALog().critical(msg, extra={'client_id': client_id, 'user_id': user_id})
+        ELSALog().critical(msg, extra={'client_id': client_id, 'user_id': user_id}, exp=e)
     try:
         APIClientUser.new(client_id=client_id, user_id=user_id)
     except:
         msg = build_message(function_name='add_new_user_licenses', step_purpose='add new client user to database')
-        ELSALog().critical(msg, extra={'client_id': client_id, 'user_id': user_id})
+        ELSALog().critical(msg, extra={'client_id': client_id, 'user_id': user_id}, exp=e)
 
 
 def get_client(client_id):
