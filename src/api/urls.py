@@ -12,7 +12,10 @@ urlpatterns = [
     url('^hmacapi.js', HMACJS.as_view(), name="hmacapi"),
     url('^hmaccreatorapi.js', HMACJSCreator.as_view(), name="hmaccreatorapi"),
     url('^affwefaascs.js', HMACJSV2.as_view(), name="hmacapiv2"),
-
+    
+    # ---- Healthcheck
+    url(r"^health$", views_healthcheck.HealthCheckView.as_view(), name="healthcheck"),
+    
     # ---- Availability
     url('^cron/available/server$', views_healthcheck.AvailableAPI.as_view(), name="available-server"),
     url('^cron/available/database$', views_healthcheck.AvailableDatabase.as_view(), name="available-database"),
