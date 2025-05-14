@@ -250,7 +250,7 @@ var handleRedirectLogin = function () {
 
     const queryString = new URLSearchParams(params).toString()
     const redirectParams = window.location.search ? window.location.search + `&${queryString}` : `?${queryString}`
-    const redirectUrl = encodeURIComponent(`${window.location.origin}/universal_signin_callback${redirectParams}`)
+    const redirectUrl = `${window.location.origin}/universal_signin_callback${redirectParams}`
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
