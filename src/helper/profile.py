@@ -1,13 +1,52 @@
-import logging
 import random
 import uuid
 from time import time, sleep
 from functools import wraps
-from threading import Thread
 from multiprocessing import Process
+from threading import Lock
 from django.core.mail import EmailMultiAlternatives
 from django.urls import resolve
-import requests
+import logging
+from concurrent.futures import ThreadPoolExecutor
+from threading import Semaphore
+import os
+import pickle
+from django.db import close_old_connections
+from .queue_size import get_max_workers, get_max_pending, ESTIMATED_WAIT_RATIO
+
+MAX_WORKERS = get_max_workers()
+# Total permitted background tasks (running + queued)
+MAX_PENDING = get_max_pending()
+_executor = ThreadPoolExecutor(max_workers=MAX_WORKERS)
+_semaphore = Semaphore(MAX_PENDING)
+# track number of actively running tasks
+_active_count = 0
+_active_lock = Lock()
+logger = logging.getLogger(__name__)
+
+
+def _thread_wrapper(func, args, kwargs, submit_ts):
+    # track active running tasks
+    global _active_count
+    with _active_lock:
+        _active_count += 1
+    start_ts = time()
+    wait_time = start_ts - submit_ts
+    try:
+        close_old_connections()
+        logger.info(f'Function {func.__name__} is called in a separated thread')
+        func(*args, **kwargs)
+    except Exception:
+        logger.exception("Background task failed")
+    finally:
+        close_old_connections()
+        # task finished, decrement active count
+        with _active_lock:
+            _active_count -= 1
+        end_ts = time()
+        run_time = end_ts - start_ts
+        ratio = wait_time / run_time if run_time > 0 else float('inf')
+        logger.info(f"[BG] task {func.__name__} wait={wait_time:.2f}s run={run_time:.2f}s ratio={ratio:.2f}")
 
 
 def how_long(func):
@@ -133,30 +172,58 @@ def create_exception_catch_decorator(exception_cls=Exception, custom_exception=N
 exception_catch = create_exception_catch_decorator()
 
 
-def create_run_async_decorator(thread_or_process='thread'):
+def create_run_async_decorator(thread_or_process='thread', fallback_mode='reject'):
     def run_async(func):
-        """
-        Make function run in a separate thread/process (asynchronously).
-        :param func: decorated function to run in new thread. Make sure that the function can run in thread/process
-        and be thread-safe/process-safe
-        :return: function that start a new thread/process and call decorated function in that thread/process
-        """
-
         @wraps(func)
         def wrapper(*args, **kwargs):
             if thread_or_process != 'thread':
                 print(f'Function {func.__name__} is called in a separated process')
-                func_ = Process(target=func, args=args, kwargs=kwargs)
-            else:
-                print(f'Function {func.__name__} is called in a separated thread')
-                func_ = Thread(target=func, args=args, kwargs=kwargs)
-            func_.start()
-            return func_
+                proc = Process(target=func, args=args, kwargs=kwargs)
+                proc.start()
+                return proc
+            # thread-based async with pool and semaphore
+            if not _semaphore.acquire(blocking=False):
+                msg = f"[BG] too many background tasks (>{MAX_PENDING}), mode={fallback_mode} for {func.__name__}"
+                if fallback_mode == 'sync':
+                    logger.warning(msg)
+                    # execute synchronously in request thread
+                    try:
+                        return func(*args, **kwargs)
+                    except Exception:
+                        logger.exception(f"[BG] sync execution failed for {func.__name__}")
+                    return None
+                # reject mode: drop and return None
+                logger.error(msg)
+                return None
+            # measure task size, skip if unserializable
+            try:
+                raw = pickle.dumps((func.__qualname__, args, kwargs))
+                task_size = len(raw)
+            except Exception as e:
+                logger.warning(f"[BG] could not pickle args for {func.__name__}: {e}")
+                task_size = None
+            queued = _executor._work_queue.qsize()
+            # log submission with optional size
+            info_msg = f"[BG] submit {func.__name__} queued={queued} active={_active_count}/{_executor._max_workers}"
+            if task_size is not None:
+                info_msg += f" size={task_size}B"
+            logger.info(info_msg)
+            from time import time as _time
+            submit_ts = _time()
+            future = _executor.submit(_thread_wrapper, func, args, kwargs, submit_ts)
+            def _callback(_f):
+                _semaphore.release()
+                q = _executor._work_queue.qsize()
+                a = len(_executor._threads)
+                logger.info(f"[BG] complete {func.__name__} queued={q} active={a}/{_executor._max_workers}")
+            future.add_done_callback(_callback)
+            return future
         return wrapper
     return run_async
 
 
-run_async_in_thread = create_run_async_decorator(thread_or_process='thread')
+run_async_in_thread = create_run_async_decorator(thread_or_process='thread', fallback_mode='sync')  # for web request
+run_async_in_thread_reject_mode = create_run_async_decorator(thread_or_process='thread', fallback_mode='reject')  # for non‑critical cron job (or web request if we have a custom‐metrics HPA (or KEDA) based on CPU queue size)
 run_async_in_process = create_run_async_decorator(thread_or_process='process')
 
 
