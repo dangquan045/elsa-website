@@ -260,6 +260,9 @@ var handleRedirectLogin = function () {
     const selectedPackage = localStorage.getItem('selected_package');
     const selectedPlan = $(`.select-plan.btn-cta[data-type="${selectedPackage}"]`);
 
+    const currentQueryString = Object.fromEntries(new URLSearchParams(window.location.search));
+    const currentLanguage = currentQueryString?._lang_ ?? null;
+
     const universalSignInParams = {
         'redirectUrl': redirectUrl,
         'authMethods': 'email,apple,google,facebook',
@@ -267,6 +270,10 @@ var handleRedirectLogin = function () {
         'ref': window.location.href,
         'selected_package': localStorage.getItem('selected_package'),
         'title': selectedPlan ? selectedPlan.text() : ''
+    }
+
+    if (currentLanguage) {
+        universalSignInParams['lng'] = currentLanguage;
     }
 
     window.location.href = `${baseUniversalSigninUrl}?${new URLSearchParams(universalSignInParams).toString()}`
