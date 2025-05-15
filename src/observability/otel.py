@@ -78,7 +78,7 @@ def start_span(module_name: str, op: str, description: str):
         sentry_span.__enter__()
 
     try:
-        yield
+        yield otel_span
     finally:
         if otel_span:
             otel_span.__exit__(None, None, None)
