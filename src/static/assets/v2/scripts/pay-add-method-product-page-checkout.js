@@ -309,7 +309,6 @@ var showLoginModal = function () {
 
 var logOut = function () {
     removeSessionInfo();
-    parent.history.go(-2);
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
