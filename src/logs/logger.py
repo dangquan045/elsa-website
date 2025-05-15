@@ -102,6 +102,7 @@ def log_sentry(level, message, extra, exp: Exception = None):
 def log_signoz(level, message, extra, exp: Exception = None):
     with start_span('logger', 'log_event', f'Log level: {level}') as span:
         if span:
+            print('log_signoz', level, message, extra)
             span.set_attribute('level', level_string.get(level, 'info'))
             span.set_attribute('message', message)
             if extra:
@@ -126,7 +127,6 @@ class ELSALog:
         if signoz is None:
             signoz = feature_flag_manager.is_signoz_enabled()
 
-        print('slack', slack)
         message = f'[{level}] {message}'
 
         try:
