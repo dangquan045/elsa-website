@@ -250,14 +250,33 @@ var handleRedirectLogin = function () {
 
     const queryString = new URLSearchParams(params).toString()
     const redirectParams = window.location.search ? window.location.search + `&${queryString}` : `?${queryString}`
-    const redirectUrl = encodeURIComponent(`${window.location.origin}/universal_signin_callback${redirectParams}`)
+    const redirectUrl = `${window.location.origin}/universal_signin_callback${redirectParams}`
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
         baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
-    window.location.href = `${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,apple,google,facebook&app_id=en_product&ref=${window.location.href}&selected_package=${localStorage.getItem('selected_package')}`
+    const selectedPackage = localStorage.getItem('selected_package');
+    const selectedPlan = $(`.select-plan.btn-cta[data-type="${selectedPackage}"]`);
+
+    const currentQueryString = Object.fromEntries(new URLSearchParams(window.location.search));
+    const currentLanguage = currentQueryString?._lang_ ?? null;
+
+    const universalSignInParams = {
+        'redirectUrl': redirectUrl,
+        'authMethods': 'email,apple,google,facebook',
+        'app_id': 'en_product',
+        'ref': window.location.href,
+        'selected_package': localStorage.getItem('selected_package'),
+        'title': selectedPlan ? selectedPlan.text() : ''
+    }
+
+    if (currentLanguage) {
+        universalSignInParams['lng'] = currentLanguage;
+    }
+
+    window.location.href = `${baseUniversalSigninUrl}?${new URLSearchParams(universalSignInParams).toString()}`
 };
 
 var showLoginModal = function () {
@@ -290,7 +309,6 @@ var showLoginModal = function () {
 
 var logOut = function () {
     removeSessionInfo();
-    parent.history.go(-2);
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
