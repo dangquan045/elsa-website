@@ -39,7 +39,9 @@
             {
                 value: {{ price }},
                 currency: '{{ currency|upper }}',
-                event_id,
+            },
+            {
+                eventID: event_id
             }
         );
         {% endif %}

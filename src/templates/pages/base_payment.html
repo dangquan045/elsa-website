@@ -65,7 +65,8 @@
                     currency: currency.toUpperCase(),
                     content_type: content_type,
                     content_name: method,
-                    event_id: event_id
+                }, {
+                    eventID: event_id,
                 });
             } else {
                 fbq('track', 'Purchase', {
