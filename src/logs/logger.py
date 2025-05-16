@@ -100,17 +100,17 @@ def log_sentry(level, message, extra, exp: Exception = None):
 
 
 def log_signoz(level, message, extra, exp: Exception = None):
-    with start_span('logger', 'log_event', f'Log level: {level}') as span:
-        if span:
-            print('log_signoz', level, message, extra)
-            span.set_attribute('level', level_string.get(level, 'info'))
-            span.set_attribute('message', message)
-            if extra:
-                for k, v in extra.items():
-                    span.set_attribute(f'log.extra.{k}', v)
+    # with start_span('logger', 'log_event', f'Log level: {level}') as span:
+    #     if span:
+    #         print('log_signoz', level, message, extra)
+    #         span.set_attribute('level', level_string.get(level, 'info'))
+    #         span.set_attribute('message', message)
+    #         if extra:
+    #             for k, v in extra.items():
+    #                 span.set_attribute(f'log.extra.{k}', v)
 
-        if exp:
-            capture_exception(exp)
+    if exp:
+        capture_exception(exp)
 
 level_string = {
     logging.CRITICAL: 'critical',
