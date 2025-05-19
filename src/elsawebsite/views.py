@@ -428,7 +428,7 @@ class UniversalSigninRedirectView(View):
 
         from_url_obj = urlparse(from_url)
 
-        if re.match(r"^/[a-zA-Z]{2}/product$", from_url_obj.path):
+        if re.match(r"^/[a-zA-Z]{2}/product/?$", from_url_obj.path):
             redirect_url, template_data = cls._get_product_template_data(request, access_token, request_id)
             logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] handle template /en/product - next_url {redirect_url}')
 
