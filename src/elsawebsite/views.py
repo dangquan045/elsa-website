@@ -354,7 +354,7 @@ class UniversalSigninRedirectView(View):
             )
 
             resp_data =  resp.json()
-            logger.error(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user profile from user_server successfully')
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user profile from user_server successfully')
             return resp_data
         except Exception as e:
             logger.error(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user profile from user_server failed by {e}')
