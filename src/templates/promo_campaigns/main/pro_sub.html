@@ -255,7 +255,7 @@
   const True = true;
   const False = false;
   {% autoescape off %}
-  const prices = {{ prices }};
+  const prices = {{ prices_json }};
   const order_description = {{ order_description|default:'{}' }};
   {% endautoescape %}
   var DISCOUNT_CODE = "{{discount_code|default:''}}";

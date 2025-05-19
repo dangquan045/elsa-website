@@ -153,8 +153,7 @@ class BaseLandingView(View):
     @staticmethod
     def get_catalog_json_paywall(page_id, country, lang='en'):
         url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}'
-        if 1:
-            url += '&purge_cache=true'
+
         res = requests.get(url)
         if res.status_code != 200:
             return {}
@@ -171,8 +170,7 @@ class BaseLandingView(View):
     @staticmethod
     def get_catalog_json_paywall_promo_code(page_id, country, promo_code='', lang='en'):
         url = f'{settings.BE_HOST}/product-catalog/v1/site/{page_id}/paywall?country={country.upper()}&language={lang}&promo_code={promo_code}'
-        if 1:
-            url += '&purge_cache=true'
+
         res = requests.get(url)
         if res.status_code != 200:
             return {}
