@@ -73,10 +73,6 @@ def start_span(module_name: str, op: str, description: str):
         otel_span = tracer.start_span(name=op, attributes={"description": description})
         otel_span.__enter__()
 
-    if feature_flag_manager.is_sentry_enabled():
-        sentry_span = sentry_start_span(op=op, description=description)
-        sentry_span.__enter__()
-
     try:
         yield otel_span
     finally:
@@ -92,8 +88,6 @@ def capture_exception(e: Exception):
         span = trace.get_current_span()
         if span.is_recording():
             span.record_exception(e)
-    if feature_flag_manager.is_sentry_enabled():
-        sentry_capture_exception(e)
 
 
 # This function is called in the main.py file to set up OpenTelemetry
