@@ -89,6 +89,7 @@
     {%if facebook_pixel %}
         {% for p in facebook_pixel %}
             fbq('init', '{{p}}');
+            fbq('set', 'autoConfig', false, '{{p}}'); 
         {% endfor %}
     {% endif %}
     // {{method}} {{amt}} {{currency}} {{ is_trial|yesno:"true,false" }}
