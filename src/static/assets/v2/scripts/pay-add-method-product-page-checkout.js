@@ -321,7 +321,16 @@ var logOut = function () {
         baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
-    window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${window.location.origin}/en/product`
+    let redirectUrl = localStorage.getItem('source_url');
+    if (!redirectUrl || !redirectUrl.startsWith('https://')) {
+        redirectUrl = `${window.location.origin}/en/product`;
+    }
+    
+    const queryString = new URLSearchParams({
+        'redirectUrl': redirectUrl
+    }).toString()
+
+    window.location.href = `${baseUniversalSigninUrl}/logout?${queryString}`;
     return false;
 }
 
