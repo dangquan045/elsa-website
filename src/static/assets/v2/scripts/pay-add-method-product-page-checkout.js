@@ -244,6 +244,8 @@ var goToCheckoutPage = function() {
 }
 
 var handleRedirectLogin = function () {
+    saveSessionInfo('', '', '', '', '')
+    
     const params = {
         'from_url': window.location.href,
         'discount_code': DISCOUNT_CODE,
