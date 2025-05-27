@@ -87,7 +87,9 @@
 							<h3>{{success_msg}}</h3>
 							<div style='display: {{display}}'>
 								<h2>What would you like to do?</h2>
+								{% if not is_b2b %}
 								<a class="btn btn-lg btn-danger" id="delete-btn">Delete my account</a>
+								{% endif %}
 								<a class="btn btn-lg btn-info" data-toggle="modal" data-target="#downloadDataModal">Download my data</a>
 							</div>
 							<br>
@@ -127,7 +129,7 @@
 								<h5 style="font-size: 120%;">Please confirm your email address:</h5>
 							<form method="post">
 									<div class="input-group" style="display: block; margin: auto;">
-										<label for"email" class="active">Email: </label>
+										<label for="email" class="active">Email: </label>
 										<input type="text" id="email-input" name="email" placeholder="example@example.com" required autofocus>
 										<input type="hidden" name="session-token" value={{session_token}}>
 										<input type="hidden" name="password" value={{password}}>
