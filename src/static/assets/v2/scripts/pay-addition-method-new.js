@@ -89,6 +89,7 @@ var logoutAndShowLoginModal = function () {
     $('#pay-conflict-error').hide();
     $("#js-elsa-upgrade").modal("hide");
     $("#js-elsa-signup").modal("show");
+    renderLoginRecaptcha();
 }
 
 var showProLtOnlyModal = function () {
