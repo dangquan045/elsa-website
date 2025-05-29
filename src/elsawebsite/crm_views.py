@@ -119,7 +119,8 @@ class BaseLeadView(BasePaymentMultiVN):
 
         if self.check_is_upgrade(request):
             self.is_upgrade = True
-            self.allow_discount = False
+            if self.unused_money > 0:
+                self.allow_discount = False
             self.not_allow_cod = True
             if self.unused_money > amount_order:
                 fail_template = self.get_fail_template('VN')
