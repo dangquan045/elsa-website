@@ -207,7 +207,7 @@ class GrowthLandingPage(BaseLandingView):
             auth_data = {}
             encoded_auth_data = request.COOKIES.get('auth_data', None)
             selected_package = request.GET.get('selected_package')
-            logger.info(f'[UNIVERSAL_SIGNIN][CRM] {'found' if encoded_auth_data else 'not found'} encoded_auth_data')
+            logger.info(f"[UNIVERSAL_SIGNIN][CRM] {'found' if encoded_auth_data else 'not found'} encoded_auth_data")
 
             if encoded_auth_data:
                 decoded_auth_data = self._decode_auth_data(encoded_auth_data)
