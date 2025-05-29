@@ -74,27 +74,40 @@ class GrowthLandingPage(BaseLandingView):
         
     @classmethod
     def _get_user_profile(cls, access_token: str):
-        resp = requests.get(
-            f'{settings.BE_HOST}/user/api/v1/account',
-            headers={
-                'x-session-token': access_token,
-                "Accept": "application/json"
-            }
-        )
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/user/api/v1/account',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
 
-        return resp.json()
+            resp_data = resp.json()
+            logger.info('[UNIVERSAL_SIGNIN][CRM] Get user profile success')
+            return resp_data
+        except Exception as e:
+            logger.error("[UNIVERSAL_SIGNIN][CRM] Get user profile failed by {e}")
+            return None
     
     @classmethod
     def _get_user_entitlement(cls, access_token: str):
-        resp = requests.get(
-            f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
-            headers={
-                'x-session-token': access_token,
-                "Accept": "application/json"
-            }
-        )
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
 
-        return resp.json()
+            resp_data = resp.json()
+            logger.info('[UNIVERSAL_SIGNIN][CRM] Get user entitlement success')
+            return resp_data
+        except Exception as e:
+            logger.error("[UNIVERSAL_SIGNIN][CRM] Get user entitlement failed by {e}")
+            return None
+        
     
     @classmethod
     def _get_selected_package_product_type(cls, product_type, selected_package):
@@ -194,9 +207,11 @@ class GrowthLandingPage(BaseLandingView):
             auth_data = {}
             encoded_auth_data = request.COOKIES.get('auth_data', None)
             selected_package = request.GET.get('selected_package')
+            logger.info(f'[UNIVERSAL_SIGNIN][CRM] {'found' if encoded_auth_data else 'not found'} encoded_auth_data')
 
             if encoded_auth_data:
                 decoded_auth_data = self._decode_auth_data(encoded_auth_data)
+                logger.info(f'[UNIVERSAL_SIGNIN][CRM] decode encoded_auth_data success')
                 if decoded_auth_data:
                     access_token = decoded_auth_data.get('access_token')
 
@@ -227,8 +242,9 @@ class GrowthLandingPage(BaseLandingView):
                                         is_redirect_to_profile_page = False
                                         
                                 if is_redirect_to_profile_page:
+                                    logger.info(f'[UNIVERSAL_SIGNIN][CRM] Redirect to /en/profile')
                                     return HttpResponseRedirect("/en/profile")
-                    
+                                
                     auth_data = {
                         'is_b2b_user': user_profile.get('is_b2b_user'),
                         'nova_mode': user_profile.get('nova_mode'),
@@ -237,6 +253,10 @@ class GrowthLandingPage(BaseLandingView):
                         'email': user_profile.get('email'),
                         'type': 'login'
                     }
+                    logger.info(f'[UNIVERSAL_SIGNIN][CRM][AUTH_DATA] {auth_data}')
+                    logger.info(f'[UNIVERSAL_SIGNIN][CRM] Redirect to {request.path}')
+                else:
+                    logger.error(f'[UNIVERSAL_SIGNIN][CRM] decode encoded_auth_data failed')
                             
             context = {
                 'elsa_info': get_elsa_info(),
