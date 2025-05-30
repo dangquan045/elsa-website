@@ -71,6 +71,7 @@ var showModal = function () {
 
 var handleRedirectLogin = function () {
     saveSessionInfo(null, null, null, null, null);
+    localStorage.setItem('universal_signin_source_page', window.location.href)
 
     if(window.sendGTMEvent) sendGTMEvent('login_popup', localStorage.getItem("selected_package") || null );
 
@@ -131,6 +132,7 @@ var logoutAndShowLoginModal = function () {
     }
 
     const authData = getCookieByKey("auth_data");
+    localStorage.removeItem('universal_signin_source_page')
     if (authData) {
         setLoadingStatus(true)
         saveSessionInfo(null, null, null, null, null);
