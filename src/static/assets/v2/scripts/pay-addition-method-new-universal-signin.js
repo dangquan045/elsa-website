@@ -135,8 +135,7 @@ var logoutAndShowLoginModal = function () {
         setLoadingStatus(true)
         saveSessionInfo(null, null, null, null, null);
         const redirectUrl = encodeURIComponent(window.location.href)
-        const logoutRedirectUrl = encodeURIComponent(`${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&ref=${window.location.href}&authMethods=email,google,apple,facebook`)
-        window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${logoutRedirectUrl}`
+        window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${redirectUrl}`
     }
 
     // $("#js-elsa-signup").modal("show");
