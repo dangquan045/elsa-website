@@ -244,6 +244,9 @@ var goToCheckoutPage = function() {
 }
 
 var handleRedirectLogin = function () {
+    saveSessionInfo('', '', '', '', '')
+    localStorage.setItem('universal_signin_source_page', window.location.href)
+    
     const params = {
         'from_url': window.location.href,
         'discount_code': DISCOUNT_CODE,
@@ -319,7 +322,18 @@ var logOut = function () {
         baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
-    window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${window.location.origin}/en/product`
+    let redirectUrl = localStorage.getItem('universal_signin_source_page');
+    if (!redirectUrl || !redirectUrl.startsWith('https://')) {
+        redirectUrl = `${window.location.origin}/en/product`;
+    }
+    
+    const queryString = new URLSearchParams({
+        'redirectUrl': redirectUrl
+    }).toString()
+
+    localStorage.removeItem('universal_signin_source_page')
+
+    window.location.href = `${baseUniversalSigninUrl}/logout?${queryString}`;
     return false;
 }
 
