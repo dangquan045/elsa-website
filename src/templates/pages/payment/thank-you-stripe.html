@@ -1206,21 +1206,24 @@
                 if (!session) {
                     return 
                 }
+                let jsonSession = null;
                 try {
-                    const jsonSession = JSON.parse(session);
+                    jsonSession = JSON.parse(session);
                 }
                 catch {
                     return
                 }
-
-                const sessionToken = jsonSession.get('value')
+                
+                if (!jsonSession || !jsonSession?.value) {
+                    return
+                }
 
                 const IDENTITY_SERVICE_URL = "{% if environ != 'PROD' %}https://staging.elsanow.co/identity{% else %}https://pool.elsanow.io/identity{% endif %}";
                 $.ajax({
                     url: `${IDENTITY_SERVICE_URL}/account/profile`,
                     type: 'GET',
                     headers: {
-                        'x-session-token': sessionToken,
+                        'x-session-token': jsonSession.value,
                         'application': 'universal_signin',
                         'Content-Type': 'application/json'
                     },
