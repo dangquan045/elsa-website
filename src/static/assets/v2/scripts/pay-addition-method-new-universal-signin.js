@@ -264,6 +264,7 @@ var showPayWithAccountModal = function () {
     $(".item").filter('[data-type="' + e + '"]').addClass("active");
 
     $('.email').text(USER_EMAIL);
+    $('#email').val(USER_EMAIL);
     $('.log-out').hide();
     if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     $("#js-elsa-upgrade").modal("show");
