@@ -178,7 +178,12 @@
         .hero-section {
             font-size: 10px;
             width: 100%;
+            {% if extra_info and extra_info.top_banner_layout == "classic" %}
+            background-color: #f0f0f0;
+            background-image: url("https://d1t11jpd823i7r.cloudfront.net/influencer/inf-without-image-hero-banner.svg");
+            {% else %}
             background-color: #221d6b;
+            {% endif %}
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -578,35 +583,73 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NG7PJJ54"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    
-{% include "promo_campaigns/jp_homepage/sections/header-short.html" %}
-{% include "promo_campaigns/jp_homepage/sections/inf_hero_section.html" %}
-{% include "promo_campaigns/influencer/section/jp/pricing_section.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_1.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_2.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_3.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_4.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_5.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_6.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_7.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_8.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_9.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_10.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_11.html" %}
-{#% include "promo_campaigns/jp_homepage/sections/pricing_section.html"  %#}
-{% include "promo_campaigns/jp_homepage/sections/section_12.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_13.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_14.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_15.html" %}
-{#% include "promo_campaigns/jp_homepage/sections/pricing_section.html"  %#}
-{% include "promo_campaigns/jp_homepage/sections/section_16.html" %}
-{% include "promo_campaigns/jp_homepage/sections/section_17.html" %}
-{% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
 
-<!-- Payment  -->
-{% block payment %}{% endblock %}
+{% if extra_info and extra_info.top_banner_layout == "classic" %}
+    {% with number_of_plans=package_of_discount_code|length %}
+        <section id="pricing" class="hero-section inf-flex inf-justify-center inf-align-center {% if number_of_plans == 3 and not extra_info.vimeo or number_of_plans == 2 and not extra_info.vimeo  %} hero-sec-h-3 {% else %} hero-sec-h-4 {% endif %}">
+            <div class="content-container inf-flex">
+                {% block with_image %}{% endblock %}
+                <div class="content">
+                    <a href="https://elsaspeak.com/en/" target="_blank" class="logo-img ga-track" id="ELSA-logo">
+                        {% if extra_info and extra_info.partner_logo_link %}
+                        <img src="{{extra_info.partner_logo_link}}" alt=""/>
+                            {% if extra_info.show_elsa_logo %}
+                            <br><br><br>
+                            <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA"/>
+                            {% endif %}
+                        {% else %}
+                        <img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA"/>
+                        {% endif %}
+                    </a>
+                    {% if banner_title and banner_title|get_item:LANGUAGE_CODE %}
+                        <h1>{{ banner_title|get_item:LANGUAGE_CODE|default:''|safe }}</h1>
+                    {% else %}
+                        <h1>{{ banner_title|get_item:'en'|default:''|safe }}</h1>
+                    {% endif %}
+                    {% if extra_info and extra_info.promotion_time %}
+                        <p class="time">
+                            {% if extra_info.promotion_time|get_item:LANGUAGE_CODE %}
+                                {{ extra_info.promotion_time|get_item:LANGUAGE_CODE|default:''|safe }}
+                            {% else %}
+                                {{ extra_info.promotion_time|get_item:'en'|default:''|safe }}
+                            {% endif %}
+                        </p>
+                    {% endif %}
+                    {% include "pieces/countdown_inf.html" %}
+                    {% include "promo_campaigns/influencer/pricing_boxes_jp.html" %}
+                </div>
+            </div>
+        </section>
+    {% endwith %}
+{% else %}
+    {% include "promo_campaigns/jp_homepage/sections/header-short.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/inf_hero_section.html" %}
+    {% include "promo_campaigns/influencer/section/jp/pricing_section.html" %}
+{% endif %}
 
+    {% include "promo_campaigns/jp_homepage/sections/section_1.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_2.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_3.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_4.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_5.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_6.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_7.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_8.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_9.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_10.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_11.html" %}
+    {#% include "promo_campaigns/jp_homepage/sections/pricing_section.html"  %#}
+    {% include "promo_campaigns/jp_homepage/sections/section_12.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_13.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_14.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_15.html" %}
+    {#% include "promo_campaigns/jp_homepage/sections/pricing_section.html"  %#}
+    {% include "promo_campaigns/jp_homepage/sections/section_16.html" %}
+    {% include "promo_campaigns/jp_homepage/sections/section_17.html" %}
+    {% include "promo_campaigns/influencer/section/popup/download-popup.html" %}
 
+    <!-- Payment  -->
+    {% block payment %}{% endblock %}
 </body>
 
 </html>
