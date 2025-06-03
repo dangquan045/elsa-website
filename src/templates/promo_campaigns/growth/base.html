@@ -155,7 +155,7 @@
     </div>
     <section id="body-section" class="text-center">
       <div class="body-section">
-      {% if distance_status == 1 and info.countdown_option != 'no_countdown' %}
+      {% if info.countdown_option != 'no_countdown' %}
         <div id="countdown-text">
           {{ content.countdown_title|safe }}
         </div>
