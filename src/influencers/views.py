@@ -271,6 +271,7 @@ class InfluencerView(BaseLandingView):
                 'promo_code': promo_code,
                 'promo_code_check': promo_code_check,
                 'query_json': self.get_query_json(request),
+                'template': template
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }

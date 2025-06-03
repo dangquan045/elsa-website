@@ -50,7 +50,12 @@
               {% if extra_info and extra_info.premium_countdown %}
               {% include "pieces/countdown_inf.html" %}
               {% endif %}
-              {% include "promo_campaigns/influencer/pricing_boxes_premium.html" %}
+
+              {% if "japan_daiimao_customized" in template %}
+                {% include "promo_campaigns/influencer/jp_daiimao_pricing_boxes.html" %}
+              {% else %}
+                {% include "promo_campaigns/influencer/pricing_boxes_premium.html" %}
+              {% endif %}
             </div>
       </div>
   </section>
