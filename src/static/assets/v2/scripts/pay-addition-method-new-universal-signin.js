@@ -86,7 +86,7 @@ var handleRedirectLogin = function () {
         baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
-    window.location.href = `${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,apple,google,facebook&app_id=crm&ref=${window.location.href}&selected_package=${localStorage.getItem('selected_package')}`
+    window.location.href = `${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,apple,google,facebook&app_id=crm&ref=${window.location.href}&selected_package=${localStorage.getItem('selected_package')}&lng=${window.LANGUAGE_CODE||'en'}`
 };
 
 var showLoginModal = function () {
