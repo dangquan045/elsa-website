@@ -1,0 +1,29 @@
+
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<div class="pricing-boxes inf-flex inf-justify-center {% if number_of_plans == 4 %} inf-flex-wrap {% endif %}">
+    {% for membership in memberships %}
+        {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership package=order_description|get_item:membership %}
+            <div class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %}">
+                <p class="package w-100 text-center" style="max-width: 100%;flex: none;font-size: 1.875em;">
+                    {% if name and name|get_item:LANGUAGE_CODE %}
+                        {{ name|get_item:LANGUAGE_CODE|get_item:'name'|default:''|safe }}
+                    {% else %}
+                        {{ order_description|get_item:membership|default:''|safe }}
+                    {% endif %}
+                </p>
+                <a href="{{name|get_item:'link'}}" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
+                    <p class="select-btn-text">
+                        {% if name and name|get_item:LANGUAGE_CODE %}
+                            {{ name|get_item:LANGUAGE_CODE|get_item:'button_text'|safe }}
+                        {% else %}
+                            {% trans 'SELECT' %}
+                        {% endif %}
+                    </p>
+                </a>
+            </div>
+        {% endwith %}
+    {% endfor %}
+</div>
