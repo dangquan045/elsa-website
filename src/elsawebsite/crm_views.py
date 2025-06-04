@@ -288,11 +288,15 @@ class BaseLeadView(BasePaymentMultiVN):
         discount_code = request.POST.get('discount_code', self.prefix_default)
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", _email) else _email
         
-        if lead_source.strip() == "LP24B":
+        if lead_source.strip() == "LP24B" or lead_source.strip() == 'Assessment-Test':
             validating_result = self.validate_form_name(name)
+            valid_phone = utils.SMS.format_vn_phone(phone)
             if not validating_result.get('validate_status'):
                 url = request.META.get('HTTP_REFERER')
                 return HttpResponse(','.join(validating_result.get('message')))
+            
+            if not valid_phone:
+                return HttpResponse("Số điện thoại của bạn chưa đúng định dạng. Vui lòng đăng ký lại thông tin hoặc liên hệ EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a> hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
 
         request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         while request_id in EXCHANGE_CRM_MEM:
