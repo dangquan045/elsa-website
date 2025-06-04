@@ -25,7 +25,11 @@ class SMS:
             logger.error(f'Invalid phone {phone}')
             return ''
         if _[0] == '+':
-            return _
+            if _[1:3] != '84':
+                logger.error(f'Invalid phone {phone}')
+                return ''
+            else:
+                return _
         elif len(_) < 11:
             return f'+84{_}'
         elif _[:2] == '84':
