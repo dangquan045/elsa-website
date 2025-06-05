@@ -158,4 +158,22 @@
 {% endif %}
 
 {% include "promo_campaigns/section/stripe_section_growth.html" %}
+
+<script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+        saveSessionInfo(
+            "{{auth_data.access_token}}", 
+            "{{auth_data.user_id}}", 
+            "{{auth_data.email}}", 
+            "{{auth_data.type}}", 
+            "{{auth_data.nova_mode}}"
+        );
+
+        const selectedPackage = {% if selected_package %}"{{ selected_package }}"{% else %}null{% endif %};
+        const stripeFormInput = document.querySelector('#stripe-form input[name="item_name"]')
+        if (selectedPackage && stripeFormInput) {
+            stripeFormInput.value = selectedPackage;
+        }
+    });
+</script>
 {%endblock%}

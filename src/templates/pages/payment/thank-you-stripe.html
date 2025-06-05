@@ -1202,7 +1202,42 @@
             }
 
             setTimeout(function () {
-                $('#back-to-profile').show();
+                const session = localStorage.getItem('session_token')
+                if (!session) {
+                    return 
+                }
+                let jsonSession = null;
+                try {
+                    jsonSession = JSON.parse(session);
+                }
+                catch {
+                    return
+                }
+                
+                if (!jsonSession || !jsonSession?.value) {
+                    return
+                }
+
+                const IDENTITY_SERVICE_URL = "{% if environ != 'PROD' %}https://staging.elsanow.co/identity{% else %}https://pool.elsanow.io/identity{% endif %}";
+                $.ajax({
+                    url: `${IDENTITY_SERVICE_URL}/account/profile`,
+                    type: 'GET',
+                    headers: {
+                        'x-session-token': jsonSession.value,
+                        'application': 'universal_signin',
+                        'Content-Type': 'application/json'
+                    },
+                    success: function (data, textStatus, jqXHR) {
+                    if (jqXHR.status === 200) {
+                        $('#back-to-profile').show();
+                    } else {
+                        console.log('Unexpected status:', jqXHR.status);
+                    }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                    console.error('Request failed. Status:', jqXHR.status, 'Error:', errorThrown);
+                    }
+                });
             }, 10000);
             // localStorage.removeItem('session_token');
             // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) {
