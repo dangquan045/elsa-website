@@ -15,13 +15,13 @@ class AvailableAPI(View):
         self.set_user({'username': 'webteam@elsanow.io'})
         try:
             return self.available()
-        except:
+        except Exception as e:
             extra_info = {
                 'purpose': 'Check django server availability'
             }
             # Move json context to decorator, call it extra data here
             msg = build_message('critical', function_name='django server available', step_purpose='response')
-            ELSALog().critical(msg, extra=extra_info, slack=True, db=False)
+            ELSALog().critical(msg, extra=extra_info, slack=True, db=False, exp=e)
 
 
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')

@@ -360,6 +360,14 @@ class ElsaProView(BaseLandingView):
 
     def render(self, request):
         self._set_template(self.country, translation.get_language())
+        try:
+            catalog_json_paywall = self.get_catalog_json_paywall(self.page_id, self.country, lang=translation.get_language())
+        except Exception as e:
+            logger.error(f"Error getting catalog json paywall: {e}")
+            catalog_json_paywall = {}
+            pass
+        prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=translation.get_language(), country=self.country)
+
         return render(request, self.template, {
             'pixel_id': self.pixel_id,
             'extra_promotion': self.extra_promotion,
@@ -374,7 +382,8 @@ class ElsaProView(BaseLandingView):
             'page_id': self.page_id,
             'device': 'iPhone',
             'elsa_info': get_elsa_info(),
-            'prices': self.get_prices(request),  # base on self.prefix
+            'prices': prices,
+            'prices_json': json.dumps(prices),
             'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
             'environ': settings.ENVIRON,
             'branch_io_key': settings.BRANCH_IO_KEY,

@@ -2,6 +2,8 @@ import base64
 import datetime
 import json
 import logging
+import re
+import uuid
 from typing import Dict, Optional, Tuple
 from urllib.parse import urlparse
 import gspread
@@ -341,39 +343,50 @@ class UniversalSigninRedirectView(View):
             return None
         
     @classmethod
-    def _get_user_profile(cls, access_token: str):
-        resp = requests.get(
-            f'{settings.BE_HOST}/user/api/v1/account',
-            headers={
-                'x-session-token': access_token,
-                "Accept": "application/json"
-            }
-        )
+    def _get_user_profile(cls, access_token: str, request_id=None):
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/user/api/v1/account',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
 
-        return resp.json()
+            resp_data =  resp.json()
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user profile from user_server successfully')
+            return resp_data
+        except Exception as e:
+            logger.error(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user profile from user_server failed by {e}')
     
     @classmethod
-    def _get_user_entitlement(cls, access_token: str):
-        resp = requests.get(
-            f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
-            headers={
-                'x-session-token': access_token,
-                "Accept": "application/json"
-            }
-        )
+    def _get_user_entitlement(cls, access_token: str, request_id=None):
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
 
-        return resp.json()
+            resp_data = resp.json()
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user entitlement from entitilement_server successfully with status {resp.status_code}')
+            return resp_data
+        except Exception as e:
+            logger.error(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] get user entitlement from entitilement_server failed by {e}')
+
         
     @classmethod
-    def _get_product_template_data(cls, request, access_token):
+    def _get_product_template_data(cls, request, access_token, request_id):
         next_url = request.GET.get('from_url', '/')
         selected_package = request.GET.get('selected_package')
         discount_code = request.GET.get('discount_code', '')
 
-        user_profile = cls._get_user_profile(access_token)
+        user_profile = cls._get_user_profile(access_token, request_id)
         
         
-        user_entitlement = cls._get_user_entitlement(access_token)
+        user_entitlement = cls._get_user_entitlement(access_token, request_id)
         user_tier = user_entitlement.get('tier', {})
         user_tier_code = user_tier.get('code', 'free')
         user_tier_expire_at = user_tier.get('expire_at')
@@ -386,52 +399,63 @@ class UniversalSigninRedirectView(View):
             'email': user_profile.get('email'),
             'type': 'login'
         }
+
+        logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][PRODUCT_TEMPLATE][{request_id}] template data - next_url {data}')
         
         if (
             selected_package == 'lifetime_membership_ai_role_play_sa' and not (
                 user_tier_code == 'pro' and not user_tier_expire_at
             )
         ):
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][PRODUCT_TEMPLATE][{request_id}] lifetime_membership_ai_role_play_sa case - next_url {next_url}')
             return next_url, data
         
         if user_tier_code == 'free':
             next_url = f"/payment/stripe/checkout?discount_code={discount_code}&membership={selected_package}"
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][PRODUCT_TEMPLATE][{request_id}] free user case - next_url {next_url}')
             return next_url, data
         
         next_url = f"/en/profile"
+        logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][PRODUCT_TEMPLATE][{request_id}] pro/premium case - next_url {next_url}')
         return next_url, data
         
     
     @classmethod
-    def _get_template_data(cls, request, access_token) -> Optional[Tuple[str, Dict]]:
+    def _get_template_data(cls, request, access_token, request_id) -> Optional[Tuple[str, Dict]]:
         template_data = None
         from_url = request.GET.get('from_url', '/')
         redirect_url = from_url
 
         from_url_obj = urlparse(from_url)
 
-        if from_url_obj.path == '/en/product':
-            redirect_url, template_data = cls._get_product_template_data(request, access_token)
+        if re.match(r"^/[a-zA-Z]{2}/product/?$", from_url_obj.path):
+            redirect_url, template_data = cls._get_product_template_data(request, access_token, request_id)
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] handle template /en/product - next_url {redirect_url}')
 
         return redirect_url, template_data
 
     def get(self, request, *args, **kwargs):
+        request_id = uuid.uuid4()
         encoded_auth_data = request.COOKIES.get('auth_data', None)
 
         if not encoded_auth_data:
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] encoded_auth_data notfound')
             return self._unauthorized_redirect(request)
 
         decoded_auth_data = self._decode_auth_data(encoded_auth_data)
         if not decoded_auth_data:
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] decoded_auth_data notfound')
             return self._unauthorized_redirect(request)
         
         access_token = decoded_auth_data.get('access_token')
-        template_data = self._get_template_data(request, access_token)
+        template_data = self._get_template_data(request, access_token, request_id)
         if not template_data:
+            logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] template_data notfound')
             return self._unauthorized_redirect(request)
         
         redirect_url, data = template_data
         request.session['template_data'] = data
 
+        logger.info(f'[UNIVERSAL_SIGNIN_CALLBACK][{request_id}] Redirected to {redirect_url}')
         return HttpResponseRedirect(redirect_url)
     

@@ -29,10 +29,8 @@ function selectInfPackage(package) {
             var month = new Date().getMonth();
             var day = new Date().getDate();
             date = new Date(year, month, day + trial_days);
-            if (typeof free_trial_text != "undefined" && !window.content_obj) {
-                free_trial_text = free_trial_text.replace('trial_days', trial_days);
-                $('#stripe-form button').text(free_trial_text);
-            }
+            const trialText = getButtonText(package);
+            $('#stripe-form button').text(trialText);
         } else {
             date = getNextSubscriptionDate(package);
             // if (typeof subscribe_text != "undefined" && !window.content_obj) {
@@ -68,4 +66,16 @@ function selectInfPackage(package) {
 
     $('#stripe-form input[name="item_name"]').val(membership);
     renderDropdownPackage();
+}
+
+function getButtonText(package, ) {
+    if ($.isEmptyObject(prices)) {
+        return '';
+    }
+    const packageType = getPackageType(package);
+    if (prices[packageType]) {
+        const packageInfo = prices.variant[packageType][package];
+        return packageInfo ? packageInfo.interface.button_text : '';
+    }
+    return free_trial_text;
 }

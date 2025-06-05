@@ -2862,3 +2862,15 @@ msgstr "Bạn sắp được nâng cấp!"
 
 msgid "classic_user_warning_message_content"
 msgstr "ELSA – gia sư AI hàng đầu thế giới – giờ đây mang đến kế hoạch học tập cá nhân hóa hoàn toàn theo trình độ, công việc và sở thích của bạn. Học dễ dàng hơn với các bài giảng bằng ngôn ngữ mẹ đẻ, đồng thời nhận phản hồi tức thì về ngữ pháp, độ trôi chảy và phát âm để cải thiện nhanh chóng.<br>Mua ngay và cùng hàng triệu người dùng tự tin làm chủ tiếng Anh mỗi ngày!"
+
+msgid "advanced_feedback"
+msgstr "Phản hồi chuyên sâu"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "Chế độ song ngữ và dịch tức thời"
+
+msgid "accent_voice_selection"
+msgstr "Chọn giọng nói và phát âm"
+
+msgid "nova_comparison_sa"
+msgstr "Trình phân tích giọng nói (Web) <small>Luyện tập cho các cuộc họp, phỏng vấn, thuyết trình và hơn thế nữa</small>"

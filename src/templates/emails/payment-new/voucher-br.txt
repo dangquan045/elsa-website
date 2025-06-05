@@ -1,0 +1,8 @@
+Código de ativação da ELSA Speak
+
+Parabéns! O seu pagamento foi concluído com sucesso. Agora você está prestes a começar sua jornada para aprender inglês com professores estrangeiros, utilizando a tecnologia de inteligência artificial do ELSA , um dos 5 aplicativos de prática de inglês mais populares do mundo
+
+Your activation code
+{% for voucher in voucher_list %}
+	{{voucher}}
+{%endfor%}

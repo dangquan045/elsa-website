@@ -7,7 +7,16 @@ from logs.logger import ELSALog
 from logs.message import build_message
 from elsawebsite.utils.redis import mem_cache
 
+class HealthCheckView(View):
+    """
+    Health check view to check the status of the server.
+    """
 
+    def get(self, request):
+        """
+        Handle GET requests to check server health.
+        """
+        return JsonResponse({'status': 'OK'})
 @create_log_context_decorator_for_class(scope='availability', logger=__name__, slack_channel='server')
 class AvailableAPI(View):
     message = 'checking django server availability'
@@ -19,11 +28,11 @@ class AvailableAPI(View):
         self.set_user({'username': 'webteam@elsanow.io'})
         try:
             return self.available()
-        except:
+        except Exception as e:
             extra_info = {
                 'issue': 'exception'
             }
-            ELSALog().critical(self.message, extra=extra_info, slack=True, db=False)
+            ELSALog().critical(self.message, extra=extra_info, slack=True, db=False, exp=e)
             return JsonResponse('Exception')
 
 

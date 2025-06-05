@@ -11,12 +11,13 @@ import sentry_sdk
 #     datefmt='%Y-%m-%dT%H:%M:%S'
 # )
 from django.conf import settings
-
+from observability.utils import feature_flag_manager
+from observability.otel import start_span, capture_exception
 from logs.context import get_logger, ctx_scope, ctx_request, ctx_ip, ctx_user, ctx_slack, ctx_logger
 from logs.models import LogEvent
 
 
-def log_slack(level, message, extra):
+def log_slack(level, message, extra, exp: Exception = None):
     # payment/non-payment/client-payment/client-nonpayment
     channel = ctx_slack.get() or 'server'
     attachments = [{
@@ -60,7 +61,7 @@ def log_slack(level, message, extra):
         print(r.status_code, r.text)
 
 
-def log_db(level, message, extra):
+def log_db(level, message, extra, exp: Exception = None):
     LogEvent.new(
         user=ctx_user.get(),
         ip=ctx_ip.get(),
@@ -73,7 +74,7 @@ def log_db(level, message, extra):
     )
 
 
-def log_console(level, message, extra):
+def log_console(level, message, extra, exp: Exception = None):
     if 'message' in extra:
         del extra['message']
     if ctx_logger.get():
@@ -83,7 +84,7 @@ def log_console(level, message, extra):
         logging.log(level, message, extra=extra)
 
 
-def log_sentry(level, message, extra):
+def log_sentry(level, message, extra, exp: Exception = None):
     with sentry_sdk.push_scope() as scope:
         try:
             scope.set_tag('scope', ctx_scope.get())
@@ -95,8 +96,21 @@ def log_sentry(level, message, extra):
         if extra:
             scope.set_extra("extra", extra)
         scope.set_level(level)
-        sentry_sdk.capture_message(message, level=level, scope=scope)
+        sentry_sdk.capture_message(message, level=level_string.get(level, 'info'))
 
+
+def log_signoz(level, message, extra, exp: Exception = None):
+    # with start_span('logger', 'log_event', f'Log level: {level}') as span:
+    #     if span:
+    #         print('log_signoz', level, message, extra)
+    #         span.set_attribute('level', level_string.get(level, 'info'))
+    #         span.set_attribute('message', message)
+    #         if extra:
+    #             for k, v in extra.items():
+    #                 span.set_attribute(f'log.extra.{k}', v)
+
+    if exp:
+        capture_exception(exp)
 
 level_string = {
     logging.CRITICAL: 'critical',
@@ -107,9 +121,14 @@ level_string = {
 
 
 class ELSALog:
-    def log(self, level, message, extra={}, db=False, console=True, sentry=True, slack=False):
-        print('slack', slack)
+    def log(self, level, message, extra={}, db=False, console=True, slack=False, sentry=None, signoz=None, exp: Exception = None):
+        if sentry is None:
+            sentry = feature_flag_manager.is_sentry_enabled()
+        if signoz is None:
+            signoz = feature_flag_manager.is_signoz_enabled()
+
         message = f'[{level}] {message}'
+
         try:
             cl, exc, tb = sys.exc_info()
             if tb:
@@ -117,44 +136,21 @@ class ELSALog:
             extra['errormessage'] = str(exc)
         except:
             logging.exception('ELSALog add error lineno')
-        with sentry_sdk.push_scope() as scope:
-            
-            try:
-                scope.set_tag('user', ctx_user.get())
-            except:
-                # No user
-                pass
-            try:
-                scope.set_tag('scope', ctx_scope.get())
-                scope.set_tag('ip', ctx_ip.get())
-                scope.set_tag('logger', ctx_logger.get())
-            except:
-                # No ctx
-                pass
-            if extra:
-                scope.set_extra("extra", extra)
-            scope.set_level(level_string.get(level, 'info'))
 
-            if db:  # log payment should be saved to db so it is easy to retrieve and re-run
+        log_methods = [
+            (db, log_db),
+            (console, log_console),
+            (sentry, log_sentry),
+            (slack, log_slack),
+            (signoz, log_signoz),
+        ]
+
+        for enabled, method in log_methods:
+            if enabled:
                 try:
-                    log_db(level, message, extra)
-                except:
-                    logging.exception('ELSALog log_db function')
-            if console:
-                try:
-                    log_console(level, message, extra)
-                except:
-                    logging.exception('ELSALog log_console function')
-            if sentry and level < logging.ERROR:
-                try:
-                    sentry_sdk.capture_message(message, level=level_string.get(level, 'info'), scope=scope)
-                except:
-                    logging.exception('ELSALog log_sentry function')
-            if slack:
-                try:
-                    log_slack(level, message, extra)
-                except:
-                    logging.exception('ELSALog log_slack function')
+                    method(level, message, extra, exp)
+                except Exception as e:
+                    logging.exception(f'ELSALog {method.__name__} function.\n {str(e)}')
 
     def warning(self, *args, **kwargs):
         self.log(logging.WARNING, *args, **kwargs)

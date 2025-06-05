@@ -18,6 +18,7 @@
     }(window, document, 'script',
         'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '325175681738700');
+    fbq('set', 'autoConfig', 'false', '325175681738700');
     fbq('track', 'PageView');
 </script>
 {% if payment_method == 'CODPayment' %}
@@ -39,7 +40,9 @@
             {
                 value: {{ price }},
                 currency: '{{ currency|upper }}',
-                event_id,
+            },
+            {
+                eventID: event_id
             }
         );
         {% endif %}

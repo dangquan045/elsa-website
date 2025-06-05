@@ -2,7 +2,9 @@
 {% load i18n %}
 <style>
     .is-combo table th:nth-child(3),
-    .is-combo table td:nth-child(3) {
+    .is-combo table td:nth-child(3),
+    .is-prolt-upgrade table th:nth-child(2),
+    .is-prolt-upgrade table td:nth-child(2) {
         display: none;
     }
 
@@ -235,6 +237,8 @@
 </style>
 {% if 'lifetime_membership_combo_elsa_pro_ai_role_play_sa' in info.pricing_boxes_setting %}
 <section class="text-center feature-table-1 is-combo">
+{% elif 'lifetime_membership' in info.pricing_boxes_setting %}
+<section class="text-center feature-table-1 is-prolt-upgrade">
 {% else %}
 <section class="text-center feature-table-1">
 {% endif %}

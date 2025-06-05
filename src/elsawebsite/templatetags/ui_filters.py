@@ -78,7 +78,7 @@ def currency(value, _currency):
     # return switcher.get(currency)(value) if currency in switcher else f'{value} {currency}'
     currencies_json = get_currency_json()
     try:
-        currencies_json['usd']["symbol"] = 'US$'
+        currencies_json['usd']["symbol"] = '$'
     except:
         pass
     currency_obj = currencies_json.get(_currency)
@@ -243,7 +243,10 @@ def add_discount_price(str, price):
 @register.filter
 def subtract(value1, value2):
     try:
-        return round(value1 - value2)
+        result = round((value1 - value2), 2)
+        if result == int(result):
+            return int(result)
+        return result
     except Exception:
         return ''
 

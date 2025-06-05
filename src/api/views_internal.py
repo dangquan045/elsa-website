@@ -172,6 +172,8 @@ class GetOrderInfo(View):
                 '<option value="paypal_th">Paypal Thailand</option>' \
                 '<option value="paypal_id">Paypal Indonesia</option>' \
                 '<option value="paypal_tw">Paypal Taiwan</option>' \
+                '<option value="stripe_onetime">Stripe Onetime</option>' \
+                '<option value="stripe_subscription">Stripe Subscription</option>' \
               '</select></div>' \
               '<input type="submit" name="submit">' \
               '</form>'
@@ -199,5 +201,9 @@ class GetOrderInfo(View):
             self._model = payment_portal.My2C2PVietnamTweak
         elif method == "id2c2p":
             self._model = payment_portal.My2C2PIndoTweak
+        elif method == "stripe_onetime":
+            self._model = payment_portal.StripeOnetimeTweak
+        elif method == "stripe_subscription":
+            self._model = payment_portal.StripeSubTweak
         order_data = self._model.get_data(order_id)
         return HttpResponse(json.dumps(order_data), content_type="application/json")

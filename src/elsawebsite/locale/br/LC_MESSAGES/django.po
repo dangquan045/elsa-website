@@ -3231,3 +3231,15 @@ msgstr "Sua conta está associada a uma organização. Por favor, entre em conta
 
 msgid "b2b_user_cannot_redeem"
 msgstr "Sua conta está associada a uma organização, portanto, você não pode resgatar um voucher diretamente. Por favor, entre em contato com o administrador da sua organização para obter acesso e mais assistência."
+
+msgid "advanced_feedback"
+msgstr "Feedback Avançado"
+
+msgid "bilingual_mode_instant_translation"
+msgstr "Modo bilíngue & Tradução Instantânea"
+
+msgid "accent_voice_selection"
+msgstr "Seleção de sotaque e voz"
+
+msgid "nova_comparison_sa"
+msgstr "Analisador de Voz (Web) <small>Pratique para reuniões, entrevistas, apresentações e mais</small>"

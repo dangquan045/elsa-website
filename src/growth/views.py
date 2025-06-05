@@ -6,7 +6,7 @@ from django.conf import settings
 from django.core.paginator import Paginator, PageNotAnInteger, EmptyPage
 from django.db import IntegrityError
 from django.shortcuts import render
-from django.utils.translation import ugettext_lazy
+import requests
 from django.views import View
 from django.http import HttpResponseNotFound, HttpResponse, HttpResponseRedirect
 import requests
@@ -15,7 +15,7 @@ from api.models_cache import HtmlCacheKeys
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
 from elsawebsite.landing_views import BaseLandingView
-from elsawebsite.utils.security import login_api, signup_api
+# from elsawebsite.utils.security import login_api, signup_api
 from elsawebsite.utils.template_cache import elsa_cache
 from elsawebsite.utils.website import get_country, set_lang, set_language_on_ip, get_browser_lang
 from .models import PageConfig
@@ -168,8 +168,6 @@ class GrowthLandingPage(BaseLandingView):
                         if config.info.get('template') == 'welcome':
                             template = 'promo_campaigns/growth/welcome_vn.html'
 
-            packages = config.info.get('pricing_boxes_setting')
-
             benefit_product_type = 'pro'
             catalog_json_paywall = {}
             if config.info.get('price_catalog'):
@@ -258,13 +256,30 @@ class GrowthLandingPage(BaseLandingView):
                 else:
                     logger.error(f'[UNIVERSAL_SIGNIN][CRM] decode encoded_auth_data failed')
                             
+            exchange_price_value = 0
+            exchange_price_data = {}
+            if pricing_boxes_setting.get('lifetime_membership_premium', {}).get('discount_type', '') == 'exchange_price':
+                _currency = prices.get('currency', 'usd')
+                try:
+                    response = requests.get(f'{settings.BE_HOST}/product-catalog/v1/exchange-prices/elsa_speak/lifetime?currency={_currency}')
+                    response.raise_for_status()
+                    exchange_price_data = response.json()
+                    potential_value = exchange_price_data.get('exchange_price')
+                    if isinstance(potential_value, (int, float)):
+                        exchange_price_value = potential_value
+                    else:
+                        logger.warning(f"Invalid or missing 'exchange_price' in API response for currency {_currency}. Response: {exchange_price_data}")
+                except requests.exceptions.RequestException as e:
+                    logger.error(f"API call to fetch exchange price failed: {e}")
+                except json.JSONDecodeError as e:
+                    logger.error(f"Failed to decode JSON from exchange price API: {e}")
             context = {
                 'elsa_info': get_elsa_info(),
                 'prices': prices,
                 'order_description': ORDER_DESCRIPTION.get(request.LANGUAGE_CODE),
                 'environ': settings.ENVIRON,
                 'info': config.info,
-                'package_count': len(packages),
+                'package_count': len(pricing_boxes_setting),
                 'country': country,
                 'lang': user_language,
                 'LANGUAGE_CODE': user_language,
@@ -279,7 +294,8 @@ class GrowthLandingPage(BaseLandingView):
                 'configuration_global': configuration(),
                 'query_json': self.get_query_json(request),
                 'auth_data': auth_data,
-                'selected_package': request.GET.get("selected_package")
+                'selected_package': request.GET.get("selected_package"),
+                'exchange_price_value': exchange_price_value,
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }

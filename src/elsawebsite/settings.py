@@ -16,6 +16,7 @@ from django.utils.translation import ugettext_lazy as _
 from dotenv import load_dotenv
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
+from observability.utils import feature_flag_manager
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 MAIN_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -174,14 +175,6 @@ CORS_ORIGIN_WHITELIST = [
     "https://backend-vn-website.elsanow.io",
     "https://elsaspeak.blog",
     "http://cms-elsa.elsanow.io",
-    "https://vn-stag.elsaspeak.com",
-    "https://id-stag.elsaspeak.com",
-    "https://tw-stag.elsaspeak.com",
-    "https://ph-stag.elsaspeak.com",
-    "https://sg-stag.elsaspeak.com",
-    "https://my-stag.elsaspeak.com",
-    "https://la-stag.elsaspeak.com",
-    "https://hk-stag.elsaspeak.com",
     "https://vn.elsaspeak.com",
     "https://admin-stg.elsaspeak.biz",
     "https://partner.elsaspeak.com",
@@ -193,6 +186,7 @@ CORS_ORIGIN_WHITELIST = [
 ]
 
 CORS_ORIGIN_REGEX_WHITELIST = [
+    r"^https://[a-z]{2}-stag\.elsaspeak\.com$",
     r"^https://\w+\.elsaspeak\.com$",
     r"^https://\w+\.elsaspeak\.biz$",
     r"^https://\w+\.elsanow\.io$",
@@ -362,25 +356,26 @@ LOGGING = {
 # 	LOGGING['loggers'].pop('')
 ALLOW_LOGGING_SCOPES = ['payment', 'client-payment', 'login', 'api', 'api_client']
 
-sentry_sdk.init(
-    dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
-    integrations=[DjangoIntegration()],
-    environment=ELSA_STAGE,
-    # Set traces_sample_rate to 1.0 to capture 100%
-    # of transactions for performance monitoring.
-    # We recommend adjusting this value in production,
-    traces_sample_rate=0.001 if ELSA_STAGE == 'production' else 0.01,
+if feature_flag_manager.is_sentry_enabled:
+    sentry_sdk.init(
+        dsn="https://5dcc3603b5334f37aa2b5ddcbcd3dcc8@o83917.ingest.sentry.io/5597868",
+        integrations=[DjangoIntegration()],
+        environment=ELSA_STAGE,
+        # Set traces_sample_rate to 1.0 to capture 100%
+        # of transactions for performance monitoring.
+        # We recommend adjusting this value in production,
+        traces_sample_rate=0.001 if ELSA_STAGE == 'production' else 0.01,
 
-    # If you wish to associate users to errors (assuming you are using
-    # django.contrib.auth) you may enable sending PII data.
-    send_default_pii=False,
-    # debug=True,
-    # By default the SDK will try to use the SENTRY_RELEASE
-    # environment variable, or infer a git commit
-    # SHA as release, however you may want to set
-    # something more human-readable.
-    # release="myapp@1.0.0",
-)
+        # If you wish to associate users to errors (assuming you are using
+        # django.contrib.auth) you may enable sending PII data.
+        send_default_pii=False,
+        # debug=True,
+        # By default the SDK will try to use the SENTRY_RELEASE
+        # environment variable, or infer a git commit
+        # SHA as release, however you may want to set
+        # something more human-readable.
+        # release="myapp@1.0.0",
+    )
 
 # Internationalization
 # https://docs.djangoproject.com/en/1.9/topics/i18n/
@@ -679,6 +674,9 @@ ADFLEX_API = os.getenv('ADFLEX_API', 'https://s2s.adflex.vn/v2/cpa/advertisers/e
 ADFLEX_TOKEN = os.getenv('ADFLEX_TOKEN', 'xGfS24511OqpkVV5mcL9')
 ADFLEX_OFFER_ID = os.getenv('ADFLEX_OFFER_ID', 'elsaspeak-vn')
 
+SIGNOZ_ENABLED = os.getenv('SIGNOZ_ENABLED', False)
+SENTRY_ENABLED = os.getenv('SENTRY_ENABLED', False)
+
 SPEECH_ACCESS = os.getenv('SPEECH_ACCESS')
 SPEECH_SECRET_KEY = os.getenv('SPEECH_SECRET_KEY')
 SPEECH_SCORE_AUDIO_URL = os.getenv('SPEECH_SCORE_AUDIO_URL')
@@ -712,5 +710,6 @@ CRM_TWD_VND_RATIO = 768.57
 CRM_PHP_VND_RATIO = 440.74
 CRM_SGD_VND_RATIO = 18343.15
 CRM_HKD_VND_RATIO = 3247.67
+CRM_BRL_VND_RATIO = 4566.51
 YOLA_SLACK_CHANNEL = 'https://hooks.slack.com/services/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'
 SMS_ALPHANUMERIC_SENDER_IDS = os.getenv('SMS_ALPHANUMERIC_SENDER_IDS', 'ELSASPEAK')

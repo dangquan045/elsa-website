@@ -58,7 +58,10 @@ function selectPackageGeneral(package) {
             date = new Date(year, month, day + trial_days);
             if (typeof free_trial_text != "undefined" && !window.content_obj) {
                 free_trial_text = free_trial_text.replace('trial_days', trial_days)
-                $('#stripe-form button').text(free_trial_text);
+                $('#stripe-form #button-text').text(free_trial_text);
+            } else {
+                const text = $('#stripe-form #button-text').text().replace('7', trial_days);
+                $('#stripe-form #button-text').text(text);
             }
         } else {
             if (package.startsWith('two_year')) {
@@ -187,7 +190,7 @@ var showPayErrorAlert = function (message) {
 
 var classicUserWarning = function () {
     var session_token = getActiveSession();
-    let nova_mode = session_token.profile?.nova_mode;
+    let nova_mode = session_token?.profile?.nova_mode;
     if (!nova_mode) {
         $('.js-classic-user-warning').show();
     }
@@ -227,12 +230,13 @@ var goToCheckoutPage = function() {
     // $("#js-elsa-signup").modal('hide');
     if(window.paymentEventsTracking) paymentEventsTracking('payment_load');
     var base_payment_url;
-    if (ENVIRON != 'PROD') {
+    if (ENVIRON === 'DEV') {
+        base_payment_url = 'http://localhost:8000'
+    } else if (ENVIRON != 'PROD') {
         base_payment_url = 'https://web-stag.elsanow.co'
     } else {
         base_payment_url = 'https://elsaspeak.com'
     }
-    // base_payment_url = 'http://localhost:5000'
     // membershipSelected = $('#paypal-form input[name="item_name"]').val();;
     const membershipSelected = localStorage.getItem('selected_package');
     var url = base_payment_url + '/payment/stripe/checkout?discount_code=' + DISCOUNT_CODE + '&membership=' + membershipSelected;
@@ -240,6 +244,9 @@ var goToCheckoutPage = function() {
 }
 
 var handleRedirectLogin = function () {
+    saveSessionInfo('', '', '', '', '')
+    localStorage.setItem('universal_signin_source_page', window.location.href)
+    
     const params = {
         'from_url': window.location.href,
         'discount_code': DISCOUNT_CODE,
@@ -250,14 +257,33 @@ var handleRedirectLogin = function () {
 
     const queryString = new URLSearchParams(params).toString()
     const redirectParams = window.location.search ? window.location.search + `&${queryString}` : `?${queryString}`
-    const redirectUrl = encodeURIComponent(`${window.location.origin}/universal_signin_callback${redirectParams}`)
+    const redirectUrl = `${window.location.origin}/universal_signin_callback${redirectParams}`
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
         baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
-    window.location.href = `${baseUniversalSigninUrl}?redirectUrl=${redirectUrl}&authMethods=email,apple,google,facebook&app_id=en_product&ref=${window.location.href}&selected_package=${localStorage.getItem('selected_package')}`
+    const selectedPackage = localStorage.getItem('selected_package');
+    const selectedPlan = $(`.select-plan.btn-cta[data-type="${selectedPackage}"]`);
+
+    const currentQueryString = Object.fromEntries(new URLSearchParams(window.location.search));
+    const currentLanguage = currentQueryString?._lang_ ?? null;
+
+    const universalSignInParams = {
+        'redirectUrl': redirectUrl,
+        'authMethods': 'email,apple,google,facebook',
+        'app_id': 'en_product',
+        'ref': window.location.href,
+        'selected_package': localStorage.getItem('selected_package'),
+        'title': selectedPlan ? selectedPlan.text() : ''
+    }
+
+    if (currentLanguage) {
+        universalSignInParams['lng'] = currentLanguage;
+    }
+
+    window.location.href = `${baseUniversalSigninUrl}?${new URLSearchParams(universalSignInParams).toString()}`
 };
 
 var showLoginModal = function () {
@@ -290,14 +316,24 @@ var showLoginModal = function () {
 
 var logOut = function () {
     removeSessionInfo();
-    parent.history.go(-2);
 
     let baseUniversalSigninUrl = 'https://accounts.elsaspeak.com'
     if (ENVIRON != 'PROD') {
         baseUniversalSigninUrl = 'https://id-stg.elsanow.co'
     }
 
-    window.location.href = `${baseUniversalSigninUrl}/logout?redirectUrl=${window.location.origin}/en/product`
+    let redirectUrl = localStorage.getItem('universal_signin_source_page');
+    if (!redirectUrl || !redirectUrl.startsWith('https://')) {
+        redirectUrl = `${window.location.origin}/en/product`;
+    }
+    
+    const queryString = new URLSearchParams({
+        'redirectUrl': redirectUrl
+    }).toString()
+
+    localStorage.removeItem('universal_signin_source_page')
+
+    window.location.href = `${baseUniversalSigninUrl}/logout?${queryString}`;
     return false;
 }
 
@@ -389,11 +425,24 @@ var getSessionEmailOrEmailPaymentFormOrUserId = function () {
     return email || ''
 }
 
+function initPackageButtonText() {
+    if ($('.plan-box').length) {
+        if(prices.trial_period_days.three_months_credit_premium) {
+            const text = $('.plan-box a[data-type="three_months_credit_premium"]').text().replace('7', prices.trial_period_days.three_months_credit_premium);
+            $('.plan-box a[data-type="three_months_credit_premium"]').text(text)
+        }
+        if(prices.trial_period_days.one_year_credit_premium) {
+            const text = $('.plan-box a[data-type="one_year_credit_premium"]').text().replace('7', prices.trial_period_days.one_year_credit_premium);
+            $('.plan-box a[data-type="one_year_credit_premium"]').text(text)
+        }
+    }
+}
 
 $("document").ready(function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     $(".select-plan").on("click", showLoginModal);
     classicUserWarning();
+    initPackageButtonText();
 });
 

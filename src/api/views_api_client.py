@@ -168,9 +168,9 @@ class Auth(View):
                             }
                             return HttpResponse(json.dumps(json_resp), content_type='application/json', status=400)
             return self.response(request=request, client_id=client_id, user_id=user_id, game_count=game_count)
-        except:
+        except Exception as e:
             msg = build_message(function_name='api_client_post', step_purpose='Authentication')
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
             json_resp = {
                 "success": False,
                 "error_code": "SERVER_ERROR",
@@ -193,9 +193,9 @@ class Auth(View):
             total_seconds = pt.second + pt.minute * 60 + pt.hour * 3600 + day_number * 24 * 3600
 
             return total_seconds
-        except:
+        except Exception as e:
             msg = build_message(function_name='string2seconds', step_purpose='Authorization', reset_utc_time=reset_utc_time)
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
             return 0
 
     def get_user(self, client_id, user_id):
@@ -243,9 +243,9 @@ class Auth(View):
             if _count >= limit:
                 return True
             return False
-        except:
+        except Exception as e:
             msg = build_message(function_name='check_limit_count', step_purpose='Authorization')
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
             return False
 
     def update_limit_count(self, key, ttl):
@@ -255,9 +255,9 @@ class Auth(View):
                 increase_1(key)
             else:
                 set_cache_string(key, 1, ttl=ttl)
-        except:
+        except Exception as e:
             msg = build_message(function_name='update_limit_count', step_purpose='Authorization')
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
 
     def set_redis_concurrent_playing(self, client_id, user_id):
         self.update_limit_count(self._redis_key_concurrent_playing(client_id, user_id), self.redis_ttl)
@@ -283,9 +283,9 @@ class Auth(View):
                 # new week and (> Monday or (Monday and time > reset_utc_time))
                 return 1
             return int(obj.get('count', 0)) + 1
-        except:
+        except Exception as e:
             msg = build_message(function_name='check_redis_obj', step_purpose='Authorization')
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
             return no_week_games + 1
 
     def set_redis_obj(self, client_id, user_id, game_count):
@@ -309,9 +309,9 @@ class Auth(View):
                 })
             else:
                 increase_1_json(key, 'count')
-        except:
+        except Exception as e:
             msg = build_message(function_name='set_redis_obj', step_purpose='Authorization')
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
 
     @staticmethod
     def sign(raw_sign):
@@ -462,9 +462,9 @@ class EndConversation(Auth):
                 # TODO: save job data to db
                 pass
 
-        except:
+        except Exception as e:
             msg = build_message(function_name='End-Conversation-Logging', step_purpose='save logs to s3')
-            ELSALog().critical(msg)
+            ELSALog().critical(msg, exp=e)
         return JsonResponse({"success": True})
 
 

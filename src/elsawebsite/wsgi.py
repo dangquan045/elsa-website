@@ -10,7 +10,9 @@ https://docs.djangoproject.com/en/1.9/howto/deployment/wsgi/
 import os
 
 from django.core.wsgi import get_wsgi_application
+from observability.otel import setup_otel
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "elsawebsite.settings")
 
+setup_otel()
 application = get_wsgi_application()

@@ -5,7 +5,6 @@ import logging
 import time
 import uuid
 from urllib import parse
-
 from dateutil.relativedelta import relativedelta
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
@@ -777,9 +776,10 @@ class StripeCheckout(BaseLandingView):
         universal_signin_data = request.session.get('template_data')
 
         page_template = 'pages/payment/stripe/checkout.html'
+
         return render(request, page_template, {
             'environ': settings.ENVIRON,
-            'prices': self.get_prices(request), # base on self.prefix
+            'prices': self.get_prices(request),
             'configuration_global': configuration(),
             'query_json': self.get_query_json(request),
             'universal_data': universal_signin_data

@@ -719,14 +719,18 @@ class Dashboard(View):
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
                 try:
-                    session_token = json.loads(response.text)['session']
+                    data = json.loads(response.text)
+                    session_token = data['session']
                     if session_token.strip() == '':
                         logger.warning('Login return empty session')
                         login_context['error'] = sorry_message
                         return render(request, 'pages/user-dash.html', login_context)
+                    profile = data.get('profile', {})
+                    is_b2b = profile.get('is_b2b_user', False)
+                    nova_mode = profile.get('nova_mode', False)
                     return render(request, 'pages/dashboard.html',
                                   {"session_token": session_token, "email": 'facebook',
-                                   "facebook_token": facebook_token, "server": server})
+                                   "facebook_token": facebook_token, "server": server, "is_b2b": is_b2b, "nova_mode": nova_mode})
                 except:
                     login_context['error'] = sorry_message
                     return render(request, 'pages/user-dash.html', login_context)
@@ -801,14 +805,18 @@ class Dashboard(View):
             body = {"email": email, "password": password}
             response = requests.post(LOGIN_URL, headers=headers, json=body)
             if response.status_code == 200:
-                session_token = json.loads(response.text)['session']
+                data = json.loads(response.text)
+                session_token = data['session']
                 if session_token.strip() == '':
                     login_context['error'] = sorry_message
                     return render(request, 'pages/user-dash.html', login_context)
                 if result:
+                    profile = data.get('profile', {})
+                    is_b2b = profile.get('is_b2b_user', False)
+                    nova_mode = profile.get('nova_mode', False)
                     return render(request, 'pages/dashboard.html',
                                   {"session_token": session_token, "email": email,
-                                   "password": password, "server": server,
+                                   "password": password, "server": server, "is_b2b": is_b2b, "nova_mode": nova_mode, 
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')})
                 else:
                     login_context['error'] = ugettext_lazy('Only humans allowed!')

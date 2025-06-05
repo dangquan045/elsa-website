@@ -1,0 +1,432 @@
+{% extends "pages/base_payment.html" %}
+{% load static %}
+{% load i18n %}
+{% load ui_filters %}
+{% block scriptFB %}
+<script>
+    fbq('init', '325175681738700');
+    {% if method and currency %}
+    fbq('track', 'CompleteOnlinePayment',
+            {
+                content_name: '{{ method }}',
+                currency: '{{ currency|upper }}',
+            }
+        
+    )
+    {% endif %}
+</script>
+{% endblock %}
+{% block scriptTikTok %}
+    {% if lead_source_config and lead_source_config.titok_pixel %}
+        {% include "vn/ad_channel_tracking/tiktok_pixel.html" %}
+        <script async defer>
+            function tiktokEvent(amt, currency, is_trial, method, is_global=false) {
+                var content_type = 'vnlocal';
+                if (window.ttq) {
+                    ttq.track('CompletePayment', {
+                        value: amt,
+                        currency: currency.toUpperCase(),
+                        content_category: method
+                    }) 
+                }
+            }
+            {% if amt and currency %}
+                tiktokEvent({{amt}}, "{{currency}}", false, "{{method}}", false)
+            {% endif %}
+        </script>
+    {% endif %}
+{% endblock %}
+{% block style %}
+<style>
+    @font-face {
+        font-family: 'Nunito';
+        font-weight: normal;
+        font-style: normal;
+        src: url('../../../static/assets/v2/fonts/Nunito-Regular.ttf');
+    }
+    *, *::after, *::before {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Open Sans", sans-serif;
+        width: 100%;
+        color: #222326;
+        min-height: 100%;
+    }
+    img {
+        max-width: 100%;
+        display: inline-block;
+    }
+
+    .navbar {
+        position: relative;
+        min-height: 80px;
+        margin-bottom: 32px;
+        background-color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1350px;
+        padding: 0 15px;
+        margin: 0 auto;
+    }
+
+    nav img {
+        width: 150px;
+    }
+
+    .navbar__link {
+        margin: 0;
+        font-size: 16px;
+        color: #8F8EA1;
+    }
+
+    .navbar__link a {
+        display: inline-block;
+        color: inherit;
+        text-decoration: none;
+        background: url("/assets/v2/images/icon-close.svg") no-repeat right center;
+        padding-right: 24px;
+    }
+
+    .center-text {
+        font-size: 30px;
+        line-height: 23px;
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .center-sub-text {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .center-sub-text-1 {
+        font-size: 16px;
+        line-height: 21px;
+    }
+
+    .center-button {
+        text-align: center;
+        font-size: 24px;
+        line-height: 28px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
+        width: 360px;
+        display: inline-block;
+        border-radius: 50px;
+        padding: 22px 0px;
+        margin-top: 30px;
+    }
+
+    .center-button-1 {
+        border: 1px solid #cfcfcf;
+        text-align: center;
+        font-size: 18px;
+        line-height: 24px;
+        font-weight: 700;
+        color: #2F80ED;
+        width: 346px;
+        display: inline-block;
+        border-radius: 16px;
+        padding: 11px 0px;
+        margin-bottom: 8px;
+    }
+
+    .center-content {
+        text-align: center;
+        margin-top: 250px;
+    }
+
+    .center-content-1 {
+        text-align: center;
+        margin-top: 94px;
+    }
+
+    .center-content-2 {
+        text-align: center;
+        padding: 64px 0;
+    }
+
+    .center-image {
+        width: 320px;
+        margin-bottom: 32px;
+    }
+
+    .center-image-1 {
+        margin-top: 22px;
+        width: 320px;
+        margin-bottom: 16px;
+    }
+
+    .center-sub-link {
+        /* font-size: 13px; */
+        line-height: 24px;
+        color: #2F80ED;
+        text-decoration: underline;
+
+    }
+    a {
+        color: #3CADFF;
+    }
+    .welcome-title {
+        margin-bottom: 20px;
+        font-size: 32px;
+    }
+    .welcome-title span {
+        background: linear-gradient(292deg, #713FF4 25.14%, #CD55FF 104.99%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .group-box {
+        display: flex;
+        gap: 0 24px;
+        justify-content: center;
+    }
+    .box .btn {
+        display: inline-flex;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 5px 25px;
+        margin-top: 15px;
+        border-radius: 123px;
+        background: linear-gradient(180deg, #4E4AFE 0%, #0501B3 100%);
+        color: #fff;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none !important;
+    }
+
+    .group-box .box {
+        padding: 24px 15px;
+        border-radius: 16px;
+        border: 1px solid #D7D6D6;
+        background: linear-gradient(180deg, rgba(229, 88, 231, 0.10) 1.25%, rgba(103, 115, 248, 0.10) 101.25%);
+        width: 445px;
+        margin-bottom: 20px;
+    }
+
+    .box .box-inner {
+        display: flex;
+    }
+    .box-inner .qr-code {
+        flex: 0 0 162px;
+        max-width: 162px;
+    }
+    .box ul {
+        margin: 0;
+        text-align: left;
+    }
+    .box ul li + li {
+        margin-top: 10px;
+    }
+    .box-inner ul {
+        flex: 1 0 0;
+        padding-right: 10px;
+    }
+    .note em {
+        color: #FA3;
+        font-size: 14px;
+    }
+
+    .text-warning {
+        color: #ec8103;
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    @media (max-width: 767px) {
+        .desktop {
+            display: none !important;
+        }
+        nav img {
+            width: 120px;
+        }
+
+        .header-text {
+            margin: 20px 20px 20px 0px;
+        }
+
+        .center-button {
+            width: 340px;
+        }
+
+        .center-content {
+            margin-top: 200px;
+        }
+
+        .center-content-1 {
+            margin-top: 25px;
+        }
+
+        .center-content-2 {
+            padding: 0 15px 50px;
+        }
+
+        .center-text {
+            line-height: 32px;
+            margin-bottom: 32px;
+            margin-left: 16px;
+            margin-right: 16px;
+        }
+        .welcome-title {
+            font-size: 24px;
+        }
+        .group-box, .box .box-inner {
+            display: block;
+        }
+        .group-box .box {
+            padding: 15px;
+            max-width: 100%;
+            margin: 0 auto 20px;
+        }
+        .box-inner .qr-code {
+            margin: 0 auto;
+            margin-top: 15px;
+        }
+    }
+    @media (min-width: 768px) {
+        .mobile {
+            display: none !important;
+        }
+    }
+</style>
+{%endblock%}
+{%block scriptGTM%}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-KQRHB23G');</script>
+	<!-- End Google Tag Manager -->
+{%endblock%}
+{%block content%}
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KQRHB23G"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<nav class="navbar">
+    <div class="navbar__logo">
+        <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
+    </div>
+    {% if is_upgrade %}
+    <p class="navbar__link"><a href="https://vn.elsaspeak.com/user">Back to Profile</a></p>
+    {% endif %}
+</nav>
+<div class="center-content-2">
+    {% if error_message %}
+      <h5 style="color: red;">{{error_message}}</h5>
+      <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
+    {% else  %}
+        {% if is_upgrade %}
+            {% if 'PREMIUM' in product_types or 'AI_ROLE_PLAY_SA' in product_types and product_types %}
+            <figure><img src="{% static 'assets/v2/images/thumb-payment-success.png' %}" alt="" width="452"></figure>
+            {% if 'PREMIUM' in product_types %}
+            <h1 class="welcome-title"><span>Cảm ơn bạn đã chọn ELSA Premium</span></h1>
+            {% else %}
+            <h1 class="welcome-title"><span>Cảm ơn bạn đã chọn gói Conversation Bundle</span></h1>
+            {% endif %}
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Để luyện tập với <strong>ELSA AI</strong>, hãy quét mã QR ngay</li>
+                            <li>Xem video hướng dẫn nhanh ngay <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">tại đây</a></a>.</li>
+                        </ul>
+                        <div class="qr-code">
+                            {% if 'PREMIUM' in product_types %}
+                            <img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162">
+                            {% else %}
+                            <img class="desktop" src="{% static 'assets/v2/images/conversation-qr-code.png' %}" alt="" width="162">
+                            {% endif %}
+                            <a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="box">
+                    <ul>
+                        <li>Để luyện tập với Speech Analyzer, hãy nhấn ngay vào nút bên dưới</li>
+                        <li><a href="https://www.youtube.com/watch?v=4uLZpmUzc-g" target="_blank">Xem hướng dẫn nhanh</a> để tìm hiểu cách sử dụng Speech Analyzer.</li>
+                    </ul>
+                    <a href="https://speechanalyzer.elsaspeak.com/" target="_blank" class="btn">Speech Analyzer</a>
+                </div>
+            </div>
+            <div class="note">
+                <p>Tài khoản đăng nhập của bạn sẽ giống với tài khoản bạn sử dụng để đăng kí ELSA. Nếu bạn chưa biết cách đăng nhập, vui lòng xem hướng dẫn <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">tại đây</a>.</p>
+                <p><em>Nếu tài khoản của bạn chưa nâng cấp thành công, vui lòng đăng xuất sau đó đăng nhập lại để được cập nhật</em></p>
+            </div>
+            {% else %}
+            <figure><img src="{% static 'assets/v2/images/thumb-pro-payment-success.png' %}" alt="" width="303"></figure>
+            <h1 class="welcome-title"><span style="background-image: linear-gradient(183deg, #FFB339 0.03%, #FF128E 243.66%);">Chúc mừng bạn đã là thành viên của ELSA Pro</span></h1>
+            <div class="group-box">
+                <div class="box">
+                    <div class="box-inner">
+                        <ul>
+                            <li>Để luyện tập với <strong>ELSA AI</strong>, hãy quét mã QR ngay</li>
+                            <li>Xem video hướng dẫn nhanh ngay <a href="https://www.youtube.com/watch?v=wCZADv5a6h8" target="_blank">tại đây</a>.</li>
+                        </ul>
+                        <div class="qr-code"><img class="desktop" src="{% static 'assets/v2/images/premium-qr-code.png' %}" alt="" width="162"><a href="#"><img class="mobile" src="{% static 'assets/v2/images/app-store.svg' %}" alt="" width="165"></a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="note">
+                <p>Tài khoản đăng nhập của bạn sẽ giống với tài khoản bạn sử dụng để đăng kí ELSA. Nếu bạn chưa biết cách đăng nhập, vui lòng xem hướng dẫn <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank">tại đây</a>.</p>
+                <p><em>Nếu tài khoản của bạn chưa nâng cấp thành công, vui lòng đăng xuất sau đó đăng nhập lại để được cập nhật</em></p>
+            </div>
+            {% endif %}
+
+            {% if vouchers and vouchers|length > 0 %}
+                <p>Auto redeem không thành công, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a> để được hỗ trợ</p>
+            {% endif %}
+        {% else %}
+            <p class="center-text">Parabéns para você!</p>
+            {% if product_types and 'PREMIUM' in product_types %}
+            <p class="center-sub-text"><b>Você se tornou um membro Premium da ELSA</b></p>
+            {% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
+            <p class="center-sub-text"><b>Você se tornou um membro Premium da ELSA</b></p>
+            {% else %}
+            <p class="center-sub-text"><b>Você se tornou um membro Pro da ELSA</b></p>
+            {% endif %}
+            <img src="{% static "assets/v2/images/students.png" %}" class="center-image-1" alt="">
+            <p class="center-sub-text">Seu código de ativação da ELSA:</p>
+            {% for voucher in voucher_list %}
+                <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
+                <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
+                <script type="text/javascript">
+                    $('#tap-label-{{voucher|split_voucher}}').click(function () {
+                        handle_copy('{{voucher|split_voucher}}');
+                    });
+                </script>
+                <p>({{voucher|split_description}})</p>
+            {% endfor %}
+            <p class="center-sub-text"><a target="_blank" href="https://www.elsaspeak.com/app/activate-voucher-code" class="center-sub-link">Copie o código e clique neste link para ativar sua conta</a></p>
+            {% if message %}
+            <p class="text-warning">{{ message }}</p>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</div>
+<script type="text/javascript">
+    function handle_copy(id) {
+        let copyLink = document.querySelector('#code-detail-' + id);
+         copyLink.setAttribute('type', 'text');
+         copyLink.select();
+         try {
+             var successful = document.execCommand('copy');
+             var msg = successful ? 'successful' : 'unsuccessful';
+             alert('Copied ' + msg)
+         } catch (err) {
+             console.log(err)
+         }
+         copyLink.setAttribute('type', 'hidden');
+         window.getSelection().removeAllRanges()
+    }
+</script>
+{%endblock%}

@@ -34,6 +34,7 @@ from elsawebsite.settings import CRM_DEAL_CACHE_KEY_PREFIX, CRM_LEAD_CACHE_KEY_P
 from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
 from .utils.website import get_time
+from observability.otel import start_span, capture_exception
 
 DEFAULT_PREFIX = 'VNTEL'
 logger = logging.getLogger(__name__)
@@ -118,7 +119,8 @@ class BaseLeadView(BasePaymentMultiVN):
 
         if self.check_is_upgrade(request):
             self.is_upgrade = True
-            # self.allow_discount = False
+            if self.unused_money > 0:
+                self.allow_discount = False
             self.not_allow_cod = True
             if self.unused_money > amount_order:
                 fail_template = self.get_fail_template('VN')
@@ -258,8 +260,9 @@ class BaseLeadView(BasePaymentMultiVN):
             try:
                 membership_dict = json.loads(membership_dict_raw)
                 membership = BasePaymentMultiVN.join_memberships(membership_dict)
-            except:
+            except Exception as e:
                 logger.warning(f'incorrect membership_dict_raw format {membership_dict_raw} from {request.path}')
+                capture_exception(e)
         membership = membership or 'one_year_credit_premium'
         combo_obj = None
         if combo:
@@ -285,11 +288,15 @@ class BaseLeadView(BasePaymentMultiVN):
         discount_code = request.POST.get('discount_code', self.prefix_default)
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", _email) else _email
         
-        if lead_source.strip() == "LP24B":
+        if lead_source.strip() == "LP24B" or lead_source.strip() == 'Assessment-Test':
             validating_result = self.validate_form_name(name)
+            valid_phone = utils.SMS.format_vn_phone(phone)
             if not validating_result.get('validate_status'):
                 url = request.META.get('HTTP_REFERER')
                 return HttpResponse(','.join(validating_result.get('message')))
+            
+            if not valid_phone:
+                return HttpResponse("Số điện thoại của bạn chưa đúng định dạng. Vui lòng đăng ký lại thông tin hoặc liên hệ EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a> hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
 
         request_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
         while request_id in EXCHANGE_CRM_MEM:
@@ -364,8 +371,9 @@ class BaseLeadView(BasePaymentMultiVN):
         try:
             logger.info(f"Sync lead to database {lead.id}")
             lead.save()
-        except:
+        except Exception as e:
             logger.error(f"Fail sync lead to database {lead.id}")
+            capture_exception(e)
 
         return lead
 
@@ -441,6 +449,7 @@ class BaseLeadView(BasePaymentMultiVN):
                 is_fake = False
             except Exception as e:
                 logger.exception(f'create crm lead fail - request_id {request_id}')
+                capture_exception(e)
                 is_fake = True
             self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
                                     wtls=request.POST.get('web_tracking_lead_source', ''),
@@ -590,7 +599,7 @@ class BaseLeadView(BasePaymentMultiVN):
         query_dict = self.get_query_dict(request)
         post_data = request.POST.dict()
         referrer_url = post_data.get('referrer-url', None)
-        if referrer_url is None:
+        if referrer_url is None and 'localhost' not in request.META.get('HTTP_REFERER', ''):
             referrer_url = request.META.get('HTTP_REFERER')
         post_data['referrer-url'] = referrer_url
 

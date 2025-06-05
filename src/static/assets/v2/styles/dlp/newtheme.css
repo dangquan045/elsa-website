@@ -1511,6 +1511,17 @@ tr:first-child {
     padding: 0;
 }
 
+.modal-header .header-text {
+    font-size: 14px;
+    text-align: right;
+}
+.modal-header .header-text p {
+    margin: 0;
+}
+.modal-header .header-text .log-out {
+    color: #ee3202;
+    cursor: pointer;
+}
 .elsa-modal .modal-body button.close {
     position: absolute;
     outline: none;

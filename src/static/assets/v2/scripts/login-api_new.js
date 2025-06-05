@@ -145,6 +145,12 @@ var onloadCallback = function () {
     }
 };
 
+function renderLoginRecaptcha() {
+    if (typeof grecaptcha !== 'undefined' && typeof widget1 !== 'undefined') {
+        grecaptcha.reset(widget1);
+    }
+}
+
 window.onload = function () {
     if (window.jQuery) {
         // jQuery is loaded

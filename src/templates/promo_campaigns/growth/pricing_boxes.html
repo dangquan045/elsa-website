@@ -78,7 +78,7 @@
                       {% else %} 
                         {% if info.display_type == "intro" %}
                           <p class="plan-price-2"> {{ intro_price|intcomma:False|currency:prices.currency }}</p>
-                        {% else %}  
+                        {% else %}
                           <p class="plan-price-2"> {{ discount_price|intcomma:False|currency:prices.currency }}</p>
                         {% endif %} 
                       {% endif %} 
@@ -94,7 +94,7 @@
                     <div class="col-lg-12 ">
                       {% if intro_percent == 0 and discount_percent == 0 %}
                       {% else %}
-                      <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
+                        <p class="plan-price-strike">{{ price|intcomma:False|currency:prices.currency }}</p>
                       {% endif %} 
                     </div>
                   {% endif %}
