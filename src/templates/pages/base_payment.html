@@ -33,8 +33,8 @@
 
     (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     {% if currency == "VND" %}
-    fbq('init', '1932551870109661');
-    fbq('init', '933148357219248');
+    fbq('init', '325175681738700');
+    fbq('set', 'autoConfig', false, '325175681738700');
     {% endif %}
     {% if currency == "THB" %}
     fbq('init', '530603578891469');
@@ -42,7 +42,6 @@
     {% if currency == "IDR" %}
     fbq('init', '743114263958892');
     {% endif %}
-    // fbq('init', '615578832780710');
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
     function facebookEvent(amt, currency, is_trial, method, is_global=false) {
@@ -59,7 +58,7 @@
             });
         } else {
             const event_id = 'Purchase_325175681738700_{{ order_no }}'
-            if (currency.toUpperCase() === 'VND' && event_id.includes('325175681738700')) {
+            if (currency.toUpperCase() === 'VND') {
                 fbq('track', 'Purchase', {
                     value: amt,
                     currency: currency.toUpperCase(),
@@ -86,12 +85,6 @@
             });
         } 
     }
-    {%if facebook_pixel %}
-        {% for p in facebook_pixel %}
-            fbq('init', '{{p}}');
-            fbq('set', 'autoConfig', false, '{{p}}'); 
-        {% endfor %}
-    {% endif %}
     // {{method}} {{amt}} {{currency}} {{ is_trial|yesno:"true,false" }}
     {% if method != 'stripe' %}  // for stripe need to check if payment success
         {% if amt and currency %}
@@ -123,30 +116,6 @@
         gtag('config', 'UA-123524315-15');
     {% endif %}
     </script>
-    <!-- add tag remaketing 26/9/2019-->
-    <!-- Google Tag Manager -->
-    {% if data_layer_id and data_layer_amount %}
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
-    <script> // 24/01/2022 - Linh Tang - https://elsacorp.atlassian.net/browse/WB-870
-        (function (w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({
-                'gtm.start': new Date().getTime(),
-                event: 'gtm.js'
-            });
-            var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s),
-                dl = l != 'dataLayer' ? '&l=' + l : '';
-            j.async = true;
-            j.src =
-                'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-WQNZLV3');
-    </script>
 
     <script>
         dataLayer.push({ecommerce: null});
@@ -169,12 +138,6 @@
     {% else %}
     {% endif %}
     <script>
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-PV9MWL5');
-
     window.dataLayer = window.dataLayer || [];
     function gtagEvent(amt, currency, is_trial, method, is_global=false) {
         var payment_type = 'vnlocal';

@@ -2,17 +2,6 @@
 {% load static %}
 {% load i18n %}
 {% load ui_filters %}
-{% block scriptFB %}
-<script>
-    fbq('init', '325175681738700');
-    {% if method and currency %}
-    fbq('track', 'CompleteOnlinePayment', {
-        content_name: '{{ method }}',
-        currency: '{{ currency|upper }}',
-    });
-    {% endif %}
-</script>
-{% endblock %}
 {% block style %}
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
@@ -274,12 +263,12 @@
 	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-	})(window,document,'script','dataLayer','GTM-T96GNZT');</script>
+	})(window,document,'script','dataLayer','GTM-W6F39QX');</script>
 	<!-- End Google Tag Manager -->
 {%endblock%}
 {%block content%}
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T96GNZT"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W6F39QX"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <nav class="navbar">
