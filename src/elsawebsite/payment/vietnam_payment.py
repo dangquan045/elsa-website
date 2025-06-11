@@ -947,9 +947,9 @@ class BasePaymentViewVN(BaseVoucherPayment):
         else:
             if kwargs.get('membership'):
                 membership = kwargs.get('membership')
-                product_types = product_code_to_product_type(membership, None)
+                product_types = [product_code_to_product_type(membership, None)]
             else:
-                product_types = 'ELSA_SPEAK'
+                product_types = ['ELSA_SPEAK']
         name = 'quý khách hàng'
         customer_email = 'EMAIL'
         return render(request, page_template,
