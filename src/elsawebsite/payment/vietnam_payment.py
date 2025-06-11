@@ -914,7 +914,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
                     self.payment_error_timeout_msg = 'Sorry, the system is taking too long to process, please contact customer service for support!'
                 return render(request, fail_template,
                             {"error_message": self.payment_error_timeout_msg, "currency": _currency})
-            
+
             voucher_list = voucher_info['voucher'].split(', ')
             package_dict = voucher_info.get('package_dict', {})
             elsa_voucher_list, external_codes = self.breakdown_voucher_list(voucher_list)
@@ -1190,6 +1190,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     logger.exception('payment convert hkd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
+                if currency_check != 'usd':
+                    try:
+                        currency_rate = currency_check.upper() + 'VND'
+                        _ratio = configuration().get(currency_rate)
+                        vnd_amount = int(amount * _ratio)
+                    except:
+                        logger.exception(f'payment convert {currency_check} to vnd')
+                        pass
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
             external_vouchers = []
@@ -1382,7 +1390,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     except Exception as e:
                         logger.exception(f'send_to_fpt({customer_name}, {customer_email}, {voucher_list}, {phone}, {membership}, {method})')
                         pass
-            
+
             if method == "shopee":
                 co_funding = payment_info.get("data", {}).get("co_funding", None)
                 if co_funding:
@@ -1440,7 +1448,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             return voucher_list_and_external_code
 
         return voucher_util.get_voucher_list(order_no)
-    
+
 
     def success_payment_upgrade(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, currency, device, method, payment_info):
 
@@ -1492,6 +1500,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 logger.exception('payment convert brl to vnd')
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
         else:
+            if currency_check != 'usd':
+                try:
+                    currency_rate = currency_check.upper() + 'VND'
+                    _ratio = configuration().get(currency_rate)
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception(f'payment convert {currency_check} to vnd')
+                    pass
             vnd_amount = self.convert_usd_to_vnd(usd_amount)
 
         external_vouchers = []
@@ -1521,7 +1537,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         discount_percent = self.get_discount_percent(discount_code, currency, before_external_voucher_amount, membership)
 
         lang = 'vi' if customer_country == 'VN' else 'en'
-        
+
         user_id = data_order.get('user_id', '')
         site_code = data_order.get('site_code', '')
         method = data_order.get('method', '')
@@ -1554,7 +1570,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     'usd': before_external_voucher_usd_amount,
                     'usd_ratio': ratio
                 }
-        
+
         added_external_voucher = False
         if currency.lower() == 'vnd' and not added_external_voucher and len(external_vouchers) > 0:
             format_external_vouchers = {}
@@ -1575,7 +1591,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                         package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
                         is_upgrade=True, product_type=product_type
         )
-        
+
         if phone and customer_country == 'VN':
             try:
                 format_phone = utils.SMS.format_vn_phone(phone)
@@ -2724,11 +2740,11 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
-            logger.warning(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
+            logger.info(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
             response = payment_portal.paypal_capture_order(data_request.get("order_id"))
             extend_obj = self.process(request, response, data_request)
             response.update(extend_obj)
-            logger.warning(f"Paypal-Vietnam capture result: {response}")
+            logger.info(f"Paypal-Vietnam capture result: {response}")
             return JsonResponse(data=response)
         except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
