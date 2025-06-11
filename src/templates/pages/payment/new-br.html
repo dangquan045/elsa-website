@@ -2,20 +2,6 @@
 {% load static %}
 {% load i18n %}
 {% load ui_filters %}
-{% block scriptFB %}
-<script>
-    fbq('init', '325175681738700');
-    {% if method and currency %}
-    fbq('track', 'CompleteOnlinePayment',
-            {
-                content_name: '{{ method }}',
-                currency: '{{ currency|upper }}',
-            }
-        
-    )
-    {% endif %}
-</script>
-{% endblock %}
 {% block scriptTikTok %}
     {% if lead_source_config and lead_source_config.titok_pixel %}
         {% include "vn/ad_channel_tracking/tiktok_pixel.html" %}

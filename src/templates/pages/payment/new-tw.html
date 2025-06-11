@@ -2,17 +2,6 @@
 {% load static %}
 {% load i18n %}
 {% load ui_filters %}
-{% block scriptFB %}
-<script>
-    fbq('init', '325175681738700');
-    {% if method and currency %}
-    fbq('track', 'CompleteOnlinePayment', {
-        content_name: '{{ method }}',
-        currency: '{{ currency|upper }}',
-    });
-    {% endif %}
-</script>
-{% endblock %}
 {% block style %}
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
