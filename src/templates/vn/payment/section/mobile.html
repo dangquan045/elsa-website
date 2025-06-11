@@ -150,9 +150,7 @@
             {% if not not_allow_cod %}
                 {% include "vn/payment/section/mobile/cod.html" %}
             {% endif %}
-            {% if not is_upgrade %}
             {% include "vn/payment/section/mobile/fundiin.html" %}
-            {% endif %}
             {% if allow_sms_viettel %}
                 {% include "vn/payment/section/sms_viettel.html" %}
             {% endif %}
