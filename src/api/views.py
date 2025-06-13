@@ -984,7 +984,7 @@ class HubspotAddNewContact(LandingPageB2BView):
             json_data = request.POST
         if not json_data:
             return HttpResponse(status=400, content='No data!')
-        
+
         contact_email = json_data.get('email')
         name = json_data.get('name', '')
         organization_name = json_data.get('organization_name', '')
@@ -1030,15 +1030,19 @@ class HubspotAddNewContact(LandingPageB2BView):
         hubspotAPI = HubspotAPI()
         contact_id = hubspotAPI.get_contact_id(contact_email)
         if contact_id is None:
-            contact = hubspotAPI.create_new_contact(company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=note, ads_kwargs=ads_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
-            country_locale = 'Global'
-            mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
-            if "japan" in country.lower() or phone_number.startswith("81"):
-                country_locale = "Japan"
-                mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
+            try:
+                contact = hubspotAPI.create_new_contact(company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=note, ads_kwargs=ads_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
+                country_locale = 'Global'
+                mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
+                if "japan" in country.lower() or phone_number.startswith("81"):
+                    country_locale = "Japan"
+                    mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
 
-            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject=mail_subject, country=country_locale)
-            return HttpResponse(content=json.dumps({"success": True, "msg": "Contact added"}))
+                self.send_email_to_client(contact_name=name, contact_email=contact_email, subject=mail_subject, country=country_locale)
+                return HttpResponse(content=json.dumps({"success": True, "msg": "Contact added"}))
+            except Exception as e:
+                logger.exception(e)
+                return HttpResponse(status=400, content=json.dumps({"success": False, "msg": "Property values were not valid"}))
         else:
             json_resp = {
                 "success": False,
@@ -2017,7 +2021,7 @@ class ElsaGlobalConfig(View):
 class GetIP(View):
     def get(self, request):
         return JsonResponse({'ip': real_ip(request), 'country': get_country(request)})
-    
+
 
 class ClearMemCache(View):
     def get(self, request):

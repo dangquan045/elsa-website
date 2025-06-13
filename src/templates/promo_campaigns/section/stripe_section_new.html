@@ -43,16 +43,16 @@
 <script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
 
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.13"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.14"></script>
 
 {% elif query_json and query_json.for_qa_only %}
 
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.13"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.14"></script>
 
 {% else %}
 
     {% if stripe_version and stripe_version == 'v2' %}
-    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.6.0"></script>
+    <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_new.js" %}?v=0.7.0"></script>
     {% else %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_new.js" %}?v=0.5.8"></script>
     {% endif %}

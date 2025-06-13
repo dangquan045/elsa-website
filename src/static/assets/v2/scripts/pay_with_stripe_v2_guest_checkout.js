@@ -21,7 +21,7 @@ function getSiteId() {
     } catch (e) {
         trackingError({errorMessage: e.message});
     }
-    
+
 }
 
 function trackingError(error) {
@@ -138,7 +138,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
-        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, '', result.error.message || ''); 
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, '', result.error.message || '');
     } else {
         const membership = $('#stripe-form input[name="item_name"]').val();
         const token = result.token.id;
@@ -192,7 +192,7 @@ function stripePaymentMethodHandler(result) {
             if (!PAY_AS_GUEST) {
                 sub_json.email = getSessionEmailOrEmailPaymentForm();
             }
-            
+
             const req = makeSubscriptionRequest()
             req.setData(type, SUBSCRIPTION_PAYMENT.token, sub_json)
             req.post();
@@ -250,7 +250,7 @@ function stripeReadyHandler() {
                 } else {
                     loadingL();
                     lockStripeSubmit();
-            
+
                     if (!window.PAY_WITH_ACCOUNT && !window.PAY_AS_GUEST) updateEmailBeforePayment();
 
                     if (PAYMENT_METHOD_ID === '-1') {
@@ -305,6 +305,7 @@ function checkStripe() {
         currency: (prices['usd_require'] || _getParam('currency') === 'usd') ? 'USD' : prices.currency,
         price: (prices['usd_require'] || _getParam('currency') === 'usd') ? prices['usd'][_package] : prices['discount_prices'][_package],
         email: email,
+        name: $('#name').val() || email.split('@')[0] || '',
         session_token: session_token,
         pay_with_account: PAY_WITH_ACCOUNT,
         promo: prices.promo?.code?.code || ''
@@ -595,7 +596,7 @@ function makeSubscriptionOrder() {
                     payment.product_id = prices.subscription[order.membership];
                 } else {
                     // if package not exist in subscription then show error
-                    showUpgradeErrorModal();    
+                    showUpgradeErrorModal();
                 }
                 // save for another call
                 Object.assign(STRIPE_DATA, {
@@ -734,5 +735,5 @@ function updateEmailBeforePayment() {
         //append css through jquery to input element
         $('#email').css('border', '1px solid red');
     }
-    
+
 }
