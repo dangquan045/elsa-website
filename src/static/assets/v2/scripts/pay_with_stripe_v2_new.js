@@ -21,7 +21,7 @@ function getSiteId() {
     } catch (e) {
         trackingError({errorMessage: e.message});
     }
-    
+
 }
 
 function trackingError(error) {
@@ -138,7 +138,7 @@ function stripePaymentMethodHandler(result) {
         stopLoadingL();
         unlockStripeSubmit();
         showPayErrorAlert(result.error.message);
-        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, '', result.error.message || ''); 
+        if (window.paymentEventsTracking) paymentEventsTracking('payment_fail', 0, '', result.error.message || '');
     } else {
         const membership = $('#stripe-form input[name="item_name"]').val();
         const token = result.token.id;
@@ -293,6 +293,7 @@ function checkStripe() {
         currency: (prices['usd_require'] || _getParam('currency') === 'usd') ? 'USD' : prices.currency,
         price: (prices['usd_require'] || _getParam('currency') === 'usd') ? prices['usd'][_package] : prices['discount_prices'][_package],
         email: email,
+        name: $('#name').val() || email.split('@')[0] || '',
         session_token: session_token,
         pay_with_account: PAY_WITH_ACCOUNT,
         promo: prices.promo?.code?.code || ''
@@ -714,5 +715,5 @@ function updateEmailBeforePayment() {
         //append css through jquery to input element
         $('#email').css('border', '1px solid red');
     }
-    
+
 }

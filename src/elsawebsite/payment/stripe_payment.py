@@ -311,7 +311,7 @@ class StripeSubNotify(BaseStripePayment):
 
     def post(self, request):
         body = json.loads(request.body.decode('utf-8'))
-        # logger.info(f'[StripeSubNotify] {body}')
+        logger.info(f'[StripeSubNotify] {body}')
         event = body.get('event', '')
         data = body.get('data', {})
         payment_request_id = data.get('order_id')
