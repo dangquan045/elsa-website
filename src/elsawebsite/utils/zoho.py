@@ -874,7 +874,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         except:
             logger.error(f"Could not found CRMID of lead: {email} {phone}")
             return None
-    return None
+
     try:
         """
         Close Won a lead
