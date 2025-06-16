@@ -431,10 +431,10 @@ def get_client_info(record_id):
         logger.exception(msg)
 
     return client_info
-    
+
 @fake_zoho
 def cache_get_lead_by_lead_id(lead_id):
-    
+
     cache_key = f'{settings.CRM_LEAD_CACHE_KEY_PREFIX}_{lead_id}'
     is_exist_cache = s3.is_exist(cache_key)
 
@@ -661,7 +661,7 @@ def get_membership(crm_info: dict):
     membership_subform = get_membership_from_subform(crm_info)
     if membership_subform is not None:
         return membership_subform
-    
+
     membership = crm_info.get('package_payment') or crm_info.get('quantity_package') or \
                  crm_info.get('Package') or package_sold_to_membership(crm_info.get('Package_sold', crm_info.get('Package_Name', ''))) or \
                  'lifetime_membership'
@@ -790,7 +790,7 @@ def update_crm_fields(record_id, field_value, _type="LEAD", all_data={}):
     package_data = s3.get_subform_packages()
     if not package_data:
         raise ValueError("No package data from json!")
-    
+
     for package_name, amount in amount_dict.items():
         quantity = quantity_dict.get(package_name, 1)
         _amount = amount / quantity
@@ -862,7 +862,19 @@ def update_lead_payment_method(record_id, payment_method):
 
 @fake_zoho
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
+    crm_client = crm_client_handler(refresh=True)
+    phone = kwargs.get("phone")
+    email = kwargs.get("email")
 
+    if not record_id or str(record_id) == 'undefined':
+        try:
+            search_res = crm_client.LEADS.search_lead(criteria=f'((Email:equals:{email})and(Phone:equals:{phone}))')
+            record_id = json.loads(search_res.text)['data'][0]['id']
+            print(f"crm_id found: {record_id}")
+        except:
+            logger.error(f"Could not found CRMID of lead: {email} {phone}")
+            return None
+    return None
     try:
         """
         Close Won a lead
@@ -877,8 +889,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         _data = {
             "Payment_method": payment_method,
             "Deal_Name": deal_name,
-            "Phone_number": kwargs.get("phone"),
-            "Email": kwargs.get("email"),
+            "Phone_number": phone,
+            "Email": email,
             "Amount": int(amount),
             "Code": str(code),
             "voucher_code": str(voucher_code),
@@ -886,7 +898,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         }
         if 'price_reducing_code' in kwargs:
             _data['Discount_Code'] = kwargs['price_reducing_code']
-        
+
         if 'package_dict' in kwargs:
             package_dict = kwargs.get('package_dict')
             package_data = s3.get_subform_packages()
@@ -895,13 +907,13 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             """
             package_dict = {
                 'one_year_credit': {
-                    'quantity': 1, 
-                    'price': 1800, 
-                    'amount': 1800, 
-                    'currency': 'thb', 
-                    'vouchers': ['THTELMRRWKNRXG42A'], 
-                    'product_type': 'ELSA_SPEAK', 
-                    'usd': 54.58, 
+                    'quantity': 1,
+                    'price': 1800,
+                    'amount': 1800,
+                    'currency': 'thb',
+                    'vouchers': ['THTELMRRWKNRXG42A'],
+                    'product_type': 'ELSA_SPEAK',
+                    'usd': 54.58,
                     'usd_ratio': 32.976498
                 },
                 ...
@@ -949,7 +961,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             crm_update_record(record_id=record_id,
                             data=data_update_lead,
                             module="LEAD")
-        crm_client = crm_client_handler()
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"convert_lead_to_deal for {response.status_code} response info: {response.text}")
 
@@ -985,8 +996,8 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                             subform_info = deal_info.get("Order_info_by_products", [])
                     data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
                     if membership_str:
-                        data_tracking_map['Package'] = membership_str 
-                        data_tracking_map['Package_Name'] = membership_str 
+                        data_tracking_map['Package'] = membership_str
+                        data_tracking_map['Package_Name'] = membership_str
                     deal_data = {
                         "data": [
                             {
