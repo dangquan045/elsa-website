@@ -513,7 +513,7 @@ class BaseVoucherPayment(BasePayment):
             email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
             logger.exception(f'auto redeem [crm_id] {crm_id} [membership] {membership} [order_id] {order_id}: {str(e)}')
             return False
-        
+
 
     def auto_redeem_upgrade(self, prefix, membership, user_id, price, product_type, site_code, discount, **kwargs):
         # {
@@ -541,7 +541,7 @@ class BaseVoucherPayment(BasePayment):
                 logger.error(data['message'])
                 email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Auto redeem upgrade flow for user {user_id} with {membership} package is not successful.')
                 return False
-            
+
         except Exception as e:
             email_sender.send_mail_async(settings.ADMIN_MAILS, 'auto_redeem', f'Error: {e}')
             logger.exception(f'auto redeem [crm_id] {user_id} [membership] {membership} | {str(e)}')

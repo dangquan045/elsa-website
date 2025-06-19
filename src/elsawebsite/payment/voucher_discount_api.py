@@ -467,7 +467,7 @@ class DiscountAPI(BaseLeadView):
                 return {
                     'check_external_vouchers': data['check_external_vouchers'],
                     **self.code_non_exist_response(),
-                    **self.generate_payment_params(False, data['price'], order_description, data),
+                    **self.generate_payment_params(False, data['price'] - unused_money, order_description, data),
                 }
             try:
                 restriction = DiscountCodeRestriction.get(data['voucher'])
@@ -1078,12 +1078,7 @@ class DiscountAPIFundiin(DiscountMultiAPI):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         if 'check_external_vouchers' not in data:
             data['check_external_vouchers'] = []
-        if is_valid:
-            amt = new_price
-        else:
-            amt = data['price']
 
-        # amt = two_decimal_number(amt)
         crm_id = data["crm_id"]
         if not crm_id:
             logger.warning(f"crm_id empty: {data}")
@@ -1097,15 +1092,15 @@ class DiscountAPIFundiin(DiscountMultiAPI):
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         fields = ['order_id', 'crm_id', 'type', 'name', 'email', 'phone',
                   'membership', 'discount_code', 'price', 'lead_source', 'check_external_vouchers',
-                  'combo']
+                  'combo', 'is_upgrade', 'user_id', 'site_code']
         obj = {key: data.get(key, ' ') for key in fields}
         obj['second_discount_code'] = data.get('voucher', '')
         if 'voucher' in obj:
             del obj['voucher']
-        _amount = int(amt) - sum([_['total_amount'] for _ in data['check_external_vouchers']])
+        _amount = int(new_price) - sum([_['total_amount'] for _ in data['check_external_vouchers']])
         _amount = max(int(_amount), 0)
         obj['price'] = _amount
-        obj['amount'] = amt
+        obj['amount'] = new_price
         obj['actual_amount'] = _amount
         is_success, message = CreateOrder().call_fundiin_booking_api(obj)
         if is_success:

@@ -54,7 +54,7 @@ def send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=
 
 
 def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), bcc_to_admins=True):
-    logger.info(f'send email to {to_addrs} {subject} {text_body}')
+    logger.info(f'send email to {to_addrs} {subject}')
     key = settings.SENDGRID_KEY
     sg = sendgrid.SendGridAPIClient(api_key=key)
     data = dict()
