@@ -54,7 +54,20 @@ class MediaFiles(View):
             Marker=marker,
             MaxKeys=100
         )
-        list_files = [o["Key"].replace('_extras_/', '') for o in result.get('Contents') if o['Size'] != 0]
+        list_files = []
+        for o in result.get('Contents'):
+            if o['Size'] != 0:
+                filename = o["Key"].replace('_extras_/', '')
+                ext = filename.lower().rsplit('.', 1)[-1]
+                if ext in ['jpg', 'jpeg']:
+                    file_type = 'image'
+                elif ext == 'mp3':
+                    file_type = 'audio'
+                elif ext == 'mp4':
+                    file_type = 'video'
+                else:
+                    file_type = 'other'
+                list_files.append({'name': filename, 'type': file_type})
         context = {
             "media_link": settings.UPLOAD_MEDIA_LINK,
             "list_files": list_files,

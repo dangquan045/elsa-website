@@ -1,793 +1,295 @@
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml">
+{% load ui_filters %}
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=650, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Email of activation code</title>
+    <style media="all" type="text/css">
+    /* -------------------------------------
+    GLOBAL RESETS
+------------------------------------- */
 
-<head>
-  <!--[if gte mso 9]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
-  <meta content="width=device-width" name="viewport">
-  <style>
-  /* #### Mobile Phones Portrait #### */
-  /* #### iPhone 4+ Portrait or Landscape #### */
-  @media only screen and (max-width: 480px) {
-    table[class=contentInner] {
-      width: 100% !important;
-      padding: 0px;
-      margin: 0px;
+    body {
+      font-family: Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.5;
+      -ms-text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
     }
 
-    img[class=zpImage] {
-      width: 260px !important;
-      max-width: 360px !important;
-      text-align: center;
-      margin: 0px;
-      padding: 0px
-    }
-
-    body,
-    table,
-    td,
-    p,
-    a,
-    li,
-    div,
-    span,
-    blockquote {
-      -webkit-text-size-adjust: none !important;
-      margin: 0px auto;
-      line-height: 1.7
-    }
-
-    table[class=zpImageCaption] {
-      text-align: left;
-    }
-
-    table[class=cols] {
-      width: 100% !important;
-      max-width: 100% !important;
-      text-align: left;
-    }
-
-    table[class=zpcolumns] {
-      text-align: left;
-      margin: 0px;
-    }
-
-    table[class=zpcolumn] {
-      text-align: left;
-      margin: 0px;
-    }
-
-    table[class=zpAlignPos] {
+    table {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
       width: 100%;
-      text-align: left;
-      margin: 0px;
     }
 
-    td[class=txtsize] {
-      font-size: 18px !important;
+    table td {
+      font-family: Helvetica, sans-serif;
+      font-size: 16px;
+      vertical-align: top;
+    }
+    /* -------------------------------------
+    BODY & CONTAINER
+------------------------------------- */
+
+    body {
+      background-color: #f1f1f1;
+      margin: 0;
+      padding: 0;
     }
 
-    td[class=paddingcomp] {
-      padding-left: 15px !important;
-      padding-right: 15px !important;
+    .container {
+      margin: 0 auto !important;
+      max-width: 650px;
+      padding: 0;
+      padding-top: 24px;
+      width: 100%;
+      background: #f1f1f1;
     }
 
-    td[class=bannerimgpad] {
-      padding: 0px !important;
+    .content {
+      box-sizing: border-box;
+      display: block;
+      margin: 0 auto;
+      max-width: 650px;
+      padding: 0;
+    }
+    /* -------------------------------------
+    HEADER, FOOTER, MAIN
+------------------------------------- */
+
+    .main {
+      background: #ffffff;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
     }
 
-    span[class=txtsize] {
-      font-size: 18px !important;
+    .wrapper {
+      box-sizing: border-box;
+      padding: 30px;
+    }
+    /* -------------------------------------
+    TYPOGRAPHY
+------------------------------------- */
+
+    p {
+      font-family: Helvetica, sans-serif;
+      font-size: 16px;
+      font-weight: normal;
+      margin: 0;
+      margin-bottom: 16px;
     }
 
-    img[size="B"] {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0px !important;
-      padding: 0px !important;
+    a {color: #3CADFF;text-decoration: underline;}
+    .text-center {text-align: center;}
+    .text-right {text-align: right;}
+    .mt0 {margin-top: 0;}
+    .mb0 {margin-bottom: 0;}
+    .c-title {color: #3CADFF;font-size: 24px;text-align: center;}
+
+    /* -------------------------------------
+    PRESERVE THESE STYLES IN THE HEAD
+------------------------------------- */
+    .footer table td {font-size: 14px; padding: 5px 0; color: #656488;}
+    @media all {
+      .ExternalClass {
+        width: 100%;
+      }
+      .ExternalClass,
+      .ExternalClass p,
+      .ExternalClass span,
+      .ExternalClass font,
+      .ExternalClass td,
+      .ExternalClass div {
+        line-height: 100%;
+      }
+      .apple-link a {
+        color: inherit !important;
+        font-family: inherit !important;
+        font-size: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+        text-decoration: none !important;
+      }
+      #MessageViewBody a {
+        color: inherit;
+        text-decoration: none;
+        font-size: inherit;
+        font-family: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+      }
     }
+    </style>
+  </head>
+  <body>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
+      <tr>
+        <td class="container">
+          <div class="content">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main">
+              <!-- START MAIN CONTENT AREA -->
+               <tr>
+                <td>
+                  <div style="padding: 16px;"><img src="https://content-media.elsanow.co/_extras_/email/logo.png" alt="ELSA" style="display: block; width: 120px; margin: 0 auto;"></div>
+                  <div class="banner">
+                    {% if 'PREMIUM' in product_types %}
+                    <img style="display: block; width: 100%;" src="https://content-media.elsanow.co/_extras_/email/email-voucher-pre.jpg" alt="">
+                    {% else %}
+                    <img style="display: block; width: 100%;" src="https://content-media.elsanow.co/_extras_/email/email-voucher-pro-vn.jpg" alt="">
+                    {% endif %}
+                  </div>
+                </td>
+               </tr>
+              <tr>
+                <td class="wrapper">
+                  <p class="text-center">เรียน ผู้ใช้งานทุกท่าน<br>{% if 'PREMIUM' in product_types %}ELSA ขอส่งรหัสเปิดใช้งานสำหรับแพ็กเกจ <strong>Premium</strong> ของคุณ{% else %}ELSA ขอส่งรหัสเปิดใช้งานหลักสูตร <strong>Pro</strong>{% endif %}</p>
+                  <table style="max-width: 510px;margin-left: auto; margin-right: auto;" border="0" cellpadding="0" cellspacing="0">
+                    {% for voucher in voucher_list %}
+                    <tr>
+                      <td style="background: linear-gradient(291.66deg, #713FF4 25.14%, #CD55FF 104.99%); height: 72px; font-size: 24px; color: #fff; text-align: center; vertical-align: middle; font-weight: bold;">{{voucher|split_voucher}}</td>
+                    </tr>
+                    {% if voucher|split_description != '' %}
+                    <tr>
+                      <td><span style="display: block; margin: 5px 0; text-align: center; font-size: 20px;font-weight: 600;">({{voucher|split_description}})</span></td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                      <td style="height: 20px;">&nbsp;</td>
+                    </tr>
+                    {% endfor%}
+                  </table>
+                  <p class="text-center">(กรุณาเปิดใช้รหัสภายใน 30 วัน)</p>
+                  <p class="text-center"><strong>ขั้นตอนที่ 1<br>เปิดใช้งานคอร์สเรียนของคุณ</strong><br>ระบบของ ELSA จะเริ่มนับเวลาเรียนเมื่อคุณได้ทำการเปิดใช้งานคอร์สเรียนสำเร็จ</p>
+                  <p class="text-center">วิธีเปิดใช้งาน โปรดคลิกดู <a href="https://www.youtube.com/watch?v=igxgXKfQTYE">วิดีโอนี้</a><br>หรือดูคำแนะนำโดยละเอียดด้านล่างดังต่อไปนี้</p>
 
-    img[size="F"] {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0px !important;
-      padding: 0px !important;
-    }
+                  <table class="text-center" border="0" cellpadding="0" cellspacing="0">
+                    <tbody>
+                      <tr>
+                        <td style="border-right: 1px solid #BEC4D0; border-bottom: 1px solid #BEC4D0; padding: 0 20px 20px 0; width: 50%;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">1</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://content-media.elsanow.co/_extras_/email/user-th-activate-form.png" alt="ELSA Login" width="150"></figure>
+                          <div style="word-break: break-all;">เข้าสู่เว็บไซต์<br><a href="https://elsaspeak.com/app/activate-voucher-code">https://elsaspeak.com/app/activate-voucher-code</a></div>
+                        </td>
+                        <td style="border-left: 1px solid #BEC4D0; border-bottom: 1px solid #BEC4D0; padding: 0 0 20px 20px; width: 50%;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">2</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://content-media.elsanow.co/_extras_/email/user-th-login-btn.png" alt="Login button" width="243"></figure>
+                          <div>เข้าสู่ระบบบัญชี ELSA ของคุณทางอีเมล/facebook<br>(หากคุณยังไม่ได้ลงทะเบียน คุณสามารถสร้างบัญชีได้โดยตรงบนเว็บไซต์นี้โดยคลิกที่ปุ่ม “<strong>ลงทะเบียน</strong>”).</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="border-right: 1px solid #BEC4D0; padding: 20px 20px 0 0; width: 50%;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">3</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://content-media.elsanow.co/_extras_/email/user-th-activate-form.png" alt="Activation form" width="213"></figure>
+                          <div>ใส่รหัสเปิดใช้งานด้วยอักษรพิมพ์ใหญ่และกรุณาสังเกตการกรอกเบอร์ 0 และ ตัว O เพื่อหลีกเลี่ยงความสับสนคลิก “<strong>เปิดใช้งาน</strong>” → รหัสเปิดใช้งานสำเร็จแล้ว</div>
+                        </td>
+                        <td style="border-left: 1px solid #BEC4D0; padding: 20px 0 0 20px; width: 50%;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">4</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://content-media.elsanow.co/_extras_/email/vn-profile-tier.png" alt="User tier" width="261"></figure>
+                          <div>เปิดแอปพลิเคชัน ELSA SPEAK จากนั้นออกจากระบบและเข้าสู่ระบบอีกครั้งด้วยบัญชี ELSA ของคุณโดยใช้อีเมล/facebook ที่คุณเพิ่งเปิดใช้งานเพื่อให้ระบบอัปเดต</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="height: 30px;">&nbsp;</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  {% if 'PREMIUM' in product_types %}
+                  <h2 class="c-title">หลังจากเปิดใช้งานสำเร็จ</h2>
+                  {% endif %}
+                  <p class="text-center"><strong>ขั้นตอนที่ 2<br>หลังจากเปิดใช้งานคอร์สเรียนสำเร็จ<br>กรุณาดาวน์โหลดแอปพลิเคชัน ELSA Speak ลงเครื่อง</strong></p>
+                  <table border="0" cellpadding="0" cellspacing="0">
+                    <tbody>
+                      <tr>
+                        <td style="width: 15px;">&nbsp;</td>
+                        <td style="padding: 5px 0;">
+                          <p><img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/icon-download.png" alt="" width="24" height="24"> วิดีโอแนะนำการดาวน์โหลดแอปพลิเคชันเมื่อใช้ Android โปรดคลิก <a href="https://www.youtube.com/watch?v=2zAwX-GiCVA">วิดีโอนี้</a></p>
+                        </td>
+                        <td style="width: 15px;">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td style="width: 15px;">&nbsp;</td>
+                        <td style="padding: 5px 0;">
+                          <p><img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/icon-download.png" alt="" width="24" height="24"> วิดีโอแนะนำการดาวน์โหลดแอปพลิเคชันเมื่อใช้ iOS โปรดคลิก <a href="https://www.youtube.com/watch?v=GHy77cTAX90">วิดีโอนี้</a></p>
+                        </td>
+                        <td style="width: 15px;">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td style="width: 15px;">&nbsp;</td>
+                        <td style="padding: 5px 0;">
+                          <p><img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/%20bx_book.png" alt="" width="24" height="24"> ดูคำแนะนำในการเข้าสู่ระบบ ELSA Speakโปรดคลิก <a href="https://www.youtube.com/watch?v=2IMQG1jH5IE">วิดีโอนี้</a></p>
+                        </td>
+                        <td style="width: 15px;">&nbsp;</td>
+                      </tr>
+                      <tr>
+                        <td style="width: 15px;">&nbsp;</td>
+                        <td style="padding: 5px 0;">
+                          <p><img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/icon-play.png" alt="" width="24" height="24">ดูคู่มือผู้ใช้ ELSA Speak โปรดคลิก <a href="https://www.youtube.com/watch?v=BArOVBft4m0">วิดีโอนี้</a></p>
+                        </td>
+                        <td style="width: 15px;">&nbsp;</td>
+                      </tr>
+                    </tbody>
+                  </table>
 
-    img[size="S"] {
-      width: 105px !important;
-      height: auto;
-      margin: 0px auto !important;
-      padding: 0px !important;
-    }
+                  {% if 'PREMIUM' in product_types %}
+                  <p class="text-center"><strong>ขั้นตอนที่ 3<br>การเรียนฟังก์ชั่น SPEECH ANALYZER</strong></p>
+                  <p>1. เข้าสู่เว็บไซต์ <a href="https://speechanalyzer.elsaspeak.com/sign-in">https://speechanalyzer.elsaspeak.com/sign-in</a> ล็อกอินเข้าสู่ระบบอีกครั้งด้วยบัญชี ELSA ของคุณที่ได้สร้างโดยอีเมล/facebook ที่เพิ่งเปิดใช้งาน</p>
+                  <p>2. เปิดใช้งานบัญชีสำเร็จแล้ว (กรุณาตรวจสอบส่วน "<strong>Pricing</strong>"<br>เพื่อดูวันหมดอายุของบัญชี)</p>
+                  {% endif %}
 
-    img[size="M"] {
-      width: 277.869px !important;
-      height: auto;
-      margin: 0px auto !important;
-      padding: 0px !important;
-    }
+                  <p class="text-center">ขอขอบพระคุณที่ท่านมอบความไว้วางใจให้ ELSA<br>หากคุณต้องการความช่วยเหลือเพิ่มเติม โปรดติดต่อเราผ่าน <a href="mailto:support@elsanow.io">support@elsanow.io</a> กรุณาอย่าตอบกลับผ่านอีเมลนี้.</p>
+                  <p class="mb0 text-center">มาพัฒนาทักษะภาษาอังกฤษกับ ELSA กันนะคะ!</p>
+                </td>
+              </tr>
 
-    h1 {
-      font-size: 28px !important;
-      line-height: 100% !important;
-    }
+              <!-- END MAIN CONTENT AREA -->
+            </table>
 
-    h2 {
-      font-size: 24px !important;
-      line-height: 100% !important;
-    }
-
-    h3 {
-      font-size: 20px !important;
-      line-height: 100% !important;
-    }
-
-    h4 {
-      font-size: 18px !important;
-      line-height: 100% !important;
-    }
-  }
-
-  @media only screen and (max-width: 480px) {
-    .zpImage {
-      height: auto !important;
-      width: 100% !important;
-    }
-  }
-
-  @media only screen and (max-width: 480px) {
-
-    .contentInner,
-    .cols,
-    .zpAlignPos {
-      width: 100% !important;
-      max-width: 100% !important;
-    }
-  }
-
-  @media only screen and (max-width: 480px) {
-    .paddingcomp {
-      padding-left: 15px !important;
-      padding-right: 15px !important;
-    }
-
-    .bannerimgpad {
-      padding: 0px !important;
-    }
-  }
-
-  @media screen and (max-width: 480px) {
-
-    .tmplheader,
-    .tmplfooter {
-      width: 100% !important;
-      max-width: 400px !important;
-      margin: 0px auto;
-      text-align: center;
-    }
-  }
-
-  a[x-apple-data-detectors] {
-    color: inherit !important;
-    text-decoration: none !important;
-    font-size: inherit !important;
-    font-family: inherit !important;
-    font-weight: inherit !important;
-    line-height: inherit !important;
-  }
-  </style>
-  <meta content="text/html;charset=UTF-8" http-equiv="Content-Type">
-</head>
-
-<body bgcolor="#ffffff" style="margin:0; padding:0;font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#000000;">
-  <center>
-    <div class="zppage-container">
-      <table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="contentOuter" id="contentOuter" style="background-color:#f0f0f0;background-color:#ffffff;font-size:12px;text-align:center;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;" width="100%">
-        <tbody>
-          <tr>
-            <td style="border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">&nbsp;</td>
-            <td align="center" style="border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">
-              <table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="contentInner" id="contentInner" style="border-collapse:collapse; border:0px;font-size:12px;background-color:#ffffff;background-color:#ffffff;width:700px;margin:0px auto;border:0px;" width="700">
-                <tbody>
-                  <tr>
-                    <td height="570" style="border:0px;padding:0px;" valign="top">
-                      <a name="Top" style="text-decoration:underline;"></a>
-                      <div baseposition="pos_YrobDQg7SAqnBt5RUo4dhQ" class="zpcontent-wrapper" id="page-container">
-                        <table border="0" cellpadding="0" cellspacing="0" id="page-container" style="font-size:12px;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt;mso-table-rspace:0pt;text-decoration:none !important;" width="100%">
-                          <tbody>
-                            <tr>
-                              <td class="txtsize" id="elm_1642664223063" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:transparent;">
-                                  <tbody>
-                                    <tr>
-                                      <td class="txtsize" style="border:0px;padding:0px 0px;border-top:none none none ;border-bottom:none none none;">
-                                        <div class="zpelement-wrapper image" coupcmp id="elm_1642664223063" prodcmp style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent;">
-                                          <div>
-                                            <table align="center" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;width:100%;text-align:center;">
-                                              <tbody>
-                                                <tr>
-                                                  <td class="paddingcomp" style="border:0px;padding:7px 15px;text-align:center;padding-top:7px;padding-bottom:7px;padding-right:15px;padding-left:15px;">
-                                                    <img align="center" alt="ELSA Speak Thailand" class="zpImage" height="auto" hspace="0" size="S" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_5_1659434987167_logo.png" style="width:150px;height:autopx;max-width:150px !important;border:0px;text-align:center;" vspace="0" width="150">
-                                                  </td>
-                                                </tr>
-                                                <tr>
-                                                  <td class="txtsize" style="border:0px;padding:0px;text-align:left;margin:0px auto;" width="150">
-                                                    <div class="zpImageCaption" style="text-align:center;margin:0px auto;padding:0px;"></div>
-                                                  </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </div>
-                                        </div>
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1642663365506" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:transparent;">
-                                  <tbody>
-                                    <tr>
-                                      <td class="txtsize" style="border:0px;padding:0px 0px;border-top:none none none ;border-bottom:none none none;">
-                                        <div class="zpelement-wrapper image" coupcmp id="elm_1642663365506" prodcmp style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent;">
-                                          <div>
-                                            <table align="left" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;width:100%;text-align:left;">
-                                              <tbody>
-                                                <tr>
-                                                  <td class="bannerimgpad" style="border:0px;padding:0px;text-align:center;padding-top:0px;padding-bottom:0px;padding-right:0px;padding-left:0px;">
-                                                    <img align="left" alt="ELSA Speak ส่งรหัสเปิดการใช้งานคอร์สเรียน" class="zpImage" height="auto" hspace="0" size="B" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_2_1659434986940_banner.png" style="width:700px;height:autopx;max-width:700px !important;border:0px;text-align:left;" title="ELSA Speak ส่งรหัสเปิดการใช้งานคอร์สเรียน" vspace="0" width="700">
-                                                  </td>
-                                                </tr>
-                                                <tr>
-                                                  <td class="txtsize" style="border:0px;padding:0px;text-align:left;margin:0px auto;" width="700">
-                                                    <div class="zpImageCaption" style="text-align:center;margin:0px auto;padding:0px;"></div>
-                                                  </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </div>
-                                        </div>
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1615223699223" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper spacebar" id="elm_1615223699223" style="word-wrap:break-word;overflow:hidden;background-color:transparent;">
-                                  <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:15px;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:0px;border:0px;font-size:5px;height:15px;border-top:none none none;border-bottom:none none none;">
-                                          &nbsp;&nbsp;&nbsp;
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1656675085933" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1656675085933" style="word-wrap:break-word;overflow:hidden;padding-right:0px;background-color:transparent;">
-                                  <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:7px;padding-bottom:7px;padding-right:15px;padding-left:15px;">
-                                          <div componentbgcolor="transparent" style="background-color: transparent;">
-                                            <p align="center" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;">
-                                              <font face="Arial, Helvetica" style="font-size: 14pt;"><b style>
-                                                  <style></style>รหัสเปิดการใช้งานคอร์สเรียนแอป ELSA Speak
-                                                </b></font>
-                                            </p>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1647405915284" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1647405915284" style="word-wrap:break-word;overflow:hidden;padding-right:0px;">
-                                  <table border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:15px;padding-bottom:15px;padding-right:80px;padding-left:80px;">
-                                          <div componentpaddingbottom="15px" componentpaddingleft="80px" componentpaddingright="80px" componentpaddingtop="15px" style>
-                                            <p align="justify" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: justify;">
-                                              <font style="font-size: 11pt;"><span style="color: rgb(51, 51, 51); font-family: Arial, Helvetica; background-color: transparent;"><span><span>สวัสดีค่ะ</span></span>&nbsp;</span><br></font>
-                                            </p>
-                                            <p align="justify" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: justify;">
-                                              <font color="#333333" face="Arial, Helvetica">
-                                                <font style="font-size: 11pt;"><span><span>ขอแสดงความยินดีด้วยค่ะ คุณชำระเงินเรียบร้อยแล้ว ยินดีต้อนรับสู่การเรียนภาษาอังกฤษกับ ELSA Speak แอปพลิเคชันยอดนิยมระดับโลก</span></span></font>
-                                              </font>
-                                            </p>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1658464785729" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1658464785729" style="word-wrap:break-word;overflow:hidden;padding-right:0px;">
-                                  <table border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:15px;padding-bottom:15px;padding-right:80px;padding-left:80px;">
-                                          <div componentpaddingbottom="15px" componentpaddingleft="80px" componentpaddingright="80px" componentpaddingtop="15px" style>
-                                            <p align="center" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;">
-                                              <font color="#004ab5" face="Arial, Helvetica" style="font-size: 15pt;"><b style><span><span>รหัสเปิดการใช้งานของคุณ</span></span></b></font>
-                                            </p>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1658466450232" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1658466450232" style="word-wrap:break-word;overflow:hidden;padding-right:0px;">
-                                  <table border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:7px;padding-bottom:7px;padding-right:120px;padding-left:120px;">
-                                          <div componentpaddingbottom="7px" componentpaddingleft="120px" componentpaddingright="120px" componentpaddingtop="7px">
-                                            <span>
-                                              <table align="center" bgcolor="#dcdcdc" border="0" style="border-collapse:collapse;font-size:12px;border: 0px; margin: 0px auto; background-color: rgb(220, 220, 220);" width="95%">
-                                                <tbody>
-                                                  <tr>
-                                                    <td style="border:0px;padding:7px;line-height: 19pt; text-align: left; padding: 15px; border: 0px solid rgb(0, 0, 0);">
-                                                      <div style>
-                                                        {% for elsa_voucher in voucher_list %}
-                                                        <p style="line-height:1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;text-align: center; line-height: 19pt;">
-                                                          <font face="Arial, Helvetica" style="font-size: 20pt;">
-                                                            <b style>{{elsa_voucher}}</b>
-                                                          </font>
-                                                        </p>
-                                                        {%endfor%}
-                                                      </div>
-                                                    </td>
-                                                  </tr>
-                                                </tbody>
-                                              </table>
-                                            </span>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1615224965375" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper spacebar" id="elm_1615224965375" style="word-wrap:break-word;overflow:hidden;background-color:transparent;">
-                                  <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:9px;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:0px;border:0px;font-size:5px;height:9px;border-top:none none none;border-bottom:none none none;">
-                                          &nbsp;&nbsp;&nbsp;
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1658466532569" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1658466532569" style="word-wrap:break-word;overflow:hidden;padding-right:0px;">
-                                  <table border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:15px;padding-bottom:15px;padding-right:80px;padding-left:80px;">
-                                          <div componentpaddingbottom="15px" componentpaddingleft="80px" componentpaddingright="80px" componentpaddingtop="15px" style>
-                                            <p align="center" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;">
-                                              <font color="#004ab5" face="Arial, Helvetica"><span style="font-size: 20px;"><b><span><span>วิธีเปิดใช้งาน ดังนี้</span></span></b></span></font>
-                                            </p>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1658466638412" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:transparent;">
-                                  <tbody>
-                                    <tr>
-                                      <td class="txtsize" style="border:0px;padding:0px 0px;border-top:none none none ;border-bottom:none none none;">
-                                        <div class="zpelement-wrapper image" coupcmp id="elm_1658466638412" prodcmp style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent;">
-                                          <div>
-                                            <table align="center" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;width:100%;text-align:center;">
-                                              <tbody>
-                                                <tr>
-                                                  <td class="paddingcomp" style="border:0px;padding:7px 15px;text-align:center;padding-top:7px;padding-bottom:7px;padding-right:15px;padding-left:15px;">
-                                                    <img align="center" alt="https://campaign-image.com/zohocampaigns/553861000034586063_1658466965841_screen_shot_2022_07_22_at_12.10.33.png" class="zpImage" height="312" hspace="0" size="C" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_3_1659434987026_12.10.33.png" style="width:421px;height:312px;max-width:421px !important;border:0px;text-align:center;" vspace="0" width="421">
-                                                  </td>
-                                                </tr>
-                                                <tr>
-                                                  <td class="txtsize" style="border:0px;padding:0px;text-align:left;margin:0px auto;" width="421">
-                                                    <div class="zpImageCaption" style="text-align:center;margin:0px auto;padding:0px;"></div>
-                                                  </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                          </div>
-                                        </div>
-                                      </td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1658475063526" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1658475063526" style="word-wrap:break-word;overflow:hidden;padding-right:0px;">
-                                  <table border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:15px;padding-bottom:15px;padding-right:80px;padding-left:80px;">
-                                          <div componentpaddingbottom="15px" componentpaddingleft="80px" componentpaddingright="80px" componentpaddingtop="15px" style>
-                                            <p align="center" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;"><span style="font-size: 11pt; color: rgb(51, 51, 51); font-family: Arial, Helvetica; background-color: transparent;"><b><span><span>คู่มือแนะนำวิธีเปิดการใช้งานรหัสจาก ELSA Speak</span></span></b></span><br></p>
-                                            <p align="center" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;"></p>
-                                            <div align="center" style="text-align: center;"><span style="font-size: 11pt; color: rgb(51, 51, 51); font-family: Arial, Helvetica; background-color: rgba(0, 0, 0, 0);">(ใช้ได้กับทุกหลักสูตรการเรียน)</span></div>
-                                            <font color="#333333" face="Arial, Helvetica">
-                                              <div align="center" style="text-align: center;"><span style="font-size: 11pt; background-color: rgba(0, 0, 0, 0);">1.<span>คลิกปุ่ม "เปิดการใช้งานที่นี่" เพื่อเข้าถึงลิ้งค์ Redeem code</span></span><br><a align="center" href="https://elsaspeak.com/app/activate-voucher-code" style="padding:0px 0px;background-color:#003889;min-width:200px;line-height:40px;font-size:12pt;font-family:Arial;color:#ffffff;cursor:pointer;text-decoration:none;border-radius:150px;border:0px solid #ffffff;display:inline-block;mso-hide:all;text-align:center;" target="_blank">
-                                                <span style="color:#ffffff;line-height:40px">
-                                                  เปิดการใช้งานที่นี่
-                                                </span>
-                                              </a></div>
-                                              <font style="font-size: 11pt;">
-                                                <div align="center" style="text-align: center;"><span style="font-size: 11pt; background-color: rgba(0, 0, 0, 0);">2. เข้าสู่ระบบ หรือ ลงทะเบียนใหม่</span></div><span>
-                                                  <div align="center" style="text-align: center;"><span style="font-size: 11pt; background-color: rgba(0, 0, 0, 0);">3. ใส่รหัส แล้วกด Redeem Code</span></div>
-                                                </span>
-                                              </font>
-                                            </font>
-                                            <p style="margin: 0;padding: 0px;font-family:Arial, Helvetica, sans-serif; color:#000000;line-height:1.7;font-family:Arial,verdana;font-size:12px;padding:0px;"></p>
-                                            <style></style>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1659423705298" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper spacebar" id="elm_1659423705298" style="word-wrap:break-word;overflow:hidden;background-color:transparent;">
-                                  <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:17px;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:0px;border:0px;font-size:5px;height:17px;border-top:none none none;border-bottom:none none none;">
-                                          &nbsp;&nbsp;&nbsp;
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1659423594646" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1659423594646" style="word-wrap:break-word;overflow:hidden;padding-right:0px;">
-                                  <table border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:15px;padding-bottom:15px;padding-right:80px;padding-left:80px;">
-                                          <div componentpaddingbottom="15px" componentpaddingleft="80px" componentpaddingright="80px" componentpaddingtop="15px" style>
-                                            <p align="center" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: 19pt; text-align: center;">
-                                              <font color="#004ab5" face="Arial, Helvetica"><span style="font-size: 20px;"><b><span><span><span>ดาวน์โหลดแอป ELSA Speak ที่นี่</span></span></span></b></span></font>
-                                            </p>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1659423467687" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper zpcol-layout" id="elm_1659423467687" style="word-wrap:break-word;padding-bottom:0 !important;overflow:hidden;padding:0px;margin:0px;">
-                                  <div class="zpcolumns" elm_wid_start="700" style="padding:0px;margin:0px;">
-                                    <table bgcolor="transparent" cellpadding="0" cellspacing="0" style="font-size:12px;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;width:100%;background-color:transparent;" width="100%">
-                                      <tbody>
-                                        <tr>
-                                          <td class="txtsize" style="border:0px;padding:0px 0px;border-top:none none none;border-bottom:none none none;" valign="top">
-                                            <!--[if (gte mso 9)|(IE)]>
-            <table cellpadding="0" cellspacing="0" style=" mso-table-lspace:0pt; mso-table-rspace:0pt;font-size:12px;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt;width:100%; mso-table-rspace:0pt;" width="100%">
-                  <tbody><tr>
-          <![endif]-->
-                                            <!--[if (gte mso 9)|(IE)]>
-                    <td style="font-size:12px;font-family:Arial, Helvetica, sans-serif;border:0px;padding:0px 0px;" align="left" width=" 50.0%" valign="top">
-          <![endif]-->
-                                            <table align="left" cellpadding="0" cellspacing="0" class="cols" style="font-size:12px;max-width:350.0px;width:100%;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;" width="100%">
-                                              <tbody>
-                                                <tr>
-                                                  <td class="txtsize" style="border:0px;padding:0px;" valign="top">
-                                                    <div class="zpwrapper col-space" id="pos_1659423467683" style="padding:0px;">
-                                                      <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:transparent;">
-                                                        <tbody>
-                                                          <tr>
-                                                            <td class="txtsize" style="border:0px;padding:0px 0px;border-top:none none none ;border-bottom:none none none;">
-                                                              <div class="zpelement-wrapper image" coupcmp id="elm_1659424541760" prodcmp style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent;">
-                                                                <div>
-                                                                  <table align="right" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;width:100%;text-align:right;">
-                                                                    <tbody>
-                                                                      <tr>
-                                                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;text-align:center;padding-top:7px;padding-bottom:7px;padding-right:15px;padding-left:15px;">
-                                                                          <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=en" style="text-decoration:underline;border:0px;" target="_blank">
-                                                                            <img align="right" alt="Download ELSA Speak App on Google Play" class="zpImage" height="73" hspace="0" size="C" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_1_1659434986880_(1).png" style="width:240px;height:73px;max-width:240px !important;border:0px;text-align:right;" title="Download ELSA Speak App on Google Play" vspace="0" width="240">
-                                                                          </a>
-                                                                        </td>
-                                                                      </tr>
-                                                                      <tr>
-                                                                        <td class="txtsize" style="border:0px;padding:0px;text-align:left;margin:0px auto;" width="240">
-                                                                          <div class="zpImageCaption" style="text-align:center;margin:0px auto;padding:0px;"></div>
-                                                                        </td>
-                                                                      </tr>
-                                                                    </tbody>
-                                                                  </table>
-                                                                </div>
-                                                              </div>
-                                                            </td>
-                                                          </tr>
-                                                        </tbody>
-                                                      </table>
-                                                    </div>
-                                                  </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                            <!--[if (gte mso 9)|(IE)]>
-            </td>
-      <![endif]-->
-                                            <!--[if (gte mso 9)|(IE)]>
-                    <td style="font-size:12px;font-family:Arial, Helvetica, sans-serif;border:0px;padding:0px 0px;" align="left" width=" 50.0%" valign="top">
-          <![endif]-->
-                                            <table align="left" cellpadding="0" cellspacing="0" class="cols" style="font-size:12px;max-width:350.0px;width:100%;border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;" width="100%">
-                                              <tbody>
-                                                <tr>
-                                                  <td class="txtsize" style="border:0px;padding:0px;" valign="top">
-                                                    <div class="zpwrapper col-space" id="pos_1659423467685" style="padding:0px;">
-                                                      <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border:0px;padding:0px;width:100%;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;background-color:transparent;">
-                                                        <tbody>
-                                                          <tr>
-                                                            <td class="txtsize" style="border:0px;padding:0px 0px;border-top:none none none ;border-bottom:none none none;">
-                                                              <div class="zpelement-wrapper image" coupcmp id="elm_1659423500649" prodcmp style="word-wrap:break-word;overflow:hidden;padding:0px;background-color:transparent;">
-                                                                <div>
-                                                                  <table align="left" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;text-align:left;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;width:100%;text-align:left;">
-                                                                    <tbody>
-                                                                      <tr>
-                                                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;text-align:center;padding-top:7px;padding-bottom:7px;padding-right:15px;padding-left:15px;">
-                                                                          <a href="https://apps.apple.com/us/app/elsa-speak/id1083804886" style="text-decoration:underline;border:0px;" target="_blank">
-                                                                            <img align="left" alt="Download ELSA Speak App on App Store" class="zpImage" height="73" hspace="0" size="C" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_4_1659434987071_(1).png" style="width:240px;height:73px;max-width:240px !important;border:0px;text-align:left;" title="Download ELSA Speak App on App Store" vspace="0" width="240">
-                                                                          </a>
-                                                                        </td>
-                                                                      </tr>
-                                                                      <tr>
-                                                                        <td class="txtsize" style="border:0px;padding:0px;text-align:left;margin:0px auto;" width="240">
-                                                                          <div class="zpImageCaption" style="text-align:center;margin:0px auto;padding:0px;"></div>
-                                                                        </td>
-                                                                      </tr>
-                                                                    </tbody>
-                                                                  </table>
-                                                                </div>
-                                                              </div>
-                                                            </td>
-                                                          </tr>
-                                                        </tbody>
-                                                      </table>
-                                                    </div>
-                                                  </td>
-                                                </tr>
-                                              </tbody>
-                                            </table>
-                                            <!--[if (gte mso 9)|(IE)]>
-            </td>
-      <![endif]-->
-                                            <!--[if (gte mso 9)|(IE)]>
-            </tr></tbody></table>
-      <![endif]-->
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                  </div>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1564638115574" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper spacebar" id="elm_1564638115574" style="word-wrap:break-word;overflow:hidden;background-color:transparent;">
-                                  <table bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:23px;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:0px;border:0px;font-size:5px;height:23px;border-top:none none none;border-bottom:none none none;">
-                                          &nbsp;&nbsp;&nbsp;
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1564656028273" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper spacebar" id="elm_1564656028273" style="word-wrap:break-word;overflow:hidden;background-color:#f8f8f8;">
-                                  <table bgcolor="#f8f8f8" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:14px;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:0px;border:0px;font-size:5px;height:14px;border-top:none none none;border-bottom:none none none;">
-                                          &nbsp;&nbsp;&nbsp;
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1658475274851" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper" id="elm_1658475274851" style="word-wrap:break-word;overflow:hidden;padding-right:0px;background-color:#f8f8f8;">
-                                  <table bgcolor="#f8f8f8" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="font-size:12px;padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none #ffffff;   border-bottom:0px none #ffffff;padding-top:7px;padding-bottom:7px;padding-right:7px;padding-left:7px;">
-                                          <div align="center" componentbgcolor="#f8f8f8" componentborder="#ffffff" componentbottombordersize="0px" componentbottomborderstyle="none" componentpaddingbottom="7px" componentpaddingleft="7px" componentpaddingright="7px" componentpaddingtop="7px" componenttopbordersize="0px" componenttopborderstyle="none" style="background-color: rgb(248, 248, 248); text-align: center;">
-                                            <p align="center" style="line-height:1.7;font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;word-break: normal; overflow-wrap: normal; line-height: 19pt; text-align: center;"><span>
-                                                <font style="font-size: 11pt;">
-                                                  <style></style><span><span>
-                                                      <style></style><span>ถ้าคุณลูกค้ามีคำถาม กรุณาติดต่อเราผ่านช่องทาง</span>
-                                                    </span></span>
-                                                </font>
-                                              </span><br></p>
-                                          </div>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1657012429778" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper wdgts" id="elm_1657012429778" style="overflow:hidden;word-wrap:break-word;">
-                                  <table bgcolor="#f8f8f8" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;  background-color:#f8f8f8;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:7px 15px;border:0px;font-size:5px;border-top:0px none ;border-bottom:0px none ;">
-                                          <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:12px;min-width: 100%;border: none;" width="100%">
-                                            <tbody>
-                                              <tr>
-                                                <td align="center" style="border: none;padding: 0px;margin: 0px;" valign="top">
-                                                  <table align="center" border="0" cellpadding="0" cellspacing="0" componentbgcolor="#f8f8f8" icontext="true" index="5" name="zcsclwdgts_alnmnt" style="font-size:12px;border-collapse: collapse;border: none;margin:auto;">
-                                                    <tbody>
-                                                      <tr>
-                                                        <td align="left" style="border: none;padding: 0px;margin: 0px;" valign="top">
-                                                          <table align="center" border="0" cellpadding="0" cellspacing="0" name="zcsclwdgtscontainer" style="border-collapse:collapse;font-size:12px;border: none;">
-                                                            <tbody>
-                                                              <tr>
-                                                                <td align="left" style="border:none;padding:0px;margin:0px;" valign="top">
-                                                                  <table align="left" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse: collapse;border: none;">
-                                                                    <tbody>
-                                                                      <tr>
-                                                                        <td style="padding-right: 9px;padding-bottom: 9px;border:none;padding: 0px;margin: 0px;" valign="top">
-                                                                          <table border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse: separate;border: none;">
-                                                                            <tbody>
-                                                                              <tr>
-                                                                                <td align="left" style="padding:7px;padding-top: 0px;padding-right: 9px;padding-bottom: 0px;padding-left: 9px;border:none;" valign="middle">
-                                                                                  <table align="left" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse: collapse;border: none;" width>
-                                                                                    <tbody>
-                                                                                      <tr>
-                                                                                        <td align="center" name="sclwdgtimges" style="border: none;padding: 0px;margin: 0px;padding-bottom: 6px;" valign="middle"> <a href="https://www.facebook.com/elsaspeakthailand" style="text-decoration:underline;display: block;font-size: 1px;" target="_blank"><img alt="Facebook" height="35" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_6_1659434987212_zcsclwgtfb5.png" style="border: 0px; margin: 0px; outline: none; text-decoration: none; width: 25px; height: 25px;" vspace="10" width="35"></a> </td>
-                                                                                      </tr>
-                                                                                      <tr>
-                                                                                        <td align="center" name="sclwdgtcaptns" style="border:none;padding: 0px;margin: 0px;" valign="middle"><a href="https://www.facebook.com/elsaspeakthailand" style="display: block;font-size: 1px;font-weight: normal;line-height: normal;text-align: center;text-decoration: none;" target="_blank">
-                                                                                            <p fntname="Arial" fntsze="8" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: normal; font-family: Arial, Helvetica, sans-serif; color: rgb(27, 107, 189); font-size: 8pt; direction: rtl;">Facebook</p>
-                                                                                          </a> </td>
-                                                                                      </tr>
-                                                                                    </tbody>
-                                                                                  </table>
-                                                                                </td>
-                                                                              </tr>
-                                                                            </tbody>
-                                                                          </table>
-                                                                        </td>
-                                                                      </tr>
-                                                                    </tbody>
-                                                                  </table>
-                                                                </td>
-                                                                <td align="left" style="border:none;padding:0px;margin:0px;" valign="top">
-                                                                  <table align="left" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse: collapse;border: none;">
-                                                                    <tbody>
-                                                                      <tr>
-                                                                        <td style="padding-right: 9px;padding-bottom: 9px;border:none;padding: 0px;margin: 0px;" valign="top">
-                                                                          <table border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse: separate;border: none;">
-                                                                            <tbody>
-                                                                              <tr>
-                                                                                <td align="left" style="padding:7px;padding-top: 0px;padding-right: 9px;padding-bottom: 0px;padding-left: 9px;border:none;" valign="middle">
-                                                                                  <table align="left" border="0" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse: collapse;border: none;" width>
-                                                                                    <tbody>
-                                                                                      <tr>
-                                                                                        <td align="center" name="sclwdgtimges" style="border: none;padding: 0px;margin: 0px;padding-bottom: 6px;" valign="middle"> <a href="https://elsaspeak.shop/?utm_source=EmailMKT" style="text-decoration:underline;display: block;font-size: 1px;" target="_blank"><img alt="Website" height="35" purpose="wdgt_1658475312677" src="https://d1t11jpd823i7r.cloudfront.net/email/thailand-voucher-template/553861000036324235_7_1659434987251_553861000034586065.jpeg" style="border: 0px; margin: 0px; outline: none; text-decoration: none; width: 25px; height: 25px;" vspace="10" width="35"></a> </td>
-                                                                                      </tr>
-                                                                                      <tr>
-                                                                                        <td align="center" name="sclwdgtcaptns" style="border:none;padding: 0px;margin: 0px;" valign="middle"><a href="https://elsaspeak.shop/?utm_source=EmailMKT" style="display: block;font-size: 1px;font-weight: normal;line-height: normal;text-align: center;text-decoration: none;" target="_blank">
-                                                                                            <p fntname="Arial" fntsze="8" style="font-family:Arial,verdana;font-size:12px; color:#000000;padding:0px;margin: 0;line-height: normal; font-family: Arial, Helvetica, sans-serif; color: rgb(27, 107, 189); font-size: 8pt; direction: rtl;">Website</p>
-                                                                                          </a> </td>
-                                                                                      </tr>
-                                                                                    </tbody>
-                                                                                  </table>
-                                                                                </td>
-                                                                              </tr>
-                                                                            </tbody>
-                                                                          </table>
-                                                                        </td>
-                                                                      </tr>
-                                                                    </tbody>
-                                                                  </table>
-                                                                </td>
-                                                              </tr>
-                                                            </tbody>
-                                                          </table>
-                                                        </td>
-                                                      </tr>
-                                                    </tbody>
-                                                  </table>
-                                                </td>
-                                              </tr>
-                                            </tbody>
-                                          </table>
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td class="txtsize" id="elm_1517231248582" style="border:0px;padding:0px 0px;border-collapse:collapse;" valign="top">
-                                <div class="zpelement-wrapper spacebar" id="elm_1517231248582" style="word-wrap:break-word;overflow:hidden;background-color:#f8f8f8;">
-                                  <table bgcolor="#f8f8f8" border="0" cellpadding="0" cellspacing="0" class="zpAlignPos" style="padding:0px;border:0px;border-collapse:collapse; mso-table-lspace:0pt;font-size:5px; mso-table-rspace:0pt;word-break:break-word;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;height:22px;" width="100%">
-                                    <tbody>
-                                      <tr>
-                                        <td style="padding:0px;border:0px;font-size:5px;height:22px;border-top:none none none;border-bottom:none none none;">
-                                          &nbsp;&nbsp;&nbsp;
-                                        </td>
-                                      </tr>
-                                    </tbody>
-                                  </table>
-                                </div>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
+            <!-- START FOOTER -->
+            <div class="footer">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                <tr><td colspan="4">&nbsp;</td></tr>
+                <tr>
+                  <td style="width: 40px">&nbsp;</td>
+                  <td>
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-phone.png" alt="" width="24" height="24"> <strong>เบอร์โทร: (+66) 020385810</strong>
+                  </td>
+                  <td>
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-email.png" alt="" width="24" height="24"> <strong>Email:</strong> <a style="color: inherit;" href="mailto:support@elsanow.io">support@elsanow.io</a>
+                  </td>
+                  <td style="width: 40px">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td style="width: 40px">&nbsp;</td>
+                  <td rowspan="2">
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-clock.png" alt="" width="24" height="24"> <strong>เวลาเปิดทำการ:</strong><br>
+                    <span><span style="display: inline-block; width: 24px; margin-right: 5px;">&nbsp;</span> จันทร์-ศุกร์ 9.00 น. - 17.00 น.</span>
+                  </td>
+                  <td>
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-fb.png" alt="" width="24" height="24"> <strong>Facebook:</strong> <a href="https://www.facebook.com/elsaspeakthailand" style="color: inherit;">ELSA Speak Thailand</a>
+                  </td>
+                  <td style="width: 40px">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td style="width: 40px">&nbsp;</td>
+                  <td>
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-line.png" alt="" width="24" height="24"> <strong>LINE Channel ID:</strong> <a href="https://page.line.me/elsaspeak?openQrModal=true" style="color: inherit;">@elsaspeak</a>
+                  </td>
+                  <td style="width: 40px">&nbsp;</td>
+                </tr>
+                <tr><td colspan="4">&nbsp;</td></tr>
               </table>
-            </td>
-            <td style="border:0px;padding:0px;border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">&nbsp;</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </center>
-</body>
+            </div>
 
+            <!-- END FOOTER -->
+
+<!-- END CENTERED WHITE CONTAINER --></div>
+        </td>
+      </tr>
+    </table>
+  </body>
 </html>

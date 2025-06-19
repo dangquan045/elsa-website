@@ -3,9 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <title>LIST</title>
+    <style>
+      .list-file {
+        display: flex;
+        flex-wrap: wrap;
+        box-sizing: border-box;
+        padding: 0;
+        list-style: none;
+      }
+      .list-file li {
+        width: 25%;
+        border: 1px solid #ececec;
+        box-sizing: border-box;
+        padding: 10px;
+      }
+    </style>
 </head>
 <body>
-      
+
       {% if Marker %}
       <a href="/internal/media-files/?Marker={{Marker}}&order={{order|add:'1'}}">Next page -></a>
       {% endif %}
@@ -15,14 +30,37 @@
       </span>
       <br>
       List of files:
-      <ul id="list-file">
+      <ol class="list-file">
         {% for file in list_files %}
-            <li>{{file}} - <a href="{{media_link}}{{file}}">link</a><li>
+          {% if file.type == "image" %}
+          <li>
+            <figure>
+              <img width="150" src="{{media_link}}{{file.name}}" alt="">
+              <figcaption>{{file.name}}</figcaption>
+            </figure>
+          </li>
+          {% elif file.type == "audio" %}
+          <li>
+            <figure>
+              <audio controls src="{{media_link}}{{file.name}}"></audio>
+              <figcaption>{{file.name}}</figcaption>
+            </figure>
+          </li>
+          {% elif file.type == "video" %}
+          <li>
+            <figure>
+              <video width="200" controls src="{{media_link}}{{file.name}}"></video>
+              <figcaption>{{file.name}}</figcaption>
+            </figure>
+          </li>
+          {% else %}
+          <li>{{file.name}}</li>
+          {% endif %}
         {% endfor %}
-      </ul>
+      </ol>
       <script>
         var urlSite = window.location.href
-        var newTempUrlSite = new URL(urlSite)  
+        var newTempUrlSite = new URL(urlSite)
         var marker = newTempUrlSite.searchParams.get('Marker') || '';
         var order = newTempUrlSite.searchParams.get('Marker') || 1;
         var maxPage = parseInt(localStorage.getItem(`media-files-max-pages`) || 0);
