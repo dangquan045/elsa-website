@@ -429,7 +429,7 @@
                             </button>
                             {% for membership in prices.discount_prices %}
                                 <p id="{{membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                    {% if prices.first_cycle_percent|get_item:membership %}
+                                    {% if prices.trial_period_days|get_item:membership == 0 %}
                                     {% blocktrans with intro_price=prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A charge of {{ intro_price }} will apply today. After that a recurring charge of {{ price }} will apply for next billing dates starting on <span class="date"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
                                     {% else %}
                                     {% blocktrans with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
