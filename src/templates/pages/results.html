@@ -155,6 +155,7 @@
                                 You have successfully redeemed your code.
                             {% endif %}
                         </h3>
+                        {% if country == 'VN' %}
                         <ul class="benefits">
                             <li>Lộ trình học cá nhân hoá</li>
                             <li>Xây dựng các bài học dưới dạng Trò chơi</li>
@@ -166,6 +167,19 @@
                             <li>Truy cập các Khóa học cấp chứng chỉ</li>
                             <li>Đóng vai không giới hạn cùng ELSA AI</li>
                         </ul>
+                        {% else %}
+                        <ul class="benefits">
+                            <li>Personalized learning path</li>
+                            <li>Gamified Lessons</li>
+                            <li>Choose Your Preferred Accent and Speaking Style</li>
+                            <li>Bilingual AI Tutor Mode</li>
+                            <li>Advanced Feedback</li>
+                            <li>Access Speech Analyzer on the Web</li>
+                            <li>Track Your Progress</li>
+                            <li>Access Certificate-Level Courses</li>
+                            <li>Unlimited ELSA AI Role Play</li>
+                        </ul>
+                        {% endif %}
                         <h3><small style="color: black;">
                             {% if country == 'VN' %}
                                 (Có thể sẽ mất một lúc để số ngày sử dụng Premium hiển thị trong tài khoản của bạn)
