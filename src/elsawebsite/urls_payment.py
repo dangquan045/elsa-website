@@ -56,6 +56,7 @@ urlpatterns = [
     url(r"^notify_paypal_hk$", vietnam_payment.PaypalHongkongReturn.as_view(), name="notify_paypal_la_post"),
     url(r"^notify_2c2p_vietnam$", vietnam_payment.My2C2PNotify.as_view(), name="notify_2c2p_post"),
     url(r"^notify_2c2p_indo$", vietnam_payment.My2C2PNotifyID.as_view(), name="notify_2c2p_id_post"),
+    url(r"^notify_aftee_taiwan$", vietnam_payment.AfteeTaiwanReturn.as_view(), name="notify_aftee_taiwan_post"),
 
     # paypal
     url(r"^notify_paypal$", paypal_payment.PaypalNotify.as_view(), name="notify_paypal_post"),
@@ -69,6 +70,7 @@ urlpatterns = [
     url(r"^thank-you/paypal-la", vietnam_payment.PaypalLaosReturn.as_view(), name="paypal_la_get"),
     url(r"^thank-you/paypal-hk", vietnam_payment.PaypalHongkongReturn.as_view(), name="paypal_hk_get"),
     url(r"^new-payment/thank-you/paypal", paypal_payment.PayPal.as_view(), name="paypal1"),
+    url(r"^thank-you/aftee-tw", vietnam_payment.AfteeTaiwanReturn.as_view(), name="aftee-tw-get"),
 
     # Fundiin
     url(r"^fundiin/update_tags$", views_fundiin.UpdateTag.as_view(), name="fundiin_update_tags"),
@@ -119,6 +121,7 @@ urlpatterns = [
     url(r"^check-paypal-thailand-paynow$", voucher_discount_api.DiscountAPIPaypalThailandOrder.as_view(), name="check-discount-paypal-thailand"),
     url(r"^check-discount-paypal-taiwan$", voucher_discount_api.DiscountAPIPaypalTaiwan.as_view(), name="check-discount-paypal-taiwan"),
     url(r"^check-paypal-taiwan-paynow$", voucher_discount_api.DiscountAPIPaypalTaiwanOrder.as_view(), name="check-discount-paypal-taiwan-order"),
+    url(r"^check-discount-aftee-taiwan$", voucher_discount_api.DiscountAPIAFTEE.as_view(), name="check-discount-aftee-taiwan"),
     url(r"^check-discount-paypal-br$", voucher_discount_api.DiscountAPIPaypalBrazil.as_view(), name="check-discount-paypal-br"),
     url(r"^check-paypal-br-paynow$", voucher_discount_api.DiscountAPIPaypalBrazilOrder.as_view(), name="check-discount-paypal-br-order"),
     url(r"^check-discount-paypal-indo$", voucher_discount_api.DiscountAPIPaypalIndo.as_view(), name="check-discount-paypal-indo"),

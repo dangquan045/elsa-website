@@ -33,7 +33,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
     My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak, \
-    PaypalBrazilTweak
+    PaypalBrazilTweak, AfteeTaiwanTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -907,9 +907,17 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 logger.exception(f'wait_for_voucher on {method} thankyou api for lead {crm_id}')
                 fail_template = 'pages/paypal-vn.html'
                 if country != 'VN':
-                    self.payment_error_timeout_msg = 'Sorry, the system is taking too long to process, please contact customer service for support!'
+                    if country == 'TW':
+                        fail_template = 'pages/payment/failure-tw.html'
+                        result = request.GET.get('authorization_result', None)
+                        if result is None:
+                            self.payment_error_timeout_msg = '⚠️這筆付款沒有完成，請重新操作一次。'
+                        elif result == '2':
+                            self.payment_error_timeout_msg = '🚫付款未成功，請改用其他付款方式完成結帳。'
+                    else:
+                        self.payment_error_timeout_msg = 'Sorry, the system is taking too long to process, please contact customer service for support!'
                 return render(request, fail_template,
-                            {"error_message": self.payment_error_timeout_msg, "currency": _currency})
+                            {"error_message": self.payment_error_timeout_msg, "currency": _currency, 'country': country, 'crm_id': crm_id, 'ENV_STAGE': settings.ELSA_STAGE})
 
             voucher_list = voucher_info['voucher'].split(', ')
             package_dict = voucher_info.get('package_dict', {})
@@ -2801,6 +2809,94 @@ class PaypalBrazilReturn(PaypalVietnamReturn):
     _default_currency = 'BRL'
     _default_discount_code = 'BRTELBR'
     _thank_you_slug = 'paypal-br'
+
+
+class AfteeTaiwanReturn(BasePaymentMultiVN):
+    _tweak = AfteeTaiwanTweak
+    _method = settings.AFTEE_TAIWAN_METHOD
+    _country_code = 'TW'
+    _default_currency = 'TWD'
+    _default_discount_code = 'TWTELTW'
+
+    def get(self, request):
+        order_id = request.GET.get('order_no')
+        country = self._country_code
+        fail_template = self.get_fail_template(country)
+
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            if data:
+                return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
+
+        return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
+
+    def process_payment_success(self, request, data_post):
+        order_no = data_post.get('shop_transaction_no')
+        if not order_no:
+            logger.warning(f'{self._method} :: order_id not found in data_post: {data_post}')
+            return
+
+        if data_post.get('authorization_result') != 1 or data_post.get('authorization_result_ng_reason') is not None:
+            logger.warning(f"{self._method} :: authorization_result is not successful: {data_post.get('authorization_result_ng_reason')}")
+            return
+
+        try:
+            voucher_list = voucher_util.get_voucher_list(order_no)
+        except Exception as e:
+            logger.exception(f"No voucher created for: {order_no}. Will create new one.")
+            voucher_list = False
+        if not voucher_list:
+            quantity = 1
+            device = ''
+            method = self._method
+            amount = data_post.get('amount')
+
+            customer = data_post.get('customer', {})
+
+            payment_info = {
+                'data': data_post,
+                'data_order': self._tweak.get_data(order_no),
+            }
+
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
+                payment_info['data_order']['phone'], payment_info['data_order']['email'], \
+                payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
+                payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
+                payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
+            if not discount_code:
+                discount_code = self._default_discount_code
+            customer_email = payer_email
+            if customer.get('email') != payer_email:
+                logger.warning(f'{self._method} :: customer email mismatch: {customer.get("email")} != {payer_email}')
+                raise ValueError("Customer email does not match payer email!")
+
+            customer_name = name
+            customer_country = self._country_code
+            if is_upgrade:
+                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+            else:
+                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+                                                customer_email, phone,
+                                                lead_source, discount_code, price_reducing_code, membership,
+                                                quantity,
+                                                amount, self._default_currency.lower(),
+                                                device, method, payment_info, check_voucher_created=False)
+        return voucher_list
+
+    def post(self, request):
+        data_request = request.POST.dict() or json.loads(request.body)
+        try:
+            logger.info(f'Aftee notify info:\n headers {request.headers}, response: {data_request}')
+            self.process_payment_success(request, data_request)
+
+            return JsonResponse(data=data_request)
+        except Exception as e:
+            logger.exception(f'{self._method} Post :: {data_request}')
+            return HttpResponse(content=str(e), status=400)
+
 
 class PaymentFix(BasePaymentMultiVN):
     def simple_process(self, request, count_discount_code_applied, price_reducing_code, membership, discount_percent,

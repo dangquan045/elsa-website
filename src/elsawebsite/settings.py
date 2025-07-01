@@ -642,6 +642,7 @@ if ELSA_STAGE == 'production':
 SHOPEE_METHOD = 'shopee'
 SHOPEE_PROMO_PACKAGES_ALLOWED = ['one_month_credit_premium', 'three_months_credit_premium', 'one_year_credit_premium']
 PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
+AFTEE_TAIWAN_METHOD = 'aftee-tw'
 MY2C2P_VIETNAM_METHOD = '2cp2'
 MY2C2P_ENDPOINT = os.getenv('MY2C2P_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
 MY2C2P_ID_ENDPOINT = os.getenv('MY2C2P_ID_ENDPOINT', 'https://sandbox-pgw.2c2p.com/payment/4.1/paymentToken')
@@ -688,6 +689,12 @@ BI_AUTH_KEY = os.getenv('BI_AUTH_KEY')
 SODEXO_API = os.getenv('SODEXO_API')
 SODEXO_AUTH_ID = os.getenv('SODEXO_AUTH_ID')
 SODEXO_AUTH_KEY = os.getenv('SODEXO_AUTH_KEY')
+
+# AFTEE payment method info
+AFTEE_API_URL = os.getenv('AFTEE_API_URL', '')
+AFTEE_AUTH_URL = os.getenv('AFTEE_AUTH_URL', '')
+AFTEE_PUBLIC_KEY = os.getenv('AFTEE_PUBLIC_KEY', '')
+AFTEE_SECRET_KEY = os.getenv('AFTEE_SECRET_KEY', '')
 
 # Hardcoded values
 YOLA_KEY_NAME = 'yola_codes'
