@@ -1,0 +1,19 @@
+{% include "pages/paypal-head.html" %}
+<body class="container" style="font-family: 'Source Sans Pro', 'Lucida Console', 'sans-serif'; background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), url(https://www.elsaspeak.com/assets/img/backgrounds/profile-bg.jpg); background-attachment: fixed; background-size: cover;">
+  <div class="card" style="padding: 20px; margin: 20px;">
+    <img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
+    {% if error_message %}
+      <h5 style="color: red;">{{error_message}}</h5>
+      {% if crm_id %}
+        {% if ENV_STAGE == 'production' %}
+        <p><a href="https://tw.elsaspeak.com/payment/payment-lead?crm_id={{crm_id}}" target="_blank">https://tw.elsaspeak.com/payment/payment-lead?crm_id={{crm_id}}</a></p>
+        {% else %}
+        <p><a href="https://tw-stag.elsaspeak.com/payment/payment-lead?crm_id={{crm_id}}" target="_blank">https://tw-stag.elsaspeak.com/payment/payment-lead?crm_id={{crm_id}}</a></p>
+        {% endif %}
+      {% endif %}
+      <p>如果您有任何疑問，請隨時透過 <a href="mailto:support@elsanow.io">support@elsanow.io</a> 與我們聯繫。</p>
+    {% endif %}
+  </div>
+</body>
+
+</html>

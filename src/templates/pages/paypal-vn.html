@@ -4,10 +4,12 @@
       <img alt src="https://www.elsaspeak.com/assets/img/logo_grey_text.png" width="20%" alt="elsa logo">
       {% if error_message %}
          <h5 style="color: red;">{{error_message}}</h5>
-         {% if currency == "IDR" %}
+         {% if country == "ID" %}
          <p>Jika ada pertanyaan, silakan hubungi kami melalui <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
-         {% elif currency == "THB" %}
+         {% elif country == "TH" %}
          <p>Email <a href="mailto:support@elsanow.io">support@elsanow.io</a> | Line ID: 1657791093</p>
+         {% elif country == "TW" %}
+         <p>如果您有任何疑問，請隨時透過 <a href="mailto:support@elsanow.io">support@elsanow.io</a> 與我們聯繫。</p>
          {% else %}
          <p>Nếu có câu hỏi nào, xin vui lòng liên hệ với chúng tôi tại <a href="mailto:support@elsanow.io">support@elsanow.io</a></p>
          {% endif %}

@@ -8,7 +8,7 @@ import urllib.parse
 import datetime
 import uuid
 import jwt
-
+from observability.otel import capture_exception
 from django.conf import settings
 from django.utils import timezone
 import pytz
@@ -18,13 +18,14 @@ import xendit
 import time
 
 from elsawebsite.utils.vnpay import VNPAY
+from elsawebsite.utils import voucher_util, zoho, s3
 from elsawebsite.elsa_dw.paypal.auth import token_handler
 from helper import profile as pf
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
     My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder, PaypalHongkongOrder, \
-    PaypalBrazilOrder
+    PaypalBrazilOrder, AfteeTaiwanOrder
 
 logger = logging.getLogger(__name__)
 
@@ -341,6 +342,140 @@ class PaypalBrazilTweak(VNTweak):
     _prefix = settings.PAYPAL_VIETNAM_METHOD
 
 
+class AfteeTaiwanTweak(VNTweak):
+    _model = AfteeTaiwanOrder
+    _prefix = settings.AFTEE_TAIWAN_METHOD
+
+    @staticmethod
+    def get_first_discount_multiple_membership_info_dict(membership, discount_code='', currency=''):
+        from elsawebsite.discount_plan import DiscountFirst
+        memberships = zoho.break_quantity_memberships(membership)
+        discount_first = DiscountFirst(discount_code, currency)
+        result = {}
+        items = []
+        membership_discount_first = {}
+        try:
+            for name in memberships:
+                membership_discount_first = discount_first.get(name)
+                result[name] = membership_discount_first
+
+            package_data = s3.get_subform_packages()
+            if not package_data:
+                package_data = None
+
+            for name in memberships:
+                item_info = {
+                    "item_category": voucher_util.product_code_to_product_type(name, None),
+                    "item_count": memberships[name] or 1,
+                    "item_name": package_data.get(name) if package_data else result[name]["order_description"],
+                    "item_price": result[name]["discount_price"],
+                    "shop_item_id": name,
+                }
+                items.append(item_info)
+        except Exception as e:
+            logger.exception(f"Error getting first discount multiple membership info: {str(e)}")
+            capture_exception(e)
+            return []
+        return items
+
+    def generate_taiwan_aftee_params(self, crm_id, membership, amount, currency, order_description,
+                                    discount_code, email, phone, name,
+                                    data_type='LEAD', price_reducing_code='', lead_source='',
+                                    check_external_vouchers=[], combo=False, **kwargs):
+
+        is_upgrade = kwargs.get('is_upgrade', False)
+        user_id = kwargs.get('user_id', '')
+        site_code = kwargs.get('site_code', '')
+        session = AfteeTaiwanTweak.combine_info(crm_id, membership, name, phone, email, data_type,
+                                                discount_code, price_reducing_code,
+                                                lead_source)
+        order_no = AfteeTaiwanTweak.create_order_no(crm_id, session=session,
+                                            data={
+                                                "crm_id": crm_id,
+                                                "membership": membership,
+                                                "name": name,
+                                                "email": email,
+                                                "phone": phone,
+                                                "discount_code": discount_code,
+                                                "price_reducing_code": price_reducing_code,
+                                                "lead_source": lead_source,
+                                                "amount": amount,
+                                                "check_external_vouchers": check_external_vouchers,
+                                                "actual_amount": amount,
+                                                "currency": currency,
+                                                "combo": combo,
+                                                "data_type": data_type,
+                                                "order_description": order_description,
+                                                "method": settings.AFTEE_TAIWAN_METHOD,
+                                                "is_upgrade": is_upgrade,
+                                                "user_id": user_id,
+                                                "site_code": site_code,
+                                            }
+                                            )
+        return_url = f"{settings.DOMAIN}/payment/thank-you/aftee-tw?order_no={order_no}"
+
+        headers = {"Content-Type": "application/json"}
+        items = []
+        user_no = f"{crm_id}_{uuid.uuid4()}"
+        additional_info_code = ""
+        try:
+            items = self.get_first_discount_multiple_membership_info_dict(membership, discount_code, currency)
+            if len(items) > 0:
+                items_concat = ''.join(
+                    ''.join(str(item[key]) for key in ["item_category", "item_count", "item_name", "item_price", "shop_item_id"])
+                    for item in items
+                )
+            else:
+                items_concat = ''
+
+            payment_value_str = f"{settings.AFTEE_SECRET_KEY},{amount}{additional_info_code}{name}{email}{phone}{items_concat}true{user_no}"
+            checksum_hash = hashlib.sha256(payment_value_str.encode('utf-8')).hexdigest()
+            checksum = base64.b64encode(checksum_hash.encode('utf-8')).decode('utf-8')
+
+            payment_data = {
+                "amount": amount, #has_checksum
+                "checksum": checksum,
+                "customer": { #has_checksum
+                    "additional_info_code": additional_info_code, #has_checksum
+                    "address": "",
+                    "customer_name": name,
+                    "email": email,
+                    "phone_number": phone,
+                },
+                "description_trans": "", #has_checksum
+                "items": items, #has_checksum
+                "return_url": return_url,
+                "sales_settled": True, #has_checksum
+                "shop_transaction_no": order_no,
+                "transaction_options": [],
+                "user_no": user_no, #has_checksum
+            }
+            logger.info(f"Aftee pre-register payment data: {payment_data}")
+            # Call API pre-register
+            request = requests.post(
+                f"{settings.AFTEE_AUTH_URL}/v1/transactions/pre_register",
+                headers=headers,
+                json={
+                    "pre_token": "",
+                    "pub_key": settings.AFTEE_PUBLIC_KEY,
+                    "payment": payment_data,
+                },
+                timeout=(4, 6)
+            )
+
+            response_data = request.json()
+            if request.status_code != 201:
+                logger.error(f"Aftee pre-register failed: {response_data}")
+                return {"error": response_data.get("errors", [])}
+            return {
+                "checkout_url": f"{settings.AFTEE_AUTH_URL}/settlement/{response_data.get('shop_transaction_no')}?identifier={response_data.get('pre_register_identifier')}",
+            }
+        except Exception as e:
+            logger.exception(f"Fail pre-register with Aftee: {str(e)}")
+            capture_exception(e)
+            return {"error": str(e)}
+
+
 class My2C2PVietnamTweak(VNTweak):
     _model = My2P2CVietnamOrder
     _prefix = settings.MY2C2P_VIETNAM_METHOD
@@ -642,7 +777,7 @@ def generate_vietnam_paypal_params(crm_id, membership, amount, currency, order_d
                                          }
                                          )
     return_url = f"{settings.DOMAIN}/payment/thank-you/vietnam-paypal?order_no={order_no}"
-    
+
     payload = {
         "intent": "CAPTURE",
         "purchase_units": [

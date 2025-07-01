@@ -97,6 +97,10 @@ class PaypalBrazilOrder(PaymentOrder):
     pass
 
 
+class AfteeTaiwanOrder(PaymentOrder):
+    pass
+
+
 class My2P2CVietnamOrder(PaymentOrder):
     pass
 
