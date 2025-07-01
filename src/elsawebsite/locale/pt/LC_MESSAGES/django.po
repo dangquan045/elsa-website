@@ -3000,3 +3000,36 @@ msgstr "Seleção de sotaque & voz"
 
 msgid "nova_comparison_sa"
 msgstr "Analisador de Fala (Web) <small>Pratique para reuniões, entrevistas, apresentações e mais</small>"
+
+msgid "congratulations"
+msgstr "Parabéns!"
+
+msgid "redeem-success-message"
+msgstr "Você ativou com sucesso o seu pacote de estudo na versão mais atual do ELSA Speak – Esta nova versão é diferente da anterior e inclui várias melhorias incríveis:"
+
+msgid "redeem-benefit-gamified-lessons"
+msgstr "Aulas em formato de Jogo"
+
+msgid "reeem-benefit-accent-style"
+msgstr "Escolha de entonação e pronúncia"
+
+msgid "redeem-benefit-sa"
+msgstr "Acesso ao Speech Analyzer Web"
+
+msgid "redeem-benefit-certificate"
+msgstr "Acesso a ursos com certificação"
+
+msgid "redeem-benefit-role-play"
+msgstr "Prática ilimitada com ELSA AI"
+
+msgid "redeem-time-delay"
+msgstr "(Pode levar alguns minutos para que os dias de uso Premium apareçam na sua conta.)"
+
+msgid "redeem-applepay-note"
+msgstr "Atenção: Se você já tem uma assinatura do ELSA Pro/Premium pela iTunes, por favor cancele a assinatura para evitar cobranças na próxima renovação feita pela Apple"
+
+msgid "redeem-download-app"
+msgstr "Baixe o aplicativo agora!"
+
+msgid "redeem-download-guide"
+msgstr "Guia para download do aplicativo"

@@ -3014,3 +3014,39 @@ msgstr "口音与语音选择"
 
 msgid "nova_comparison_sa"
 msgstr "语音分析器 (Web) <small>练习会议、面试、演讲等</small>"
+
+msgid "bilingual_ai_tutor"
+msgstr "雙語教師模式"
+
+msgid "congratulations"
+msgstr "恭喜您"
+
+msgid "redeem-success-message"
+msgstr "您已經啟用了ELSA Speak的最新版本  - 此版本與您先前使用的版本不同，以及更新以下最新功能："
+
+msgid "redeem-benefit-gamified-lessons"
+msgstr "遊戲化課程設計"
+
+msgid "reeem-benefit-accent-style"
+msgstr "選項語調和口音"
+
+msgid "redeem-benefit-sa"
+msgstr "使用 Speech Analyzer 網頁版"
+
+msgid "redeem-benefit-certificate"
+msgstr "學習並取得證書課程的權限"
+
+msgid "redeem-benefit-role-play"
+msgstr "與 ELSA AI 無限角色扮演"
+
+msgid "redeem-time-delay"
+msgstr "（Premium 會員的剩餘天數可能會稍晚才顯示在您的帳戶中）"
+
+msgid "redeem-applepay-note"
+msgstr "注意：如果您已透過 iTunes 訂閱 ELSA Pro/Premium，請記得取消訂閱，以避免 Apple 自動續費下個週期的費用。"
+
+msgid "redeem-download-app"
+msgstr "立即下載應用程式！"
+
+msgid "redeem-download-guide"
+msgstr "應用程式下載指南"

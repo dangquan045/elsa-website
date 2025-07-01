@@ -3002,3 +3002,36 @@ msgstr "Accent & Voice Selection"
 
 msgid "nova_comparison_sa"
 msgstr "Speech Analyzer (Web) <small>Practice for meetings, interviews, presentations and more</small>"
+
+msgid "congratulations"
+msgstr "Congratulations!"
+
+msgid "redeem-success-message"
+msgstr "You have successfully redeemed your code."
+
+msgid "redeem-benefit-gamified-lessons"
+msgstr "Gamified Lessons"
+
+msgid "reeem-benefit-accent-style"
+msgstr "Choose Your Preferred Accent and Speaking Style"
+
+msgid "redeem-benefit-sa"
+msgstr "Access Speech Analyzer on the Web"
+
+msgid "redeem-benefit-certificate"
+msgstr "Access Certificate-Level Courses"
+
+msgid "redeem-benefit-role-play"
+msgstr "Unlimited ELSA AI Role Play"
+
+msgid "redeem-time-delay"
+msgstr "(It may take a few moments for the credit to reflect in your account)"
+
+msgid "redeem-applepay-note"
+msgstr "Important: If you are subscribing to ELSA Pro on iTunes, please cancel your subscription on iTunes to avoid being charged for auto-renewal by Apple."
+
+msgid "redeem-download-app"
+msgstr "Download Now"
+
+msgid "redeem-download-guide"
+msgstr "App Installation Steps"

@@ -3487,3 +3487,39 @@ msgstr "Pemilihan Aksen & Suara"
 
 msgid "nova_comparison_sa"
 msgstr "Speech Analyzer (Web) <small> Latihan untuk rapat, wawancara, presentasi, dan banyak lagi </small>"
+
+msgid "bilingual_ai_tutor"
+msgstr "Mode tutor dwibahasa"
+
+msgid "congratulations"
+msgstr "Selamat!"
+
+msgid "redeem-success-message"
+msgstr "Versi terbaru ini berbeda dari versi sebelumnya yang pernah Anda gunakan, dengan banyak fitur unggulan yang telah diperbarui di bawah: "
+
+msgid "redeem-benefit-gamified-lessons"
+msgstr "Pelajaran dalam bentuk permainan interaktif"
+
+msgid "reeem-benefit-accent-style"
+msgstr "Mode tutor dwibahasa"
+
+msgid "redeem-benefit-sa"
+msgstr "Akses ke Speech Analyzer versi Web"
+
+msgid "redeem-benefit-certificate"
+msgstr "Akses ke kursus bersertifikat"
+
+msgid "redeem-benefit-role-play"
+msgstr "Fitur bermain peran agar berlatih percakapan tanpa batas waktu bersama ELSA AI"
+
+msgid "redeem-time-delay"
+msgstr "(Diperlukan beberapa saat agar jumlah hari aktif Premium ditampilkan di akun Anda)"
+
+msgid "redeem-applepay-note"
+msgstr "Catatan penting:Jika sebelumnya Anda sudah berlangganan ELSA Pro/Premium melalui iTunes, mohon batalkan langganan tersebut agar tidak dikenakan biaya pada periode penagihan berikutnya oleh Apple."
+
+msgid "redeem-download-app"
+msgstr "Unduh aplikasinya sekarang!"
+
+msgid "redeem-download-guide"
+msgstr "Panduan cara mengunduh aplikasi"

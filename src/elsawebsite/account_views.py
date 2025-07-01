@@ -7,9 +7,9 @@ from elsawebsite.utils.notification import backend_notification
 from .utils.captcha import captcha_decorator
 from .utils.security import login_api, signup_api
 from .utils.throttling import real_ip
-
 from .utils import *
 from .utils import s3
+from django.utils import translation
 from django.utils.translation import ugettext_lazy
 
 logger = logging.getLogger(__name__)
@@ -323,7 +323,7 @@ class LoginView(View):
             elif request_type == 'google_signup' or request_type == "google_login":
                 _error = ugettext_lazy('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
             elif request_type == 'fb_signup' or request_type == "fb_login":
-                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')  
+                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')
             else:
                 _error = ugettext_lazy('The email of this account is already registered. Please sign in with the email, or use a different account.')
             return self.error_case(request, _error)
@@ -349,7 +349,7 @@ class LoginView(View):
             #     return x.post(request)
             # except:
             #     pass
-            if not request_type or request_type == 'login': 
+            if not request_type or request_type == 'login':
                 _error = ugettext_lazy("Wrong email or password")
             else:
                 _error = ugettext_lazy("This account does not exist.")
@@ -374,7 +374,8 @@ class RedeemVoucherView(LoginView):
                                                  'captcha_invalid': message})
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
-    def post(self, request):
+    def get(self, request):
+        self.lang = translation.get_language()
         self.captcha_context.update(s3.IS_CAPTCHA)
         self.captcha = self.captcha_context['captcha']
         # temporary: do not require user to click captcha more
@@ -390,10 +391,6 @@ class RedeemVoucherView(LoginView):
         user_ip = real_ip(request)
         country = get_ip(request)
         return redeem(request, voucher, user_ip, session_token, country=country, is_b2b=is_b2b, nova_mode=nova_mode)
-
-
-# class RedeemVoucherVNView(RedeemVoucherView):
-#     lang = 'vi'
 
 
 @captcha_decorator()
@@ -534,7 +531,7 @@ class SignUp(LoginView):
             elif request_type == 'google_signup' or request_type == "google_login":
                 _error = ugettext_lazy('The email of this Google account is already registered. Please sign in with the email account, or use a different Google account.')
             elif request_type == 'fb_signup' or request_type == "fb_login":
-                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')  
+                _error = ugettext_lazy('The email of this Facebook account is already registered. Please sign in with the email account, or use a different Facebook account.')
             else:
                 _error = ugettext_lazy('The email of this account is already registered. Please sign in with the email, or use a different account.')
             return self.error_case(request, _error)
@@ -816,7 +813,7 @@ class Dashboard(View):
                     nova_mode = profile.get('nova_mode', False)
                     return render(request, 'pages/dashboard.html',
                                   {"session_token": session_token, "email": email,
-                                   "password": password, "server": server, "is_b2b": is_b2b, "nova_mode": nova_mode, 
+                                   "password": password, "server": server, "is_b2b": is_b2b, "nova_mode": nova_mode,
                                    'captcha_invalid': ugettext_lazy('Invalid captcha')})
                 else:
                     login_context['error'] = ugettext_lazy('Only humans allowed!')
