@@ -1126,6 +1126,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             if name == "lifetime_membership_ai_role_play_sa" and not is_upgrade and currency == 'vnd':
                 gen_voucher_list = {'lifetime_membership_ai_role_play_sa': ['']}
             else:
+                logger.info(f'VN - generate voucher for {name} with {usd_amount_order} usd, currency {currency}')
                 gen_voucher_list = self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
