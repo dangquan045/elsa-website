@@ -3374,3 +3374,39 @@ msgstr "การเลือกสำเนียงและเสียง"
 
 msgid "nova_comparison_sa"
 msgstr "ตัววิเคราะห์เสียง (เว็บ) <small>ฝึกสำหรับการประชุม สัมภาษณ์ การนำเสนอ และอื่นๆ</small>"
+
+msgid "bilingual_ai_tutor"
+msgstr "โหมดติวเตอร์สองภาษา"
+
+msgid "congratulations"
+msgstr "ขอแสดงความยินดี!"
+
+msgid "redeem-success-message"
+msgstr "คุณได้เปิดใช้งานแพ็กเกจเรียนเวอร์ชันใหม่ล่าสุดของ ELSA Speak แล้ว – เวอร์ชันใหม่นี้จะแตกต่างจากเวอร์ชันที่คุณเคยใช้ก่อนหน้า โดยมีการอัปเดตฟีเจอร์ใหม่ล่าสุดดังต่อไปนี้"
+
+msgid "redeem-benefit-gamified-lessons"
+msgstr "มีบทเรียนในรูปแบบเกม"
+
+msgid "reeem-benefit-accent-style"
+msgstr "สามารถเลือกโทนเสียงและสำเนียง"
+
+msgid "redeem-benefit-sa"
+msgstr "เข้าถึง Speech Analyzer (Web)"
+
+msgid "redeem-benefit-certificate"
+msgstr "เข้าถึง Certificate Course"
+
+msgid "redeem-benefit-role-play"
+msgstr "เล่นบทบาทการสนทนาไม่จำกัดกับ ELSA AI"
+
+msgid "redeem-time-delay"
+msgstr "(อาจใช้เวลาสักครู่ก่อนที่แพ็กเกจ Premium ของคุณจะแสดงจำนวนวันที่เหลืออยู่)"
+
+msgid "redeem-applepay-note"
+msgstr "หมายเหตุ: หากคุณสมัครใช้ ELSA Pro/Premium ผ่าน iTunes อยู่แล้ว กรุณายกเลิกการสมัครเพื่อหลีกเลี่ยงการถูกเรียกเก็บเงินในรอบถัดไปโดย Apple"
+
+msgid "redeem-download-app"
+msgstr "ดาวน์โหลดแอปพลิเคชันได้เลย!"
+
+msgid "redeem-download-guide"
+msgstr "คำแนะนำในการดาวน์โหลดแอปพลิเคชัน"

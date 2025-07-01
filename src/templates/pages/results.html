@@ -1,4 +1,5 @@
 {% load static %}
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 
@@ -140,60 +141,22 @@
                     <img src="{% static '/assets/img/backgrounds/elsa-logo-01.png' %}" alt="ELSA" width="30%;">
                     <div id="results-message" style="transform: translateY(-5%);">
                         <h1 style="color: black;">
-                            <strong>
-                                {% if country == 'VN' %}
-                                    Chúc mừng!
-                                {% else %}
-                                    Congratulations!
-                                {% endif %}
-                            </strong>
+                            <strong>{% trans "congratulations" %}</strong>
                         </h1>
-                        <h3 style="color:#2f7722;text-align: left;">
-                            {% if country == 'VN' %}
-                            Bạn vừa kích hoạt gói học phiên bản mới nhất của ELSA Speak - phiên bản  mới nhất này sẽ khác với phiên bản bạn dùng trước đây - Được cập nhật những tính năng mới nhất sau đây:
-                            {% else %}
-                                You have successfully redeemed your code.
-                            {% endif %}
-                        </h3>
-                        {% if country == 'VN' %}
+                        <h3 style="color:#2f7722;text-align: left;">{% trans "redeem-success-message" %}</h3>
                         <ul class="benefits">
-                            <li>Lộ trình học cá nhân hoá</li>
-                            <li>Xây dựng các bài học dưới dạng Trò chơi</li>
-                            <li>Lựa chọn giọng điệu và khẩu âm</li>
-                            <li>Chế độ gia sư song ngữ</li>
-                            <li>Phản hồi nâng cao</li>
-                            <li>Truy cập Speech Analyzer Web</li>
-                            <li>Theo dõi tiến độ</li>
-                            <li>Truy cập các Khóa học cấp chứng chỉ</li>
-                            <li>Đóng vai không giới hạn cùng ELSA AI</li>
+                            <li>{% trans "hyper_personalized_learning_path" %}</li>
+                            <li>{% trans "redeem-benefit-gamified-lessons" %}</li>
+                            <li>{% trans "reeem-benefit-accent-style" %}</li>
+                            <li>{% trans "bilingual_ai_tutor" %}</li>
+                            <li>{% trans "advanced_feedback" %}</li>
+                            <li>{% trans "redeem-benefit-sa" %}</li>
+                            <li>{% trans "Track Your Progress" %}</li>
+                            <li>{% trans "redeem-benefit-certificate" %}</li>
+                            <li>{% trans "redeem-benefit-role-play" %}</li>
                         </ul>
-                        {% else %}
-                        <ul class="benefits">
-                            <li>Personalized learning path</li>
-                            <li>Gamified Lessons</li>
-                            <li>Choose Your Preferred Accent and Speaking Style</li>
-                            <li>Bilingual AI Tutor Mode</li>
-                            <li>Advanced Feedback</li>
-                            <li>Access Speech Analyzer on the Web</li>
-                            <li>Track Your Progress</li>
-                            <li>Access Certificate-Level Courses</li>
-                            <li>Unlimited ELSA AI Role Play</li>
-                        </ul>
-                        {% endif %}
-                        <h3><small style="color: black;">
-                            {% if country == 'VN' %}
-                                (Có thể sẽ mất một lúc để số ngày sử dụng Premium hiển thị trong tài khoản của bạn)
-                            {% else %}
-                                (It may take a few moments for the credit to reflect in your account)
-                            {% endif %}
-                        </small></h3>
-                        <h3 style="color: yellowgreen;">
-                            {% if country == 'VN' %}
-                            Chú ý: Nếu bạn đã đang đăng ký ELSA Pro/Premium trên iTunes, vui lòng hủy đăng ký để không bị trừ tiền cho chu kỳ thanh toán kế tiếp bởi Apple.
-                            {% else %}
-                                Important: If you are subscribing to ELSA Pro on iTunes, please cancel your subscription on iTunes to avoid being charged for auto renewal by Apple.
-                            {% endif %}
-                        </h3>
+                        <h3><small style="color: black;">{% trans "redeem-time-delay" %}</small></h3>
+                        <h3 style="color: yellowgreen;">{% trans "redeem-applepay-note" %}</h3>
                         <br>
                         {% if voucher and voucher|slice:":7" == 'CENGAGE' %}
                             <div style="color: black; text-align: left; border: solid 1px black; padding: 10px;">
@@ -222,22 +185,9 @@
                         {% endif %}
                         <br>
                         <div class="box_download">
-                            <p style="color: black; text-align: left; margin-bottom: 7px">
-                                <i class="fa fa-arrow-down"></i>
-                                {% if country == 'VN' %}
-                                    Tải ứng dụng ngay!
-                                {% else %}
-                                    DOWNLOAD NOW
-                                {% endif %}
-                            </p>
+                            <p style="color: black; text-align: left; margin-bottom: 7px"><i class="fa fa-arrow-down"></i>{% trans "redeem-download-guide" %}</p>
                             <a href="https://www.youtube.com/watch?v=9R_U9n8irK8&feature=youtu.be" target="_blank">
-                                <p style="color: blue; text-align: left; text-decoration: underline;margin-bottom: 7px">
-                                    {% if country == 'VN' %}
-                                        Hướng dẫn tải ứng dụng
-                                    {% else %}
-                                        App Installation Steps
-                                    {% endif %}
-                                </p>
+                                <p style="color: blue; text-align: left; text-decoration: underline;margin-bottom: 7px">{% trans "redeem-download-app" %}</p>
                             </a>
                             <div class="ios">
                                 <a href="https://itunes.apple.com/us/app/elsa-speak/id1083804886" class="">

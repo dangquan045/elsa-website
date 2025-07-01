@@ -1346,7 +1346,7 @@ msgid "Limited"
 msgstr "Bị hạn chế"
 
 msgid "Progress Tracking"
-msgstr "Theo dõi Tiến độ"
+msgstr "Theo dõi tiến độ"
 
 msgid "Tools to Track Your Progress and Achievements"
 msgstr "Theo dõi Kết quả và Tiến độ Học."
@@ -2874,3 +2874,36 @@ msgstr "Chọn giọng nói và phát âm"
 
 msgid "nova_comparison_sa"
 msgstr "Trình phân tích giọng nói (Web) <small>Luyện tập cho các cuộc họp, phỏng vấn, thuyết trình và hơn thế nữa</small>"
+
+msgid "congratulations"
+msgstr "Chúc mừng!"
+
+msgid "redeem-success-message"
+msgstr "Bạn vừa kích hoạt gói học phiên bản mới nhất của ELSA Speak - phiên bản mới nhất này sẽ khác với phiên bản bạn dùng trước đây - Được cập nhật những tính năng mới nhất sau đây:"
+
+msgid "redeem-benefit-gamified-lessons"
+msgstr "Xây dựng các bài học dưới dạng trò chơi"
+
+msgid "reeem-benefit-accent-style"
+msgstr "Lựa chọn giọng điệu và khẩu âm"
+
+msgid "redeem-benefit-sa"
+msgstr "Truy cập Speech Analyzer Web"
+
+msgid "redeem-benefit-certificate"
+msgstr "Truy cập các Khóa học cấp chứng chỉ"
+
+msgid "redeem-benefit-role-play"
+msgstr "Đóng vai không giới hạn cùng ELSA AI"
+
+msgid "redeem-time-delay"
+msgstr "(Có thể sẽ mất một lúc để số ngày sử dụng Premium hiển thị trong tài khoản của bạn)"
+
+msgid "redeem-applepay-note"
+msgstr "Chú ý: Nếu bạn đã đang đăng ký ELSA Pro/Premium trên iTunes, vui lòng hủy đăng ký để không bị trừ tiền cho chu kỳ thanh toán kế tiếp bởi Apple."
+
+msgid "redeem-download-app"
+msgstr "Tải ứng dụng ngay!"
+
+msgid "redeem-download-guide"
+msgstr "Hướng dẫn tải ứng dụng"
