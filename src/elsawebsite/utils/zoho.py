@@ -962,7 +962,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                             data=data_update_lead,
                             module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-        logger.info(f"convert_lead_to_deal for {response.status_code} response info: {response.text}")
+        logger.info(f"convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}")
 
         if response.status_code == 401:
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
@@ -977,7 +977,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             logger.warning(f"lead record {record_id} is converted. Status: 200")
 
         elif response.status_code == 400:
-            logger.warning(f"debug code key error {json.loads(response.text)}")
+            logger.warning(f"convert lead {record_id} error. Debug code key error {json.loads(response.text)}. Payload data: {data}")
             if json.loads(response.text)['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
                 logger.warning(f'Convert_lead_to_deal::: {record_id} - {msg}')
