@@ -3009,6 +3009,9 @@ msgstr "高级反馈"
 msgid "bilingual_mode_instant_translation"
 msgstr "双语模式和即时翻译"
 
+msgid "hyper_personalized_learning_path"
+msgstr "個人化學習路徑"
+
 msgid "accent_voice_selection"
 msgstr "口音与语音选择"
 
