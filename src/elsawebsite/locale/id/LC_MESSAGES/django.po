@@ -3495,7 +3495,7 @@ msgid "congratulations"
 msgstr "Selamat!"
 
 msgid "redeem-success-message"
-msgstr "Versi terbaru ini berbeda dari versi sebelumnya yang pernah Anda gunakan, dengan banyak fitur unggulan yang telah diperbarui di bawah: "
+msgstr "Anda baru saja mengaktifkan paket belajar terbaru dari ELSA Speak - Versi terbaru ini berbeda dari versi sebelumnya yang pernah Anda gunakan, dengan banyak fitur unggulan yang telah diperbarui di bawah:"
 
 msgid "redeem-benefit-gamified-lessons"
 msgstr "Pelajaran dalam bentuk permainan interaktif"

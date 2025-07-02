@@ -3380,6 +3380,9 @@ msgstr "可揀語調同口音"
 msgid "redeem-benefit-sa"
 msgstr "可使用 Speech Analyzer 網頁版"
 
+msgid "hyper_personalized_learning_path"
+msgstr "個人化學習路徑"
+
 msgid "redeem-benefit-certificate"
 msgstr "認證課程任你學"
 
