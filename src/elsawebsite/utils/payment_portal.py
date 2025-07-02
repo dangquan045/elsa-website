@@ -1664,8 +1664,6 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
                         request_data["promo_ids"] = "PRE_1Y"
                     elif "one_month_credit_premium" in membership:
                         request_data["promo_ids"] = "PRE_1M"
-                    elif "three_months_credit_premium" in membership:
-                        request_data["promo_ids"] = "PRE_3M"
                     break
 
     headers = {

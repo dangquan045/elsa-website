@@ -640,7 +640,7 @@ if ELSA_STAGE == 'production':
         '143.92.76.2',
     ]
 SHOPEE_METHOD = 'shopee'
-SHOPEE_PROMO_PACKAGES_ALLOWED = ['one_month_credit_premium', 'three_months_credit_premium', 'one_year_credit_premium']
+SHOPEE_PROMO_PACKAGES_ALLOWED = ['one_month_credit_premium', 'one_year_credit_premium']
 PAYPAL_VIETNAM_METHOD = 'paypal-vietnam'
 AFTEE_TAIWAN_METHOD = 'aftee-tw'
 MY2C2P_VIETNAM_METHOD = '2cp2'
