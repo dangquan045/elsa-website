@@ -374,7 +374,7 @@ class RedeemVoucherView(LoginView):
                                                  'captcha_invalid': message})
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
-    def get(self, request):
+    def post(self, request):
         self.lang = translation.get_language()
         self.captcha_context.update(s3.IS_CAPTCHA)
         self.captcha = self.captcha_context['captcha']

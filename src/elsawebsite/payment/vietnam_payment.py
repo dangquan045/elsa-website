@@ -1241,7 +1241,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 discount_second = DiscountSecond(price_reducing_code)
                 discount_second.mark_unique_code_used(membership=membership, method=method,
                                                       price=amount, prefix=discount_code, lead_source=lead_source)
-
+                logger.info(f'VN - generate voucher for {membership} with {before_external_voucher_usd_amount} usd, currency {currency}')
                 self.voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
