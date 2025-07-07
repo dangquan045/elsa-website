@@ -1155,6 +1155,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         if not voucher_created:
             ratio, usd_amount = self.ratio_convert_to_usd(amount, currency)
+            logger.info(f'success_payment convert currency: crm_id={crm_id}, ratio={ratio}, usd_amount={usd_amount}, currency={currency}')
             currency_check = currency_mapping(currency).lower()
             _ratio = 1
             if currency_check == 'vnd':
@@ -1347,6 +1348,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                             'product_type': 'EXTERNAL_CODES'
                         }
 
+            logger.info(f'success_payment: package_dict={package_dict}, crm_id={crm_id}')
             lang = 'vi' if customer_country == 'VN' else 'en'
             if len(list(self.voucher_dict.keys())) > 1:
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
