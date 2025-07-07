@@ -347,35 +347,49 @@ class AfteeTaiwanTweak(VNTweak):
     _prefix = settings.AFTEE_TAIWAN_METHOD
 
     @staticmethod
-    def get_first_discount_multiple_membership_info_dict(membership, discount_code='', currency=''):
-        from elsawebsite.discount_plan import DiscountFirst
+    def get_pricing_multiple_membership_info_dict(membership, discount_code='', currency='', price_reducing_code='', combo=False):
+        from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
         memberships = zoho.break_quantity_memberships(membership)
-        discount_first = DiscountFirst(discount_code, currency)
         result = {}
         items = []
-        membership_discount_first = {}
-        try:
-            for name in memberships:
-                membership_discount_first = discount_first.get(name)
-                result[name] = membership_discount_first
+        discount_first = DiscountFirst(discount_code, currency)
+        package_data = s3.get_subform_packages()
+        if not package_data:
+            package_data = {}
 
-            package_data = s3.get_subform_packages()
-            if not package_data:
-                package_data = None
+        if price_reducing_code:
+            discount_second = DiscountSecond(price_reducing_code)
+            if discount_second:   # CASE 1.2:  discount found
+                if not combo:
+                    for name in memberships:
+                        item_info = {
+                            "item_category": voucher_util.product_code_to_product_type(name, None),
+                            "item_count": memberships[name] or 1,
+                            "item_name": package_data.get(name) if package_data else discount_first.get(name)['order_description'],
+                            "item_price": discount_second.price(discount_code, currency, name) * memberships[name],
+                            "shop_item_id": name,
+                        }
+                        items.append(item_info)
+        else:
+            membership_discount_first = {}
+            try:
+                for name in memberships:
+                    membership_discount_first = discount_first.get(name)
+                    result[name] = membership_discount_first
 
-            for name in memberships:
-                item_info = {
-                    "item_category": voucher_util.product_code_to_product_type(name, None),
-                    "item_count": memberships[name] or 1,
-                    "item_name": package_data.get(name) if package_data else result[name]["order_description"],
-                    "item_price": result[name]["discount_price"],
-                    "shop_item_id": name,
-                }
-                items.append(item_info)
-        except Exception as e:
-            logger.exception(f"Error getting first discount multiple membership info: {str(e)}")
-            capture_exception(e)
-            return []
+                for name in memberships:
+                    item_info = {
+                        "item_category": voucher_util.product_code_to_product_type(name, None),
+                        "item_count": memberships[name] or 1,
+                        "item_name": package_data.get(name) if package_data else result[name]["order_description"],
+                        "item_price": result[name]["discount_price"],
+                        "shop_item_id": name,
+                    }
+                    items.append(item_info)
+            except Exception as e:
+                logger.exception(f"Error getting first discount multiple membership info: {str(e)}")
+                capture_exception(e)
+                return []
         return items
 
     def generate_taiwan_aftee_params(self, crm_id, membership, amount, currency, order_description,
@@ -419,7 +433,8 @@ class AfteeTaiwanTweak(VNTweak):
         user_no = f"{crm_id}_{uuid.uuid4()}"
         additional_info_code = ""
         try:
-            items = self.get_first_discount_multiple_membership_info_dict(membership, discount_code, currency)
+            items = self.get_pricing_multiple_membership_info_dict(membership, discount_code, currency, price_reducing_code, combo)
+            print(f"Items: {items}")
             if len(items) > 0:
                 items_concat = ''.join(
                     ''.join(str(item[key]) for key in ["item_category", "item_count", "item_name", "item_price", "shop_item_id"])
