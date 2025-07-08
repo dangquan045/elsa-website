@@ -3506,6 +3506,9 @@ msgstr "Mode tutor dwibahasa"
 msgid "redeem-benefit-sa"
 msgstr "Akses ke Speech Analyzer versi Web"
 
+msgid "hyper_personalized_learning_path"
+msgstr "Jalur belajar yang dipersonalisasi sesuai dengan kemampuan Anda"
+
 msgid "redeem-benefit-certificate"
 msgstr "Akses ke kursus bersertifikat"
 
