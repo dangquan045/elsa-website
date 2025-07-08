@@ -1667,7 +1667,7 @@ msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELS
 msgstr "Kami terus menilai ulang pengucapan bahasa Inggris Anda, memberikan rencana pembelajaran harian terkustomisasi untuk membantu Anda meningkatkan kemampuan dengan cepat."
 
 msgid "Track Your Progress"
-msgstr "Lacak Progres Anda"
+msgstr "Laporan perkembangan belajar secara berkala"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA melacak kemajuan Anda sehingga Anda dapat melihat seberapa jauh perkembangan Anda. Anda mungkin akan terkejut melihat seberapa cepat Anda berkembang."
@@ -3477,7 +3477,7 @@ msgid "classic_user_warning_message_content"
 msgstr ""
 
 msgid "advanced_feedback"
-msgstr "Umpan Balik Tingkat Lanjut"
+msgstr "Umpan balik yang lebih mendalam dan akurat"
 
 msgid "bilingual_mode_instant_translation"
 msgstr "Mode Bilingual & Terjemahan Instan"
@@ -3501,7 +3501,7 @@ msgid "redeem-benefit-gamified-lessons"
 msgstr "Pelajaran dalam bentuk permainan interaktif"
 
 msgid "reeem-benefit-accent-style"
-msgstr "Mode tutor dwibahasa"
+msgstr "Pilihan intonasi dan aksen bahasa Inggris"
 
 msgid "redeem-benefit-sa"
 msgstr "Akses ke Speech Analyzer versi Web"
