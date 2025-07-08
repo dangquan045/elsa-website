@@ -1388,7 +1388,7 @@ msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELS
 msgstr "ELSA 不断评估你的英语发音。每天，ELSA 都会为你量身定制学习计划，帮助你快速取得进步。"
 
 msgid "Track Your Progress"
-msgstr "跟踪进度"
+msgstr "進度追蹤功能"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA 跟踪您的学习进度，让您看到自己的进步。您会惊讶于自己的成长速度。"
@@ -3004,13 +3004,13 @@ msgid "classic_user_warning_message_content"
 msgstr "ELSA，全球最先进的AI导师，现在提供根据您的熟练程度、工作角色和兴趣量身定制的个性化学习计划，并以您的母语提供课程。获得有关语法、流利度和发音的实时反馈，以更快地提高。立即购买并加入每天掌握英语交流的数百万学习者！"
 
 msgid "advanced_feedback"
-msgstr "高级反馈"
+msgstr "進階語音反饋功能"
 
 msgid "bilingual_mode_instant_translation"
 msgstr "双语模式和即时翻译"
 
 msgid "hyper_personalized_learning_path"
-msgstr "個人化學習路徑"
+msgstr "個人化學習路線"
 
 msgid "accent_voice_selection"
 msgstr "口音与语音选择"
@@ -3019,37 +3019,37 @@ msgid "nova_comparison_sa"
 msgstr "语音分析器 (Web) <small>练习会议、面试、演讲等</small>"
 
 msgid "bilingual_ai_tutor"
-msgstr "雙語教師模式"
+msgstr "雙語私人導師模式"
 
 msgid "congratulations"
 msgstr "恭喜您"
 
 msgid "redeem-success-message"
-msgstr "您已經啟用了ELSA Speak的最新版本  - 此版本與您先前使用的版本不同，以及更新以下最新功能："
+msgstr "你啱啱啟動咗最新版 ELSA Speak 嘅學習方案 — 呢個<br>版本同你之前用嘅版本唔同，已經加入以下最新功能："
 
 msgid "redeem-benefit-gamified-lessons"
 msgstr "遊戲化課程設計"
 
 msgid "reeem-benefit-accent-style"
-msgstr "選項語調和口音"
+msgstr "可揀語調同口音"
 
 msgid "redeem-benefit-sa"
-msgstr "使用 Speech Analyzer 網頁版"
+msgstr "可使用 Speech Analyzer 網頁版"
 
 msgid "redeem-benefit-certificate"
-msgstr "學習並取得證書課程的權限"
+msgstr "認證課程任你學"
 
 msgid "redeem-benefit-role-play"
-msgstr "與 ELSA AI 無限角色扮演"
+msgstr "無限角色扮演同 ELSA AI"
 
 msgid "redeem-time-delay"
-msgstr "（Premium 會員的剩餘天數可能會稍晚才顯示在您的帳戶中）"
+msgstr "（Premium 嘅使用天數有機會要等一陣先會顯示喺你嘅帳戶入面）"
 
 msgid "redeem-applepay-note"
-msgstr "注意：如果您已透過 iTunes 訂閱 ELSA Pro/Premium，請記得取消訂閱，以避免 Apple 自動續費下個週期的費用。"
+msgstr "注意： 如果你喺 iTunes 上已經訂閱咗 ELSA Pro / Premium，記得取消訂閱，咁先唔會畀 Apple 喺下個收費週期扣錢。"
 
 msgid "redeem-download-app"
-msgstr "立即下載應用程式！"
+msgstr "即刻下載應用程式！"
 
 msgid "redeem-download-guide"
-msgstr "應用程式下載指南"
+msgstr "下載教學"

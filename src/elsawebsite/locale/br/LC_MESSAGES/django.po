@@ -3053,7 +3053,7 @@ msgid "personalized_ai_learning_path"
 msgstr "Caminho de aprendizado personalizado pela IA"
 
 msgid "bilingual_ai_tutor"
-msgstr "Tutor de IA bilíngue"
+msgstr "Modo tutor bilíngue"
 
 msgid "guided_practice"
 msgstr "Prática guiada <small>Entrevistas, Apresentações, Exames</small>"
@@ -3071,7 +3071,7 @@ msgid "ads_free"
 msgstr "Sem anúncios"
 
 msgid "hyper_personalized_learning_path"
-msgstr "Caminho de Aprendizagem Hiperpersonalizado"
+msgstr "Roteiro de estudos personalizado"
 
 msgid "hyper_personalized_learning_path_subtitle"
 msgstr "Construa um plano de estudos feito sob medida para você, com jogos e desafios empolgantes."

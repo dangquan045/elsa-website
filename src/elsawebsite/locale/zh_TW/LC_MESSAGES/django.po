@@ -1639,7 +1639,7 @@ msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELS
 msgstr "ELSA 持續重新評估您的英語發音。每天，ELSA 都會為您提供一個專為您量身打造的學習計劃，幫助您迅速進步。"
 
 msgid "Track Your Progress"
-msgstr "追蹤您的進度"
+msgstr "學習進度追蹤"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA 追蹤您的進度，讓您看到自己已經走了多遠。您可能會對自己成長的速度感到驚訝。"
@@ -3350,7 +3350,7 @@ msgid "classic_user_warning_message_content"
 msgstr "ELSA，全球最先進的AI導師，現在提供根據您的熟練程度、工作角色和興趣量身定制的個性化學習計劃，並以您的母語提供課程。獲得有關語法、流利度和發音的即時反饋，以更快地提高。立即購買並加入每天掌握英語交流的數百萬學習者！"
 
 msgid "advanced_feedback"
-msgstr "進階反饋"
+msgstr "進階回饋功能"
 
 msgid "bilingual_mode_instant_translation"
 msgstr "雙語模式與即時翻譯"
@@ -3362,42 +3362,40 @@ msgid "nova_comparison_sa"
 msgstr "語音分析器 (網頁) <small>練習會議、面試、簡報等</small>"
 
 msgid "bilingual_ai_tutor"
-msgstr "雙語私人導師模式"
+msgstr "雙語教師模式"
 
 msgid "congratulations"
 msgstr "恭喜您"
 
 msgid "redeem-success-message"
-msgstr "你啱啱啟動咗最新版 ELSA Speak 嘅學習方案 — 呢個"
-"版本同你之前用嘅版本唔同，已經加入以下最新功能："
+msgstr "您已經啟用了ELSA Speak的最新版本  - 此版本與您先前使用的版本不同，以及更新以下最新功能："
 
 msgid "redeem-benefit-gamified-lessons"
 msgstr "遊戲化課程設計"
 
 msgid "reeem-benefit-accent-style"
-msgstr "可揀語調同口音"
+msgstr "選項語調和口音"
 
 msgid "redeem-benefit-sa"
-msgstr "可使用 Speech Analyzer 網頁版"
+msgstr "使用 Speech Analyzer 網頁版"
 
 msgid "hyper_personalized_learning_path"
 msgstr "個人化學習路徑"
 
 msgid "redeem-benefit-certificate"
-msgstr "認證課程任你學"
+msgstr "學習並取得證書課程的權限"
 
 msgid "redeem-benefit-role-play"
-msgstr "無限角色扮演同 ELSA AI"
+msgstr "與 ELSA AI 無限角色扮演"
 
 msgid "redeem-time-delay"
-msgstr "（Premium 嘅使用天數有機會要等一陣先會顯示喺你嘅帳戶入面）"
+msgstr "（Premium 會員的剩餘天數可能會稍晚才顯示在您的帳戶中）"
 
 msgid "redeem-applepay-note"
-msgstr "注意： 如果你喺 iTunes 上已經訂閱咗 ELSA Pro / Premium，"
-"記得取消訂閱，咁先唔會畀 Apple 喺下個收費週期扣錢。"
+msgstr "注意：如果您已透過 iTunes 訂閱 ELSA Pro/Premium，請記得取消訂閱，以避免 Apple 自動續費下個週期的費用。"
 
 msgid "redeem-download-app"
-msgstr "即刻下載應用程式！"
+msgstr "立即下載應用程式！"
 
 msgid "redeem-download-guide"
-msgstr "下載教學"
+msgstr "應用程式下載指南"
