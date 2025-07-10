@@ -1626,7 +1626,7 @@ msgid "Daily Customized Coaching Program"
 msgstr "โปรแกรมโค้ชปรับแต่งประจำวัน"
 
 msgid "Track Your Progress and Achievements"
-msgstr "ติดตามความก้าวหน้าและความสำเร็จของคุณ"
+msgstr "ติดตามความก้าวหน้า"
 
 msgid "ELSA Pro Benefits"
 msgstr "ประโยชน์ของ ELSA Pro"
@@ -3376,13 +3376,13 @@ msgid "nova_comparison_sa"
 msgstr "ตัววิเคราะห์เสียง (เว็บ) <small>ฝึกสำหรับการประชุม สัมภาษณ์ การนำเสนอ และอื่นๆ</small>"
 
 msgid "bilingual_ai_tutor"
-msgstr "โหมดติวเตอร์สองภาษา"
+msgstr "การประเมินขั้นสูง"
 
 msgid "congratulations"
 msgstr "ขอแสดงความยินดี!"
 
 msgid "redeem-success-message"
-msgstr "คุณได้เปิดใช้งานแพ็กเกจเรียนเวอร์ชันใหม่ล่าสุดของ ELSA Speak แล้ว – เวอร์ชันใหม่นี้จะแตกต่างจากเวอร์ชันที่คุณเคยใช้ก่อนหน้า โดยมีการอัปเดตฟีเจอร์ใหม่ล่าสุดดังต่อไปนี้"
+msgstr "คุณได้เปิดใช้งานแพ็กเกจเรียนเวอร์ชันใหม่ล่าสุดของ ELSA Speak แล้ว – เวอร์ชันใหม่นี้จะแตกต่างจากเวอร์ชันที่คุณเคยใช้ก่อนหน้า โดยมีการอัปเดตฟีเจอร์ใหม่ล่าสุดดังต่อไปนี้!"
 
 msgid "redeem-benefit-gamified-lessons"
 msgstr "มีบทเรียนในรูปแบบเกม"
@@ -3407,6 +3407,9 @@ msgstr "หมายเหตุ: หากคุณสมัครใช้ ELS
 
 msgid "redeem-download-app"
 msgstr "ดาวน์โหลดแอปพลิเคชันได้เลย!"
+
+msgid "hyper_personalized_learning_path"
+msgstr "เส้นทางการเรียนรู้แบบเฉพาะบุคคล"
 
 msgid "redeem-download-guide"
 msgstr "คำแนะนำในการดาวน์โหลดแอปพลิเคชัน"

@@ -3365,7 +3365,7 @@ msgid "bilingual_ai_tutor"
 msgstr "雙語教師模式"
 
 msgid "congratulations"
-msgstr "恭喜您"
+msgstr "恭喜您！"
 
 msgid "redeem-success-message"
 msgstr "您已經啟用了ELSA Speak的最新版本  - 此版本與您先前使用的版本不同，以及更新以下最新功能："
