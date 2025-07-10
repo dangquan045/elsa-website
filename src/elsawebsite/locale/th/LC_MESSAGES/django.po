@@ -1653,7 +1653,7 @@ msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELS
 msgstr "ELSA ประเมินการออกเสียงภาษาอังกฤษของคุณอย่างต่อเนื่อง ทุกวัน ELSA จัดทำแผนการเรียนรู้ที่ปรับแต่งเฉพาะบุคคลสำหรับคุณ เพื่อช่วยให้คุณพัฒนาได้อย่างรวดเร็ว"
 
 msgid "Track Your Progress"
-msgstr "ติดตามความคืบหน้าของคุณ"
+msgstr "ติดตามความก้าวหน้า"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA ติดตามความก้าวหน้าของคุณเพื่อให้คุณเห็นว่าคุณได้มาไกลแค่ไหน คุณอาจจะประหลาดใจกับความเร็วในการเติบโตของตัวคุณเอง"
@@ -3364,7 +3364,7 @@ msgid "classic_user_warning_message_content"
 msgstr "ELSA, ติวเตอร์ AI ที่ก้าวหน้าที่สุดในโลก, ตอนนี้เสนอแผนการเรียนที่ปรับให้เหมาะกับระดับความสามารถ, บทบาทงาน และความสนใจของคุณ, พร้อมบทเรียนที่ส่งในภาษาพื้นเมืองของคุณ รับข้อเสนอแนะทันทีเกี่ยวกับไวยากรณ์, ความคล่องแคล่ว และการออกเสียงเพื่อพัฒนาให้เร็วขึ้น ซื้อเลยและเข้าร่วมกับผู้เรียนหลายล้านคนที่เชี่ยวชาญการสื่อสารภาษาอังกฤษทุกวัน!"
 
 msgid "advanced_feedback"
-msgstr "ข้อเสนอแนะระดับสูง"
+msgstr "การประเมินขั้นสูง"
 
 msgid "bilingual_mode_instant_translation"
 msgstr "โหมดสองภาษาและการแปลทันที"
@@ -3376,7 +3376,7 @@ msgid "nova_comparison_sa"
 msgstr "ตัววิเคราะห์เสียง (เว็บ) <small>ฝึกสำหรับการประชุม สัมภาษณ์ การนำเสนอ และอื่นๆ</small>"
 
 msgid "bilingual_ai_tutor"
-msgstr "การประเมินขั้นสูง"
+msgstr "โหมดติวเตอร์สองภาษา"
 
 msgid "congratulations"
 msgstr "ขอแสดงความยินดี!"

@@ -15,7 +15,7 @@
     <!-- <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;"> -->
     <link rel="preload" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.rel='stylesheet';this.onload=null;">
-    
+
     <style type="text/css">
         /* start newtheme.css */
         .elsa-modal .modal-body {
@@ -346,6 +346,101 @@
         .no-discount {
             padding: 19px 0 !important;
         }
+        .contact-btn {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      z-index: 9990;
+    }
+    .contact-btn__btn,
+    .chat-btn {
+      border-radius: 27px;
+      border: 0;
+      cursor: pointer;
+    }
+    .contact-btn__btn {
+      display: flex;
+      background: #024da2;
+      align-items: center;
+      padding: 0 12px 0 2px;
+    }
+    .contact-btn__btn .chat-with-us__icon {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+    .contact-btn__btn .chat-with-us__txt {
+      color: #fff;
+      font-size: 15px;
+    }
+    .chat-btn {
+      display: block;
+      padding: 0;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 8px;
+    }
+    .contact-btn__list {
+      position: absolute;
+      bottom: 100%;
+      right: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .fb-messenger-btn svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .line-chat-button {
+      background: #22ba4f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .line-chat-button__icon {
+      display: block;
+      width: 40px;
+      color: #fff;
+    }
+    .line-chat-button__icon svg {
+      display: block;
+      fill: currentColor;
+    }
+    .chat-active .contact-btn__list {
+      max-height: 500px;
+    }
+    .contact-btn__btn .close-chat {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      transition: transform 0.3s ease;
+    }
+    .chat-active .contact-btn__btn .open-chat {
+      display: none;
+    }
+    .chat-active .contact-btn__btn .close-chat {
+      transform: rotate(180deg);
+      opacity: 1;
+      position: static;
+      visibility: visible;
+    }
+    .freshchat-btn {
+      position: relative;
+      height: auto;
+      background-color: #fff;
+    }
+    .freshchat-btn .d-hotline {
+      display: block;
+      padding: 6px;
+    }
+    .freshchat-btn .d-hotline img {
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: middle;
+    }
     </style>
 {% endblock %}
 
@@ -402,10 +497,10 @@
 
             {% include "promo_campaigns/section/login_api_form.html" %}
 
-        {% else %}  
+        {% else %}
 
             {% include "vn/payment/section/login_api_form.html" %}
-            
+
         {% endif %}
 
     {% endif %}
@@ -424,10 +519,10 @@
 
         {% include "promo_campaigns/section/login_api_form.html" %}
 
-    {% else %}  
+    {% else %}
 
         {% include "vn/payment/section/login_api_form.html" %}
-        
+
     {% endif %}
 
 {% endif %}
@@ -652,6 +747,51 @@
     </div>
 </div>
 
+<div class="contact-btn">
+  <button class="contact-btn__btn">
+    <span class="chat-with-us__icon"><svg class="open-chat" version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="-496 507.7 54 54" xml:space="preserve"><style type="text/css">.chaty-sts4-0{fill: #ffffff;}.chaty-st0{fill: #808080;}</style><g><circle cx="-469" cy="534.7" r="27" fill="rgb(3, 77, 162)"></circle></g><path class="chaty-sts4-0" d="M-459.9,523.7h-20.3c-1.9,0-3.4,1.5-3.4,3.4v15.3c0,1.9,1.5,3.4,3.4,3.4h11.4l5.9,4.9c0.2,0.2,0.3,0.2,0.5,0.2 h0.3c0.3-0.2,0.5-0.5,0.5-0.8v-4.2h1.7c1.9,0,3.4-1.5,3.4-3.4v-15.3C-456.5,525.2-458,523.7-459.9,523.7z"></path><path class="chaty-st0" d="M-477.7,530.5h11.9c0.5,0,0.8,0.4,0.8,0.8l0,0c0,0.5-0.4,0.8-0.8,0.8h-11.9c-0.5,0-0.8-0.4-0.8-0.8l0,0C-478.6,530.8-478.2,530.5-477.7,530.5z"></path><path class="chaty-st0" d="M-477.7,533.5h7.9c0.5,0,0.8,0.4,0.8,0.8l0,0c0,0.5-0.4,0.8-0.8,0.8h-7.9c-0.5,0-0.8-0.4-0.8-0.8l0,0C-478.6,533.9-478.2,533.5-477.7,533.5z"></path></svg><svg class="close-chat" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="26" rx="26" ry="26" fill="rgb(3, 77, 162)"></ellipse><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(18.35 15.6599) scale(0.998038 1.00196) rotate(45)" fill="#ffffff"></rect><rect width="27.1433" height="3.89857" rx="1.94928" transform="translate(37.5056 18.422) scale(0.998038 1.00196) rotate(135)" fill="#ffffff"></rect></svg></span><span class="chat-with-us__txt">Chat with ELSA</span>
+  </button>
+  <div class="contact-btn__list">
+    <button class="chat-btn freshchat-btn">
+      <span class="d-hotline"><img src="<?php echo get_template_directory_uri(); ?>/common/chat-with-elsa.png" alt="Chat with ELSA"></span>
+    </button>
+    <a href="https://m.me/elsaspeak" target="_blank" rel="nofollow noopener" aria-label="Facebook_Messenger" class="chat-btn fb-messenger-btn" type="button"><span class="chaty-icon channel-icon-Facebook_Messenger"><span class="chaty-svg"><svg width="39" height="39" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg"><circle class="color-element" cx="19.4395" cy="19.4395" r="19.4395" fill="#1E88E5"></circle><path fill-rule="evenodd" clip-rule="evenodd" d="M0 9.63934C0 4.29861 4.68939 0 10.4209 0C16.1524 0 20.8418 4.29861 20.8418 9.63934C20.8418 14.98 16.1524 19.2787 10.4209 19.2787C9.37878 19.2787 8.33673 19.1484 7.42487 18.8879L3.90784 20.8418V17.1945C1.56311 15.3708 0 12.6353 0 9.63934ZM8.85779 10.1604L11.463 13.0261L17.1945 6.90384L12.1143 9.76959L9.37885 6.90384L3.64734 13.0261L8.85779 10.1604Z" transform="translate(9.01854 10.3146)" fill="white"></path></svg></span></span></a>
+  </div>
+</div>
+
+<script>
+    window.fcWidgetMessengerConfig = {
+        config: {
+          headerProperty:{
+            hideChatButton: true,
+          }
+        }
+      }
+
+    const lineChatUrl = 'https://line.me/R/ti/p/@709zmrnv';
+    let popupWindow = function(url, popupTitle, w, h) {
+      const y = window.top.outerHeight / 2 + window.top.screenY - ( h / 2);
+      const x = window.top.outerWidth / 2 + window.top.screenX - ( w / 2);
+      return window.open(url, popupTitle, `toolbar=no, location=no, directories=no, status=no, menubar=no, scrollbars=no, resizable=no, copyhistory=no, width=${w}, height=${h}, top=${y}, left=${x}`);
+    };
+
+    $(function () {
+      $('.js-launch-line-chat').on('click', () => {
+        popupWindow(lineChatUrl, 'ELSA Support', 600, 500);
+      });
+
+      $('.contact-btn__btn').on('click', function (){
+        $(this).parent().stop().toggleClass('chat-active');
+      });
+      $('.contact-btn__list').on('click', function (){
+        $('.contact-btn').removeClass('chat-active');
+      });
+      $('.freshchat-btn').on('click', function (){
+        window.fcWidget.open();
+      });
+    });
+</script>
+<script src="//fw-cdn.com/12648360/5024532.js" chat="true"></script>
 <script type="text/javascript">
     var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
@@ -802,7 +942,7 @@
                     target.style.zIndex = 9999;
                     var qrCode = document.getElementById("QRcode");
                     if (qrCode)
-                        qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>"; 
+                        qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>";
                 });
             }
         }
