@@ -1408,7 +1408,7 @@ msgid "ELSA is constantly reassessing your English pronunciation. Every day, ELS
 msgstr "ELSA oferece um plano de aprendizado personalizado desenvolvido exclusivamente para você, para ajudá-lo a progredir rapidamente."
 
 msgid "Track Your Progress"
-msgstr "Acompanhe o seu progresso"
+msgstr "Acompanhamento do seu progresso"
 
 msgid "ELSA tracks your progress so you can see how far you’ve come. You might just surprise yourself with how quickly you’ll grow."
 msgstr "ELSA acompanha seu progresso para que você possa ver o quão longe você chegou. Você pode se surpreender com a rapidez com que vai crescer."

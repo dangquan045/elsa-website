@@ -3022,7 +3022,7 @@ msgid "bilingual_ai_tutor"
 msgstr "雙語私人導師模式"
 
 msgid "congratulations"
-msgstr "恭喜您"
+msgstr "恭喜您！"
 
 msgid "redeem-success-message"
 msgstr "你啱啱啟動咗最新版 ELSA Speak 嘅學習方案 — 呢個<br>版本同你之前用嘅版本唔同，已經加入以下最新功能："
