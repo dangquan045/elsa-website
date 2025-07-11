@@ -14,7 +14,7 @@
                         {{ order_description|get_item:membership|default:''|safe }}
                     {% endif %}
                 </p>
-                <a href="{{name|get_item:'link'}}" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
+                <a href="{{name|get_item:'link'|default:'#'}}" id="{{ membership }}" class="select-btn ga-pricing-track">
                     <p class="select-btn-text">
                         {% if name and name|get_item:LANGUAGE_CODE %}
                             {{ name|get_item:LANGUAGE_CODE|get_item:'button_text'|safe }}

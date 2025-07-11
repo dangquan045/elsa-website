@@ -347,7 +347,7 @@ class AfteeTaiwanTweak(VNTweak):
     _prefix = settings.AFTEE_TAIWAN_METHOD
 
     @staticmethod
-    def get_pricing_multiple_membership_info_dict(membership, discount_code='', currency='', price_reducing_code='', combo=False):
+    def get_pricing_multiple_membership_info_dict(membership, discount_code='', currency='', price_reducing_code='', combo=False, amount=0):
         from elsawebsite.discount_plan import DiscountFirst, DiscountSecond
         memberships = zoho.break_quantity_memberships(membership)
         result = {}
@@ -390,6 +390,17 @@ class AfteeTaiwanTweak(VNTweak):
                 logger.exception(f"Error getting first discount multiple membership info: {str(e)}")
                 capture_exception(e)
                 return []
+
+        total_item_price = sum([item['item_price'] for item in items])
+        if total_item_price != amount:
+            items = [{
+                "item_category": "Undefined",
+                "item_count": 1,
+                "item_name": membership,
+                "item_price": amount,
+                "shop_item_id": membership.replace(" ", ""),
+            }]
+
         return items
 
     def generate_taiwan_aftee_params(self, crm_id, membership, amount, currency, order_description,
@@ -433,8 +444,7 @@ class AfteeTaiwanTweak(VNTweak):
         user_no = f"{crm_id}_{uuid.uuid4()}"
         additional_info_code = ""
         try:
-            items = self.get_pricing_multiple_membership_info_dict(membership, discount_code, currency, price_reducing_code, combo)
-            print(f"Items: {items}")
+            items = self.get_pricing_multiple_membership_info_dict(membership, discount_code, currency, price_reducing_code, combo, amount)
             if len(items) > 0:
                 items_concat = ''.join(
                     ''.join(str(item[key]) for key in ["item_category", "item_count", "item_name", "item_price", "shop_item_id"])
@@ -961,6 +971,7 @@ def generate_indo_paypal_params(crm_id, membership, amount, currency, order_desc
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    return {'amount': amount, 'currency': currency}
     session = PaypalIndoTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
