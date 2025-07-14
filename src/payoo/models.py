@@ -101,6 +101,10 @@ class AfteeTaiwanOrder(PaymentOrder):
     pass
 
 
+class PagSeguroOrder(PaymentOrder):
+    pass
+
+
 class My2P2CVietnamOrder(PaymentOrder):
     pass
 

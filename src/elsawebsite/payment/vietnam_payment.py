@@ -9,7 +9,7 @@ import urllib
 import uuid
 from urllib import parse
 from urllib.parse import urlparse
-
+import requests
 import jwt
 import xmltodict
 from django.conf import settings
@@ -33,7 +33,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
     My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak, \
-    PaypalBrazilTweak, AfteeTaiwanTweak
+    PaypalBrazilTweak, AfteeTaiwanTweak, PagSeguroTweak
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -1248,7 +1248,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
                                                           discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade)
-                # self.voucher_dict = {'lifetime_membership': ['THTELHFRGGNTFHA2Q']}
+                # self.voucher_dict = {'one_year_credit_premium': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
@@ -2813,7 +2813,6 @@ class PaypalBrazilReturn(PaypalVietnamReturn):
     _default_discount_code = 'BRTELBR'
     _thank_you_slug = 'paypal-br'
 
-
 class AfteeTaiwanReturn(BasePaymentMultiVN):
     _tweak = AfteeTaiwanTweak
     _method = settings.AFTEE_TAIWAN_METHOD
@@ -2900,6 +2899,110 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
             return JsonResponse(data=data_request)
         except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
+            return HttpResponse(content=str(e), status=400)
+
+class PagSeguroReturn(BasePaymentMultiVN):
+    _tweak = PagSeguroTweak
+    _method = settings.PAGSEGURO_METHOD
+    _country_code = 'BR'
+    _default_currency = 'BRL'
+    _default_discount_code = 'BRTELBR'
+    _status = 'COMPLETE'
+
+    def get(self, request):
+        order_id = request.GET.get('order_no')
+        country = self._country_code
+        fail_template = self.get_fail_template(country)
+
+        if order_id:
+            data = self._tweak.get_data(order_id)
+            if data:
+                return self._render(request, order_id, data['discount_code'],
+                                data['actual_amount'], data['crm_id'], self._method.lower(),
+                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
+        return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
+
+    def post(self, request):
+        data_post = request.POST.dict() or json.loads(request.body)
+        logger.info(f'PagSeguro notify info: {data_post}')
+
+        transaction_code = data_post.get('transaction_code')
+        transaction_data = self.get_transaction(transaction_code)
+        if transaction_data:
+            transaction_status = transaction_data.get('status')
+            if transaction_status != self._status:
+                logger.warning(f"PagSeguro transaction is not completed. {transaction_data}")
+                if transaction_status == 'REFUNDED':
+                    # Handle refund
+                    logger.info(f"Refunded order {transaction_code}")
+                    pass
+                return HttpResponse(content=f"PagSeguro transaction is not completed.", status=400)
+
+            currency = transaction_data['order']['currency']
+            self._default_currency = currency
+
+            order_no = transaction_data['integration']['reference']
+            order_items = transaction_data['order']['items']
+
+            try:
+                voucher_list = voucher_util.get_voucher_list(order_no)
+            except Exception as e:
+                logger.exception(f"No voucher created for: {order_no}. Will create new one.")
+                voucher_list = False
+            if not voucher_list:
+                quantity = 1
+                device = ''
+                method = self._method
+                total_amount = sum([i['unit_price'] * i['quantity'] for i in order_items])
+
+                payment_info = {
+                    'data': data_post,
+                    'data_order': self._tweak.get_data(order_no),
+                }
+
+                crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                    payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
+                    payment_info['data_order']['phone'], payment_info['data_order']['email'], \
+                    payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
+                    payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
+                    payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
+                if not discount_code:
+                    discount_code = self._default_discount_code
+
+                customer_email = payer_email
+                customer_name = name
+                customer_country = self._country_code
+                if is_upgrade:
+                    self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, total_amount, self._default_currency.lower(), device, method, payment_info)
+                else:
+                    voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    total_amount, self._default_currency.lower(),
+                                                    device, method, payment_info, check_voucher_created=False)
+
+        return HttpResponse(content=transaction_data)
+
+    def get_transaction(self, transction_code):
+        try:
+            credentials = f"{settings.PAGSEGURO_SHOP_ID}:{settings.PAGSEGURO_SECRET_KEY}"
+            auth_encoded = base64.b64encode(credentials.encode("utf-8")).decode("utf-8")
+            headers = {
+                "accept": "application/vnd.boacompra.com.v1+json; charset=UTF-8",
+                "content-type": "application/json",
+                "authorization": f"Basic {auth_encoded}"
+            }
+            url = f"{settings.PAGSEGURO_API_URL}/v3/transactions/{transction_code}"
+            response = requests.get(url=url, headers=headers)
+            if response.status_code == 200:
+                return json.loads(response.text)
+            else:
+                error = response.json()
+                logger.error(f"PagSeguro get transaction failed: {error}, status_code: {response.status_code}")
+                return None
+        except Exception as e:
+            logger.error(f"Error encoding credentials: {e}")
             return HttpResponse(content=str(e), status=400)
 
 
