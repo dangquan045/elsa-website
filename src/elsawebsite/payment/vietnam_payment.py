@@ -2890,7 +2890,9 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
         return voucher_list
 
     def post(self, request):
-        data_request = request.POST.dict() or json.loads(request.body)
+        data_request = request.POST.dict()
+        if len(data_request) == 0:
+            data_request = json.loads(request.body)
         try:
             logger.info(f'Aftee notify info:\n headers {request.headers}, response: {data_request}')
             self.process_payment_success(request, data_request)
