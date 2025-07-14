@@ -21,11 +21,14 @@ from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils import voucher_util, zoho, s3
 from elsawebsite.elsa_dw.paypal.auth import token_handler
 from helper import profile as pf
+from elsawebsite.utils import zoho, s3, voucher_util
 
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
     My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder, PaypalHongkongOrder, \
-    PaypalBrazilOrder, AfteeTaiwanOrder
+    PaypalBrazilOrder, AfteeTaiwanOrder, PagSeguroOrder
+
+from observability.otel import capture_exception
 
 logger = logging.getLogger(__name__)
 
@@ -277,6 +280,37 @@ class VNTweak(Tweak2):
         crm_id = cls.get_user_id(order_no)
         return crm_id, session
 
+    @staticmethod
+    def get_first_discount_multiple_membership_info_dict(membership, discount_code='', currency=''):
+        from elsawebsite.discount_plan import DiscountFirst
+        memberships = zoho.break_quantity_memberships(membership)
+        discount_first = DiscountFirst(discount_code, currency)
+        result = {}
+        items = []
+        membership_discount_first = {}
+        try:
+            for name in memberships:
+                membership_discount_first = discount_first.get(name)
+                result[name] = membership_discount_first
+
+            package_data = s3.get_subform_packages()
+            if not package_data:
+                package_data = None
+
+            for name in memberships:
+                item_info = {
+                    "item_category": voucher_util.product_code_to_product_type(name, None),
+                    "item_count": memberships[name] or 1,
+                    "item_name": package_data.get(name) if package_data else result[name]["order_description"],
+                    "item_price": result[name]["discount_price"],
+                    "shop_item_id": name,
+                }
+                items.append(item_info)
+        except Exception as e:
+            logger.exception(f"Error getting first discount multiple membership info: {str(e)}")
+            capture_exception(e)
+            return []
+        return items
 
 class MomoTweak(VNTweak):
     _model = MomoOrder
@@ -341,6 +375,21 @@ class PaypalBrazilTweak(VNTweak):
     _model = PaypalBrazilOrder
     _prefix = settings.PAYPAL_VIETNAM_METHOD
 
+
+class PagSeguroTweak(VNTweak):
+    _model = PagSeguroOrder
+    _prefix = settings.PAGSEGURO_METHOD
+
+    @staticmethod
+    def format_brazil_phone(phone):
+        if phone.startswith('+55'):
+            phone = phone[3:]
+        elif phone.startswith('55'):
+            phone = phone[2:]
+        # Remove all non-digit characters
+        phone = re.sub(r'\\D', '', phone)
+        # Truncate to 11 digits max
+        return phone[:11]
 
 class AfteeTaiwanTweak(VNTweak):
     _model = AfteeTaiwanOrder
@@ -963,6 +1012,118 @@ def generate_brazil_paypal_params(crm_id, membership, amount, currency, order_de
     return {
         'id': paypal_order_id
     }
+
+
+def generate_pagseguro_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False, **kwargs):
+    is_upgrade = kwargs.get('is_upgrade', False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
+    session = PagSeguroTweak.combine_info(crm_id, membership, name, phone, email, data_type,
+                                              discount_code, price_reducing_code,
+                                              lead_source)
+    order_no = PagSeguroTweak.create_order_no(crm_id, session=session,
+                                         data={
+                                             "crm_id": crm_id,
+                                             "membership": membership,
+                                             "name": name,
+                                             "email": email,
+                                             "phone": phone,
+                                             "discount_code": discount_code,
+                                             "price_reducing_code": price_reducing_code,
+                                             "lead_source": lead_source,
+                                             "amount": amount,
+                                             "check_external_vouchers": check_external_vouchers,
+                                             "actual_amount": amount,
+                                             "currency": currency,
+                                             "combo": combo,
+                                             "data_type": data_type,
+                                             "order_description": order_description,
+                                             "method": settings.PAGSEGURO_METHOD,
+                                             "is_upgrade": is_upgrade,
+                                             "user_id": user_id,
+                                             "site_code": site_code,
+                                         }
+                                         )
+    return_url = f"{settings.DOMAIN}/payment/thank-you/pagseguro?order_no={order_no}"
+    notification_url = f"{settings.DOMAIN}/payment/notify_pagseguro"
+    credentials = f"{settings.PAGSEGURO_SHOP_ID}:{settings.PAGSEGURO_SECRET_KEY}"
+    auth_encoded = base64.b64encode(credentials.encode("utf-8")).decode("utf-8")
+    headers = {
+        "accept": "application/json",
+        "content-type": "application/json",
+        "authorization": f"Basic {auth_encoded}"
+    }
+    items = VNTweak.get_first_discount_multiple_membership_info_dict(membership, discount_code, currency)
+    formatted_items = []
+    if len(items) > 0:
+        for item in items:
+            item_format = {
+                'quantity': item['item_count'],
+                'description': item['item_name'],
+                'unit_price': item['item_price'],
+            }
+            formatted_items.append(item_format)
+
+        total = sum([i['unit_price'] * i['quantity'] for i in formatted_items])
+        if total != amount:
+            # If the total does not match the requested amount, log a warning
+            logger.warning(f"PagSeguro: Sum of item prices ({total}) does not match amount ({amount} for order: {order_no}, formatted_items: {formatted_items})")
+            formatted_items = [{
+                'quantity': 1,
+                'description': order_description,
+                'unit_price': amount,
+            }]
+    else:
+        formatted_items = [{
+            'quantity': 1,
+            'description': order_description,
+            'unit_price': amount,
+        }]
+
+    payload = {
+        "integration": {
+            "reference": order_no,
+            "notification_url": notification_url,
+        },
+        "order": {
+            "currency": "BRL",
+            "items": formatted_items,
+        },
+        "checkout": {
+            "language": "en_US",
+            "redirect_urls": {
+                "success": return_url,
+            }
+        },
+        "charge": {
+            "country": "BR"
+        },
+        "payer": {
+            "email": email,
+            "person": {
+                "name": name,
+                "phone": {
+                    "country_code": "55",
+                    "number": PagSeguroTweak.format_brazil_phone(phone)
+                }
+            }
+        }
+    }
+
+    try:
+        response = requests.post(url=f"{settings.PAGSEGURO_API_URL}/v3/checkouts", headers=headers, json=payload)
+        if response.status_code == 201:
+            return { 'checkout_url': response.json().get('url') }
+        else:
+            logger.warning(f"PagSeguro create order failed, payload: {payload}.\nError: {response.text}")
+            return response.json()
+    except Exception as e:
+        logger.exception(e)
+        return None
+
 
 def generate_indo_paypal_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,

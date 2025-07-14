@@ -815,18 +815,40 @@ class DiscountAPIPaypalBrazilOrder(DiscountAPIPaypalBrazil):
                                                **{key: data[key] for key in data if
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
-        return payment_portal.generate_brazil_paypal_params(data['crm_id'], data['membership'], new_price, data['currency'],
-                                                             order_description,
-                                                             data['discount_code'], data['email'], data['phone'],
-                                                             data['name'],
-                                                             data['type'], price_reducing_code=data['voucher'],
-                                                             lead_source=data['lead_source'],
-                                                             check_external_vouchers=data['check_external_vouchers'],
-                                                             combo=data.get('combo'),
-                                                             is_upgrade=data['is_upgrade'],
-                                                             user_id=data.get('user_id', ''),
-                                                             site_code=data.get('site_code', ''),
-                                                             )
+        paypal_order = {}
+        pagseguro_order = {}
+
+        if data['method'] == settings.PAYPAL_VIETNAM_METHOD:
+            paypal_order = payment_portal.generate_brazil_paypal_params(data['crm_id'], data['membership'], new_price, data['currency'],
+                                                            order_description,
+                                                            data['discount_code'], data['email'], data['phone'],
+                                                            data['name'],
+                                                            data['type'], price_reducing_code=data['voucher'],
+                                                            lead_source=data['lead_source'],
+                                                            check_external_vouchers=data['check_external_vouchers'],
+                                                            combo=data.get('combo'),
+                                                            is_upgrade=data['is_upgrade'],
+                                                            user_id=data.get('user_id', ''),
+                                                            site_code=data.get('site_code', ''),
+                                                            )
+
+        if data['method'] == settings.PAGSEGURO_METHOD:
+            pagseguro_order = payment_portal.generate_pagseguro_params(data['crm_id'], data['membership'], new_price, data['currency'],
+                                                            order_description,
+                                                            data['discount_code'], data['email'], data['phone'],
+                                                            data['name'],
+                                                            data['type'], price_reducing_code=data['voucher'],
+                                                            lead_source=data['lead_source'],
+                                                            check_external_vouchers=data['check_external_vouchers'],
+                                                            combo=data.get('combo'),
+                                                            is_upgrade=data['is_upgrade'],
+                                                            user_id=data.get('user_id', ''),
+                                                            site_code=data.get('site_code', ''),
+                                                            )
+        return {
+            **paypal_order,
+            **pagseguro_order,
+        }
 
 class DiscountAPIPaypalHongkongOrder(DiscountAPIPaypalHongkong):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
