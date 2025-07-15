@@ -19,6 +19,7 @@
                             <option value="2cp2"{% if method == '2cp2' %} selected{% endif %}>2C2P Thailand</option>
                             <option value="id2cp2"{% if method == 'id2cp2' %} selected{% endif %}>2C2P Indonesia</option>
                             <option value="paypal-vietnam"{% if method == 'paypal-vietnam' %} selected{% endif %}>PayPal</option>
+                            <option value="aftee-taiwan"{% if method == 'aftee-taiwan' %} selected{% endif %}>Aftee Taiwan</option>
                         </select>
                     </div>
                 </div>
@@ -74,7 +75,7 @@
                                 <td>{{ row.updated|date:"d/m/Y H:s" }}</td>
                                 <td>{{ row.method }}</td>
                                 <td>{{ row.email }}</td>
-                                {% for key, value in row.data.items %} 
+                                {% for key, value in row.data.items %}
                                 <td>{{ value.phone }}</td>
                                 <td>{{ value.amount }}</td>
                                 <td><span class="badge badge-danger">{{ row.message }}</span>
@@ -95,7 +96,7 @@
                                 {% endfor %}
                             </tr>
                             {% endfor%}
-        
+
                         </tbody>
                     </table>
                 </div>
@@ -162,6 +163,42 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="rerun-aftee" tabindex="-1" aria-labelledby="rerun-modal" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rerun-modal">Re-run Aftee Taiwan</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" id="aftee-rerun-form">
+                        <div class="form-group row">
+                            <label for="order_id" class="col-sm-2 col-form-label text-nowrap">Order ID</label>
+                            <div class="col-sm-10">
+                            <input type="text" class="form-control" id="order_no" name="order_id">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="amount" class="col-sm-2 col-form-label text-nowrap">Amount</label>
+                            <div class="col-sm-10">
+                            <input type="number" class="form-control" id="amount_twd" name="amount">
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label for="email" class="col-sm-2 col-form-label text-nowrap">Email</label>
+                            <div class="col-sm-10">
+                            <input type="text" class="form-control" id="email_payer" name="email" value="">
+                            </div>
+                        </div>
+                        <input type="hidden" name="method" value="">
+                        <div class="form-group text-center"><button type="submit" class="btn btn-light px-5">Submit</button></div>
+                    </form>
+                    <p class="response-message-tw"></p>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}
 
 {% block foot_assets %}
@@ -173,17 +210,17 @@
             return checkdate(tempDate[1], tempDate[2], tempDate[0]);
         }
         $(function () {
-            $("#from_date").datepicker({ 
-                autoclose: true, 
+            $("#from_date").datepicker({
+                autoclose: true,
                 todayHighlight: true,
                 format: 'yyyy-mm-dd',
             });
-            $("#to_date").datepicker({ 
-                autoclose: true, 
+            $("#to_date").datepicker({
+                autoclose: true,
                 todayHighlight: true,
                 format: 'yyyy-mm-dd',
             });
-            
+
             $('#rerun-2c2p').on('shown.bs.modal', function (event) {
                 var item = $(event.relatedTarget);
                 $('#order_id').val(item.data('order_id'));
@@ -217,6 +254,26 @@
                     $(this).find('button').prop('disabled', false);
                 });
             });
+            $('#aftee-rerun-form').on('submit', function (e) {
+                e.preventDefault();
+                $(this).find('button').prop('disabled', true);
+                var order_id = $('#order_no').val();
+                var amount = $('#amount_twd').val();
+                var email = $('#email_payer').val();
+                var url = '/api/rerun/aftee-taiwan';
+
+                $.post(url, {
+                    order_id, amount, email
+                }).done(function (res) {
+                    if (res) {
+                        $('#rerun-aftee .response-message-tw').html(res);
+                    }
+                    $(this).find('button').prop('disabled', false);
+                }).fail(function () {
+                    alert("Server error!");
+                    $(this).find('button').prop('disabled', false);
+                });
+            });
         });
         function formatDate(date) {
             var d = new Date(date),
@@ -224,9 +281,9 @@
                 day = '' + d.getDate(),
                 year = d.getFullYear();
 
-            if (month.length < 2) 
+            if (month.length < 2)
                 month = '0' + month;
-            if (day.length < 2) 
+            if (day.length < 2)
                 day = '0' + day;
 
             return [year, month, day].join('-');
@@ -259,6 +316,13 @@
                 newUrl += `&method=${method}`
             }
             window.location.href = newUrl;
+        });
+
+        $('#method').on('change', function() {
+            const method = $('#method').val();
+            if (method === 'aftee-taiwan') {
+                $('#rerun-aftee').modal('show');
+            }
         });
 
         function goto(i) {
