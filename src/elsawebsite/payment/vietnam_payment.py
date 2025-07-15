@@ -2838,11 +2838,11 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
         order_no = data_post.get('shop_transaction_no')
         if not order_no:
             logger.warning(f'{self._method} :: order_id not found in data_post: {data_post}')
-            return
+            return HttpResponse(content='order_id not found in data_post!')
 
         if data_post.get('authorization_result') != 1 or data_post.get('authorization_result_ng_reason') is not None:
             logger.warning(f"{self._method} :: authorization_result is not successful: {data_post.get('authorization_result_ng_reason')}")
-            return
+            return HttpResponse(content='authorization_result is not successful!')
 
         try:
             voucher_list = voucher_util.get_voucher_list(order_no)
@@ -2873,7 +2873,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
             customer_email = payer_email
             if customer.get('email') != payer_email:
                 logger.warning(f'{self._method} :: customer email mismatch: {customer.get("email")} != {payer_email}')
-                raise ValueError("Customer email does not match payer email!")
+                return HttpResponse(content="Customer email does not match payer email!")
 
             customer_name = name
             customer_country = self._country_code
@@ -2889,14 +2889,15 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
         return voucher_list
 
     def post(self, request):
-        data_request = json.loads(request.body)
-        if len(data_request) == 0:
-            data_request = request.POST.dict()
         try:
+            try:
+                data_request = json.loads(request.body.decode('utf-8'))
+            except Exception:
+                data_request = request.POST.dict()
             logger.info(f'Aftee notify info: {data_request}')
             self.process_payment_success(request, data_request)
 
-            return JsonResponse(data=data_request, status=200)
+            return HttpResponse(content='succeed', status=200)
         except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
             return HttpResponse(content=str(e), status=400)
