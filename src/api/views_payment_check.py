@@ -244,7 +244,7 @@ class RerunAfteeTaiwan(AfteeTaiwanReturn):
             },
             'amount': amount
         }
-        result = self.process_payment_success(request, data_post)
+        result = self.process_payment_success(request, data_post, is_rerun=True)
         return result
 
 class Rerun2c2pIndo(My2C2PNotifyID):
