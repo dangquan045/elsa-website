@@ -1132,7 +1132,6 @@ def generate_indo_paypal_params(crm_id, membership, amount, currency, order_desc
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
-    return {'amount': amount, 'currency': currency}
     session = PaypalIndoTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
