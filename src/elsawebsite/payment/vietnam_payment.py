@@ -2834,7 +2834,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
 
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
-    def process_payment_success(self, request, data_post):
+    def process_payment_success(self, request, data_post, is_rerun=False):
         order_no = data_post.get('shop_transaction_no')
         if not order_no:
             logger.warning(f'{self._method} :: order_id not found in data_post: {data_post}')
@@ -2870,6 +2870,8 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
                 payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
             if not discount_code:
                 discount_code = self._default_discount_code
+            if is_rerun:
+                is_upgrade = False
             customer_email = payer_email
             if customer.get('email') != payer_email:
                 logger.warning(f'{self._method} :: customer email mismatch: {customer.get("email")} != {payer_email}')
