@@ -13,10 +13,10 @@ urlpatterns = [
     url('^hmacapi.js', HMACJS.as_view(), name="hmacapi"),
     url('^hmaccreatorapi.js', HMACJSCreator.as_view(), name="hmaccreatorapi"),
     url('^affwefaascs.js', HMACJSV2.as_view(), name="hmacapiv2"),
-    
+
     # ---- Healthcheck
     url(r"^health$", views_healthcheck.HealthCheckView.as_view(), name="healthcheck"),
-    
+
     # ---- Availability
     url('^cron/available/server$', views_healthcheck.AvailableAPI.as_view(), name="available-server"),
     url('^cron/available/database$', views_healthcheck.AvailableDatabase.as_view(), name="available-database"),
@@ -48,6 +48,7 @@ urlpatterns = [
     url(r"^check-paypal$", login_required(views_payment_check.CheckPaypal.as_view()), name="check-paypal"),
     url(r"^rerun/2c2p-indo$", login_required(views_payment_check.Rerun2c2pIndo.as_view()), name="re-run-2c2p-indo"),
     url(r"^rerun/2c2p-thailand$", login_required(views_payment_check.Rerun2C2PThailand.as_view()), name="re-run-2c2p-thailand"),
+    url(r"^rerun/aftee-taiwan$", views_payment_check.RerunAfteeTaiwan.as_view(), name="re-run-aftee-taiwan"),
     # url(r"^check-payoo$", login_required(views.CheckMomo.as_view()), name="check-payoo"),
     # url(r"^check-shopee$", login_required(views.CheckMomo.as_view()), name="check-shopee"),
     url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),

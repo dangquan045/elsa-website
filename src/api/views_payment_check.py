@@ -12,7 +12,7 @@ from elsawebsite.discount_plan import DiscountSecond, DiscountFirst
 from elsawebsite.payment.paypal_payment import NewPayPal
 from elsawebsite.utils import voucher_util, payment_portal
 from zohoelsa.models import LeadsGlobal
-from elsawebsite.payment.vietnam_payment import My2C2PNotifyID, My2C2PNotify
+from elsawebsite.payment.vietnam_payment import My2C2PNotifyID, My2C2PNotify, AfteeTaiwanReturn
 
 PAYPAL_METHOD = settings.PAYPAL_METHOD
 logger = logging.getLogger(__name__)
@@ -218,6 +218,30 @@ class CheckPaypal(NewPayPal):
         return HttpResponse(template.render(RequestContext(request)))
 
 
+class RerunAfteeTaiwan(AfteeTaiwanReturn):
+    def post(self, request):
+        order_id = request.POST.get('order_id')
+        amount = request.POST.get('amount')
+        email = request.POST.get('email')
+        if not order_id or not amount:
+            return HttpResponse('Order ID and amount could not be empty.')
+        # TODO: check order status (call 2c2p api)
+        amount = float(amount)
+        return self.handle(request, order_id, amount, email)
+
+    def handle(self, request, order_id, amount, email):
+        data_post = {
+            'shop_transaction_no': order_id,
+            'authorization_result': 1,
+            'authorization_result_ng_reason': None,
+            'customer': {
+                'email': email
+            },
+            'amount': amount
+        }
+        result = self.process_payment_success(request, data_post)
+        return HttpResponse(result.content)
+
 class Rerun2c2pIndo(My2C2PNotifyID):
     def post(self, request):
         order_id = request.POST.get('order_id')
@@ -239,7 +263,7 @@ class Rerun2c2pIndo(My2C2PNotifyID):
         }
         result = self.process(request, data_post, is_rerun=True)
         return HttpResponse(result.content)
-    
+
 class Rerun2C2PThailand(My2C2PNotify):
     def post(self, request):
         order_id = request.POST.get('order_id')
