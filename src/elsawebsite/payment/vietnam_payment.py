@@ -2889,14 +2889,14 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
         return voucher_list
 
     def post(self, request):
-        data_request = request.POST.dict()
+        data_request = json.loads(request.body)
         if len(data_request) == 0:
-            data_request = json.loads(request.body)
+            data_request = request.POST.dict()
         try:
-            logger.info(f'Aftee notify info:\n headers {request.headers}, response: {data_request}')
+            logger.info(f'Aftee notify info: {data_request}')
             self.process_payment_success(request, data_request)
 
-            return JsonResponse(data=data_request)
+            return JsonResponse(data=data_request, status=200)
         except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
             return HttpResponse(content=str(e), status=400)
