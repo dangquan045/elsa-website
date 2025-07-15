@@ -227,7 +227,12 @@ class RerunAfteeTaiwan(AfteeTaiwanReturn):
             return HttpResponse('Order ID and amount could not be empty.')
         # TODO: check order status (call 2c2p api)
         amount = float(amount)
-        return self.handle(request, order_id, amount, email)
+        try:
+            result = self.handle(request, order_id, amount, email)
+            return HttpResponse(content=result)
+        except Exception as e:
+            logger.error(e)
+            return HttpResponse(content=str(e), status=500)
 
     def handle(self, request, order_id, amount, email):
         data_post = {
@@ -240,7 +245,7 @@ class RerunAfteeTaiwan(AfteeTaiwanReturn):
             'amount': amount
         }
         result = self.process_payment_success(request, data_post)
-        return HttpResponse(result.content)
+        return result
 
 class Rerun2c2pIndo(My2C2PNotifyID):
     def post(self, request):
