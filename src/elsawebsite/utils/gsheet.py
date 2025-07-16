@@ -713,8 +713,7 @@ def special_sheets(tx, membership, voucher_list, customer_email, discount_code, 
                 logger.warning(f'Influencer not exist with discount_code {discount_code}')
 
 
-def create_rows_post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
-                         total_price, payment_method, vat_email, package_dict=None):
+def create_rows_post_to_tracking_vat(deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price, total_price, payment_method, vat_email, package_dict=None, order_no=''):
     rows = []
     if package_dict is None:
         package_dict = {}
@@ -731,12 +730,10 @@ def create_rows_post_to_tracking_vat(deal_date, vat_number, vat_company, vat_nam
             if n == 0:
                 _amt = remaining_amt
             remaining_amt = remaining_amt - _amt
-            row = [deal_date, vat_number, vat_company, vat_name, vat_address, _membership, _quantity, _price,
-                   _amt, payment_method, vat_email]
+            row = [deal_date, vat_number, vat_company, vat_name, vat_address, _membership, _quantity, _price, _amt, payment_method, vat_email, '', order_no]
             rows.append(row)
     else:
-        row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price,
-               total_price, payment_method, vat_email]
+        row = [deal_date, vat_number, vat_company, vat_name, vat_address, membership, quantity, base_price, total_price, payment_method, vat_email, '', order_no]
         rows.append(row)
     return rows
 
