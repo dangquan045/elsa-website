@@ -903,7 +903,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             package_dict = kwargs.get('package_dict')
             package_data = s3.get_subform_packages()
             if not package_data:
-                raise ValueError("No package data from json!")
+                package_data = {}
             """
             package_dict = {
                 'one_year_credit': {
@@ -937,7 +937,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     _amount = package_detail.get('amount')
                     pre_data = {
                         "Created_By": "ELSA VIETNAM",
-                        "Package_Name": package_data.get(package_name),
+                        "Package_Name": package_data.get(package_name, package_name),
                         "Price": round(_price * kwargs.get('exchange_rate', 1), 2),
                         "Quantity": package_detail.get('quantity', 1),
                         "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
@@ -957,10 +957,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         if SUBFORM_DATA is not None and len(SUBFORM_DATA) > 0:
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
             data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
+            time.sleep(1)
+            crm_update_record(record_id=record_id, data=data_update_lead, module="LEAD")
 
-            crm_update_record(record_id=record_id,
-                            data=data_update_lead,
-                            module="LEAD")
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}")
 
@@ -974,13 +973,13 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
             update_deal_on_zoho(deal_id, voucher_list, **kwargs)
-            logger.warning(f"lead record {record_id} is converted. Status: 200")
+            logger.info(f"lead record {record_id} is converted. Status: 200")
 
         elif response.status_code == 400:
             logger.warning(f"convert lead {record_id} error. Debug code key error {json.loads(response.text)}. Payload data: {data}")
             if json.loads(response.text)['code'] == 'INVALID_DATA':
                 msg = json.loads(response.text)
-                logger.warning(f'Convert_lead_to_deal::: {record_id} - {msg}')
+                logger.warning(f'convert_lead_to_deal INVALID_DATA::: {record_id} - {msg}')
 
             elif json.loads(response.text)['code'] == 'ID_ALREADY_CONVERTED':
                 logger.warning(f"{record_id} already converted. Create a new deal using copy leads")

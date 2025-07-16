@@ -982,8 +982,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
     multiple_support = True
 
     @pf.run_async_in_thread
-    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info,
-                     package_dict={}):
+    def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info, package_dict={}, order_no=''):
         # logger.info(f'save_payment crm_id={crm_id}, lead_source={lead_source}, method={method}, user_info={user_info},'
         #             f'payment_info={payment_info}, discount_info={discount_info}, campaign_info={campaign_info}')
         try:
@@ -1066,7 +1065,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                 quantity=1,
                                                 total_price=price,
                                                 deal_date=formatted_date,
-                                                package_dict=package_dict
+                                                package_dict=package_dict, order_no=order_no,
                                                 )
                     vat.is_tracked = True
                     vat.save()
@@ -1127,6 +1126,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 gen_voucher_list = {'lifetime_membership_ai_role_play_sa': ['']}
             else:
                 logger.info(f'VN - generate voucher for {name} with {usd_amount_order} usd, currency {currency}')
+                if len(memberships) == 1 and usd_amount_order != amt:
+                    usd_amount_order = amt
+
                 gen_voucher_list = self._gen_voucher_list(name, memberships[name],
                                                        _discount_percent, discount_code,
                                                        usd_amount_order, method=method,
@@ -1442,7 +1444,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                              'discount_percent': discount_percent,
                                              },
                               campaign_info={},
-                              package_dict=package_dict)
+                              package_dict=package_dict, order_no=order_no)
 
             if not crm_id.startswith(settings.NON_ZOHO_PREFIX):
                 if _type == 'DEAL':
