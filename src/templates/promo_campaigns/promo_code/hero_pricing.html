@@ -89,7 +89,7 @@
                               {% endif %}
                               </p>
                             </div>
-                            <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
+                            <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" id="{{membership}}" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
                             <p class="cancelable-text">{% trans 'Cancel anytime!' %}</p>
                             {% if not extra_info.hide_discount and first_cycle_percent  and first_cycle_percent  != 0 %}
                             <p class="discount inf-flex inf-align-center">
@@ -132,7 +132,7 @@
                                 
                               </p>
                             </div>
-                            <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
+                            <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" id="{{membership}}" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
                             <p class="cancelable-text"></p>
                             {% if not extra_info.hide_discount and discount_percent and discount_percent != 0 %}
                             <p class="discount inf-flex inf-align-center">
