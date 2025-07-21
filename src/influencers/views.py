@@ -1,8 +1,11 @@
+import base64
 import json
+from typing import Dict, Optional
 from django.conf import settings
 from django.shortcuts import render, redirect
-from django.http import HttpResponseNotFound
+from django.http import HttpResponseNotFound, HttpResponseRedirect
 from django.utils import timezone
+import requests
 
 from configuration.data import get_elsa_info, configuration
 from elsawebsite.discount_plan import ORDER_DESCRIPTION, ORDER_DESCRIPTION_SHORT
@@ -59,6 +62,75 @@ class InfluencerView(BaseLandingView):
 
     def check_promo_code(self, promo_code):
         return False
+
+    PRO_PRODUCT_TYPES = [
+        'elsa_pro',
+        'elsa_speak'
+    ]
+
+    PRO_PRODUCTS = [
+        'lifetime_membership',
+        'one_month_credit',
+        'one_year_credit',
+        'six_months_credit',
+        'three_months_credit',
+        'two_years_credit'
+    ]
+    
+
+    @classmethod
+    def _decode_auth_data(cls, encoded_auth_data: str) -> Optional[Dict]:
+        try:
+            return json.loads(base64.b64decode(encoded_auth_data.replace('"', '')).decode("utf-8"))
+        except:
+            return None
+        
+    @classmethod
+    def _get_user_profile(cls, access_token: str):
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/user/api/v1/account',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
+
+            resp_data = resp.json()
+            logging.info('[UNIVERSAL_SIGNIN][INFLUENCER] Get user profile success')
+            return resp_data
+        except Exception as e:
+            logging.error("[UNIVERSAL_SIGNIN][INFLUENCER] Get user profile failed by {e}")
+            return None
+    
+    @classmethod
+    def _get_user_entitlement(cls, access_token: str):
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/entitlement/api/v1/user/entitlements?encrypt=false&purge_cache=false',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
+
+            resp_data = resp.json()
+            logging.info('[UNIVERSAL_SIGNIN][INFLUENCER] Get user entitlement success')
+            return resp_data
+        except Exception as e:
+            logging.error("[UNIVERSAL_SIGNIN][INFLUENCER] Get user entitlement failed by {e}")
+            return None
+        
+    
+    @classmethod
+    def _get_selected_package_product_type(cls, product_type, selected_package):
+        if selected_package in product_type:
+            return product_type.get(selected_package)
+        
+        if isinstance(selected_package, str) and 'premium' in selected_package:
+            return 'premium'
+        
+        return None
 
     def get(self, request, influencer_id):
         promo_code = request.GET.get('promocode', '')
@@ -225,6 +297,61 @@ class InfluencerView(BaseLandingView):
                 order_description = ORDER_DESCRIPTION.get(user_language)
                 order_description_short = ORDER_DESCRIPTION_SHORT.get(user_language)
 
+
+            universal_signin_integrated_templates = [
+                'promo_campaigns/influencer/new_influencer_template_jp.html',
+                'promo_campaigns/influencer/premium.html',
+                # 'promo_campaigns/influencer/nova_premium.html',
+                # 'promo_campaigns/promo_code/promo_template.html',
+                # 'promo_campaigns/influencer/nova_influencer_template_jp.html',
+            ]
+            auth_data = {}
+            if template in universal_signin_integrated_templates:
+                encoded_auth_data = request.COOKIES.get('auth_data', None)
+                selected_package = request.GET.get('selected_package')
+                logging.info(f"[UNIVERSAL_SIGNIN][INFLUENCER] {'found' if encoded_auth_data else 'not found'} encoded_auth_data")
+
+                if encoded_auth_data:
+                    decoded_auth_data = self._decode_auth_data(encoded_auth_data)
+                    logging.info(f'[UNIVERSAL_SIGNIN][INFLUENCER] decode encoded_auth_data success')
+                    if decoded_auth_data:
+                        access_token = decoded_auth_data.get('access_token')
+
+                        user_profile = self._get_user_profile(access_token)
+                        user_entitlement = self._get_user_entitlement(access_token)
+
+                        user_tier = user_entitlement.get('tier', {})
+                        user_tier_code = user_tier.get('code', 'free')
+                        user_tier_expire_at = user_tier.get('expire_at')
+
+                        if selected_package:
+                            is_redirect_to_profile_page = True
+                            if selected_package == 'lifetime_membership_ai_role_play_sa':
+                                if user_tier_code == 'pro' and not user_tier_expire_at:
+                                    # Show INF page
+                                    pass
+                                else:
+                                    # Show INF page - showProLtOnlyModal();
+                                    is_redirect_to_profile_page = False
+                            else:
+                                if user_tier_code == 'pro' or user_tier_code == 'premium':        
+                                    if is_redirect_to_profile_page:
+                                        logging.info(f'[UNIVERSAL_SIGNIN][INFLUENCER] Redirect to /en/profile')
+                                        return HttpResponseRedirect("/en/profile")
+                                    
+                        auth_data = {
+                            'is_b2b_user': user_profile.get('is_b2b_user'),
+                            'nova_mode': user_profile.get('nova_mode'),
+                            'access_token': access_token,
+                            'user_id': user_profile.get('external_id'),
+                            'email': user_profile.get('email'),
+                            'type': 'login'
+                        }
+                        logging.info(f'[UNIVERSAL_SIGNIN][INFLUENCER][AUTH_DATA] {auth_data}')
+                        logging.info(f'[UNIVERSAL_SIGNIN][INFLUENCER] Redirect to {request.path}')
+                    else:
+                        logging.error(f'[UNIVERSAL_SIGNIN][INFLUENCER] decode encoded_auth_data failed')
+
             discount_code = prices.get('discount_code') or self.prefix
             context = {
                 "campaign_text": campaign_text,
@@ -271,7 +398,10 @@ class InfluencerView(BaseLandingView):
                 'promo_code': promo_code,
                 'promo_code_check': promo_code_check,
                 'query_json': self.get_query_json(request),
-                'template': template
+                'template': template,
+                'universal_signin_integrated_templates': universal_signin_integrated_templates,
+                'auth_data': auth_data,
+                'selected_package': request.GET.get("selected_package"),
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }

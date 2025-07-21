@@ -77,7 +77,30 @@
 
 {% else %}
 
-    <script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=1.0.3"></script>
+    {% if template in universal_signin_integrated_templates %}
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function () {
+                console.log("{{ template }}");
+                saveSessionInfo(
+                    "{{auth_data.access_token}}", 
+                    "{{auth_data.user_id}}", 
+                    "{{auth_data.email}}", 
+                    "{{auth_data.type}}", 
+                    "{{auth_data.nova_mode}}"
+                );
+
+                const selectedPackage = {% if selected_package %}"{{ selected_package }}"{% else %}null{% endif %};
+                const stripeFormInput = document.querySelector('#stripe-form input[name="item_name"]')
+                if (selectedPackage && stripeFormInput) {
+                    stripeFormInput.value = selectedPackage;
+                }
+            });
+        </script>
+
+        <script defer src="{% static "assets/v2/scripts/pay-addition-method-new-universal-signin-inf.js" %}?v=1.0.16"></script>
+    {% else %}
+        <script defer src="{% static "assets/v2/scripts/pay-addition-method-new.js" %}?v=1.0.15"></script>
+    {% endif %}
 
 {% endif %}
 <script defer src="{% static "assets/v2/scripts/pay-addition-method-inf.js" %}?v=0.16"></script>
