@@ -1110,7 +1110,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         for name in memberships:
             _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=currency)
             if discount_second and discount_second.calculating_code:
-                vn_amount_order = discount_second.price(discount_code, self.currency, name)
+                vn_amount_order = discount_second.price(discount_code, currency, name)
             usd_amount_order = self.convert_to_usd(vn_amount_order, currency)
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
