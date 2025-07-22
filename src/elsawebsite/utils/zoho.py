@@ -922,6 +922,11 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             if len(package_dict) > 0:
                 _mem = []
                 if len(package_dict) == 1:
+                    country_amount = kwargs.get('country_amount', 0)
+                    if package_dict[next(iter(package_dict.keys()))].get('amount') != country_amount:
+                        package_dict[next(iter(package_dict.keys()))]['amount'] = country_amount
+                        package_dict[next(iter(package_dict.keys()))]['price'] = country_amount
+                        package_dict[next(iter(package_dict.keys()))]['quantity'] = 1
                     if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
                         _mem.append(f"{package_dict[next(iter(package_dict.keys()))].get('quantity')} x {next(iter(package_dict.keys()))}")
                     else:
@@ -955,10 +960,12 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         }
         data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": payment_method}]}
         if SUBFORM_DATA is not None and len(SUBFORM_DATA) > 0:
-            crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
-            data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
-            time.sleep(1)
-            crm_update_record(record_id=record_id, data=data_update_lead, module="LEAD")
+            total_amount = sum([item['Total_Amount'] for item in SUBFORM_DATA])
+            if total_amount != amount:
+                crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
+                data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
+                time.sleep(1)
+                crm_update_record(record_id=record_id, data=data_update_lead, module="LEAD")
 
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}")
