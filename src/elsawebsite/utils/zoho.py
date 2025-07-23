@@ -927,9 +927,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     SUBFORM_DATA.append({
                         "Created_By": "ELSA VIETNAM",
                         "Package_Name": package_data.get(mem, mem),
-                        "Price": amount,
+                        "Price": int(amount),
                         "Quantity": 1,
-                        "Total_Amount": amount
+                        "Total_Amount": int(amount)
                     })
                     if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
                         _mem.append(f"{package_dict[next(iter(package_dict.keys()))].get('quantity')} x {next(iter(package_dict.keys()))}")
