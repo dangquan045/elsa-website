@@ -921,12 +921,16 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             """
             if len(package_dict) > 0:
                 _mem = []
+                SUBFORM_DATA = []
                 if len(package_dict) == 1:
-                    country_amount = kwargs.get('country_amount', 0)
-                    if package_dict[next(iter(package_dict.keys()))].get('amount') != country_amount:
-                        package_dict[next(iter(package_dict.keys()))]['amount'] = country_amount
-                        package_dict[next(iter(package_dict.keys()))]['price'] = country_amount
-                        package_dict[next(iter(package_dict.keys()))]['quantity'] = 1
+                    mem = next(iter(package_dict))
+                    SUBFORM_DATA.append({
+                        "Created_By": "ELSA VIETNAM",
+                        "Package_Name": package_data.get(mem, mem),
+                        "Price": amount,
+                        "Quantity": 1,
+                        "Total_Amount": amount
+                    })
                     if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
                         _mem.append(f"{package_dict[next(iter(package_dict.keys()))].get('quantity')} x {next(iter(package_dict.keys()))}")
                     else:
@@ -934,20 +938,20 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 else:
                     for _package in package_dict.keys():
                         _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
+                    for package_name, package_detail in package_dict.items():
+                        _price = float(package_detail.get('price'))
+                        _amount = float(package_detail.get('amount'))
+                        exchange_rate = float(kwargs.get('exchange_rate', 1))
+                        pre_data = {
+                            "Created_By": "ELSA VIETNAM",
+                            "Package_Name": package_data.get(package_name, package_name),
+                            "Price": round(_price * exchange_rate, 2),
+                            "Quantity": package_detail.get('quantity', 1),
+                            "Total_Amount": round(_amount * exchange_rate, 2)
+                        }
+                        SUBFORM_DATA.append(pre_data)
                 membership_str = ' and '.join(_mem)
-                SUBFORM_DATA = []
 
-                for package_name, package_detail in package_dict.items():
-                    _price = package_detail.get('price')
-                    _amount = package_detail.get('amount')
-                    pre_data = {
-                        "Created_By": "ELSA VIETNAM",
-                        "Package_Name": package_data.get(package_name, package_name),
-                        "Price": round(_price * kwargs.get('exchange_rate', 1), 2),
-                        "Quantity": package_detail.get('quantity', 1),
-                        "Total_Amount": round(_amount * kwargs.get('exchange_rate', 1), 2)
-                    }
-                    SUBFORM_DATA.append(pre_data)
 
         data = {
             "data": [
@@ -962,6 +966,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         if SUBFORM_DATA is not None and len(SUBFORM_DATA) > 0:
             total_amount = sum([item['Total_Amount'] for item in SUBFORM_DATA])
             if total_amount != amount:
+                logger.warning(f"convert_lead_to_deal {record_id} - wrong total amount from subform {total_amount}, amount: {amount} ")
                 crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
                 data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
                 time.sleep(1)
