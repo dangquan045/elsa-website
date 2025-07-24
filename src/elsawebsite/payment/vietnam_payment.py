@@ -1195,7 +1195,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     _ratio = configuration().get('BRLVND') or settings.CRM_BRL_VND_RATIO
                     vnd_amount = int(amount * _ratio)
                 except:
-                    logger.exception('payment convert hkd to vnd 1')
+                    logger.exception('payment convert brl to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 if currency_check != 'usd':
