@@ -389,12 +389,17 @@
     var DISCOUNT_CODE = "{{discount_code|default:''}}";
     let LEAD_SOURCE = "{{lead_source|safe|default:''}}";
     var ENVIRON = "{{environ|default:'PROD'}}";
-    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'en'}}";
     var pageId = "{{page_id|default:''|safe}}";
     var country = "{{country|default:'US'}}";
     const urlParams = new URLSearchParams(window.location.search);
-    LEAD_SOURCE = urlParams.get('lead_source');
+    if (urlParams.has('lead_source')) {
+        LEAD_SOURCE = urlParams.get('lead_source');
+    }
+    if (urlParams.has('site_code') && urlParams.get('site_code') !== '') {
+        pageId = urlParams.get('site_code');
+    }
+    var WEB_TRACKING_LEAD_SOURCE = `${LEAD_SOURCE}_${DISCOUNT_CODE}` || '';
 </script>
 <!-- Modal Login-->
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
@@ -419,7 +424,7 @@
 
         {% include "promo_campaigns/section/login_api_form.html" %}
 
-    {% else %}  
+    {% else %}
 
         {% include "vn/payment/section/login_api_form.html" %}
 

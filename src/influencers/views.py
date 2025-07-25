@@ -76,7 +76,7 @@ class InfluencerView(BaseLandingView):
         'three_months_credit',
         'two_years_credit'
     ]
-    
+
 
     @classmethod
     def _decode_auth_data(cls, encoded_auth_data: str) -> Optional[Dict]:
@@ -84,7 +84,7 @@ class InfluencerView(BaseLandingView):
             return json.loads(base64.b64decode(encoded_auth_data.replace('"', '')).decode("utf-8"))
         except:
             return None
-        
+
     @classmethod
     def _get_user_profile(cls, access_token: str):
         try:
@@ -102,7 +102,7 @@ class InfluencerView(BaseLandingView):
         except Exception as e:
             logging.error("[UNIVERSAL_SIGNIN][INFLUENCER] Get user profile failed by {e}")
             return None
-    
+
     @classmethod
     def _get_user_entitlement(cls, access_token: str):
         try:
@@ -120,16 +120,16 @@ class InfluencerView(BaseLandingView):
         except Exception as e:
             logging.error("[UNIVERSAL_SIGNIN][INFLUENCER] Get user entitlement failed by {e}")
             return None
-        
-    
+
+
     @classmethod
     def _get_selected_package_product_type(cls, product_type, selected_package):
         if selected_package in product_type:
             return product_type.get(selected_package)
-        
+
         if isinstance(selected_package, str) and 'premium' in selected_package:
             return 'premium'
-        
+
         return None
 
     def get(self, request, influencer_id):
@@ -155,7 +155,7 @@ class InfluencerView(BaseLandingView):
                 lead_source = catalog_json_tracking.get('SiteCode')
             if template in ['promo_campaigns/influencer/new_influencer_bogosa_template.html', 'promo_campaigns/influencer/premium.html', 'promo_campaigns/influencer/new_influencer_template.html', 'promo_campaigns/influencer/new_influencer_template_checkout.html'] and catalog_json_tracking.get('SiteCode') not in ('welbox', 'relo-club', 'benefit-station'):
                 nova_lp = configuration().get('release', {}).get('lp_nova_redirection', 'https://elsaspeak.com/inf/general-nova-lp/')
-                return redirect(f'{nova_lp}?cache=no&lead_source={lead_source}', permanent=True)
+                return redirect(f'{nova_lp}?cache=no&lead_source={lead_source}&site_code={influencer_id}', permanent=True)
 
             if template in ['vn/new_index_to_discount_affiliate_vn.html']:
                 return redirect('https://vn.elsaspeak.com', permanent=True)
@@ -233,7 +233,7 @@ class InfluencerView(BaseLandingView):
                     if is_expired and discount_code_after_real_cd != '':
                         self.prefix = discount_code_after_real_cd
                         has_after_countdown_discount_code = True
-                
+
             else:
                 memberships = self.memberships
                 partner_logo = ''
@@ -334,11 +334,11 @@ class InfluencerView(BaseLandingView):
                                     # Show INF page - showProLtOnlyModal();
                                     is_redirect_to_profile_page = False
                             else:
-                                if user_tier_code == 'pro' or user_tier_code == 'premium':        
+                                if user_tier_code == 'pro' or user_tier_code == 'premium':
                                     if is_redirect_to_profile_page:
                                         logging.info(f'[UNIVERSAL_SIGNIN][INFLUENCER] Redirect to /en/profile')
                                         return HttpResponseRedirect("/en/profile")
-                                    
+
                         auth_data = {
                             'is_b2b_user': user_profile.get('is_b2b_user'),
                             'nova_mode': user_profile.get('nova_mode'),
@@ -436,7 +436,7 @@ class JapanHomePageView(BaseLandingView):
                         influencer.inactive_redirect_link, permanent=True
                     )
                 return HttpResponseNotFound(render(request, 'promo_campaigns/404.html'))
-    
+
             logging.info(f'influencer_id home {self.user_language}')
             self.prefix = influencer.default_discount_code
             if influencer.discount_code_map:
@@ -539,7 +539,7 @@ class JapanHomePageView(BaseLandingView):
             logging.exception("Failed to retrieve influencer with id %s" % self.influencer_id)
             return HttpResponseNotFound('<h1>Server Error</h1>')
 
-        
 
- 
+
+
 

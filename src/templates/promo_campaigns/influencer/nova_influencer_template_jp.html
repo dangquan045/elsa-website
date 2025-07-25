@@ -15,7 +15,7 @@
     <!-- <link rel="preload" href="{% static "assets/v2/styles/pro-sub/newtheme.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;"> -->
     <link rel="preload" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211924" as="style" onload="this.rel='stylesheet';this.onload=null;">
     <link rel="preload" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" as="style" onload="this.rel='stylesheet';this.onload=null;">
-    
+
     <style type="text/css">
         /* start newtheme.css */
         .elsa-modal .modal-body {
@@ -383,7 +383,6 @@
     const order_description = {{ order_description|default:'{}' }};
     {% endautoescape %}
     var DISCOUNT_CODE = "{{discount_code|default:''}}";
-    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
     var LANGUAGE_CODE = "{{LANGUAGE_CODE|default:'jp'}}";
     var pageId = "{{page_id|default:''|safe}}";
     var country = "{{country|default:'US'}}";
@@ -411,10 +410,10 @@
 
         {% include "promo_campaigns/section/login_api_form.html" %}
 
-    {% else %}  
+    {% else %}
 
         {% include "vn/payment/section/login_api_form.html" %}
-        
+
     {% endif %}
 
 {% endif %}
@@ -645,8 +644,7 @@
 
 <script type="text/javascript">
     let LEAD_SOURCE = "{{lead_source|safe|default:''}}";
-    var ENVIRON = "{{environ|default:'PROD'}}";
-    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var ENVIRON = "{{environ|default:'PROD'}}";\
     var labelPackage = {
         'one_month_credit': 'ELSA Pro - 1 Month',
         'three_months_credit': 'ELSA Pro - 3 Months',
@@ -656,7 +654,13 @@
         'lifetime_membership': 'Lifetime'
     }
     const urlParams = new URLSearchParams(window.location.search);
-    LEAD_SOURCE = urlParams.get('lead_source');
+    if (urlParams.has('lead_source')) {
+        LEAD_SOURCE = urlParams.get('lead_source');
+    }
+    if (urlParams.has('site_code') && urlParams.get('site_code') !== '') {
+        pageId = urlParams.get('site_code');
+    }
+    var WEB_TRACKING_LEAD_SOURCE = `${LEAD_SOURCE}_${DISCOUNT_CODE}` || '';
 
     var optionElements = {};
 
@@ -795,7 +799,7 @@
                     target.style.zIndex = 9999;
                     var qrCode = document.getElementById("QRcode");
                     if (qrCode)
-                        qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>"; 
+                        qrCode.innerHTML = "<img src='" + qr_code + "' width='100%' height='100%' alt=''>";
                 });
             }
         }
