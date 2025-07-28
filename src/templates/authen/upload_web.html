@@ -25,7 +25,7 @@
       <ul id="list-file">
 
       </ul>
-      
+
     <script>
         $('#send').prop('disabled', true);
         var files = [];
@@ -67,7 +67,7 @@
             console.log(files);
             $('#send').prop('disabled', false);
         }
-        
+
         function remove(myself, i) {
             $(myself).parent().remove();
             var newFileList = Array.from(files);
@@ -91,6 +91,7 @@
                     var link = "{{media_link}}" + file_name;
                     $('#result_' + i).text(link);
                     $('#result_' + i).prop('href', link);
+                    $('#result_' + i).prop('target', '_blank');
                     $('#status_' + i).prop('src', 'https://d1t11jpd823i7r.cloudfront.net/check.jpg');
                 }
             });
@@ -112,6 +113,7 @@
                         var link = "{{media_link}}" + file_name;
                         $('#result_' + i).text(link);
                         $('#result_' + i).prop('href', link);
+                        $('#result_' + i).prop('target', '_blank');
                         $('#status_' + i).prop('src', 'https://d1t11jpd823i7r.cloudfront.net/check.jpg');
                     } else {
                         $('#result_' + i).text('Fail');
@@ -168,7 +170,7 @@
             canvas.height = image.naturalHeight;
             canvas.getContext('2d').drawImage(image, 0, 0);
             canvas.toBlob((blob) => {
-                
+
                 // Now we have a `blob` containing webp data
 
                 // Use the file rename trick to turn it back into a file

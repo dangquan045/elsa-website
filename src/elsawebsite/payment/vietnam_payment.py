@@ -2882,7 +2882,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
             customer_name = name
             customer_country = self._country_code
             if is_upgrade:
-                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+                voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
             else:
                 voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                 customer_email, phone,
@@ -2899,9 +2899,9 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
             except Exception:
                 data_request = request.POST.dict()
             logger.info(f'Aftee notify info: {data_request}')
-            self.process_payment_success(request, data_request)
+            result = self.process_payment_success(request, data_request)
 
-            return HttpResponse(content='succeed', status=200)
+            return HttpResponse(content=",".join(result), status=200)
         except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
             return HttpResponse(content=str(e), status=400)
