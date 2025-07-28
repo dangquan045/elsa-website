@@ -116,7 +116,7 @@ class UploadWebStatic(View):
                 Params={
                     'Bucket': 'website-statics-content',
                     'Key': f'{upload_key["path"]}',
-                    # 'ACL': 'public-read',
+                    'ACL': 'public-read',
                     'ContentType': upload_key["content-type"]
                 }
             )
