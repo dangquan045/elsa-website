@@ -1551,7 +1551,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         site_code = data_order.get('site_code', '')
         method = data_order.get('method', '')
         if not user_id:
-            return HttpResponse(content="Your session is expired, Please back to profile page and try again!")
+            return ["Your session is expired, Please back to profile page and try again!"]
 
         memberships = self.break_memberships(membership)
         membership_ = list(memberships.keys())[0]
@@ -2904,7 +2904,9 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
             logger.info(f'Aftee notify info: {data_request}')
             result = self.process_payment_success(request, data_request)
 
-            return HttpResponse(content=",".join(result), status=200)
+            return HttpResponse(content=",".join(
+                x.decode() if isinstance(x, bytes) else str(x) for x in result
+            ), status=200)
         except Exception as e:
             logger.exception(f'{self._method} Post :: {data_request}')
             return HttpResponse(content=str(e), status=400)
