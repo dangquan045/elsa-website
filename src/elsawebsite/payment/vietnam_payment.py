@@ -2840,11 +2840,11 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
         order_no = data_post.get('shop_transaction_no')
         if not order_no:
             logger.warning(f'{self._method} :: order_id not found in data_post: {data_post}')
-            return HttpResponse(content='order_id not found in data_post!')
+            return ['order_id not found in data_post!']
 
         if data_post.get('authorization_result') != 1 or data_post.get('authorization_result_ng_reason') is not None:
             logger.warning(f"{self._method} :: authorization_result is not successful: {data_post.get('authorization_result_ng_reason')}")
-            return HttpResponse(content='authorization_result is not successful!')
+            return ['authorization_result is not successful!']
 
         try:
             voucher_list = voucher_util.get_voucher_list(order_no)
@@ -2863,6 +2863,9 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
                 'data': data_post,
                 'data_order': self._tweak.get_data(order_no),
             }
+            if not payment_info['data_order']:
+                logger.warning(f'{self._method} :: data_order not found for order_no: {order_no}')
+                return ['data_order not found!']
 
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
@@ -2877,7 +2880,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
             customer_email = payer_email
             if customer.get('email') != payer_email:
                 logger.warning(f'{self._method} :: customer email mismatch: {customer.get("email")} != {payer_email}')
-                return HttpResponse(content="Customer email does not match payer email!")
+                return ['Customer email does not match payer email!']
 
             customer_name = name
             customer_country = self._country_code
