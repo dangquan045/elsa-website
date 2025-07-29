@@ -1098,7 +1098,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd', is_upgrade=False):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd', is_upgrade=False, is_rerun=False):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1111,6 +1111,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             _, vn_amount_order = self.get_base_amount_single(name, discount_code=discount_code, currency=currency)
             if discount_second and discount_second.calculating_code:
                 vn_amount_order = discount_second.price(discount_code, currency, name)
+            if is_rerun:
+                vn_amount_order = amt
             usd_amount_order = self.convert_to_usd(vn_amount_order, currency)
             if method == 'cod':
                 # IMPORTANT: COD price is dealing price, it is not the same with config price (usually smaller)
@@ -1147,7 +1149,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
-                        method, payment_info, check_voucher_created=True):
+                        method, payment_info, check_voucher_created=True, is_rerun=False):
         voucher_created = False
         if check_voucher_created:
             try:
@@ -1249,7 +1251,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade)
+                                                          discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade, is_rerun=is_rerun)
                 # self.voucher_dict = {'one_year_credit_premium': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
@@ -2892,7 +2894,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
                                                 lead_source, discount_code, price_reducing_code, membership,
                                                 quantity,
                                                 amount, self._default_currency.lower(),
-                                                device, method, payment_info, check_voucher_created=False)
+                                                device, method, payment_info, check_voucher_created=False, is_rerun=is_rerun)
         return voucher_list
 
     def post(self, request):
