@@ -928,7 +928,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         "Created_By": "ELSA VIETNAM",
                         "Package_Name": package_data.get(mem, mem),
                         "Price": int(amount),
-                        "Quantity": 1,
+                        "Quantity": package_data.get(mem, {}).get('quantity', 1),
                         "Total_Amount": int(amount)
                     })
                     if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
@@ -970,7 +970,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             crm_update_record(record_id=record_id, data=data_update_lead, module="LEAD")
 
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-        logger.info(f"convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}")
+        logger.info(f"zoho convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}. Subform data: {SUBFORM_DATA}")
 
         if response.status_code == 401:
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
