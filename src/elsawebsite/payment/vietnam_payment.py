@@ -1523,7 +1523,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
         external_vouchers = []
         data_order = payment_info.get('data_order', {})
-        is_upgrade = data_order.get('is_upgrade', False)
         if currency.lower() == 'vnd':
             external_vouchers = data_order.get('check_external_vouchers', [])
 
@@ -1572,8 +1571,8 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             voucher_list = ['']
 
         package_dict[membership_] = {
-                    'quantity': quantity,
-                    'price': int(int(amount)/quantity),
+                    'quantity': 1,
+                    'price': float(amount),
                     'amount': before_external_voucher_amount,
                     'currency': currency,
                     'vouchers': voucher_list,
