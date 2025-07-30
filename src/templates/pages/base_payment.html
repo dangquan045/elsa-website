@@ -45,6 +45,14 @@
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
     function facebookEvent(amt, currency, is_trial, method, is_global=false) {
+        const event_fired = localStorage.getItem('facebook_event_fired_{{ order_no }}');
+        const event_expire = localStorage.getItem('event_expire_{{ order_no }}');
+        if (event_fired && event_expire && new Date(event_expire) > new Date()) {
+            return; // already fired
+        } else {
+            localStorage.setItem('facebook_event_fired_{{ order_no }}', 'true');
+            localStorage.setItem('event_expire_{{ order_no }}', new Date(new Date().getTime() + 14 * 24 * 60 * 60 * 1000).toISOString());
+        }
         var content_type = 'vnlocal';
         if (is_global || method == 'stripe') content_type = 'global';
         if (currency === 'THB' || currency === 'IDR' || currency === 'TWD') content_type = 'product'
