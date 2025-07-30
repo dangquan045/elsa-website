@@ -928,7 +928,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         "Created_By": "ELSA VIETNAM",
                         "Package_Name": package_data.get(mem, mem),
                         "Price": int(amount),
-                        "Quantity": package_data.get(mem, {}).get('quantity', 1),
+                        "Quantity": package_dict.get(mem, {}).get('quantity', 1),
                         "Total_Amount": int(amount)
                     })
                     if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
