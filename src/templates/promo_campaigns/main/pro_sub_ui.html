@@ -529,8 +529,48 @@
 <script defer src="{% static "assets/v2/scripts/pro-sub/owl.carousel.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
+<script src="{% static "assets/js/otel/opentelemetry.js" %}"></script>
+<script defer src="{% static "assets/js/otel/sampler.js" %}?v=1.0.14"></script>
+<script defer src="{% static "assets/js/otel/provider.js" %}?v=1.0.14"></script>
+<script defer src="{% static "assets/js/otel/tracing.js" %}?v=1.0.14"></script>
+
 <script type="text/javascript">
     $(document).ready(function () {
+        const { registerInstrumentations, getWebAutoInstrumentations } = OpenTelemetry;
+
+        const REQUEST_IGNORE_URLS = [
+            /appsflyer\.com/,
+            /amplitude\.com/,
+            /cloudflare\.com/,
+            /facebook\.com/,
+            /google\.com/,
+            /google-analytics\.com/,
+            /ingest\.in\.signoz\.cloud/,
+            /linkedin\.com/,
+            /onelink\.me/
+        ]
+
+        registerInstrumentations({
+            instrumentations: [
+                getWebAutoInstrumentations({
+                    "@opentelemetry/instrumentation-xml-http-request": {
+                        enabled: true,
+                        ignoreUrls: REQUEST_IGNORE_URLS
+                    },
+                    "@opentelemetry/instrumentation-fetch": {
+                        enabled: true,
+                        ignoreUrls: REQUEST_IGNORE_URLS
+                    },
+                    "@opentelemetry/instrumentation-user-interaction": {
+                        enabled: false
+                    },
+                    "@opentelemetry/instrumentation-document-load": {
+                        enabled: true
+                    }
+                })
+            ]
+        })
+
         if (window.location.href.indexOf("/product") > -1) {
             localStorage.setItem('source_url', location.href);
         }
