@@ -900,57 +900,62 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             _data['Discount_Code'] = kwargs['price_reducing_code']
 
         if 'package_dict' in kwargs:
-            package_dict = kwargs.get('package_dict')
-            package_data = s3.get_subform_packages()
-            if not package_data:
-                package_data = {}
-            """
-            package_dict = {
-                'one_year_credit': {
-                    'quantity': 1,
-                    'price': 1800,
-                    'amount': 1800,
-                    'currency': 'thb',
-                    'vouchers': ['THTELMRRWKNRXG42A'],
-                    'product_type': 'ELSA_SPEAK',
-                    'usd': 54.58,
-                    'usd_ratio': 32.976498
-                },
-                ...
-            }
-            """
-            if len(package_dict) > 0:
-                _mem = []
-                SUBFORM_DATA = []
-                if len(package_dict) == 1:
-                    mem = next(iter(package_dict))
-                    SUBFORM_DATA.append({
-                        "Created_By": "ELSA VIETNAM",
-                        "Package_Name": package_data.get(mem, mem),
-                        "Price": int(amount),
-                        "Quantity": package_dict.get(mem, {}).get('quantity', 1),
-                        "Total_Amount": int(amount)
-                    })
-                    if package_dict[next(iter(package_dict.keys()))].get('quantity') > 1:
-                        _mem.append(f"{package_dict[next(iter(package_dict.keys()))].get('quantity')} x {next(iter(package_dict.keys()))}")
-                    else:
-                        _mem.append(f"{next(iter(package_dict.keys()))}")
-                else:
-                    for _package in package_dict.keys():
-                        _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
-                    for package_name, package_detail in package_dict.items():
-                        _price = float(package_detail.get('price'))
-                        _amount = float(package_detail.get('amount'))
-                        exchange_rate = float(kwargs.get('exchange_rate', 1))
-                        pre_data = {
+            try:
+                package_dict = kwargs.get('package_dict')
+                package_data = s3.get_subform_packages()
+                if not package_data:
+                    package_data = {}
+                """
+                package_dict = {
+                    'one_year_credit': {
+                        'quantity': 1,
+                        'price': 1800,
+                        'amount': 1800,
+                        'currency': 'thb',
+                        'vouchers': ['THTELMRRWKNRXG42A'],
+                        'product_type': 'ELSA_SPEAK',
+                        'usd': 54.58,
+                        'usd_ratio': 32.976498
+                    },
+                    ...
+                }
+                """
+                if len(package_dict) > 0:
+                    _mem = []
+                    SUBFORM_DATA = []
+                    if len(package_dict) == 1:
+                        mem = next(iter(package_dict))
+                        quantity = package_dict.get(mem, {}).get('quantity', 1)
+                        SUBFORM_DATA.append({
                             "Created_By": "ELSA VIETNAM",
-                            "Package_Name": package_data.get(package_name, package_name),
-                            "Price": round(_price * exchange_rate, 2),
-                            "Quantity": package_detail.get('quantity', 1),
-                            "Total_Amount": round(_amount * exchange_rate, 2)
-                        }
-                        SUBFORM_DATA.append(pre_data)
-                membership_str = ' and '.join(_mem)
+                            "Package_Name": package_data.get(mem, mem),
+                            "Price": int(amount)/int(quantity),
+                            "Quantity": int(quantity),
+                            "Total_Amount": int(amount)
+                        })
+                        if quantity > 1:
+                            _mem.append(f"{quantity} x {mem}")
+                        else:
+                            _mem.append(f"{mem}")
+                    else:
+                        for _package in package_dict.keys():
+                            _mem.append(f"{package_dict[_package].get('quantity')} x {_package}")
+                        for package_name, package_detail in package_dict.items():
+                            _price = float(package_detail.get('price'))
+                            _amount = float(package_detail.get('amount'))
+                            exchange_rate = float(kwargs.get('exchange_rate', 1))
+                            pre_data = {
+                                "Created_By": "ELSA VIETNAM",
+                                "Package_Name": package_data.get(package_name, package_name),
+                                "Price": round(_price * exchange_rate, 2),
+                                "Quantity": package_detail.get('quantity', 1),
+                                "Total_Amount": round(_amount * exchange_rate, 2)
+                            }
+                            SUBFORM_DATA.append(pre_data)
+                    membership_str = ' and '.join(_mem)
+            except Exception as e:
+                logger.exception(e)
+                pass
 
 
         data = {

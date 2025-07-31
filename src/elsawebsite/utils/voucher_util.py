@@ -292,7 +292,7 @@ def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, 
         "ts": time.time(),
         "discount": str(discount_percent),
         "prefix": str(discount_code).replace(" ", "_")[:15],
-        "price": float(amt),
+        "price": float(amt)/int(quantity),
         "only_new_users": is_new,
         "product_type": product_type,
         "metadata": {
