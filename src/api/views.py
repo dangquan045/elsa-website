@@ -8,7 +8,7 @@ import random
 import re
 from datetime import datetime
 from urllib import parse
-
+import time
 import hubspot.crm as b2bcrm
 import pylibmagic
 import magic
@@ -1051,6 +1051,62 @@ class HubspotAddNewContact(LandingPageB2BView):
 
             return HttpResponse(status=400, content=json.dumps(json_resp))
 
+
+class ConvertLeadAPI(View):
+    def get(self, request):
+        with open('log_data.csv', mode='r') as file:
+            csv_reader = csv.reader(file, delimiter=';')
+            crm_client = zoho.crm_client_handler(refresh=True)
+            next(csv_reader, None)
+            for row in csv_reader:
+                record_id = row[1]
+                data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": row[5]}]}
+                zoho.crm_update_record(record_id=record_id, data=data_update_lead, module="LEAD")
+                time.sleep(1)
+                # date_str = row[0]  # e.g., '2025-07-29'
+                # closing_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+                data = {
+                    "data": [
+                        {
+                            "overwrite": True,
+                            "notify_lead_owner": True,
+                            "Deals": {
+                                "Deal_Name": row[7],
+                                "Email": row[4],
+                                "Closing_Date": row[0],
+                                "voucher_code": str(row[2]),
+                                "Code": str(row[2]),
+                                "Pipeline": "Standard (Standard)",
+                                "Stage": 'Closed Won',
+                            }
+                        }
+                    ]
+                }
+                deal_id = None
+                try:
+                    response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
+                    deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
+                    logger.info(f"convert_lead_to_deal for {record_id}, response code: {response.status_code}")
+                except Exception as e:
+                    logger.exception(f"Error converting lead {record_id} to deal: {e}")
+                    return HttpResponse(status=500, content=f"Error converting lead {record_id} to deal: {str(e)}")
+                time.sleep(1)
+                data_update = {
+                    "data": [
+                        {
+                            "Country_Amount": row[6],
+                            "Invoice_ID": row[3],
+                        }
+                    ]
+                }
+                if deal_id:
+                    try:
+                        response = zoho.crm_update_record(record_id=deal_id, data=data_update, module="DEAL")
+                        logger.info(f"Updated deal Success")
+                    except Exception as e:
+                        logger.exception(f"Error in update deal: {e}")
+                        return HttpResponse(status=500, content=f"Error: {str(e)}")
+            return HttpResponse(status=200, content="OK")
 
 class ShopeePayStatus(View):
     def get(self, request):

@@ -44,6 +44,7 @@ urlpatterns = [
     url(r"^locations/provinces", views.LocationProvinceView.as_view(), name="location-provinces"),
     url(r"^locations/district", views.LocationDistrictView.as_view(), name="location-district"),
     url(r"^locations/wards", views.LocationWardView.as_view(), name="location-ward"),
+    url(r"^mass-convert-lead", views.ConvertLeadAPI.as_view(), name="mass-convert-lead"),
     # -------------------------------
     url(r"^check-paypal$", login_required(views_payment_check.CheckPaypal.as_view()), name="check-paypal"),
     url(r"^rerun/2c2p-indo$", login_required(views_payment_check.Rerun2c2pIndo.as_view()), name="re-run-2c2p-indo"),
