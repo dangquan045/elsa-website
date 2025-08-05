@@ -301,9 +301,9 @@ class InfluencerView(BaseLandingView):
             universal_signin_integrated_templates = [
                 'promo_campaigns/influencer/new_influencer_template_jp.html',
                 'promo_campaigns/influencer/premium.html',
-                # 'promo_campaigns/influencer/nova_premium.html',
-                # 'promo_campaigns/promo_code/promo_template.html',
-                # 'promo_campaigns/influencer/nova_influencer_template_jp.html',
+                'promo_campaigns/influencer/nova_premium.html',
+                'promo_campaigns/promo_code/promo_template.html',
+                'promo_campaigns/influencer/nova_influencer_template_jp.html',
             ]
             auth_data = {}
             if template in universal_signin_integrated_templates:
