@@ -2791,3 +2791,144 @@ msgstr "Aksan ve Ses Seçimi"
 
 msgid "nova_comparison_sa"
 msgstr "Konuşma Analizörü (Web) <small>Toplantılar, mülakatlar, sunumlar ve daha fazlası için pratik yapın</small>"
+
+msgid "banner-title"
+msgstr "Dünyanın En Akıllı<br>AI İngilizce Konuşma Koçu"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "Özel bir promosyondan yararlanmak için <span class=\"discount-code\">%(code)s</span> kodunu kullanın!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>İngilizce iletişim öğrenmek için 1 numaralı uygulama</strong>, Google tarafından desteklenmektedir, App Store ve Google Play'de 4.8 puan aldı."
+
+msgid "why-elsa-title2"
+msgstr "Dünya çapında <strong>60 milyon</strong> kullanıcı tarafından indirildi."
+
+msgid "why-elsa-title3"
+msgstr "Profilinize, ihtiyaçlarınıza ve özel ilgi alanlarınıza göre uyarlanmış son derece kişiselleştirilmiş bir öğrenme yolu."
+
+msgid "why-elsa-title4"
+msgstr "Gerçekçi konuşmalar aracılığıyla etkileyici konuşma pratiği için Üretken AI kullanır."
+
+msgid "why-elsa-title5"
+msgstr "Dersler öneren ve günlük pratik hatırlatıcıları gönderen 7\\/24 kişisel AI Koçu."
+
+msgid "elsa-feature-title"
+msgstr "Son derece kişiselleştirilmiş öğrenme yolu"
+
+msgid "elsa-feature-subtitle"
+msgstr "İhtiyaçlarınıza göre tamamen özelleştirilmiş öğrenme"
+
+msgid "elsa-feature-course-title"
+msgstr "Öğrenme hedeflerinizi karşılamak için tasarlanmış kurslar"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "Önceden ayarlanmış veya özel senaryolardan seçim yaparak kişiselleştirilmiş öğrenme deneyimleri edinin"
+
+msgid "oxford-business-result-subtitle"
+msgstr "Oxford University Press tarafından yayınlanan Business Results Second Edition, işyerinde ihtiyaç duyulan iletişim becerilerini sağlayan altı seviyeli bir iş İngilizcesi kursudur."
+
+msgid "oxford-business-result-desc1"
+msgstr "ELSA Speak uygulamasına tamamen entegre edilmiş, özel olarak tasarlanmış ortaklık programı"
+
+msgid "oxford-business-result-desc2"
+msgstr "Program, tüm konular için temel seviyeden ileri seviyeye kadar tasarlanmıştır."
+
+msgid "oxford-business-result-desc3"
+msgstr "ELSA'dan değerli sertifikalar alın"
+
+msgid "ielts-subtitle"
+msgstr "IELTS konuşma testi için 6, 7 ve 9 bantlarına hazırlanın"
+
+msgid "ielts-desc1"
+msgstr "ELSA'nın uzman ekibi tarafından tasarlandı"
+
+msgid "ielts-desc2"
+msgstr "Test yapısı ve yaygın konularla tanışın"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "ELSA ve Pearson ekipleri tarafından özenle hazırlanan bu kurs, PTE sınavını geçmek için gereken konuları ve becerileri kapsar. Beceri egzersizleri sayesinde, İngilizce seviyeniz ve kelime dağarcığınız önemli ölçüde gelişecek, iletişimde daha güvenli olmanıza yardımcı olacaktır."
+
+msgid "pearson-pte-prep-desc1"
+msgstr "Yaygın PTE konularını tartışın"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "Kelime dağarcığınızı genişletin ve anahtar becerileri geliştirin"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "Bu kurs, EIKEN uygulama testlerine hazırlanmanıza yardımcı olacak! Tanıdık konulardan yeni kelimeler öğrenme ve EIKEN için özel olarak tasarlanmış oyunlar ve egzersizlerle İngilizce konuşma yeteneğinizi geliştirme fırsatına sahip olacaksınız"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "EIKEN sınavının konularını keşfedin"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "Kelime dağarcığınızı genişletin"
+
+msgid "harper-collins-subtitle"
+msgstr "TOEIC, TOEFL ve IELTS gibi uluslararası sertifika sınavlarına hazırlanın"
+
+msgid "harper-collins-desc1"
+msgstr "Sınavlar için bilgi oluşturma"
+
+msgid "harper-collins-desc2"
+msgstr "Doğruluğu ve güveni artırın"
+
+msgid "oxford-university-subtitle"
+msgstr "Havacılık İngilizcesi bilgisini tamamlayın"
+
+msgid "oxford-university-desc1"
+msgstr "Havacılık sektörü için özel olarak tasarlanmış belgeler"
+
+msgid "oxford-university-desc2"
+msgstr "Havacılık alanında önemli teknik terimler ve ifadelerle donatın"
+
+msgid "us-citizenship-subtitle"
+msgstr "ABD vatandaşlık testine hazırlanın. Tarih, coğrafya ve yasama sistemini öğrenmenize yardımcı olacak kapsamlı dersler sunar."
+
+msgid "us-citizenship-desc1"
+msgstr "ABD vatandaşlık testinin formatı ve sorularına uygun çalışma materyalleri."
+
+msgid "us-citizenship-desc2"
+msgstr "Tarih, hukuk ve ABD hükümet sistemi gibi önemli konuları öğrenin"
+
+msgid "comparison-title"
+msgstr "İngilizce hedeflerinize ulaşmak için doğru planı seçin!"
+
+msgid "testimonial-job1"
+msgstr "Programcı, Eğitmen, İçerik Üretici"
+
+msgid "testimonial-job2"
+msgstr "İK Uzmanı, İçerik Üretici"
+
+msgid "testimonial-desc1"
+msgstr "Hâlâ öğreniyorsanız ve nereden başlayacağınızı bilmiyorsanız, ELSA SPEAK ile öğrenmeyi deneyin. Deneyimlerime göre, gelişmiş ve eksiksiz."
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak, işten sonra, okuldan sonra veya boş zamanlarınızda her zaman, her yerde İngilizce öğrenmek için mükemmeldir. Konuşma tanıma, özellikle mülakatlar için eğitmenize yardımcı olur!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "Özel indirimden yararlanmak için ödeme sırasında <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> kodunu girin."
+
+msgid "form-heading1"
+msgstr "Favori planınızda özel indirimlerden yararlanın ve bugün öğrenme yolculuğunuza başlayın!"
+
+msgid "form-heading2"
+msgstr "İngilizce konuşma pratiği yapın ve güven kazanın"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "Ödeme sırasında <span class=\"discount_code\">%(code)s</span> kodunu kullanın"
+
+msgid "banner-subtitle"
+msgstr "İngilizceyi güvenle konuşun"
+
+msgid "why-elsa-title"
+msgstr "Neden <span class=\"box\">ELSA Speak</span> seçmelisiniz"
+
+msgid "elsa-premium-plan"
+msgstr "ELSA Premium planları"
+
+msgid "elsa-pro-plan"
+msgstr "ELSA Pro planları"
+
+msgid "form-ads-text"
+msgstr "Özel teklifinizi şimdi talep edin!"

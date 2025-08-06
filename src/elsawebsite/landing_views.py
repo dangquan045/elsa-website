@@ -256,6 +256,41 @@ class BaseLandingView(View):
         prices = s3.update_usd_to_product_data(prices)
         return prices
 
+    def get_package_config_from_paywall(self, catalog_json_paywall):
+        packages = {}
+        packages['site'] = catalog_json_paywall.get('site')
+        packages['packages'] = {}
+
+        if 'catalogs' in catalog_json_paywall:
+            catalogs = catalog_json_paywall['catalogs']
+            if catalogs and 'variants' in catalogs[0] and catalogs[0]['variants']:
+                packages['prefix'] = catalogs[0]['variants'][0]['code'].upper()
+
+            catalog_dict = {}
+            for catalog in catalogs:
+                code = catalog.get('code')
+                data = catalog.get('variants', [])
+                catalog_dict[code] = {}
+
+                for item in data:
+                    membership = item['interface']['package']
+                    tmp_package = {
+                        'base_price': item.get('base_price'),
+                        'discount_percent': item.get('discount_percent'),
+                        'discount_price': item.get('price'),
+                        'package_name': item['interface'].get('package_name'),
+                        'button_text': item['interface'].get('button_text'),
+                        'box_title': item['interface'].get('box_title'),
+                        'is_featured': item['interface'].get('is_featured'),
+                        'interface': item['interface'],
+                        'currency': item['currency'],
+                        'catalog': code,
+                    }
+                    catalog_dict[code][membership] = tmp_package
+
+                packages['packages'] = catalog_dict
+        return packages
+
     def get_prices(self, request, is_prefix_2nd=False):
         if is_prefix_2nd:
             discount_code = self.prefix_2nd

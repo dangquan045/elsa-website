@@ -3053,3 +3053,144 @@ msgstr "即刻下載應用程式！"
 
 msgid "redeem-download-guide"
 msgstr "下載教學"
+
+msgid "banner-title"
+msgstr "世界上最聪明的<br>AI 英语口语教练"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "使用代码 <span class=\"discount-code\">%(code)s</span> 享受特别优惠！"
+
+msgid "why-elsa-title1"
+msgstr "<strong>学习英语交流的第一应用</strong>，由谷歌支持，在应用商店和谷歌商店的评分为4.8。"
+
+msgid "why-elsa-title2"
+msgstr "全球超过<strong>6000万</strong>用户下载。"
+
+msgid "why-elsa-title3"
+msgstr "根据您的个人资料、需求和特定兴趣量身定制的高度个性化学习路径。"
+
+msgid "why-elsa-title4"
+msgstr "通过逼真的对话使用生成式AI进行沉浸式口语练习。"
+
+msgid "why-elsa-title5"
+msgstr "全天候个人AI教练，推荐课程并发送每日练习提醒。"
+
+msgid "elsa-feature-title"
+msgstr "高度个性化的学习路径"
+
+msgid "elsa-feature-subtitle"
+msgstr "根据您的需求完全定制的学习"
+
+msgid "elsa-feature-course-title"
+msgstr "旨在满足您的学习目标的课程"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "从预设或自定义场景中选择，以获得量身定制的学习体验"
+
+msgid "oxford-business-result-subtitle"
+msgstr "由牛津大学出版社出版的《商务成果第二版》是一门六级商务英语课程，为学习者提供工作场所所需的沟通技能。"
+
+msgid "oxford-business-result-desc1"
+msgstr "独家定制的合作伙伴计划，完全集成在ELSA Speak应用中"
+
+msgid "oxford-business-result-desc2"
+msgstr "该课程从基础到高级为所有科目设计。"
+
+msgid "oxford-business-result-desc3"
+msgstr "从ELSA获得有价值的证书"
+
+msgid "ielts-subtitle"
+msgstr "准备雅思口语考试，目标分数为6、7和9"
+
+msgid "ielts-desc1"
+msgstr "由ELSA的专家团队设计"
+
+msgid "ielts-desc2"
+msgstr "熟悉考试结构和常见话题"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "由ELSA和Pearson团队精心策划的这门课程涵盖了通过PTE考试所需的主题和技能。通过技能练习，您的英语水平和词汇量将显著提高，帮助您在交流中更加自信。"
+
+msgid "pearson-pte-prep-desc1"
+msgstr "讨论常见的PTE话题"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "扩展你的词汇量并提高关键技能"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "本课程将帮助您准备EIKEN练习测试！您将有机会从熟悉的主题中学习新词汇，并通过专为EIKEN设计的游戏和练习提高您的英语口语能力"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "探索EIKEN考试的主题"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "扩展你的词汇量"
+
+msgid "harper-collins-subtitle"
+msgstr "准备参加TOEIC、TOEFL和IELTS等国际认证考试"
+
+msgid "harper-collins-desc1"
+msgstr "为考试建立知识"
+
+msgid "harper-collins-desc2"
+msgstr "提高准确性和信心"
+
+msgid "oxford-university-subtitle"
+msgstr "补充航空英语知识"
+
+msgid "oxford-university-desc1"
+msgstr "专为航空业设计的文件"
+
+msgid "oxford-university-desc2"
+msgstr "掌握航空领域的重要技术术语和短语"
+
+msgid "us-citizenship-subtitle"
+msgstr "为您的美国公民身份测试做好准备。提供全面的课程，帮助您掌握历史、地理和立法系统。"
+
+msgid "us-citizenship-desc1"
+msgstr "符合美国公民身份测试格式和问题的学习材料。"
+
+msgid "us-citizenship-desc2"
+msgstr "掌握历史、法律和美国政府系统等重要主题"
+
+msgid "comparison-title"
+msgstr "选择合适的计划来实现您的英语目标！"
+
+msgid "testimonial-job1"
+msgstr "程序员，导师，内容创作者"
+
+msgid "testimonial-job2"
+msgstr "人力资源专家，内容创作者"
+
+msgid "testimonial-desc1"
+msgstr "如果您仍在学习并且不确定从哪里开始，请尝试使用 ELSA SPEAK 学习。根据我的经验，它先进且完整。"
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak 非常适合随时随地学习英语——下班后、放学后或空闲时间。语音识别可以帮助您进行训练，尤其是面试！"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "在结账时输入代码 <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> 以享受您的专属折扣。"
+
+msgid "form-heading1"
+msgstr "享受您最喜欢的计划的独家折扣，并立即开始您的学习之旅！"
+
+msgid "form-heading2"
+msgstr "练习英语口语并增强自信"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "结账时使用代码 <span class=\"discount_code\">%(code)s</span>"
+
+msgid "banner-subtitle"
+msgstr "自信地说英语"
+
+msgid "why-elsa-title"
+msgstr "为什么选择 <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "ELSA Premium 计划"
+
+msgid "elsa-pro-plan"
+msgstr "ELSA Pro 计划"
+
+msgid "form-ads-text"
+msgstr "立即领取您的特别优惠！"

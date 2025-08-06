@@ -3035,3 +3035,144 @@ msgstr "Download Now"
 
 msgid "redeem-download-guide"
 msgstr "App Installation Steps"
+
+msgid "banner-title"
+msgstr "The World's Smartest<br>AI English-Speaking Coach"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>The #1 app for learning English communication</strong>, backed by Google, rated 4.8 on the App Store and Google Play."
+
+msgid "why-elsa-title2"
+msgstr "Downloaded by over <strong>60 million</strong> users worldwide."
+
+msgid "why-elsa-title3"
+msgstr "A highly personalized learning path tailored to your profile, needs, and specific interests."
+
+msgid "why-elsa-title4"
+msgstr "Uses Generative AI for immersive speaking practice via realistic conversations."
+
+msgid "why-elsa-title5"
+msgstr "A 24/7 personal AI Coach that recommends lessons and sends daily practice reminders."
+
+msgid "elsa-feature-title"
+msgstr "Highly-personalized learning path"
+
+msgid "elsa-feature-subtitle"
+msgstr "Fully customized learning based on your needs"
+
+msgid "elsa-feature-course-title"
+msgstr "Courses designed to meet your learning goals"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "Choose from pre-set or custom scenarios for tailored learning experiences"
+
+msgid "oxford-business-result-subtitle"
+msgstr "Business Results Second Edition, published by Oxford University Press, is a six-level business English course that provides learners with the communication skills needed in the workplace."
+
+msgid "oxford-business-result-desc1"
+msgstr "Exclusive and custom-designed partnership program, fully integrated on the ELSA Speak app"
+
+msgid "oxford-business-result-desc2"
+msgstr "The program is designed from basic to advanced for all subjects."
+
+msgid "oxford-business-result-desc3"
+msgstr "Get valuable certificates from ELSA"
+
+msgid "ielts-subtitle"
+msgstr "Prepare for IELTS speaking test with bands 6, 7 and 9"
+
+msgid "ielts-desc1"
+msgstr "Designed by ELSA's team of experts"
+
+msgid "ielts-desc2"
+msgstr "Get familiar with the test structure and common topics"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "Carefully curated by the ELSA and Pearson teams, this course covers the topics and skills needed to pass the PTE exam. Through skill exercises, your English level and vocabulary will be significantly improved, helping you to be more confident in communication."
+
+msgid "pearson-pte-prep-desc1"
+msgstr "Discuss common PTE topics"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "Expand your vocabulary and improve key skills"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "This course will help you prepare for EIKEN practice tests! You will have the opportunity to learn new vocabulary from familiar topics and improve your English speaking ability with games and exercises designed exclusively for EIKEN"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "Explore the topics of the EIKEN exam"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "Expand your vocabulary"
+
+msgid "harper-collins-subtitle"
+msgstr "Prepare for international certification exams such as TOEIC, TOEFL and IELTS"
+
+msgid "harper-collins-desc1"
+msgstr "Building knowledge for exams"
+
+msgid "harper-collins-desc2"
+msgstr "Increase accuracy and confidence"
+
+msgid "oxford-university-subtitle"
+msgstr "Supplementing aviation English knowledge"
+
+msgid "oxford-university-desc1"
+msgstr "Documents specifically designed for the aviation sector"
+
+msgid "oxford-university-desc2"
+msgstr "Equip yourself with important technical terms and phrases in the aviation field"
+
+msgid "us-citizenship-subtitle"
+msgstr "Prepare for your US citizenship test. Provides comprehensive lessons that help you master history, geography, and the legislative system."
+
+msgid "us-citizenship-desc1"
+msgstr "Study materials that match the format and questions of the US citizenship test."
+
+msgid "us-citizenship-desc2"
+msgstr "Master important topics such as history, law, and the U.S. government system"
+
+msgid "comparison-title"
+msgstr "Choose the right plan to achieve your English goals!"
+
+msgid "testimonial-job1"
+msgstr "Programmer, Tutor, Content Creator"
+
+msgid "testimonial-job2"
+msgstr "HR Expert, Content Creator"
+
+msgid "testimonial-desc1"
+msgstr "If you're still learning and unsure where to start, try learning with ELSA SPEAK. From my experience, it's advanced and complete."
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak is perfect for learning English anytime, anywhere – after work, school, or during downtime. Speech recognition helps you train, especially for interviews!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+
+msgid "form-heading1"
+msgstr "Enjoy exclusive discounts on your favorite plan and start your learning journey today!"
+
+msgid "form-heading2"
+msgstr "Practice English speaking and gain confidence"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+
+msgid "banner-subtitle"
+msgstr "Speak English with confidence"
+
+msgid "why-elsa-title"
+msgstr "Why choose <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "ELSA Premium plans"
+
+msgid "elsa-pro-plan"
+msgstr "ELSA Pro plans"
+
+msgid "form-ads-text"
+msgstr "Claim your special offer now!"

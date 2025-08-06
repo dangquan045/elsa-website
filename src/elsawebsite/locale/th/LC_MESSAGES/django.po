@@ -3413,3 +3413,144 @@ msgstr "เส้นทางการเรียนรู้แบบเฉพ
 
 msgid "redeem-download-guide"
 msgstr "คำแนะนำในการดาวน์โหลดแอปพลิเคชัน"
+
+msgid "banner-title"
+msgstr "โค้ชพูดภาษาอังกฤษ <br>AI ที่ฉลาดที่สุดในโลก"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "ใช้รหัส <span class=\"discount-code\">%(code)s</span> เพื่อรับโปรโมชั่นพิเศษ!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>แอปอันดับ 1 สำหรับการเรียนรู้การสื่อสารภาษาอังกฤษ</strong> ได้รับการสนับสนุนจาก Google ได้รับคะแนน 4.8 ใน App Store และ Google Play"
+
+msgid "why-elsa-title2"
+msgstr "ดาวน์โหลดโดยผู้ใช้มากกว่า <strong>60 ล้าน</strong> คนทั่วโลก"
+
+msgid "why-elsa-title3"
+msgstr "เส้นทางการเรียนรู้ที่ปรับให้เหมาะกับโปรไฟล์ ความต้องการ และความสนใจเฉพาะของคุณ"
+
+msgid "why-elsa-title4"
+msgstr "ใช้ AI สร้างสรรค์สำหรับการฝึกพูดที่สมจริงผ่านการสนทนาที่สมจริง"
+
+msgid "why-elsa-title5"
+msgstr "โค้ช AI ส่วนตัว 24\\/7 ที่แนะนำบทเรียนและส่งการแจ้งเตือนการฝึกฝนประจำวัน"
+
+msgid "elsa-feature-title"
+msgstr "เส้นทางการเรียนรู้ที่ปรับให้เหมาะกับบุคคล"
+
+msgid "elsa-feature-subtitle"
+msgstr "การเรียนรู้ที่ปรับแต่งได้อย่างสมบูรณ์ตามความต้องการของคุณ"
+
+msgid "elsa-feature-course-title"
+msgstr "หลักสูตรที่ออกแบบมาเพื่อตอบสนองเป้าหมายการเรียนรู้ของคุณ"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "เลือกจากสถานการณ์ที่ตั้งไว้ล่วงหน้าหรือกำหนดเองเพื่อประสบการณ์การเรียนรู้ที่ปรับแต่งได้"
+
+msgid "oxford-business-result-subtitle"
+msgstr "Business Results Second Edition, ตีพิมพ์โดย Oxford University Press, เป็นหลักสูตรภาษาอังกฤษธุรกิจหกระดับที่ให้ทักษะการสื่อสารที่จำเป็นในที่ทำงานแก่ผู้เรียน"
+
+msgid "oxford-business-result-desc1"
+msgstr "โปรแกรมพันธมิตรที่ออกแบบเฉพาะและกำหนดเองโดยเฉพาะ ซึ่งรวมเข้ากับแอป ELSA Speak อย่างสมบูรณ์"
+
+msgid "oxford-business-result-desc2"
+msgstr "โปรแกรมนี้ออกแบบตั้งแต่ระดับพื้นฐานถึงขั้นสูงสำหรับทุกวิชา"
+
+msgid "oxford-business-result-desc3"
+msgstr "รับใบรับรองที่มีคุณค่าจาก ELSA"
+
+msgid "ielts-subtitle"
+msgstr "เตรียมตัวสำหรับการทดสอบการพูด IELTS ด้วยแบนด์ 6, 7 และ 9"
+
+msgid "ielts-desc1"
+msgstr "ออกแบบโดยทีมผู้เชี่ยวชาญของ ELSA"
+
+msgid "ielts-desc2"
+msgstr "ทำความคุ้นเคยกับโครงสร้างการทดสอบและหัวข้อทั่วไป"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "หลักสูตรนี้ได้รับการดูแลอย่างดีจากทีม ELSA และ Pearson ครอบคลุมหัวข้อและทักษะที่จำเป็นในการผ่านการสอบ PTE ผ่านการฝึกทักษะ ระดับภาษาอังกฤษและคำศัพท์ของคุณจะดีขึ้นอย่างมาก ช่วยให้คุณมั่นใจในการสื่อสารมากขึ้น"
+
+msgid "pearson-pte-prep-desc1"
+msgstr "อภิปรายหัวข้อ PTE ทั่วไป"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "ขยายคำศัพท์ของคุณและพัฒนาทักษะสำคัญ"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "หลักสูตรนี้จะช่วยให้คุณเตรียมตัวสำหรับการทดสอบฝึกหัด EIKEN! คุณจะมีโอกาสเรียนรู้คำศัพท์ใหม่จากหัวข้อที่คุ้นเคยและพัฒนาความสามารถในการพูดภาษาอังกฤษของคุณด้วยเกมและแบบฝึกหัดที่ออกแบบมาเฉพาะสำหรับ EIKEN"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "สำรวจหัวข้อของการสอบ EIKEN"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "ขยายคำศัพท์ของคุณ"
+
+msgid "harper-collins-subtitle"
+msgstr "เตรียมตัวสำหรับการสอบรับรองระดับนานาชาติ เช่น TOEIC, TOEFL และ IELTS"
+
+msgid "harper-collins-desc1"
+msgstr "สร้างความรู้สำหรับการสอบ"
+
+msgid "harper-collins-desc2"
+msgstr "เพิ่มความแม่นยำและความมั่นใจ"
+
+msgid "oxford-university-subtitle"
+msgstr "เสริมความรู้ภาษาอังกฤษด้านการบิน"
+
+msgid "oxford-university-desc1"
+msgstr "เอกสารที่ออกแบบมาโดยเฉพาะสำหรับภาคการบิน"
+
+msgid "oxford-university-desc2"
+msgstr "เตรียมตัวด้วยคำศัพท์และวลีทางเทคนิคที่สำคัญในด้านการบิน"
+
+msgid "us-citizenship-subtitle"
+msgstr "เตรียมตัวสำหรับการทดสอบสัญชาติสหรัฐฯ ของคุณ ให้บทเรียนที่ครอบคลุมที่ช่วยให้คุณเชี่ยวชาญประวัติศาสตร์ ภูมิศาสตร์ และระบบกฎหมาย"
+
+msgid "us-citizenship-desc1"
+msgstr "วัสดุการศึกษาที่ตรงกับรูปแบบและคำถามของการทดสอบสัญชาติสหรัฐฯ"
+
+msgid "us-citizenship-desc2"
+msgstr "เชี่ยวชาญหัวข้อสำคัญ เช่น ประวัติศาสตร์ กฎหมาย และระบบรัฐบาลสหรัฐฯ"
+
+msgid "comparison-title"
+msgstr "เลือกแผนที่เหมาะสมเพื่อบรรลุเป้าหมายภาษาอังกฤษของคุณ!"
+
+msgid "testimonial-job1"
+msgstr "โปรแกรมเมอร์, ติวเตอร์, ผู้สร้างเนื้อหา"
+
+msgid "testimonial-job2"
+msgstr "ผู้เชี่ยวชาญด้านทรัพยากรบุคคล, ผู้สร้างเนื้อหา"
+
+msgid "testimonial-desc1"
+msgstr "หากคุณยังคงเรียนรู้และไม่แน่ใจว่าจะเริ่มต้นที่ไหน ลองเรียนรู้กับ ELSA SPEAK จากประสบการณ์ของฉัน มันก้าวหน้าและสมบูรณ์"
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak เหมาะสำหรับการเรียนภาษาอังกฤษทุกที่ทุกเวลา – หลังเลิกงาน หลังเลิกเรียน หรือในช่วงเวลาว่าง การรู้จำเสียงพูดช่วยให้คุณฝึกฝนได้ โดยเฉพาะสำหรับการสัมภาษณ์!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "ป้อนรหัส <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> ที่จุดชำระเงินเพื่อรับส่วนลดพิเศษของคุณ"
+
+msgid "form-heading1"
+msgstr "เพลิดเพลินกับส่วนลดพิเศษในแผนโปรดของคุณและเริ่มต้นการเรียนรู้ของคุณวันนี้!"
+
+msgid "form-heading2"
+msgstr "ฝึกพูดภาษาอังกฤษและเพิ่มความมั่นใจ"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "ใช้รหัส <span class=\"discount_code\">%(code)s</span> ที่จุดชำระเงิน"
+
+msgid "banner-subtitle"
+msgstr "พูดภาษาอังกฤษด้วยความมั่นใจ"
+
+msgid "why-elsa-title"
+msgstr "ทำไมต้องเลือก <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "แผน ELSA Premium"
+
+msgid "elsa-pro-plan"
+msgstr "แผน ELSA Pro"
+
+msgid "form-ads-text"
+msgstr "รับข้อเสนอพิเศษของคุณตอนนี้!"

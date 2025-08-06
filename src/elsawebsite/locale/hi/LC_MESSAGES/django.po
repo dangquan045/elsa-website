@@ -3023,3 +3023,144 @@ msgstr "उच्चारण और आवाज़ चयन"
 
 msgid "nova_comparison_sa"
 msgstr "स्पीच एनालाइजर (वेब) <small>मीटिंग, साक्षात्कार, प्रस्तुतियों और अन्य के लिए अभ्यास करें</small>"
+
+msgid "banner-title"
+msgstr "दुनिया का सबसे स्मार्ट<br>AI अंग्रेजी बोलने वाला कोच"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "विशेष प्रमोशन का आनंद लेने के लिए कोड <span class=\"discount-code\">%(code)s</span> का उपयोग करें!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>अंग्रेजी संचार सीखने के लिए नंबर 1 ऐप</strong>, गूगल द्वारा समर्थित, ऐप स्टोर और गूगल प्ले पर 4.8 रेटिंग।"
+
+msgid "why-elsa-title2"
+msgstr "दुनिया भर में <strong>60 मिलियन</strong> से अधिक उपयोगकर्ताओं द्वारा डाउनलोड किया गया।"
+
+msgid "why-elsa-title3"
+msgstr "आपकी प्रोफ़ाइल, आवश्यकताओं और विशिष्ट रुचियों के अनुसार अनुकूलित अत्यधिक व्यक्तिगत सीखने का मार्ग।"
+
+msgid "why-elsa-title4"
+msgstr "यथार्थवादी वार्तालापों के माध्यम से गहन बोलने का अभ्यास करने के लिए जनरेटिव एआई का उपयोग करता है।"
+
+msgid "why-elsa-title5"
+msgstr "एक 24\\/7 व्यक्तिगत एआई कोच जो पाठों की सिफारिश करता है और दैनिक अभ्यास अनुस्मारक भेजता है।"
+
+msgid "elsa-feature-title"
+msgstr "अत्यधिक व्यक्तिगत सीखने का मार्ग"
+
+msgid "elsa-feature-subtitle"
+msgstr "आपकी आवश्यकताओं के आधार पर पूरी तरह से अनुकूलित सीखना"
+
+msgid "elsa-feature-course-title"
+msgstr "आपके सीखने के लक्ष्यों को पूरा करने के लिए डिज़ाइन किए गए पाठ्यक्रम"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "पूर्व-निर्धारित या कस्टम परिदृश्यों से चुनें ताकि सीखने के अनुभव को अनुकूलित किया जा सके"
+
+msgid "oxford-business-result-subtitle"
+msgstr "ऑक्सफोर्ड यूनिवर्सिटी प्रेस द्वारा प्रकाशित बिजनेस रिजल्ट्स सेकंड एडिशन, एक छह-स्तरीय व्यावसायिक अंग्रेजी पाठ्यक्रम है जो कार्यस्थल में आवश्यक संचार कौशल प्रदान करता है।"
+
+msgid "oxford-business-result-desc1"
+msgstr "ELSA Speak ऐप पर पूरी तरह से एकीकृत, विशेष और कस्टम-डिज़ाइन किया गया साझेदारी कार्यक्रम"
+
+msgid "oxford-business-result-desc2"
+msgstr "कार्यक्रम को सभी विषयों के लिए बुनियादी से उन्नत स्तर तक डिज़ाइन किया गया है।"
+
+msgid "oxford-business-result-desc3"
+msgstr "ELSA से मूल्यवान प्रमाणपत्र प्राप्त करें"
+
+msgid "ielts-subtitle"
+msgstr "IELTS बोलने की परीक्षा के लिए बैंड 6, 7 और 9 की तैयारी करें"
+
+msgid "ielts-desc1"
+msgstr "ELSA की विशेषज्ञ टीम द्वारा डिज़ाइन किया गया"
+
+msgid "ielts-desc2"
+msgstr "परीक्षा की संरचना और सामान्य विषयों से परिचित हों"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "ELSA और Pearson टीमों द्वारा सावधानीपूर्वक तैयार किया गया यह कोर्स PTE परीक्षा पास करने के लिए आवश्यक विषयों और कौशलों को कवर करता है। कौशल अभ्यासों के माध्यम से, आपका अंग्रेजी स्तर और शब्दावली काफी हद तक सुधर जाएगी, जिससे आपको संचार में अधिक आत्मविश्वास मिलेगा।"
+
+msgid "pearson-pte-prep-desc1"
+msgstr "सामान्य PTE विषयों पर चर्चा करें"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "अपनी शब्दावली का विस्तार करें और प्रमुख कौशलों में सुधार करें"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "यह कोर्स आपको EIKEN अभ्यास परीक्षणों की तैयारी में मदद करेगा! आपको परिचित विषयों से नया शब्दावली सीखने और EIKEN के लिए विशेष रूप से डिज़ाइन किए गए खेलों और अभ्यासों के साथ अपनी अंग्रेजी बोलने की क्षमता में सुधार करने का अवसर मिलेगा"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "EIKEN परीक्षा के विषयों का अन्वेषण करें"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "अपनी शब्दावली का विस्तार करें"
+
+msgid "harper-collins-subtitle"
+msgstr "TOEIC, TOEFL और IELTS जैसे अंतरराष्ट्रीय प्रमाणन परीक्षाओं की तैयारी करें"
+
+msgid "harper-collins-desc1"
+msgstr "परीक्षाओं के लिए ज्ञान का निर्माण"
+
+msgid "harper-collins-desc2"
+msgstr "सटीकता और आत्मविश्वास बढ़ाएं"
+
+msgid "oxford-university-subtitle"
+msgstr "विमानन अंग्रेजी ज्ञान को पूरक बनाएं"
+
+msgid "oxford-university-desc1"
+msgstr "विमानन क्षेत्र के लिए विशेष रूप से डिज़ाइन किए गए दस्तावेज़"
+
+msgid "oxford-university-desc2"
+msgstr "विमानन क्षेत्र में महत्वपूर्ण तकनीकी शब्दों और वाक्यांशों से लैस करें"
+
+msgid "us-citizenship-subtitle"
+msgstr "अपने अमेरिकी नागरिकता परीक्षण की तैयारी करें। इतिहास, भूगोल और विधायी प्रणाली में महारत हासिल करने में मदद करने के लिए व्यापक पाठ प्रदान करता है।"
+
+msgid "us-citizenship-desc1"
+msgstr "अमेरिकी नागरिकता परीक्षण के प्रारूप और प्रश्नों से मेल खाने वाली अध्ययन सामग्री।"
+
+msgid "us-citizenship-desc2"
+msgstr "इतिहास, कानून और अमेरिकी सरकार प्रणाली जैसे महत्वपूर्ण विषयों में महारत हासिल करें"
+
+msgid "comparison-title"
+msgstr "अपने अंग्रेजी लक्ष्यों को प्राप्त करने के लिए सही योजना चुनें!"
+
+msgid "testimonial-job1"
+msgstr "प्रोग्रामर, ट्यूटर, सामग्री निर्माता"
+
+msgid "testimonial-job2"
+msgstr "एचआर विशेषज्ञ, सामग्री निर्माता"
+
+msgid "testimonial-desc1"
+msgstr "यदि आप अभी भी सीख रहे हैं और यह सुनिश्चित नहीं है कि कहां से शुरू करें, तो ELSA SPEAK के साथ सीखने का प्रयास करें। मेरे अनुभव से, यह उन्नत और पूर्ण है।"
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak कहीं भी, कभी भी अंग्रेजी सीखने के लिए एकदम सही है - काम के बाद, स्कूल के बाद या खाली समय के दौरान। भाषण मान्यता आपको विशेष रूप से साक्षात्कार के लिए प्रशिक्षित करने में मदद करती है!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "अपनी विशेष छूट का आनंद लेने के लिए चेकआउट पर कोड <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> दर्ज करें।"
+
+msgid "form-heading1"
+msgstr "अपने पसंदीदा प्लान पर विशेष छूटों का आनंद लें और आज ही अपनी सीखने की यात्रा शुरू करें!"
+
+msgid "form-heading2"
+msgstr "अंग्रेजी बोलने का अभ्यास करें और आत्मविश्वास बढ़ाएं"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "चेकआउट पर कोड <span class=\"discount_code\">%(code)s</span> का उपयोग करें"
+
+msgid "banner-subtitle"
+msgstr "आत्मविश्वास के साथ अंग्रेजी बोलें"
+
+msgid "why-elsa-title"
+msgstr "क्यों चुनें <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "ELSA प्रीमियम योजनाएँ"
+
+msgid "elsa-pro-plan"
+msgstr "ELSA प्रो योजनाएँ"
+
+msgid "form-ads-text"
+msgstr "अपना विशेष ऑफर अभी प्राप्त करें!"

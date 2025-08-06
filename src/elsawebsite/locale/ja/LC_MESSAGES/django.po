@@ -3002,3 +3002,144 @@ msgstr "アクセントと音声の選択"
 
 msgid "nova_comparison_sa"
 msgstr "音声解析（ウェブ） <small>会議、面接、プレゼンテーションなどの練習</small>"
+
+msgid "banner-title"
+msgstr "世界で最も賢い<br>AI 英会話コーチ"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "特別プロモーションを楽しむには、コード <span class=\"discount-code\">%(code)s</span> を使用してください！"
+
+msgid "why-elsa-title1"
+msgstr "<strong>英語コミュニケーション学習のためのナンバーワンアプリ</strong>、Googleのバックアップ、App StoreとGoogle Playで4.8の評価。"
+
+msgid "why-elsa-title2"
+msgstr "世界中で<strong>6000万</strong>人以上のユーザーにダウンロードされています。"
+
+msgid "why-elsa-title3"
+msgstr "あなたのプロフィール、ニーズ、特定の興味に合わせて調整された非常に個別化された学習パス。"
+
+msgid "why-elsa-title4"
+msgstr "リアルな会話を通じて没入型スピーキング練習のために生成AIを使用します。"
+
+msgid "why-elsa-title5"
+msgstr "レッスンを推薦し、毎日の練習リマインダーを送信する24\\/7の個人AIコーチ。"
+
+msgid "elsa-feature-title"
+msgstr "非常に個別化された学習パス"
+
+msgid "elsa-feature-subtitle"
+msgstr "あなたのニーズに基づいた完全にカスタマイズされた学習"
+
+msgid "elsa-feature-course-title"
+msgstr "あなたの学習目標を達成するために設計されたコース"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "事前設定またはカスタムシナリオから選択して、学習体験をカスタマイズ"
+
+msgid "oxford-business-result-subtitle"
+msgstr "オックスフォード大学出版局が発行する「ビジネスリザルト第二版」は、職場で必要なコミュニケーションスキルを提供する6レベルのビジネス英語コースです。"
+
+msgid "oxford-business-result-desc1"
+msgstr "ELSA Speakアプリに完全統合された、独自のカスタムデザインのパートナーシッププログラム"
+
+msgid "oxford-business-result-desc2"
+msgstr "このプログラムは、すべての科目に対して基礎から上級まで設計されています。"
+
+msgid "oxford-business-result-desc3"
+msgstr "ELSAから貴重な証明書を取得"
+
+msgid "ielts-subtitle"
+msgstr "バンド6、7、9でIELTSスピーキングテストの準備をする"
+
+msgid "ielts-desc1"
+msgstr "ELSAの専門家チームによって設計されました"
+
+msgid "ielts-desc2"
+msgstr "テストの構造と一般的なトピックに慣れる"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "ELSAとPearsonのチームによって慎重にキュレーションされたこのコースは、PTE試験に合格するために必要なトピックとスキルをカバーしています。スキル練習を通じて、あなたの英語レベルと語彙が大幅に向上し、コミュニケーションにおいてより自信を持てるようになります。"
+
+msgid "pearson-pte-prep-desc1"
+msgstr "一般的なPTEトピックを議論する"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "語彙を増やし、重要なスキルを向上させましょう"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "このコースはEIKENの練習テストの準備をサポートします！おなじみのトピックから新しい語彙を学び、EIKEN専用に設計されたゲームやエクササイズで英語のスピーキング能力を向上させる機会があります"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "EIKEN試験のトピックを探求しましょう"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "語彙を増やしましょう"
+
+msgid "harper-collins-subtitle"
+msgstr "TOEIC、TOEFL、IELTSなどの国際認定試験の準備をしましょう"
+
+msgid "harper-collins-desc1"
+msgstr "試験のための知識を構築する"
+
+msgid "harper-collins-desc2"
+msgstr "正確性と自信を高める"
+
+msgid "oxford-university-subtitle"
+msgstr "航空英語の知識を補完する"
+
+msgid "oxford-university-desc1"
+msgstr "航空業界向けに特別に設計された文書"
+
+msgid "oxford-university-desc2"
+msgstr "航空分野の重要な技術用語やフレーズを身につける"
+
+msgid "us-citizenship-subtitle"
+msgstr "アメリカ市民権試験の準備をしましょう。歴史、地理、立法制度をマスターするのに役立つ包括的なレッスンを提供します。"
+
+msgid "us-citizenship-desc1"
+msgstr "アメリカ市民権試験の形式と質問に合った学習資料。"
+
+msgid "us-citizenship-desc2"
+msgstr "歴史、法律、アメリカ政府制度などの重要なトピックをマスターする"
+
+msgid "comparison-title"
+msgstr "英語の目標を達成するために適切なプランを選びましょう！"
+
+msgid "testimonial-job1"
+msgstr "プログラマー、チューター、コンテンツクリエーター"
+
+msgid "testimonial-job2"
+msgstr "人事専門家、コンテンツクリエーター"
+
+msgid "testimonial-desc1"
+msgstr "まだ学んでいてどこから始めればいいかわからない場合は、ELSA SPEAKで学んでみてください。私の経験から言えば、それは高度で完全です。"
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speakは、仕事の後、学校の後、または空き時間にいつでもどこでも英語を学ぶのに最適です。音声認識は、特に面接のためのトレーニングに役立ちます！"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "チェックアウト時にコード <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> を入力して、限定割引をお楽しみください。"
+
+msgid "form-heading1"
+msgstr "お気に入りのプランで限定割引をお楽しみいただき、今日から学習を始めましょう！"
+
+msgid "form-heading2"
+msgstr "英語を話す練習をして自信をつけましょう"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "チェックアウト時にコード <span class=\"discount_code\">%(code)s</span> を使用してください"
+
+msgid "banner-subtitle"
+msgstr "自信を持って英語を話しましょう"
+
+msgid "why-elsa-title"
+msgstr "なぜ <span class=\"box\">ELSA Speak</span> を選ぶのか"
+
+msgid "elsa-premium-plan"
+msgstr "ELSA Premium プラン"
+
+msgid "elsa-pro-plan"
+msgstr "ELSA Pro プラン"
+
+msgid "form-ads-text"
+msgstr "今すぐ特別オファーを請求してください！"
