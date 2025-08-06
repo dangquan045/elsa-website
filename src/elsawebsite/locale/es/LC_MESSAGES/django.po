@@ -3001,3 +3001,144 @@ msgstr "Selección de acento y voz"
 
 msgid "nova_comparison_sa"
 msgstr "Analizador de voz (Web) <small>Practica para reuniones, entrevistas, presentaciones y más</small>"
+
+msgid "banner-title"
+msgstr "El entrenador de conversación en inglés por <br>IA más inteligente del mundo"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "¡Usa el código <span class=\"discount-code\">%(code)s</span> para disfrutar de una promoción especial!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>La aplicación número 1 para aprender comunicación en inglés</strong>, respaldada por Google, con una calificación de 4.8 en la App Store y Google Play."
+
+msgid "why-elsa-title2"
+msgstr "Descargado por más de <strong>60 millones</strong> de usuarios en todo el mundo."
+
+msgid "why-elsa-title3"
+msgstr "Un camino de aprendizaje altamente personalizado adaptado a tu perfil, necesidades e intereses específicos."
+
+msgid "why-elsa-title4"
+msgstr "Utiliza IA generativa para práctica de habla inmersiva a través de conversaciones realistas."
+
+msgid "why-elsa-title5"
+msgstr "Un entrenador personal de IA 24\\/7 que recomienda lecciones y envía recordatorios diarios de práctica."
+
+msgid "elsa-feature-title"
+msgstr "Camino de aprendizaje altamente personalizado"
+
+msgid "elsa-feature-subtitle"
+msgstr "Aprendizaje totalmente personalizado basado en tus necesidades"
+
+msgid "elsa-feature-course-title"
+msgstr "Cursos diseñados para cumplir con tus objetivos de aprendizaje"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "Elija entre escenarios predefinidos o personalizados para experiencias de aprendizaje a medida"
+
+msgid "oxford-business-result-subtitle"
+msgstr "Business Results Second Edition, publicado por Oxford University Press, es un curso de inglés de negocios de seis niveles que proporciona a los estudiantes las habilidades de comunicación necesarias en el lugar de trabajo."
+
+msgid "oxford-business-result-desc1"
+msgstr "Programa de asociación exclusivo y diseñado a medida, totalmente integrado en la aplicación ELSA Speak"
+
+msgid "oxford-business-result-desc2"
+msgstr "El programa está diseñado desde el nivel básico hasta avanzado para todas las materias."
+
+msgid "oxford-business-result-desc3"
+msgstr "Obtenga certificados valiosos de ELSA"
+
+msgid "ielts-subtitle"
+msgstr "Prepárese para el examen de expresión oral del IELTS con las bandas 6, 7 y 9"
+
+msgid "ielts-desc1"
+msgstr "Diseñado por el equipo de expertos de ELSA"
+
+msgid "ielts-desc2"
+msgstr "Familiarícese con la estructura del examen y los temas comunes"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "Cuidadosamente curado por los equipos de ELSA y Pearson, este curso cubre los temas y habilidades necesarios para aprobar el examen PTE. A través de ejercicios de habilidades, su nivel de inglés y vocabulario mejorarán significativamente, ayudándole a tener más confianza en la comunicación."
+
+msgid "pearson-pte-prep-desc1"
+msgstr "Discuta temas comunes del PTE"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "Expande tu vocabulario y mejora habilidades clave"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "¡Este curso te ayudará a prepararte para los exámenes de práctica de EIKEN! Tendrás la oportunidad de aprender nuevo vocabulario de temas familiares y mejorar tu habilidad para hablar inglés con juegos y ejercicios diseñados exclusivamente para EIKEN"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "Explora los temas del examen EIKEN"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "Expande tu vocabulario"
+
+msgid "harper-collins-subtitle"
+msgstr "Prepárate para exámenes de certificación internacional como TOEIC, TOEFL e IELTS"
+
+msgid "harper-collins-desc1"
+msgstr "Construyendo conocimiento para exámenes"
+
+msgid "harper-collins-desc2"
+msgstr "Aumenta la precisión y la confianza"
+
+msgid "oxford-university-subtitle"
+msgstr "Complementando el conocimiento de inglés para aviación"
+
+msgid "oxford-university-desc1"
+msgstr "Documentos diseñados específicamente para el sector de la aviación"
+
+msgid "oxford-university-desc2"
+msgstr "Equípate con términos y frases técnicas importantes en el campo de la aviación"
+
+msgid "us-citizenship-subtitle"
+msgstr "Prepárese para su prueba de ciudadanía estadounidense. Ofrece lecciones completas que le ayudan a dominar la historia, la geografía y el sistema legislativo."
+
+msgid "us-citizenship-desc1"
+msgstr "Materiales de estudio que coinciden con el formato y las preguntas del examen de ciudadanía estadounidense."
+
+msgid "us-citizenship-desc2"
+msgstr "Domina temas importantes como historia, derecho y el sistema de gobierno de EE.UU."
+
+msgid "comparison-title"
+msgstr "¡Elige el plan adecuado para alcanzar tus objetivos de inglés!"
+
+msgid "testimonial-job1"
+msgstr "Programador, Tutor, Creador de Contenido"
+
+msgid "testimonial-job2"
+msgstr "Experto en RRHH, Creador de Contenido"
+
+msgid "testimonial-desc1"
+msgstr "Si todavía estás aprendiendo y no estás seguro de por dónde empezar, intenta aprender con ELSA SPEAK. Según mi experiencia, es avanzado y completo."
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak es perfecto para aprender inglés en cualquier momento y lugar: después del trabajo, la escuela o durante el tiempo libre. ¡El reconocimiento de voz te ayuda a entrenar, especialmente para entrevistas!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "Ingrese el código <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> al finalizar la compra para disfrutar de su descuento exclusivo."
+
+msgid "form-heading1"
+msgstr "¡Disfruta de descuentos exclusivos en tu plan favorito y comienza tu viaje de aprendizaje hoy mismo!"
+
+msgid "form-heading2"
+msgstr "Practica hablar inglés y gana confianza"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "Usa el código <span class=\"discount_code\">%(code)s</span> al finalizar la compra"
+
+msgid "banner-subtitle"
+msgstr "Habla inglés con confianza"
+
+msgid "why-elsa-title"
+msgstr "¿Por qué elegir <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "Planes ELSA Premium"
+
+msgid "elsa-pro-plan"
+msgstr "Planes ELSA Pro"
+
+msgid "form-ads-text"
+msgstr "¡Reclama tu oferta especial ahora!"

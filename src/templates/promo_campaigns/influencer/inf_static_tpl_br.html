@@ -1,0 +1,695 @@
+{% load i18n %}
+{% load static %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="{{language_code}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELSA Premium - Comprehensive English Practice</title>
+    <link rel="shortcut icon" href="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/favicon.png" type="image/ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://id.elsaspeak.com/wp-content/themes/elsawebsite/dist/css/common.css?v=1.0.0">
+    <link rel="stylesheet" href="https://id.elsaspeak.com/wp-content/themes/elsawebsite/dist/css/kol-nova.css?v=1.0.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/js/bootstrap.min.js" defer="defer"></script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W6F39QX');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Clarity -->
+    <script>
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "hj6myj63od");
+    </script>
+</head>
+<body class="light-theme">
+    <div class="wrapper">
+        <header class="header">
+            <div class="container">
+                <div class="header__logo"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo.svg" width="110" alt="ELSA"></div>
+            </div>
+        </header>
+        <main class="main">
+
+            <section class="banner">
+                <div class="container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">{% trans "banner-title" %}</h1>
+                        <div class="banner__subtitle">{% trans "banner-subtitle" %}</div>
+                        <div class="banner__discount">
+                        {% blocktrans with code=promo_code %}
+                            Use code <span class="discount-code">{{ code }}</span> to enjoy a special promotion!
+                        {% endblocktrans %}
+                        </div>
+                        <a href="#register" class="common-btn js-scroll">{% trans "Register now" %}</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="why-elsa">
+                <div class="container">
+                    <h2 class="title mobile">{% trans "why-elsa-title" %}</h2>
+                    <div class="row align-items-center flex-md-row-reverse">
+                        <div class="col-md-5"><figure class="why-elsa__image"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/why-elsa/phone.png" alt=""></figure></div>
+                        <div class="col-md-7">
+                            <h2 class="title desktop">{% trans "why-elsa-title" %}</h2>
+                            <ul class="why-elsa__list">
+                                <li class="why-elsa__item"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/why-elsa/icon-rate.svg" alt=""> <p>{% trans "why-elsa-title1" %}</p></li>
+                                <li class="why-elsa__item"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/why-elsa/icon-download.svg" alt=""> <p>{% trans "why-elsa-title2" %}</p></li>
+                                <li class="why-elsa__item"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/why-elsa/icon-path.svg" alt=""> <p>{% trans "why-elsa-title3" %}</p></li>
+                                <li class="why-elsa__item"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/why-elsa/icon-conversation.svg" alt=""> <p>{% trans "why-elsa-title4" %}</p></li>
+                                <li class="why-elsa__item"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/why-elsa/icon-noti.svg" alt=""> <p>{% trans "why-elsa-title5" %}</p></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-circle"></div>
+            </section>
+
+            <div class="wrapper-blur">
+                <div class="wrapper-blur__bg">
+                    <div class="circle1">
+                        <svg width="331" height="354" viewBox="0 0 331 354" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="224.428" cy="129.428" r="224.428" fill="#B26EE6"/></svg>
+                    </div>
+                    <div class="circle2">
+                        <svg width="406" height="405" viewBox="0 0 406 405" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="203.303" cy="202.403" r="202.324" fill="#B26EE6"/></svg>
+                    </div>
+                    <div class="circle3">
+                        <svg width="159" height="287" viewBox="0 0 159 287" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="15.5" cy="143.5" r="143.5" fill="#FFD35C"/></svg>
+                    </div>
+                    <div class="circle4">
+                        <svg width="200" height="569" viewBox="0 0 200 569" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="284.075" cy="284.537" r="283.925" fill="#ACEAC7"/></svg>
+                    </div>
+                    <div class="circle5">
+                        <svg width="377" height="405" viewBox="0 0 377 405" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="174.324" cy="202.324" r="202.324" fill="#3CADFF"/></svg>
+                    </div>
+                </div>
+
+                <div class="premium-feature">
+                    <div class="container">
+                        <h2 class="sec-title text-center">
+                            <span class="star"><svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.2869 0.889273C10.6206 -0.296424 12.3794 -0.296424 12.7131 0.889272L14.51 7.27289C14.6264 7.68645 14.9642 8.00949 15.3965 8.12084L22.0703 9.83962C23.3099 10.1589 23.3099 11.8411 22.0703 12.1604L15.3965 13.8792C14.9642 13.9905 14.6264 14.3135 14.51 14.7271L12.7131 21.1107C12.3794 22.2964 10.6206 22.2964 10.2869 21.1107L8.48997 14.7271C8.37356 14.3135 8.03584 13.9905 7.60348 13.8792L0.929694 12.1604C-0.309898 11.8411 -0.309898 10.1589 0.929694 9.83962L7.60348 8.12084C8.03584 8.00949 8.37356 7.68645 8.48997 7.2729L10.2869 0.889273Z" fill="#4DDFDD"/></svg></span>
+                            {% blocktrans trimmed %}What’s included in <br><span>ELSA</span> <span>Premium?</span>{% endblocktrans %}
+                            <span class="star"><svg width="23" height="22" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.2869 0.889273C10.6206 -0.296424 12.3794 -0.296424 12.7131 0.889272L14.51 7.27289C14.6264 7.68645 14.9642 8.00949 15.3965 8.12084L22.0703 9.83962C23.3099 10.1589 23.3099 11.8411 22.0703 12.1604L15.3965 13.8792C14.9642 13.9905 14.6264 14.3135 14.51 14.7271L12.7131 21.1107C12.3794 22.2964 10.6206 22.2964 10.2869 21.1107L8.48997 14.7271C8.37356 14.3135 8.03584 13.9905 7.60348 13.8792L0.929694 12.1604C-0.309898 11.8411 -0.309898 10.1589 0.929694 9.83962L7.60348 8.12084C8.03584 8.00949 8.37356 7.68645 8.48997 7.2729L10.2869 0.889273Z" fill="#4DDFDD"/></svg></span>
+                        </h2>
+                        <div class="premium-feature__inner">
+                            <section class="elsa-pro">
+                                <h3 class="title first"><span class="purple-box"><span class="text">{% trans "elsa-feature-title" %}</span></span></h3>
+                                <p class="subtitle">{% trans "elsa-feature-subtitle" %}</p>
+                                <div class="row">
+                                    <div class="col-lg-5">
+                                        <div class="elsa-pro__nav">
+                                            <ul>
+                                                <li data-slide="0" class="active">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg class="icon-fill" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <g clip-path="url(#clip0_244_1843)"><path d="M12.0747 14.4C12.5787 14.4 12.8307 14.04 12.9057 13.4595C12.9657 12.6585 13.2027 12.237 14.1762 11.5695C15.1857 10.857 15.7497 9.9345 15.7497 8.5905C15.7497 6.603 14.3697 5.25 12.3567 5.25C10.8267 5.25 9.66867 5.988 9.20667 7.185C9.06624 7.51179 8.99573 7.86434 8.99967 8.22C8.99967 8.8095 9.30417 9.18 9.81717 9.18C10.2252 9.18 10.4997 8.9595 10.6632 8.415C10.9002 7.527 11.4507 7.0425 12.2742 7.0425C13.1892 7.0425 13.8192 7.7115 13.8192 8.6685C13.8192 9.513 13.5072 9.996 12.5862 10.656C11.6577 11.3055 11.1972 12.027 11.1972 13.116V13.2825C11.1972 13.9245 11.5092 14.4 12.0747 14.4Z" fill="#A5A4B8"/><path d="M15.4093 3.76951L14.0278 2.35351L15.1003 1.30651L16.0333 2.26201L17.3683 2.24551C17.9461 2.23867 18.5196 2.34745 19.0548 2.56545C19.59 2.78344 20.0762 3.10625 20.4849 3.5149C20.8935 3.92355 21.2163 4.40978 21.4343 4.94501C21.6523 5.48023 21.7611 6.05364 21.7543 6.63151L21.7393 7.96651L22.6933 8.89951C23.1065 9.30327 23.4348 9.78554 23.6589 10.318C23.8831 10.8504 23.9986 11.4223 23.9986 12C23.9986 12.5777 23.8831 13.1496 23.6589 13.682C23.4348 14.2145 23.1065 14.6968 22.6933 15.1005L21.7378 16.0335L21.7543 17.3685C21.7611 17.9464 21.6523 18.5198 21.4343 19.055C21.2163 19.5902 20.8935 20.0765 20.4849 20.4851C20.0762 20.8938 19.59 21.2166 19.0548 21.4346C18.5196 21.6526 17.9461 21.7614 17.3683 21.7545L16.0333 21.7395L15.1003 22.6935C14.6965 23.1067 14.2142 23.435 13.6818 23.6592C13.1494 23.8833 12.5775 23.9988 11.9998 23.9988C11.4221 23.9988 10.8502 23.8833 10.3177 23.6592C9.7853 23.435 9.30302 23.1067 8.89927 22.6935L7.96627 21.738L6.63127 21.7545C6.05339 21.7614 5.47999 21.6526 4.94476 21.4346C4.40954 21.2166 3.92331 20.8938 3.51466 20.4851C3.10601 20.0765 2.7832 19.5902 2.5652 19.055C2.34721 18.5198 2.23843 17.9464 2.24527 17.3685L2.26027 16.0335L1.30627 15.1005C0.89308 14.6968 0.56476 14.2145 0.340604 13.682C0.116448 13.1496 0.000976562 12.5777 0.000976562 12C0.000976562 11.4223 0.116448 10.8504 0.340604 10.318C0.56476 9.78554 0.89308 9.30327 1.30627 8.89951L2.26177 7.96651L2.24527 6.63151C2.23843 6.05364 2.34721 5.48023 2.5652 4.94501C2.7832 4.40978 3.10601 3.92355 3.51466 3.5149C3.92331 3.10625 4.40954 2.78344 4.94476 2.56545C5.47999 2.34745 6.05339 2.23867 6.63127 2.24551L7.96627 2.26051L8.89927 1.30651C9.30302 0.893324 9.7853 0.565004 10.3177 0.340848C10.8502 0.116692 11.4221 0.0012207 11.9998 0.0012207C12.5775 0.0012207 13.1494 0.116692 13.6818 0.340848C14.2142 0.565004 14.6965 0.893324 15.1003 1.30651L14.0278 2.35351C13.7637 2.08319 13.4483 1.86839 13.1 1.72174C12.7517 1.57508 12.3777 1.49953 11.9998 1.49953C11.6219 1.49953 11.2478 1.57508 10.8995 1.72174C10.5513 1.86839 10.2358 2.08319 9.97177 2.35351L8.59177 3.76951L6.61177 3.74551C6.23404 3.74129 5.85927 3.8126 5.50948 3.95525C5.1597 4.09791 4.84195 4.30903 4.5749 4.57621C4.30786 4.8434 4.0969 5.16126 3.95443 5.51112C3.81196 5.86098 3.74085 6.23578 3.74527 6.61351L3.76927 8.59051L2.35327 9.97201C2.08295 10.2361 1.86815 10.5515 1.72149 10.8998C1.57484 11.248 1.49929 11.6221 1.49929 12C1.49929 12.3779 1.57484 12.752 1.72149 13.1002C1.86815 13.4485 2.08295 13.764 2.35327 14.028L3.76927 15.408L3.74527 17.388C3.74105 17.7657 3.81236 18.1405 3.95501 18.4903C4.09766 18.8401 4.30878 19.1578 4.57597 19.4249C4.84315 19.6919 5.16101 19.9029 5.51087 20.0453C5.86073 20.1878 6.23554 20.2589 6.61327 20.2545L8.59027 20.2305L9.97177 21.6465C10.2358 21.9168 10.5513 22.1316 10.8995 22.2783C11.2478 22.4249 11.6219 22.5005 11.9998 22.5005C12.3777 22.5005 12.7517 22.4249 13.1 22.2783C13.4483 22.1316 13.7637 21.9168 14.0278 21.6465L15.4078 20.2305L17.3878 20.2545C17.7655 20.2587 18.1403 20.1874 18.4901 20.0448C18.8398 19.9021 19.1576 19.691 19.4246 19.4238C19.6917 19.1566 19.9026 18.8388 20.0451 18.4889C20.1876 18.139 20.2587 17.7642 20.2543 17.3865L20.2303 15.4095L21.6463 14.028C21.9166 13.764 22.1314 13.4485 22.278 13.1002C22.4247 12.752 22.5002 12.3779 22.5002 12C22.5002 11.6221 22.4247 11.248 22.278 10.8998C22.1314 10.5515 21.9166 10.2361 21.6463 9.97201L20.2303 8.59201L20.2543 6.61201C20.2585 6.23428 20.1872 5.85951 20.0445 5.50973C19.9019 5.15994 19.6908 4.84219 19.4236 4.57515C19.1564 4.3081 18.8385 4.09715 18.4887 3.95468C18.1388 3.81221 17.764 3.74109 17.3863 3.74551L15.4093 3.76951Z" fill="#A5A4B8"/>
+                                                                <path d="M10.5015 16.5C10.5015 16.1022 10.6595 15.7206 10.9408 15.4393C11.2221 15.158 11.6036 15 12.0015 15C12.3993 15 12.7808 15.158 13.0621 15.4393C13.3434 15.7206 13.5015 16.1022 13.5015 16.5C13.5015 16.8978 13.3434 17.2794 13.0621 17.5607C12.7808 17.842 12.3993 18 12.0015 18C11.6036 18 11.2221 17.842 10.9408 17.5607C10.6595 17.2794 10.5015 16.8978 10.5015 16.5Z" fill="#A5A4B8"/>
+                                                            </g>
+                                                            <defs>
+                                                                <clipPath id="clip0_244_1843">
+                                                                    <rect width="24" height="24" fill="white"/>
+                                                                </clipPath>
+                                                            </defs>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">{% trans "hyper_personalized_learning_path" %}</div>
+                                                </li>
+                                                <li data-slide="1">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                            <path d="M22 14H14V22H22V14ZM6.5 2L11 10H2L6.5 2ZM18 10C19.0609 10 20.0783 9.57857 20.8284 8.82843C21.5786 8.07828 22 7.06087 22 6C22 4.93913 21.5786 3.92172 20.8284 3.17157C20.0783 2.42143 19.0609 2 18 2C16.9391 2 15.9217 2.42143 15.1716 3.17157C14.4214 3.92172 14 4.93913 14 6C14 7.06087 14.4214 8.07828 15.1716 8.82843C15.9217 9.57857 16.9391 10 18 10Z" stroke="#A5A4B8" stroke-width="2" stroke-linejoin="round"/>
+                                                            <path d="M2 14L10 22M10 14L2 22" stroke="#A5A4B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">{% trans "learn_with_fun_and_interactive_games" %}</div>
+                                                </li>
+                                                <li data-slide="2">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg class="icon-fill" width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M18.713 7.12908L18.467 7.69508C18.4286 7.78725 18.3637 7.86598 18.2806 7.92135C18.1975 7.97673 18.0999 8.00628 18 8.00628C17.9001 8.00628 17.8025 7.97673 17.7194 7.92135C17.6363 7.86598 17.5714 7.78725 17.533 7.69508L17.287 7.12908C16.8545 6.1278 16.0624 5.325 15.067 4.87908L14.308 4.54008C14.2159 4.49772 14.1379 4.42985 14.0832 4.34451C14.0286 4.25917 13.9995 4.15994 13.9995 4.05858C13.9995 3.95722 14.0286 3.85799 14.0832 3.77265C14.1379 3.68731 14.2159 3.61944 14.308 3.57708L15.025 3.25808C16.0454 2.79946 16.8511 1.96696 17.276 0.932081L17.53 0.321081C17.5672 0.226435 17.632 0.145179 17.716 0.0879061C17.8 0.0306332 17.8993 0 18.001 0C18.1027 0 18.202 0.0306332 18.286 0.0879061C18.37 0.145179 18.4348 0.226435 18.472 0.321081L18.725 0.931081C19.1495 1.96616 19.9548 2.79901 20.975 3.25808L21.693 3.57808C21.7848 3.62056 21.8625 3.68842 21.917 3.77365C21.9715 3.85889 22.0004 3.95793 22.0004 4.05908C22.0004 4.16023 21.9715 4.25928 21.917 4.34451C21.8625 4.42974 21.7848 4.4976 21.693 4.54008L20.933 4.87808C19.9378 5.32445 19.1461 6.12761 18.714 7.12908M6.5 7.00108C6.5 6.4488 6.05228 6.00108 5.5 6.00108C4.94772 6.00108 4.5 6.4488 4.5 7.00108V17.0011C4.5 17.5534 4.94772 18.0011 5.5 18.0011C6.05228 18.0011 6.5 17.5534 6.5 17.0011V7.00108ZM2 11.0011C2 10.4488 1.55228 10.0011 1 10.0011C0.447715 10.0011 0 10.4488 0 11.0011V13.0011C0 13.5534 0.447715 14.0011 1 14.0011C1.55228 14.0011 2 13.5534 2 13.0011V11.0011ZM11 3.00108C11 2.4488 10.5523 2.00108 10 2.00108C9.44772 2.00108 9 2.4488 9 3.00108V21.0011C9 21.5534 9.44772 22.0011 10 22.0011C10.5523 22.0011 11 21.5534 11 21.0011V3.00108ZM15.5 9.00108C15.5 8.4488 15.0523 8.00108 14.5 8.00108C13.9477 8.00108 13.5 8.4488 13.5 9.00108V17.0011C13.5 17.5534 13.9477 18.0011 14.5 18.0011C15.0523 18.0011 15.5 17.5534 15.5 17.0011V9.00108ZM20 11.0011C20 10.4488 19.5523 10.0011 19 10.0011C18.4477 10.0011 18 10.4488 18 11.0011V13.0011C18 13.5534 18.4477 14.0011 19 14.0011C19.5523 14.0011 20 13.5534 20 13.0011V11.0011Z" fill="#A5A4B8"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">{% trans "choose_your_accent_and_speaking_style" %}</div>
+                                                </li>
+                                                <li data-slide="3">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M13.9258 18.419L17.4058 9.47045L20.8857 18.419M14.7958 16.4304H20.0157M3.98291 6.48759H10.9429M10.9429 6.48759H12.9315M10.9429 6.48759C10.9429 8.10828 10.1544 10.3912 8.7167 12.1103M8.7167 12.1103C7.75125 13.2686 6.4895 14.1684 4.97719 14.4419M8.7167 12.1103L5.97148 9.47045M8.7167 12.1103L11.1418 14.4419M8.45719 6.30663V4.49902" stroke="#A5A4B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.471 2.01205C12.7353 1.93303 14.8018 2.09992 16.8331 2.86364C18.5634 3.51422 20.2394 4.58591 21.39 6.28051L19.9888 6.00027C19.7196 5.94643 19.4577 6.12103 19.4039 6.39026C19.35 6.65949 19.5246 6.9214 19.7938 6.97525L22.2768 7.47183C22.5475 7.52599 22.8109 7.35038 22.8651 7.0796L23.3617 4.59669C23.4155 4.32746 23.2409 4.06555 22.9717 4.0117C22.7025 3.95786 22.4406 4.13246 22.3867 4.40169L22.1429 5.6205C20.8515 3.77259 19.0143 2.62152 17.183 1.93296C15.0051 1.11411 12.7962 0.932999 11.409 1.0197C11.135 1.03682 10.9267 1.27285 10.9439 1.54688C10.961 1.82091 11.197 2.02917 11.471 2.01205Z" fill="#A5A4B8"/>
+                                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M1.00975 19.4033C0.955904 19.6725 1.13051 19.9344 1.39974 19.9882C1.66897 20.0421 1.93088 19.8675 1.98473 19.5983L2.2285 18.3794C3.51996 20.2273 5.35714 21.3784 7.18851 22.067C9.36641 22.8858 11.5753 23.0669 12.9625 22.9802C13.2365 22.9631 13.4448 22.7271 13.4276 22.4531C13.4105 22.179 13.1745 21.9708 12.9005 21.9879C11.6362 22.0669 9.56967 21.9 7.53843 21.1363C5.8081 20.4857 4.1321 19.414 2.98147 17.7194L4.38259 17.9997C4.65183 18.0535 4.91373 17.8789 4.96758 17.6097C5.02143 17.3405 4.84682 17.0785 4.57759 17.0247L2.09468 16.5281C1.8239 16.474 1.56049 16.6496 1.50633 16.9203L1.00975 19.4033Z" fill="#A5A4B8"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">{% trans "bilingual_ai_tutor" %}</div>
+                                                </li>
+                                                <li data-slide="4">
+                                                    <div class="elsa-pro__nav-icon">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                            <path d="M6.583 7.23796C9.59 7.76796 11.382 8.87696 12 9.51396C12.618 8.87696 14.41 7.76796 17.418 7.23796C18.941 6.96896 19.703 6.83496 20.351 7.34996C21 7.86396 21 8.69996 21 10.372V16.379C21 17.908 21 18.672 20.584 19.149C20.167 19.626 19.251 19.788 17.418 20.111C15.783 20.399 14.508 20.858 13.585 21.319C12.676 21.773 12.222 22 12 22M12 22C11.778 22 11.323 21.773 10.415 21.32C9.492 20.858 8.217 20.399 6.583 20.11C4.749 19.788 3.833 19.626 3.416 19.149C2.999 18.672 3 17.908 3 16.379V10.372C3 8.69996 3 7.86396 3.649 7.34996C4.297 6.83496 5.059 6.96996 6.582 7.23796M12 22V8.99996M8.5 3.05896C9.53651 2.36696 10.7552 1.99847 12.0015 2.00025C13.2478 2.00203 14.4655 2.374 15.5 3.06896M13.622 5.49996C13.1334 5.20315 12.5731 5.04535 12.0014 5.04359C11.4297 5.04183 10.8684 5.19617 10.378 5.48996" stroke="#A5A4B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="elsa-pro__nav-title">{% trans "real_time_feedback_to_track_your_growth" %}</div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-7">
+                                        <div class="elsa-pro__slides">
+                                            <div class="elsa-pro__slide-item">
+                                                <div class="slide-desc">
+                                                    <p>{% trans "hyper_personalized_learning_path_subtitle" %}</p>
+                                                    <p>{% trans "hyper_personalized_learning_path_desc" %}</p>
+                                                </div>
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-pro/elsa-pro-slide01.png" width="276" alt=""></figure>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <div class="slide-desc">
+                                                    <p>{% trans "learn_with_fun_and_interactive_games_subtitle" %}</p>
+                                                    <p>{% trans "learn_with_fun_and_interactive_games_desc" %}</p>
+                                                </div>
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-pro/elsa-pro-slide02.png" width="276" alt=""></figure>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <div class="slide-desc">
+                                                    <p>{% trans "choose_your_accent_and_speaking_style_subtitle" %}</p>
+                                                    <p>{% trans "choose_your_accent_and_speaking_style_desc" %}</p>
+                                                </div>
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-pro/elsa-pro-slide03.png" width="276" alt=""></figure>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <div class="slide-desc">
+                                                    <p>{% trans "bilingual_ai_tutor_subtitle" %}</p>
+                                                    <p>{% trans "bilingual_ai_tutor_desc" %}</p>
+                                                </div>
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-pro/elsa-pro-slide04.png" width="276" alt=""></figure>
+                                            </div>
+                                            <div class="elsa-pro__slide-item">
+                                                <div class="slide-desc">
+                                                    <p>{% trans "real_time_feedback_to_track_your_growth_subtitle" %}</p>
+                                                    <p>{% trans "real_time_feedback_to_track_your_growth_desc" %}</p>
+                                                </div>
+                                                <figure class="slide-img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-pro/elsa-pro-slide05.png" width="276" alt=""></figure>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="elsa-ai">
+                                <h3 class="title middle"><span class="purple-box"><span class="text">Role-Play With AI</span></span></h3>
+                                <div class="row">
+                                    <div class="col-md-7">
+                                        <ul class="elsa-ai__nav">
+                                            <li data-slide="0" class="active">
+                                                <h4 class="nav-title">{% trans "Select a real-life scenario or situation" %}</h4>
+                                                <p class="nav-desc">{% trans "Practice job interviews, small talk, or anything you want. Create your custom situation and role-play today with ELSA AI." %}</p>
+                                            </li>
+                                            <li data-slide="1">
+                                                <h4 class="nav-title">{% trans "Start speaking English in minutes" %}</h4>
+                                                <p class="nav-desc">{% trans "Have a realistic conversation with ELSA AI on a topic of your choice!" %}</p>
+                                            </li>
+                                            <li data-slide="2">
+                                                <h4 class="nav-title">{% trans "Keep getting better with live feedback" %}</h4>
+                                                <p class="nav-desc">{% trans "Once the role-play is over, ELSA AI turns into an English tutor and give you detailed feedback on your performance." %}</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="elsa-ai__wrapper">
+                                            <div class="elsa-ai__slider">
+                                                <div class="elsa-ai__item">
+                                                    <figure><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-ai/slide-elsa-ai01.png" width="262" alt=""></figure>
+                                                </div>
+                                                <div class="elsa-ai__item">
+                                                    <figure><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-ai/slide-elsa-ai02.png" width="262" alt=""></figure>
+                                                </div>
+                                                <div class="elsa-ai__item">
+                                                    <figure><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-ai/slide-elsa-ai03.png" width="262" alt=""></figure>
+                                                </div>
+                                            </div>
+                                            <picture class="elsa-ai__image">
+                                                <source srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-ai/ai.png" media="(min-width: 768px)">
+                                                <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/elsa-ai/ai-mb.png" alt="">
+                                            </picture>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="elsa-certificate">
+                                <h3 class="title middle">{% trans "elsa-feature-course-title" %}</h3>
+                                <p class="subtitle">{% trans "elsa-feature-course-subtitle" %}</p>
+                                <div class="elsa-certificate__content">
+                                    <div class="elsa-certificate__nav">
+                                        <ul>
+                                            <li class="elsa-certificate__nav--pronunciation active" data-slide="0">Oxford Business Result</li>
+                                            <li class="elsa-certificate__nav--intonation" data-slide="1">Introduction to IELTS</li>
+                                            <li class="elsa-certificate__nav--grammar" data-slide="2">Pearson PTE Prep</li>
+                                            <li class="elsa-certificate__nav--vocabulary" data-slide="3">Prepare for EIKEN</li>
+                                            <li class="elsa-certificate__nav--vocabulary" data-slide="4">English Exam Preparation Series <br/>(IELTS, TOEIC, TOEFL)</li>
+                                            <li class="elsa-certificate__nav--vocabulary" data-slide="5">The Oxford University Press Aviation</li>
+                                            <li class="elsa-certificate__nav--vocabulary" data-slide="6">U.S. Citizenship Test Prep</li>
+                                        </ul>
+                                    </div>
+                                    <div class="elsa-certificate__wrapper">
+                                        <div class="elsa-certificate__slider">
+                                            <div class="elsa-certificate__slide current">
+                                                <h3 class="elsa-certificate__title">Oxford Business Result</h3>
+                                                <p class="elsa-certificate__text">{% trans "oxford-business-result-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/oxford-business-result.png" width="570" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "oxford-business-result-desc1" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">Introduction to IELTS</h3>
+                                                <p class="elsa-certificate__text">{% trans "ielts-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/introduction-ielts.png" width="370" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "ielts-desc1" %}</li>
+                                                    <li>{% trans "ielts-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">Pearson PTE Prep</h3>
+                                                <p class="elsa-certificate__text">{% trans "pearson-pte-prep-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/prepare-for-eiken.png" width="240" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "pearson-pte-prep-desc1" %}</li>
+                                                    <li>{% trans "pearson-pte-prep-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">Prepare for EIKEN</h3>
+                                                <p class="elsa-certificate__text">{% trans "prepare-for-eiken-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/prepare-for-eiken.png" width="240" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "prepare-for-eiken-desc1" %}</li>
+                                                    <li>{% trans "prepare-for-eiken-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">English Exam <br class="mobile">Preparation Series<br/>(IELTS, TOEIC, TOEFL) <br class="mobile">by HarperCollins</h3>
+                                                <p class="elsa-certificate__text">{% trans "harper-collins-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/harper-collins-exam.png" width="240" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "harper-collins-desc1" %}</li>
+                                                    <li>{% trans "harper-collins-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">The Oxford University Press Aviation Series</h3>
+                                                <p class="elsa-certificate__text">{% trans "oxford-university-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/oxford-university-press.png" width="240" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "oxford-university-desc1" %}</li>
+                                                    <li>{% trans "oxford-university-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                            <div class="elsa-certificate__slide">
+                                                <h3 class="elsa-certificate__title">U.S Citizenship</h3>
+                                                <p class="elsa-certificate__text">{% trans "us-citizenship-subtitle" %}</p>
+                                                <figure class="elsa-certificate__img"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/certificate/us-citizenship.png" width="240" alt=""></figure>
+                                                <ul class="elsa-certificate__feature">
+                                                    <li>{% trans "us-citizenship-desc1" %}</li>
+                                                    <li>{% trans "us-citizenship-desc2" %}</li>
+                                                    <li>{% trans "oxford-business-result-desc3" %}</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <section class="elsa-sa">
+                            <h3 class="title last">{% blocktrans trimmed %}Develop your communication skills with <span>Speech Analyzer</span>{% endblocktrans %}</h3>
+                            <p class="subtitle">{% trans "Get real-time feedback on your speech during online meetings, presentations, interviews or customer calls." %}</p>
+                            <div class="elsa-sa__content">
+                                <div class="elsa-sa__slider">
+                                    <div class="elsa-sa__slide current">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-pronounce.png">
+                                            <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-pronounce-mb.png" alt="" width="1700">
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-intonation.png">
+                                            <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-intonation-mb.png" alt="" width="1700">
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-fluency.png">
+                                            <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-fluency-mb.png" alt="" width="1700">
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-grammar.png">
+                                            <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-grammar-mb.png" alt="" width="1700">
+                                        </picture>
+                                    </div>
+                                    <div class="elsa-sa__slide">
+                                        <picture>
+                                            <source media="(min-width: 768px)" srcset="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-vocabulary.png">
+                                            <img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/slide-vocabulary-mb.png" alt="" width="1700">
+                                        </picture>
+                                    </div>
+                                </div>
+                                <div class="elsa-sa__nav">
+                                    <ul>
+                                        <li class="elsa-sa__nav--pronunciation active" data-slide="0">
+                                            <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-mic-start.svg" alt="Pronunciation" width="32" height="32"></div><div class="elsa-sa__nav-text">{% trans "Pronunciation" %}</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--intonation" data-slide="1">
+                                            <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-intonation.svg" alt="Intonation" width="32" height="32"></div><div class="elsa-sa__nav-text">{% trans "Intonation" %}</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--fluency" data-slide="2">
+                                            <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-fluency.svg" alt="Fluency" width="32" height="32"></div><div class="elsa-sa__nav-text">{% trans "Fluency" %}</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--grammar" data-slide="3">
+                                            <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-grammar.svg" alt="Grammar" width="32" height="32"></div><div class="elsa-sa__nav-text">{% trans "Grammar" %}</div>
+                                        </li>
+                                        <li class="elsa-sa__nav--vocabulary" data-slide="4">
+                                            <div class="elsa-sa__nav-icon"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/premium-new-user/images/elsa-sa/icon-vocabulary.svg" alt="Vocabulary" width="32" height="32"></div><div class="elsa-sa__nav-text">{% trans "Vocabulary" %}</div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+                        <div class="premium-feature__btn"><a href="#form-register" class="common-btn js-scroll">{% trans "SAVE ON PREMIUM TODAY" %}</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="comparison">
+                <div class="container">
+                    <h2 class="title">{% trans "comparison-title" %}</h2>
+                    <div class="comparison__wrapper">
+                        <div class="comparison__body">
+                            <div class="comparison__head">
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">Feature</div>
+                                    <div class="comparison__col">Free</div>
+                                    <div class="comparison__col">Pro</div>
+                                    <div class="comparison__col comparison__col--premium"><span>Premium</span></div>
+                                </div>
+                            </div>
+                            <div class="comparison__body">
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Voice-enabled role-play" %}</b>
+                                    </div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-loop.svg" width="40" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Realistic speaking practice" %}</b>
+                                    </div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-loop.svg" width="40" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "\"Create your own scenario\" feature" %}</b>
+                                    </div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-loop.svg" width="40" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Thousands of bite-sized lessons on various skills and topics" %}</b>
+                                    </div>
+                                    <div class="comparison__col">{% trans "Limited" %}</div>
+                                    <div class="comparison__col">{% if elsa_info and elsa_info.number_of_lessons %}
+                                    {{ elsa_info.number_of_lessons|default:'7100' |safe }}+
+                                    {% else %}
+                                        8000+
+                                    {% endif %}</div>
+                                    <div class="comparison__col">{% if elsa_info and elsa_info.number_of_lessons %}
+                                    {{ elsa_info.number_of_lessons|default:'7100' |safe }}+
+                                    {% else %}
+                                        8000+
+                                    {% endif %}</div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Daily recommended practice" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Progress tracking & rewards" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Access to certificate courses: IELTS, Oxford, HarperCollins, EIKEN, Pearson PTE" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "us-citizenship-test-preparation-course" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "AI-Powered feedback on fluency, grammar, vocabulary, and much more" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Guided practice for interviews, presentations, and exams" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                                <div class="comparison__row">
+                                    <div class="comparison__col comparison__col--title">
+                                        <b>{% trans "Dynamic transcript, paraphrasing feature & vocabulary recommendations" %}</b>
+                                    </div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-close.svg" width="28" alt=""></div>
+                                    <div class="comparison__col"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/comparison/icon-check.svg" width="28" alt=""></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="user-review">
+                <div class="container">
+                    <h2 class="section-title desktop">{% trans "Anybody can speak English confidently" %}</h2>
+                    <div class="user-review__slider">
+                        <div class="user-review__item">
+                            <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-2.jpg" alt=""></div>
+                            <h3 class="user-review__name">Sandhika Galih</h3>
+                            <p class="user-review__title">{% trans "testimonial-job1" %}</p>
+                            <p class="user-review__desc">{% trans "testimonial-desc1" %}</p>
+                        </div>
+                        <div class="user-review__item">
+                            <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-3.jpg" alt=""></div>
+                            <h3 class="user-review__name">Eza Hazami</h3>
+                            <p class="user-review__title">{% trans "testimonial-job2" %}</p>
+                            <p class="user-review__desc">{% trans "testimonial-desc2" %}</p>
+                        </div>
+                        <div class="user-review__item">
+                            <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-4.jpg" alt=""></div>
+                            <h3 class="user-review__name">Primawan</h3>
+                            <p class="user-review__title">{% trans "valfran_de_almeida_review_title" %}</p>
+                            <p class="user-review__desc">{% trans "valfran_de_almeida_review_desc" %}</p>
+                        </div>
+                        <div class="user-review__item">
+                            <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-premium-1.jpg" alt=""></div>
+                            <h3 class="user-review__name">Ayaka TSUKAHARA</h3>
+                            <p class="user-review__title">{% trans "ayaka_tsukahara_review_title" %}</p>
+                            <p class="user-review__desc">{% trans "ayaka_tsukahara_review_desc" %}</p>
+                        </div>
+                        <div class="user-review__item">
+                            <div class="user-review__thumb"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol/images/user-3.jpg" alt=""></div>
+                            <h3 class="user-review__name">Francisco J. Alfonso Turga</h3>
+                            <p class="user-review__title">{% trans "stefano_del_furia_review_title" %}</p>
+                            <p class="user-review__desc">{% trans "stefano_del_furia_review_desc" %}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="register" id="register">
+                <div class="container">
+                    <div class="form-wrapper">
+                        <div class="form-intro">
+                            <div class="discount-title">{% blocktrans with promo_code='QUAN' %}Use code <span class="discount_code">{{promo_code}}</span> at checkout{% endblocktrans %}</div>
+                            <p class="discount-subtitle">{% trans "form-heading1" %}</p>
+                            <figure class="thumb-devices"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/register/elsa-premium-app.png" alt="ELSA Apps"></figure>
+                            <svg viewBox="0 0 309 54" preserveAspectRatio="none">
+                                <clipPath clipPathUnits="objectBoundingBox" id="ribbon" transform="scale(0.003236, 0.01851)">
+                                    <path d="M1.73352 9.57463C1.73352 4.70092 5.68444 0.75 10.5582 0.75H298.772C303.646 0.75 307.597 4.70093 307.597 9.57463C307.597 11.8929 306.685 14.1181 305.058 15.7692L301.426 19.4539C297.301 23.6391 297.301 30.3609 301.426 34.5461L305.058 38.2308C306.685 39.8819 307.597 42.1071 307.597 44.4254C307.597 49.2991 303.646 53.25 298.773 53.25H10.5582C5.68447 53.25 1.73352 49.2991 1.73352 44.4254C1.73352 42.1071 2.64579 39.8819 4.27315 38.2308L7.9048 34.5461C12.0298 30.3609 12.0298 23.6391 7.9048 19.4539L4.27315 15.7692C2.64579 14.1181 1.73352 11.8929 1.73352 9.57463Z"></path>
+                                </clipPath>
+                            </svg>
+                        </div>
+                        <div class="form-input">
+                            <form class="form form-register js-form" method="post" action="https://br.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
+                                <h3 class="form-title">{% trans "form-heading2" %}</h3>
+                                <div class="form-group js-form-group">
+                                    <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" class="form-control" name="fullname" value="" placeholder="{% trans 'Your Full Name' %} *" required></div>
+                                </div>
+                                <div class="form-group js-form-group">
+                                    <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" class="form-control" name="phone" value="" placeholder="{% trans 'Your Phone Number' %} *" required></div>
+                                </div>
+                                <div class="form-group js-form-group">
+                                    <div class="input-group"><span class="input-icon input-icon--email"></span><input type="email" class="form-control" name="email" value="" placeholder="{% trans 'Your Email' %} *" required></div>
+                                </div>
+                                <div class="current-packages js-form-group js-form-error">
+                                    {% if paywall_static_tpl.packages.premium.items|length > 0 %}
+                                    <h4 class="package-title">{% trans "elsa-premium-plan" %}</h4>
+                                    <ul class="list-form-checkboxes">
+                                        {% for membership, package in paywall_static_tpl.packages.premium.items %}
+                                        <li>
+                                            <input type="radio" name="membership" value="{{membership}}" id="{{membership}}">
+                                            <label for="{{membership}}">
+                                                {{ package.package_name }}
+                                                {% if package.is_featured %}<span class="featured-badge"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/register/icon-featured.svg" alt=""> Best Seller</span>{% endif %}
+                                                <span class="price"><del>{{ package.base_price|currency:package.currency }}</del> <strong>{{ package.discount_price|currency:package.currency }}</strong></span>
+                                            </label>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                    {% endif %}
+                                    {% if paywall_static_tpl.packages.elsa_speak.items|length > 0 %}
+                                    <h4 class="package-title">{% trans "elsa-pro-plan" %}</h4>
+                                    <ul class="list-form-checkboxes">
+                                        {% for membership_pro, package_pro in paywall_static_tpl.packages.elsa_speak.items %}
+                                        <li>
+                                            <input type="radio" name="membership" value="{{membership_pro}}" id="{{membership_pro}}">
+                                            <label for="{{membership_pro}}">
+                                                {{ package_pro.package_name }}
+                                                {% if package_pro.is_featured %}<span class="featured-badge"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/register/icon-featured.svg" alt=""> Best Seller</span>{% endif %}
+                                                <span class="price"><del>{{ package_pro.base_price|currency:package_pro.currency }}</del> <strong>{{ package_pro.discount_price|currency:package_pro.currency }}</strong></span>
+                                            </label>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                    {% endif%}
+                                </div>
+                                <p class="promotion-code">{% trans "form-ads-text" %}<br>
+                                {% blocktrans trimmed with code=promo_code %}Enter <span class="promotion-code__badge"><span class="text">{{ code }}</span></span> at checkout to enjoy your exclusive discount.
+                                {% endblocktrans %}
+                                </p>
+                                <div class="js-form-errors text-danger"></div>
+                                <div class="form-submit">
+                                    <button type="submit" class="common-btn">{% trans "Submit" %}</button>
+                                </div>
+                                <input type="hidden" name="lead_source" value="{{lead_source}}">
+                                <input type="hidden" name="discount_code" value="{{discount_code}}">
+                                <input type="hidden" name="site_code" value="{{page_id}}">
+                                <input type="hidden" name="search" value="">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <a class="btn-chat-wa js-wa-chat-btn" href="https://wa.me/message/6MBF3JOSZLO2G1" target="_blank" rel="noopener"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/whatsapp-chat-btn.png" alt="chat with us" width="189" height="40"></a>
+            <div class="container">
+                <div class="footer-logo"><a href="https://id.elsaspeak.com"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/logo-white.svg" alt="ELSA" width="150" height="49"></a><a class="footer-logo__sa" href="https://www.producthunt.com/posts/elsa-speech-analyzer?utm_source=badge-featured&utm_medium=badge&utm_souce=badge-elsa-speech-analyzer" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=364950&theme=neutral" alt="SA"></a></div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="company-profile">
+                            <h3>ELSA, Corp.</h3>
+                            <p class="company-profile__mail"><strong>Consult:</strong> <a href="elsapro@elsanow.io">elsapro@elsanow.io</a></p>
+                            <p class="company-profile__address"><strong>Address:</strong> 139 Old Orchard Dr, Los Gatos, CA 95032</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row justify-content-between">
+                            <div class="col-md-6 col-7 offset-md-2">
+                                <div class="menu-footer">
+                                    <ul id="menu-footer-nav-left" class="menu-list-item">
+                                        <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-59"><a href="#">Help Center</a></li>
+                                        <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-58"><a href="https://elsaspeak.com/en/faqs2/">FAQ</a></li>
+                                        <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-62"><a href="#">Cancellation Policy</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="menu-footer">
+                                    <ul id="menu-footer-nav-right" class="menu-list-item">
+                                        <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-63"><a href="#">{% trans "Company" %}</a></li>
+                                        <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-402"><a href="#">Shop</a></li>
+                                        <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-65"><a href="https://elsaspeak.com/en/contact/">{% trans "Contact" %}</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="sns-share">
+                            <h4 class="footer-title">{% trans "Follow us" %}:</h4>
+                            <ul class="sns-share__list">
+                                <li><a href="https://wa.me/message/JB646HIMNQKJP1 " target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-ft-whatsapp.png" width="32" alt="Whatsapp"></a></li>
+                                <li><a href="https://www.instagram.com/elsaspeakindonesia/" target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-ig.png" width="32" alt="Instagram"></a></li>
+                                <li><a href="https://www.facebook.com/elsaspeakid" target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-facebook.png" width="32" alt="Facebook"></a></li>
+                                <li><a href="https://www.linkedin.com/company/elsa-corp/" target="_blank" rel="noopender" class="sns-share__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/icon-linkedin.png" width="32" alt="Linkedin"></a></li>
+                            </ul>
+                        </div>
+                        <div class="download-app">
+                            <h4 class="footer-title">Download for free:</h4>
+                            <a href="https://vnelsaspeak.onelink.me/CAwv/68de7264" target="_blank" rel="noopender" class="download-app__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/app-store.png" width="94" alt="App store"></a>
+                            <a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa&hl=vi&gl=US" target="_blank" rel="noopender" class="download-app__link"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/images/google-play.png" width="94" alt="App store"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- END FOOTER -->
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/dist/js/kol-nova.js?v=1.1.0"></script>
+    <script src="{% static "assets/v2/scripts/form-handler.js" %}?v=1.0.0"></script>
+</body>
+</html>

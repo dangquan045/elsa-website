@@ -5,6 +5,7 @@ from django.conf import settings
 from django.shortcuts import render, redirect
 from django.http import HttpResponseNotFound, HttpResponseRedirect
 from django.utils import timezone
+from django.utils.translation import check_for_language
 import requests
 
 from configuration.data import get_elsa_info, configuration
@@ -243,6 +244,7 @@ class InfluencerView(BaseLandingView):
             available_langs = ''
             promo_code_check = {}
             prices_2nd = {}
+            paywall_static_tpl = {}
 
             if template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
                 price_catalog = True
@@ -274,6 +276,16 @@ class InfluencerView(BaseLandingView):
                 user_language = 'en'
                 set_lang(request, lang=user_language)
 
+            if check_for_language(user_language):
+                print(f'user_language={user_language}')
+            else:
+                user_language = 'en'
+                set_lang(request, lang=user_language)
+
+            if template in ['promo_campaigns/influencer/inf_static_tpl_br.html']:
+                paywall_static_tpl = self.get_package_config_from_paywall(catalog_json_paywall)
+                promo_code = influencer.extra_info.get('promo_code', '')
+
             # TODO: validate memberships
             package_of_discount_code = []
             if 'discount_prices' in prices:
@@ -285,7 +297,7 @@ class InfluencerView(BaseLandingView):
                         for membership in memberships:
                             if membership not in package_of_discount_code:
                                 memberships.remove(membership)
-            print(f'user_language={user_language}')
+
             order_description = {}
             order_description_short = {}
             language_code = user_language
@@ -362,6 +374,7 @@ class InfluencerView(BaseLandingView):
                 'configuration_global': configuration(),
                 'prices': prices,
                 'prices_json': json.dumps(prices),
+                'paywall_static_tpl': paywall_static_tpl,
                 'prices_2nd': prices_2nd,
                 'prefix_2nd': self.prefix_2nd,
                 'order_description': order_description,
@@ -412,7 +425,7 @@ class InfluencerView(BaseLandingView):
         except Exception as e:
             logging.info(f'Influencer Exception {e}')
             logging.exception("Failed to retrieve influencer with id %s" % influencer_id)
-            return HttpResponseNotFound('<h1>Server Error</h1>')
+            return HttpResponseNotFound(f'<h1>Server Error\n{str(e)}</h1>')
 
 class JapanHomePageView(BaseLandingView):
     http_method_names = ['get']

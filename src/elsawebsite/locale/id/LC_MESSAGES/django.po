@@ -3526,3 +3526,144 @@ msgstr "Unduh aplikasinya sekarang!"
 
 msgid "redeem-download-guide"
 msgstr "Panduan cara mengunduh aplikasi"
+
+msgid "banner-title"
+msgstr "Pelatih Berbicara Bahasa Inggris <br>AI Tercerdas di Dunia"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "Gunakan kode <span class=\"discount-code\">%(code)s</span> untuk menikmati promosi khusus!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>Aplikasi nomor 1 untuk belajar komunikasi bahasa Inggris</strong>, didukung oleh Google, dinilai 4.8 di App Store dan Google Play."
+
+msgid "why-elsa-title2"
+msgstr "Diunduh oleh lebih dari <strong>60 juta</strong> pengguna di seluruh dunia."
+
+msgid "why-elsa-title3"
+msgstr "Jalur pembelajaran yang sangat dipersonalisasi yang disesuaikan dengan profil, kebutuhan, dan minat spesifik Anda."
+
+msgid "why-elsa-title4"
+msgstr "Menggunakan AI generatif untuk latihan berbicara imersif melalui percakapan realistis."
+
+msgid "why-elsa-title5"
+msgstr "Pelatih AI pribadi 24\\/7 yang merekomendasikan pelajaran dan mengirim pengingat latihan harian."
+
+msgid "elsa-feature-title"
+msgstr "Jalur pembelajaran yang sangat dipersonalisasi"
+
+msgid "elsa-feature-subtitle"
+msgstr "Pembelajaran yang sepenuhnya disesuaikan berdasarkan kebutuhan Anda"
+
+msgid "elsa-feature-course-title"
+msgstr "Kursus yang dirancang untuk memenuhi tujuan pembelajaran Anda"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "Pilih dari skenario yang sudah ditetapkan atau kustom untuk pengalaman belajar yang disesuaikan"
+
+msgid "oxford-business-result-subtitle"
+msgstr "Business Results Second Edition, diterbitkan oleh Oxford University Press, adalah kursus bahasa Inggris bisnis enam tingkat yang menyediakan keterampilan komunikasi yang dibutuhkan di tempat kerja."
+
+msgid "oxford-business-result-desc1"
+msgstr "Program kemitraan eksklusif dan dirancang khusus, sepenuhnya terintegrasi pada aplikasi ELSA Speak"
+
+msgid "oxford-business-result-desc2"
+msgstr "Program ini dirancang dari dasar hingga lanjutan untuk semua mata pelajaran."
+
+msgid "oxford-business-result-desc3"
+msgstr "Dapatkan sertifikat berharga dari ELSA"
+
+msgid "ielts-subtitle"
+msgstr "Persiapkan untuk tes berbicara IELTS dengan band 6, 7, dan 9"
+
+msgid "ielts-desc1"
+msgstr "Dirancang oleh tim ahli ELSA"
+
+msgid "ielts-desc2"
+msgstr "Kenali struktur tes dan topik umum"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "Dengan hati-hati dikurasi oleh tim ELSA dan Pearson, kursus ini mencakup topik dan keterampilan yang diperlukan untuk lulus ujian PTE. Melalui latihan keterampilan, tingkat bahasa Inggris dan kosakata Anda akan meningkat secara signifikan, membantu Anda lebih percaya diri dalam berkomunikasi."
+
+msgid "pearson-pte-prep-desc1"
+msgstr "Diskusikan topik PTE umum"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "Perluas kosakata Anda dan tingkatkan keterampilan kunci"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "Kursus ini akan membantu Anda mempersiapkan tes latihan EIKEN! Anda akan memiliki kesempatan untuk mempelajari kosakata baru dari topik yang sudah dikenal dan meningkatkan kemampuan berbicara bahasa Inggris Anda dengan permainan dan latihan yang dirancang khusus untuk EIKEN"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "Jelajahi topik ujian EIKEN"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "Perluas kosakata Anda"
+
+msgid "harper-collins-subtitle"
+msgstr "Persiapkan diri untuk ujian sertifikasi internasional seperti TOEIC, TOEFL, dan IELTS"
+
+msgid "harper-collins-desc1"
+msgstr "Membangun pengetahuan untuk ujian"
+
+msgid "harper-collins-desc2"
+msgstr "Tingkatkan akurasi dan kepercayaan diri"
+
+msgid "oxford-university-subtitle"
+msgstr "Melengkapi pengetahuan bahasa Inggris penerbangan"
+
+msgid "oxford-university-desc1"
+msgstr "Dokumen yang dirancang khusus untuk sektor penerbangan"
+
+msgid "oxford-university-desc2"
+msgstr "Lengkapi diri Anda dengan istilah dan frasa teknis penting di bidang penerbangan"
+
+msgid "us-citizenship-subtitle"
+msgstr "Persiapkan diri Anda untuk tes kewarganegaraan AS. Menyediakan pelajaran komprehensif yang membantu Anda menguasai sejarah, geografi, dan sistem legislatif."
+
+msgid "us-citizenship-desc1"
+msgstr "Materi belajar yang sesuai dengan format dan pertanyaan tes kewarganegaraan AS."
+
+msgid "us-citizenship-desc2"
+msgstr "Kuasi topik penting seperti sejarah, hukum, dan sistem pemerintahan AS"
+
+msgid "comparison-title"
+msgstr "Pilih rencana yang tepat untuk mencapai tujuan bahasa Inggris Anda!"
+
+msgid "testimonial-job1"
+msgstr "Programmer, Tutor, Pembuat Konten"
+
+msgid "testimonial-job2"
+msgstr "Pakar HR, Pembuat Konten"
+
+msgid "testimonial-desc1"
+msgstr "Jika Anda masih belajar dan tidak yakin harus mulai dari mana, cobalah belajar dengan ELSA SPEAK. Dari pengalaman saya, ini canggih dan lengkap."
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak sempurna untuk belajar bahasa Inggris kapan saja, di mana saja – setelah bekerja, sekolah, atau selama waktu luang. Pengenalan suara membantu Anda berlatih, terutama untuk wawancara!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "Masukkan kode <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> saat checkout untuk menikmati diskon eksklusif Anda."
+
+msgid "form-heading1"
+msgstr "Nikmati diskon eksklusif pada rencana favorit Anda dan mulai perjalanan belajar Anda hari ini!"
+
+msgid "form-heading2"
+msgstr "Latih berbicara bahasa Inggris dan tingkatkan kepercayaan diri"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "Gunakan kode <span class=\"discount_code\">%(code)s</span> saat checkout"
+
+msgid "banner-subtitle"
+msgstr "Bicaralah bahasa Inggris dengan percaya diri"
+
+msgid "why-elsa-title"
+msgstr "Mengapa memilih <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "Paket ELSA Premium"
+
+msgid "elsa-pro-plan"
+msgstr "Paket ELSA Pro"
+
+msgid "form-ads-text"
+msgstr "Klaim penawaran khusus Anda sekarang!"

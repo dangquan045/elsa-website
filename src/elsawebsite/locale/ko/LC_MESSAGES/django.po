@@ -2999,3 +2999,144 @@ msgstr "억양 및 음성 선택"
 
 msgid "nova_comparison_sa"
 msgstr "음성 분석기 (웹) <small>회의, 면접, 프레젠테이션 등을 위한 연습</small>"
+
+msgid "banner-title"
+msgstr "세계에서 가장 똑똑한<br>AI 영어 말하기 코치"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "특별 프로모션을 즐기려면 코드 <span class=\"discount-code\">%(code)s</span>를 사용하세요!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>영어 커뮤니케이션 학습을 위한 1위 앱</strong>, Google의 지원을 받으며, 앱 스토어와 Google Play에서 4.8점으로 평가되었습니다."
+
+msgid "why-elsa-title2"
+msgstr "전 세계적으로 <strong>6천만</strong> 명 이상의 사용자가 다운로드했습니다."
+
+msgid "why-elsa-title3"
+msgstr "귀하의 프로필, 필요 및 특정 관심사에 맞춘 고도로 개인화된 학습 경로입니다."
+
+msgid "why-elsa-title4"
+msgstr "현실적인 대화를 통해 몰입형 말하기 연습을 위한 생성 AI를 사용합니다."
+
+msgid "why-elsa-title5"
+msgstr "레슨을 추천하고 매일 연습 알림을 보내는 24\\/7 개인 AI 코치입니다."
+
+msgid "elsa-feature-title"
+msgstr "고도로 개인화된 학습 경로"
+
+msgid "elsa-feature-subtitle"
+msgstr "귀하의 필요에 맞춘 완전 맞춤형 학습"
+
+msgid "elsa-feature-course-title"
+msgstr "학습 목표를 달성하기 위해 설계된 과정"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "맞춤형 학습 경험을 위해 사전 설정된 또는 사용자 정의된 시나리오 중에서 선택하세요"
+
+msgid "oxford-business-result-subtitle"
+msgstr "옥스포드 대학 출판부에서 발행한 Business Results Second Edition은 직장에서 필요한 의사소통 기술을 제공하는 6단계 비즈니스 영어 과정입니다."
+
+msgid "oxford-business-result-desc1"
+msgstr "ELSA Speak 앱에 완전히 통합된 독점적이고 맞춤 설계된 파트너십 프로그램"
+
+msgid "oxford-business-result-desc2"
+msgstr "이 프로그램은 모든 과목에 대해 기초부터 고급까지 설계되었습니다."
+
+msgid "oxford-business-result-desc3"
+msgstr "ELSA에서 귀중한 인증서를 받으세요"
+
+msgid "ielts-subtitle"
+msgstr "밴드 6, 7 및 9로 IELTS 스피킹 테스트를 준비하세요"
+
+msgid "ielts-desc1"
+msgstr "ELSA의 전문가 팀이 설계"
+
+msgid "ielts-desc2"
+msgstr "시험 구조와 일반적인 주제에 익숙해지세요"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "ELSA와 Pearson 팀이 신중하게 큐레이션한 이 과정은 PTE 시험을 통과하는 데 필요한 주제와 기술을 다룹니다. 기술 연습을 통해 영어 수준과 어휘가 크게 향상되어 의사소통에서 더 자신감을 가질 수 있습니다."
+
+msgid "pearson-pte-prep-desc1"
+msgstr "일반적인 PTE 주제를 논의하세요"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "어휘를 확장하고 핵심 기술을 향상시키세요"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "이 과정은 EIKEN 연습 시험 준비에 도움을 줄 것입니다! 친숙한 주제에서 새로운 어휘를 배우고 EIKEN 전용으로 설계된 게임과 연습을 통해 영어 말하기 능력을 향상시킬 기회를 갖게 됩니다"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "EIKEN 시험의 주제를 탐구하세요"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "어휘를 확장하세요"
+
+msgid "harper-collins-subtitle"
+msgstr "TOEIC, TOEFL 및 IELTS와 같은 국제 인증 시험을 준비하세요"
+
+msgid "harper-collins-desc1"
+msgstr "시험을 위한 지식 구축"
+
+msgid "harper-collins-desc2"
+msgstr "정확성과 자신감을 높이세요"
+
+msgid "oxford-university-subtitle"
+msgstr "항공 영어 지식을 보충하세요"
+
+msgid "oxford-university-desc1"
+msgstr "항공 부문을 위해 특별히 설계된 문서"
+
+msgid "oxford-university-desc2"
+msgstr "항공 분야의 중요한 기술 용어와 구문을 갖추세요"
+
+msgid "us-citizenship-subtitle"
+msgstr "미국 시민권 시험을 준비하세요. 역사, 지리 및 입법 시스템을 마스터하는 데 도움이 되는 포괄적인 수업을 제공합니다."
+
+msgid "us-citizenship-desc1"
+msgstr "미국 시민권 시험의 형식과 질문에 맞는 학습 자료."
+
+msgid "us-citizenship-desc2"
+msgstr "역사, 법률 및 미국 정부 시스템과 같은 중요한 주제를 마스터하세요"
+
+msgid "comparison-title"
+msgstr "영어 목표를 달성하기 위해 올바른 계획을 선택하세요!"
+
+msgid "testimonial-job1"
+msgstr "프로그래머, 튜터, 콘텐츠 제작자"
+
+msgid "testimonial-job2"
+msgstr "HR 전문가, 콘텐츠 제작자"
+
+msgid "testimonial-desc1"
+msgstr "아직 배우고 있고 어디서 시작해야 할지 모른다면 ELSA SPEAK으로 배우는 것을 시도해보세요. 제 경험에 따르면, 그것은 고급스럽고 완전합니다."
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak은 언제 어디서나 영어를 배우기에 완벽합니다 – 퇴근 후, 학교 후 또는 여가 시간에. 음성 인식은 특히 인터뷰를 위해 훈련하는 데 도움이 됩니다!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "결제 시 코드 <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span>를 입력하여 독점 할인을 즐기세요."
+
+msgid "form-heading1"
+msgstr "좋아하는 플랜에서 독점 할인을 즐기고 오늘부터 학습 여정을 시작하세요!"
+
+msgid "form-heading2"
+msgstr "영어 말하기 연습을 하고 자신감을 얻으세요"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "결제 시 코드 <span class=\"discount_code\">%(code)s</span>를 사용하세요"
+
+msgid "banner-subtitle"
+msgstr "자신감을 가지고 영어를 말하세요"
+
+msgid "why-elsa-title"
+msgstr "왜 <span class=\"box\">ELSA Speak</span>를 선택해야 하나요"
+
+msgid "elsa-premium-plan"
+msgstr "ELSA 프리미엄 플랜"
+
+msgid "elsa-pro-plan"
+msgstr "ELSA 프로 플랜"
+
+msgid "form-ads-text"
+msgstr "지금 특별 혜택을 요청하세요!"

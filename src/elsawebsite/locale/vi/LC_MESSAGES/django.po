@@ -2907,3 +2907,144 @@ msgstr "Tải ứng dụng ngay!"
 
 msgid "redeem-download-guide"
 msgstr "Hướng dẫn tải ứng dụng"
+
+msgid "banner-title"
+msgstr "Huấn luyện viên nói tiếng Anh AI <br>thông minh nhất thế giới"
+
+msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgstr "Sử dụng mã <span class=\"discount-code\">%(code)s</span> để tận hưởng khuyến mãi đặc biệt!"
+
+msgid "why-elsa-title1"
+msgstr "<strong>Ứng dụng số 1 để học giao tiếp tiếng Anh</strong>, được Google hỗ trợ, được đánh giá 4.8 trên App Store và Google Play."
+
+msgid "why-elsa-title2"
+msgstr "Được tải xuống bởi hơn <strong>60 triệu</strong> người dùng trên toàn thế giới."
+
+msgid "why-elsa-title3"
+msgstr "Lộ trình học tập được cá nhân hóa cao, phù hợp với hồ sơ, nhu cầu và sở thích cụ thể của bạn."
+
+msgid "why-elsa-title4"
+msgstr "Sử dụng AI tạo sinh để thực hành nói nhập vai thông qua các cuộc hội thoại thực tế."
+
+msgid "why-elsa-title5"
+msgstr "Huấn luyện viên AI cá nhân 24\\/7, người đề xuất bài học và gửi lời nhắc thực hành hàng ngày."
+
+msgid "elsa-feature-title"
+msgstr "Lộ trình học tập được cá nhân hóa cao"
+
+msgid "elsa-feature-subtitle"
+msgstr "Học tập được tùy chỉnh hoàn toàn dựa trên nhu cầu của bạn"
+
+msgid "elsa-feature-course-title"
+msgstr "Các khóa học được thiết kế để đáp ứng mục tiêu học tập của bạn"
+
+msgid "elsa-feature-course-subtitle"
+msgstr "Chọn từ các kịch bản có sẵn hoặc tùy chỉnh để có trải nghiệm học tập phù hợp"
+
+msgid "oxford-business-result-subtitle"
+msgstr "Business Results Second Edition, được xuất bản bởi Oxford University Press, là một khóa học tiếng Anh thương mại sáu cấp độ cung cấp cho người học các kỹ năng giao tiếp cần thiết tại nơi làm việc."
+
+msgid "oxford-business-result-desc1"
+msgstr "Chương trình đối tác độc quyền và được thiết kế riêng, tích hợp hoàn toàn trên ứng dụng ELSA Speak"
+
+msgid "oxford-business-result-desc2"
+msgstr "Chương trình được thiết kế từ cơ bản đến nâng cao cho tất cả các môn học."
+
+msgid "oxford-business-result-desc3"
+msgstr "Nhận chứng chỉ có giá trị từ ELSA"
+
+msgid "ielts-subtitle"
+msgstr "Chuẩn bị cho bài kiểm tra nói IELTS với các band 6, 7 và 9"
+
+msgid "ielts-desc1"
+msgstr "Được thiết kế bởi đội ngũ chuyên gia của ELSA"
+
+msgid "ielts-desc2"
+msgstr "Làm quen với cấu trúc bài kiểm tra và các chủ đề phổ biến"
+
+msgid "pearson-pte-prep-subtitle"
+msgstr "Khóa học này được các đội ngũ của ELSA và Pearson biên soạn cẩn thận, bao gồm các chủ đề và kỹ năng cần thiết để vượt qua kỳ thi PTE. Thông qua các bài tập kỹ năng, trình độ tiếng Anh và từ vựng của bạn sẽ được cải thiện đáng kể, giúp bạn tự tin hơn trong giao tiếp."
+
+msgid "pearson-pte-prep-desc1"
+msgstr "Thảo luận về các chủ đề PTE phổ biến"
+
+msgid "pearson-pte-prep-desc2"
+msgstr "Mở rộng vốn từ vựng và cải thiện kỹ năng chính"
+
+msgid "prepare-for-eiken-subtitle"
+msgstr "Khóa học này sẽ giúp bạn chuẩn bị cho các bài kiểm tra thực hành EIKEN! Bạn sẽ có cơ hội học từ vựng mới từ các chủ đề quen thuộc và cải thiện khả năng nói tiếng Anh của mình với các trò chơi và bài tập được thiết kế độc quyền cho EIKEN"
+
+msgid "prepare-for-eiken-desc1"
+msgstr "Khám phá các chủ đề của kỳ thi EIKEN"
+
+msgid "prepare-for-eiken-desc2"
+msgstr "Mở rộng vốn từ vựng"
+
+msgid "harper-collins-subtitle"
+msgstr "Chuẩn bị cho các kỳ thi chứng chỉ quốc tế như TOEIC, TOEFL và IELTS"
+
+msgid "harper-collins-desc1"
+msgstr "Xây dựng kiến thức cho các kỳ thi"
+
+msgid "harper-collins-desc2"
+msgstr "Tăng độ chính xác và sự tự tin"
+
+msgid "oxford-university-subtitle"
+msgstr "Bổ sung kiến thức tiếng Anh hàng không"
+
+msgid "oxford-university-desc1"
+msgstr "Tài liệu được thiết kế đặc biệt cho ngành hàng không"
+
+msgid "oxford-university-desc2"
+msgstr "Trang bị cho mình các thuật ngữ và cụm từ kỹ thuật quan trọng trong lĩnh vực hàng không"
+
+msgid "us-citizenship-subtitle"
+msgstr "Chuẩn bị cho bài kiểm tra quốc tịch Mỹ của bạn. Cung cấp các bài học toàn diện giúp bạn nắm vững lịch sử, địa lý và hệ thống lập pháp."
+
+msgid "us-citizenship-desc1"
+msgstr "Tài liệu học tập phù hợp với định dạng và câu hỏi của bài kiểm tra quốc tịch Mỹ."
+
+msgid "us-citizenship-desc2"
+msgstr "Nắm vững các chủ đề quan trọng như lịch sử, luật pháp và hệ thống chính phủ Hoa Kỳ"
+
+msgid "comparison-title"
+msgstr "Chọn kế hoạch phù hợp để đạt được mục tiêu tiếng Anh của bạn!"
+
+msgid "testimonial-job1"
+msgstr "Lập trình viên, Gia sư, Người tạo nội dung"
+
+msgid "testimonial-job2"
+msgstr "Chuyên gia nhân sự, Người tạo nội dung"
+
+msgid "testimonial-desc1"
+msgstr "Nếu bạn vẫn đang học và không chắc chắn bắt đầu từ đâu, hãy thử học với ELSA SPEAK. Theo kinh nghiệm của tôi, nó tiên tiến và hoàn chỉnh."
+
+msgid "testimonial-desc2"
+msgstr "ELSA Speak hoàn hảo để học tiếng Anh mọi lúc, mọi nơi – sau giờ làm việc, sau giờ học hoặc trong thời gian rảnh. Nhận dạng giọng nói giúp bạn luyện tập, đặc biệt là cho các cuộc phỏng vấn!"
+
+msgid "Enter code <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> at checkout to enjoy your exclusive discount."
+msgstr "Nhập mã <span class=\"promotion-code__badge\"><span class=\"text\">%(code)s</span></span> tại thanh toán để tận hưởng chiết khấu độc quyền của bạn."
+
+msgid "form-heading1"
+msgstr "Tận hưởng các ưu đãi độc quyền trên gói yêu thích của bạn và bắt đầu hành trình học tập của bạn ngay hôm nay!"
+
+msgid "form-heading2"
+msgstr "Luyện nói tiếng Anh và tăng sự tự tin"
+
+msgid "Use code <span class=\"discount_code\">%(code)s</span> at checkout"
+msgstr "Sử dụng mã <span class=\"discount_code\">%(code)s</span> khi thanh toán"
+
+msgid "banner-subtitle"
+msgstr "Nói tiếng Anh với sự tự tin"
+
+msgid "why-elsa-title"
+msgstr "Tại sao chọn <span class=\"box\">ELSA Speak</span>"
+
+msgid "elsa-premium-plan"
+msgstr "Các gói ELSA Premium"
+
+msgid "elsa-pro-plan"
+msgstr "Các gói ELSA Pro"
+
+msgid "form-ads-text"
+msgstr "Yêu cầu ưu đãi đặc biệt của bạn ngay bây giờ!"
