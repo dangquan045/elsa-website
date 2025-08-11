@@ -922,11 +922,11 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 """
                 if len(package_dict) > 0:
                     _mem = []
-                    SUBFORM_DATA = []
+                    subform_data = []
                     if len(package_dict) == 1:
                         mem = next(iter(package_dict))
                         quantity = package_dict.get(mem, {}).get('quantity', 1)
-                        SUBFORM_DATA.append({
+                        subform_data.append({
                             "Created_By": "ELSA VIETNAM",
                             "Package_Name": package_data.get(mem, mem),
                             "Price": int(amount)/int(quantity),
@@ -951,7 +951,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                 "Quantity": package_detail.get('quantity', 1),
                                 "Total_Amount": round(_amount * exchange_rate, 2)
                             }
-                            SUBFORM_DATA.append(pre_data)
+                            subform_data.append(pre_data)
                     membership_str = ' and '.join(_mem)
             except Exception as e:
                 logger.exception(e)
@@ -968,14 +968,12 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             ]
         }
         data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": payment_method}]}
-        if SUBFORM_DATA is not None and len(SUBFORM_DATA) > 0:
+        if subform_data is not None and len(subform_data) > 0:
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
-            data_update_lead["data"][0]["Order_Information"] = SUBFORM_DATA
-            time.sleep(1)
-            crm_update_record(record_id=record_id, data=data_update_lead, module="LEAD")
 
+        time.sleep(1)
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-        logger.info(f"zoho convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}. Subform data: {SUBFORM_DATA}")
+        logger.info(f"zoho convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}. Subform data: {subform_data}")
 
         if response.status_code == 401:
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
@@ -984,14 +982,14 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             logger.info(f"zoho convert_lead_to_deal for {record_id}, response: {response.text}")
             try:
                 deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
-                update_deal_on_zoho(deal_id, voucher_list, **kwargs)
+                update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
             except:
                 pass
                 logger.error(f"Could not update deal cause deal_id invalid. Response: {response.text}")
 
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
-            update_deal_on_zoho(deal_id, voucher_list, **kwargs)
+            update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
             logger.info(f"lead record {record_id} is converted. Status: 200")
 
         elif response.status_code == 400:
@@ -1026,7 +1024,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                                 "crm_lead_id": record_id,
                                 "Stage": "Proposal",
                                 "Pipeline": "Standard (Standard)",
-                                "Order_info_by_products": SUBFORM_DATA if len(SUBFORM_DATA) > 0 else subform_info,
+                                "Order_info_by_products": subform_data if len(subform_data) > 0 else subform_info,
                                 **data_tracking_map
                             }]}
 
@@ -1034,7 +1032,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     if deal_response.status_code == 201:
                         deal_id = json.loads(deal_response.text)['data'][0]["details"]["id"]
                         logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
-                        update_deal_on_zoho(deal_id, voucher_list, **kwargs)
+                        update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
                     else:
                         logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal "
                                      f"{deal_response.text}")
@@ -1095,6 +1093,10 @@ def update_deal_on_zoho(record_id, voucher_list, method='online', **kwargs):
         data["data"][0]["Deal_Currency"] = kwargs["currency"].upper()
     if "exchange_rate" in kwargs:
         data["data"][0]["Deal_Exchange_Rate"] = kwargs["exchange_rate"]
+    if "subform_data" in kwargs:
+        subform_data = kwargs.get("subform_data", [])
+        if len(subform_data) > 0:
+            data["data"][0]["Order_info_by_products"] = subform_data
 
     if method == 'cod':
         # Deal COD only closed manually since
