@@ -967,9 +967,9 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 }
             ]
         }
-        data_update_lead = {"data": [{"Submit_Deal": True, "Payment_method": payment_method}]}
+
         if subform_data is not None and len(subform_data) > 0:
-            crm_update_record(record_id=record_id, data={"data": [{"Order_Information": []}]}, module="LEAD")
+            crm_update_record(record_id=record_id, data={"data": [{"Order_Information": [], "Submit_Deal": True, "Payment_method": payment_method}]}, module="LEAD")
 
         time.sleep(1)
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
@@ -1082,6 +1082,7 @@ def update_deal_on_zoho(record_id, voucher_list, method='online', **kwargs):
                 "Stage": 'Closed Won',
                 "Code": str(code),
                 "voucher_code": str(voucher_code),
+                "Submit_Order_Information": True,
             }
         ]
     }
