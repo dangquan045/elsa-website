@@ -562,7 +562,7 @@
                 <div class="container">
                     <div class="form-wrapper">
                         <div class="form-intro">
-                            <div class="discount-title">{% blocktrans with promo_code='QUAN' %}Use code <span class="discount_code">{{promo_code}}</span> at checkout{% endblocktrans %}</div>
+                            <div class="discount-title" style="display: block;">{% blocktrans with code=promo_code %}Use code <span class="discount-code">{{ code }}</span> at checkout{% endblocktrans %}</div>
                             <p class="discount-subtitle">{% trans "form-heading1" %}</p>
                             <figure class="thumb-devices"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/assets/img/img-mask.jpg" data-src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/register/elsa-premium-app.png" alt="ELSA Apps"></figure>
                             <svg viewBox="0 0 309 54" preserveAspectRatio="none">
@@ -577,8 +577,8 @@
                                 <div class="form-group js-form-group">
                                     <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" class="form-control" name="fullname" value="" placeholder="{% trans 'Your Full Name' %} *" required></div>
                                 </div>
-                                <div class="form-group js-form-group">
-                                    <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" class="form-control" name="phone" value="" placeholder="{% trans 'Your Phone Number' %} *" required></div>
+                                <div class="form-group js-form-group" style="display: none;">
+                                    <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" class="form-control" name="phone" value="00900000000" placeholder="{% trans 'Your Phone Number' %} *" required></div>
                                 </div>
                                 <div class="form-group js-form-group">
                                     <div class="input-group"><span class="input-icon input-icon--email"></span><input type="email" class="form-control" name="email" value="" placeholder="{% trans 'Your Email' %} *" required></div>
