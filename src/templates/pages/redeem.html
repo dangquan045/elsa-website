@@ -89,6 +89,23 @@
             color: inherit;
             margin-bottom: 5px;
         }
+        .flex-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .start-flex-item {
+            text-align: left;
+            color: #888 !important;
+        }
+        .start-flex-item p {
+            margin-bottom: 0;
+        }
+        .end-flex-item {
+            text-align: right;
+            color: #e15d5d !important;
+            font-weight: bold;
+        }
     </style>
     {% if captcha %}
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -108,6 +125,14 @@
                 <div class="screen">
                     <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
                     <div id="redeem-voucher-screen">
+                        <div class="flex-box">
+                            <div class="start-flex-item">
+                                <p><strong>{{ user_email|default:'' }}</strong></p>
+                            </div>
+                            <div class="end-flex-item">
+                                <a href={{ logout_url }}>{% trans 'Logout' %}</a>
+                            </div>
+                        </div>
                         <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
                         {% if is_b2b %}
                             <p style="color: #e65100; font-weight: bold;">
@@ -124,7 +149,7 @@
                                 <input type="hidden" name="is_b2b" value={{ is_b2b }}>
                                 <input type="hidden" name="nova_mode" value={{ nova_mode }}>
                                 <span class="input-group-addon" style="background: white;"><strong>{% trans 'Voucher Code: ' %}</strong></span>
-                                <input type="text" class="form-control" name="voucher" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
+                                <input type="text" class="form-control" name="voucher" value="{{ voucher|default:'' }}" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
                             </div>
                             <button class='screen-btn g-recaptcha' data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onSubmit' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
                             {% if not nova_mode %}
