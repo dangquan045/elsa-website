@@ -1,3 +1,5 @@
+import base64
+from typing import Dict, Optional
 from django.conf import settings
 from django.shortcuts import (redirect, render)
 from django.views import View, defaults
@@ -367,11 +369,78 @@ class LoginView(View):
 
 @captcha_decorator()
 class RedeemVoucherView(LoginView):
+
+    @classmethod
+    def _decode_auth_data(cls, encoded_auth_data: str) -> Optional[Dict]:
+        try:
+            return json.loads(base64.b64decode(encoded_auth_data.replace('"', '')).decode("utf-8"))
+        except:
+            return None
+        
+    @classmethod
+    def _get_user_profile(cls, access_token: str):
+        try:
+            resp = requests.get(
+                f'{settings.BE_HOST}/user/api/v1/account',
+                headers={
+                    'x-session-token': access_token,
+                    "Accept": "application/json"
+                }
+            )
+
+            resp_data = resp.json()
+            logger.info('[UNIVERSAL_SIGNIN][CRM] Get user profile success')
+            return resp_data
+        except Exception as e:
+            logger.error("[UNIVERSAL_SIGNIN][CRM] Get user profile failed by {e}")
+            return None
+
     def captcha_invalid_response(self, request):
         _, template_redeem = self.get_template()
         message = ugettext_lazy('Invalid captcha')
         return render(request, template_redeem, {'error': message, **self.captcha_context,
                                                  'captcha_invalid': message})
+    
+    def get(self, request):
+
+        encoded_auth_data = request.COOKIES.get('auth_data', None)
+        logger.info(f"[UNIVERSAL_SIGNIN][CRM] {'found' if encoded_auth_data else 'not found'} encoded_auth_data")
+
+        login_url = f"{settings.UNIVERSAL_SIGNIN_URL}?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={request.build_absolute_uri()}"
+
+        if not encoded_auth_data:
+            return HttpResponseRedirect(login_url)
+        
+        decoded_auth_data = self._decode_auth_data(encoded_auth_data)
+        if not decoded_auth_data:
+            return HttpResponseRedirect(login_url)
+        
+        access_token = decoded_auth_data.get('access_token')
+        user_profile = self._get_user_profile(access_token)
+
+        if not access_token or not user_profile:
+            return HttpResponseRedirect(login_url)
+
+        voucher = request.GET.get('voucher')
+
+        session_context = {
+            "server": '', 
+            "session_token": access_token, 
+            'is_b2b': user_profile.get('is_b2b_user'), 
+            'nova_mode': user_profile.get('nova_mode'),
+            'user_email': user_profile.get('email'),
+            'logout_url': f"{settings.UNIVERSAL_SIGNIN_URL}/logout?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={request.build_absolute_uri()}",
+            'captcha_invalid': ugettext_lazy('Invalid captcha')
+        }
+        
+        _, template_redeem = self.get_template()
+        return render(request, template_redeem, {
+            **session_context, 
+            **self.captcha_context,
+            'voucher': voucher
+        })
+            
+
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def post(self, request):

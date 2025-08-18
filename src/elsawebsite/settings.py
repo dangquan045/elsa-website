@@ -97,6 +97,8 @@ ELSA_BE_HOST = os.getenv('ELSA_BE_HOST', PRODUCTION_URL)
 ELSA_LOGIN_URL_V2 = '/user/api/v2/account/login'
 ELSA_SIGNUP_URL_V2 = "/user/api/v1/account/register"
 BE_HOST = os.getenv('BE_HOST', 'https://staging.elsanow.co')
+UNIVERSAL_SIGNIN_URL = os.getenv('UNIVERSAL_SIGNIN_URL', 'https://id-stg.elsanow.co')
+UNIVERSAL_SIGNIN_CLIENT_ID = os.getenv('UNIVERSAL_SIGNIN_CLIENT_ID', '0198a26a-174a-7062-a280-57411c188d30')
 ELSA_CREATOR_REGISTOR_URL = '/product-catalog/v1/influencer/register'
 # VOUCHER PRODUCTION URL
 VOUCHER_LOGIN_URL = os.getenv('VOUCHER_LOGIN_URL')
