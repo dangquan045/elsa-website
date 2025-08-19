@@ -572,7 +572,11 @@
                             </svg>
                         </div>
                         <div class="form-input">
+                            {% if environ == 'PROD' %}
                             <form class="form form-register js-form" method="post" action="https://br.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
+                            {% else %}
+                            <form class="form form-register js-form" method="post" action="https://br-stag.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
+                            {% endif %}
                                 <h3 class="form-title">{% trans "form-heading2" %}</h3>
                                 <div class="form-group js-form-group">
                                     <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" class="form-control" name="fullname" value="" placeholder="{% trans 'Your Full Name' %} *" required></div>
@@ -588,14 +592,19 @@
                                     <h4 class="package-title">{% trans "elsa-premium-plan" %}</h4>
                                     <ul class="list-form-checkboxes">
                                         {% for membership, package in paywall_static_tpl.packages.premium.items %}
+                                        {% with discount_price_pre=extra_info.discount_prices|get_item:membership|default:package.discount_price %}
                                         <li>
                                             <input type="radio" name="membership" value="{{membership}}" id="{{membership}}">
                                             <label for="{{membership}}">
                                                 {{ package.package_name }}
                                                 {% if package.is_featured %}<span class="featured-badge"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/register/icon-featured.svg" alt=""> Best Seller</span>{% endif %}
-                                                <span class="price"><del>{{ package.base_price|currency:package.currency }}</del> <strong>{{ package.discount_price|currency:package.currency }}</strong></span>
+                                                <span class="price">
+                                                    <del>{{ package.base_price|currency:package.currency }}</del>
+                                                    <strong>{{ discount_price_pre|currency:package.currency }}</strong>
+                                                </span>
                                             </label>
                                         </li>
+                                        {% endwith %}
                                         {% endfor %}
                                     </ul>
                                     {% endif %}
@@ -603,14 +612,19 @@
                                     <h4 class="package-title">{% trans "elsa-pro-plan" %}</h4>
                                     <ul class="list-form-checkboxes">
                                         {% for membership_pro, package_pro in paywall_static_tpl.packages.elsa_speak.items %}
+                                        {% with discount_price_pro=extra_info.discount_prices|get_item:membership_pro|default:package_pro.discount_price %}
                                         <li>
                                             <input type="radio" name="membership" value="{{membership_pro}}" id="{{membership_pro}}">
                                             <label for="{{membership_pro}}">
                                                 {{ package_pro.package_name }}
                                                 {% if package_pro.is_featured %}<span class="featured-badge"><img src="https://id.elsaspeak.com/wp-content/themes/elsawebsite/pages/kol-nova/images/register/icon-featured.svg" alt=""> Best Seller</span>{% endif %}
-                                                <span class="price"><del>{{ package_pro.base_price|currency:package_pro.currency }}</del> <strong>{{ package_pro.discount_price|currency:package_pro.currency }}</strong></span>
+                                                <span class="price">
+                                                    <del>{{ package_pro.base_price|currency:package_pro.currency }}</del>
+                                                    <strong>{{ discount_price_pro|currency:package_pro.currency }}</strong>
+                                                </span>
                                             </label>
                                         </li>
+                                        {% endwith %}
                                         {% endfor %}
                                     </ul>
                                     {% endif%}
