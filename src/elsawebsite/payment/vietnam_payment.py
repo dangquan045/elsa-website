@@ -556,7 +556,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'BR':
             plaintext_file = f'{self.email_template_folder}/voucher-br.txt'
             htmly_file = f'{self.email_template_folder}/voucher-br.html'
-        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA' or country == 'All':
+        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA' or country == 'All' or country == 'MX':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-sea.html'
         else:
@@ -578,7 +578,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
-        elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG':
+        elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG' or country == 'MX':
             page_template = 'pages/payment/thank-you-sea.html'
         elif country == 'TW' or country == 'HK':
             page_template = 'pages/payment/new-tw.html'
@@ -2662,6 +2662,9 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
         if order_id:
             data = self._tweak.get_data(order_id)
             if data:
+                currency = data.get('currency', self._default_currency)
+                if currency.lower() == 'mxn':
+                    self._country_code = 'MX'
                 return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
@@ -2736,6 +2739,8 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             customer_email = payer_email
             customer_name = name
             customer_country = self._country_code
+            if currency in ['MXN']:
+                customer_country = 'MX'
             if is_upgrade:
                 self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
             else:
