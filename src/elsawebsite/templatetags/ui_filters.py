@@ -1,7 +1,7 @@
 import logging
 import os
+import random
 from decimal import Decimal
-
 from django import template
 from django.conf import settings
 from django.template.defaultfilters import stringfilter
@@ -328,3 +328,12 @@ def remove_description(string):
   Removes the part of the string after the first opening parenthesis.
   """
   return string[:string.find("(")] if "(" in string else string
+
+@register.filter()
+def random_brazil_phone_number(string=''):
+
+    country_code = random.choice(['', '+55', '+55 '])
+    area_code = str(random.randint(10, 99))
+    sep = random.choice(['', ' '])
+    number = '9' + ''.join(str(random.randint(0, 9)) for _ in range(8))
+    return f"{country_code}{area_code}{sep}{number}"

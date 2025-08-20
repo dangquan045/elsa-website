@@ -574,15 +574,17 @@
                         <div class="form-input">
                             {% if environ == 'PROD' %}
                             <form class="form form-register js-form" method="post" action="https://br.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
-                            {% else %}
+                            {% elif environ == 'STG' %}
                             <form class="form form-register js-form" method="post" action="https://br-stag.elsaspeak.com/payment/" novalidate="novalidate" id="form-register">
+                            {% else %}
+                            <form class="form form-register js-form" method="post" action="http://br.elsaspeak.local/payment/" novalidate="novalidate" id="form-register">
                             {% endif %}
                                 <h3 class="form-title">{% trans "form-heading2" %}</h3>
                                 <div class="form-group js-form-group">
                                     <div class="input-group"><span class="input-icon input-icon--user"></span><input type="text" class="form-control" name="fullname" value="" placeholder="{% trans 'Your Full Name' %} *" required></div>
                                 </div>
                                 <div class="form-group js-form-group" style="display: none;">
-                                    <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" class="form-control" name="phone" value="00900000000" placeholder="{% trans 'Your Phone Number' %} *" required></div>
+                                    <div class="input-group"><span class="input-icon input-icon--phone"></span><input type="tel" class="form-control" name="phone" value="{{ ''|random_brazil_phone_number }}" placeholder="{% trans 'Your Phone Number' %} *" required></div>
                                 </div>
                                 <div class="form-group js-form-group">
                                     <div class="input-group"><span class="input-icon input-icon--email"></span><input type="email" class="form-control" name="email" value="" placeholder="{% trans 'Your Email' %} *" required></div>
@@ -639,6 +641,7 @@
                                 </div>
                                 <input type="hidden" name="lead_source" value="{{lead_source}}">
                                 <input type="hidden" name="discount_code" value="{{discount_code}}">
+                                <input type="hidden" name="currency" value="{{currency}}">
                                 <input type="hidden" name="site_code" value="{{page_id}}">
                                 <input type="hidden" name="search" value="">
                             </form>
