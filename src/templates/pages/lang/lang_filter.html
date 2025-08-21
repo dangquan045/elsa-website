@@ -7,51 +7,51 @@
         display: none;
     }
     {% endif %}
-    
+
 </style>
-<ul class="lang-filter nav navbar-nav navbar-right">
-    <form action="{% url 'set_language' %}" method="post" id="languageForm">
-        {% csrf_token %}
-        <input name="request_path" type="hidden" value="{{ request.path }}"/>
-        <input name="next" type="hidden" value="{{ redirect_to }}"/>
-        <input id="lang" name="language" type="hidden" value="en"/>
-        <input name="session_token" type="hidden" value="{{ session_token }}">
-    </form>
-    <li class="dropdown">
-        
-        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
-            {% get_current_language as lang %}
-            {% get_language_info for LANGUAGE_CODE as lang %}
-            <span class="font-weight-bold">{{ lang.name_local }}</span>
-            {% if ',' in  available_langs %}
-            <span class="caret"></span>
-            {% endif %}
-        </a>
-        {% if ',' in  available_langs %}
-        <ul class="dropdown-menu">
-            {% get_available_languages as LANGUAGES %}
-            {% get_language_info_list for LANGUAGES as languages %}
-            {% for language in languages %}
-                {% if language.code in available_langs and language.code != LANGUAGE_CODE %}
-                <li onclick="changeLanguage('{{ language.code }}')"><a href="javascript:;">{{ language.name_local }}</a></li>
+<form action="{% url 'set_language' %}" method="post" id="languageForm">
+    {% csrf_token %}
+    <input name="request_path" type="hidden" value="{{ request.path }}"/>
+    <input name="next" type="hidden" value="{{ redirect_to }}"/>
+    <input id="lang" name="language" type="hidden" value="{{ LANGUAGE_CODE }}"/>
+    <input name="session_token" type="hidden" value="{{ session_token }}">
+    <ul class="lang-filter nav navbar-nav navbar-right">
+        <li class="dropdown">
+
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                {% get_current_language as lang %}
+                {% get_language_info for LANGUAGE_CODE as lang %}
+                <span class="font-weight-bold">{{ lang.name_local }}</span>
+                {% if ',' in  available_langs %}
+                <span class="caret"></span>
                 {% endif %}
-            {% endfor %}
-        </ul>
+            </a>
+            {% if ',' in  available_langs %}
+            <ul class="dropdown-menu">
+                {% get_available_languages as LANGUAGES %}
+                {% get_language_info_list for LANGUAGES as languages %}
+                {% for language in languages %}
+                    {% if language.code in available_langs and language.code != LANGUAGE_CODE %}
+                    <li onclick="changeLanguage('{{ language.code }}')"><a href="javascript:;">{{ language.name_local }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+        </li>
+        {% if show_downloads %}
+        <li style="display: flex; justify-content: center;">
+            <a class="nav-link py-2 px-md-0 app-download-CTA" href="https://elsaspeak.onelink.me/A06P/3669vabo">
+                <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
+            </a>
+            <a class="nav-link py-2 px-md-0 app-download-CTA"
+               href="https://elsaspeak.onelink.me/l4WW/jk795upz">
+                <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
+            </a>
+        </li>
         {% endif %}
-        
-    </li>
-    {% if show_downloads %}
-    <li style="display: flex; justify-content: center;">
-        <a class="nav-link py-2 px-md-0 app-download-CTA" href="https://elsaspeak.onelink.me/A06P/3669vabo">
-            <img src="{% static "assets/v2/assets/images/app-store.svg" %}" alt="ELSA app store icon" height="44">
-        </a>
-        <a class="nav-link py-2 px-md-0 app-download-CTA"
-           href="https://elsaspeak.onelink.me/l4WW/jk795upz">
-            <img src="{% static "assets/v2/assets/images/play-store.svg" %}" alt="ELSA play store icon" height="44">
-        </a>
-    </li>
-    {% endif %}
-</ul>
+    </ul>
+</form>
 {% endwith %}
 <script>
     function changeLanguage(lang) {
