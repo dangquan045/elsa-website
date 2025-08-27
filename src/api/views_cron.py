@@ -106,7 +106,7 @@ class GheetCron(View):
         # if len(rows) > 100:
         #     email.send_mail(settings.ADMIN_MAILS, 'Gsheet rerun', f'number cases: {len(rows)}', bcc_to_admins=False)
         row_ids = []
-        for row in rows[:2]:
+        for row in rows[:10]:
             row_ids.append(row.id)
             row.flag = True
             row.save()
