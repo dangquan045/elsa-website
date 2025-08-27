@@ -200,13 +200,13 @@ class LoginView(View):
 
     # @method_decorator(ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def get(self, request):
-        self.captcha_context.update(s3.IS_CAPTCHA)
-        self.captcha = self.captcha_context['captcha']
-        set_lang(request, self.lang)
-        self.country = get_ip(request)
-        # template_login, _ = self.get_template()
-        return render_login_template(request, {**self.captcha_context,
-                                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
+        encoded_auth_data = request.COOKIES.get('auth_data', None)
+        login_url = f"{settings.UNIVERSAL_SIGNIN_URL}?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={settings.DOMAIN}/app/activate-voucher-code"
+
+        if not encoded_auth_data:
+            return HttpResponseRedirect(login_url)
+
+        return HttpResponseRedirect('/app/activate-voucher-code')
 
     def get_template(self):
         # template_login = 'pages/login_vn.html' if self.country == 'VN' else 'pages/login.html'
