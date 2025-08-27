@@ -18,5 +18,5 @@ urlpatterns = [
     url(r"^redeem$", RedeemPromoCodeRedirectTo.as_view(), name="redeem"),
     url(r"^activate-voucher-code$", account_views.RedeemVoucherView.as_view(), name="activate-voucher-code"),
     url(r"^kichhoat$", account_views.RedeemVoucherView.as_view(), name="redeem-vn"),
-    url(r"^signup$", account_views.SignUp.as_view(), name="signUp"),
+    url(r"^signup$", account_views.LoginView.as_view(), name="signUp"),
 ]
