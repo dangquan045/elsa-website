@@ -2945,6 +2945,7 @@ class PagSeguroReturn(BasePaymentMultiVN):
 
         transaction_code = data_post.get('transaction_code')
         transaction_data = self.get_transaction(transaction_code)
+        logger.info(f'PagSeguro get transaction {transaction_code}: {transaction_data}')
         if transaction_data:
             transaction_status = transaction_data.get('status')
             if transaction_status != self._status:
