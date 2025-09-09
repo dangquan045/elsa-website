@@ -40,6 +40,14 @@ class Update(View):
 class ConfigEdit(View):
     _models = Configuration
     keys = ['name', 'info']
+    nav_links = [
+        {'name': 'sea', 'label': 'SEA website', 'link': '/config/edit/global'},
+        {'name': 'release', 'label': 'Release', 'link': '/config/edit/release'},
+        {'name': 'info', 'label': 'ELSA Info', 'link': '/config/edit/elsa-info'},
+        {'name': 'currency', 'label': 'Ratio', 'link': '/config/currency'},
+        {'name': 'variable', 'label': 'View all', 'link': '/config/check-variables'},
+    ]
+    nav_active = 'sea'
     _template = 'vn/edit_form_configuration.html'
     key = CONFIGURATION_GLOBAL_KEY
     allow_keys = ['affiliate_vn', 'shopee_discount', 'payment_vn_online_discount_hook', "THBVND", "IDRVND", "TWDVND", "PHPVND", "SGDVND", "HKDVND", "BRLVND"
@@ -51,7 +59,9 @@ class ConfigEdit(View):
             'description': '',
             'keys': self.keys,
             'name': 'hide',
-            'allow_keys': self.allow_keys
+            'allow_keys': self.allow_keys,
+            'menus': self.nav_links,
+            'nav_active': self.nav_active
         }
         try:
             rows = self._models.objects.get(id=1)
@@ -81,7 +91,9 @@ class ConfigEdit(View):
 
 class ConfigEditElsaInfo(ConfigEdit):
     allow_keys = ['app']
+    nav_active = 'info'
 
 
 class ConfigEditRelease(ConfigEdit):
     allow_keys = ['release']
+    nav_active = 'release'

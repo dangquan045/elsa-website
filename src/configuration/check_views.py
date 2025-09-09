@@ -3,7 +3,7 @@ import json
 from django.conf import settings
 from django.shortcuts import render
 from django.views import View
-from django.http import HttpResponseNotFound
+from django.http import HttpResponseNotFound, JsonResponse
 
 from elsawebsite.utils import gsheet, s3
 from .data import configuration
@@ -21,27 +21,42 @@ def to_date(s):
 
 
 class CurrencyRateView(View):
-    _template = 'vn/check_variables.html'
+    _template = 'vn/edit_form_configuration.html'
+    nav_links = [
+        {'name': 'sea', 'label': 'SEA website', 'link': '/config/edit/global'},
+        {'name': 'release', 'label': 'Release', 'link': '/config/edit/release'},
+        {'name': 'info', 'label': 'ELSA Info', 'link': '/config/edit/elsa-info'},
+        {'name': 'currency', 'label': 'Ratio', 'link': '/config/currency'},
+        {'name': 'variable', 'label': 'View all', 'link': '/config/check-variables'},
+    ]
+    nav_active = 'currency'
 
     def get(self, request):
-        context = {}
         try:
             # add variable you want to check here
-            context['data'] = s3.currency_ratio()['quotes']
+            ratio_data = s3.currency_ratio()['quotes']
         except Exception as e:
             return HttpResponseNotFound(f'<h1>Error: {e}</h1>')
+
+        context = {
+            'title': 'Global configuration',
+            'description': '',
+            'menus': self.nav_links,
+            'nav_active': self.nav_active,
+            'rows': {
+                'info': ratio_data
+            }
+        }
+
 
         return render(request, self._template, context)
 
 
 class Check(View):
-    _template = 'vn/check_variables.html'
-
     def get(self, request):
-        context = {}
         try:
             # add variable you want to check here
-            context['data'] = {
+            data = {
                 'CURRENT_YEAR': gsheet.get_current_year(),
                 'REV_TRACKING_IDs': gsheet.REV_TRACKING_IDs,
                 'REV_TRACKING_ID': gsheet.get_rev_tracking_id(),
@@ -59,4 +74,4 @@ class Check(View):
         except Exception as e:
             return HttpResponseNotFound(f'<h1>Error: {e}</h1>')
 
-        return render(request, self._template, context)
+        return JsonResponse(data)

@@ -1,8 +1,6 @@
 {% extends "vn/payment-portal/base.html" %}
 {% load static %}
 {% load ui_filters %}
-<!DOCTYPE html>
-<html lang="en">
 
 {% block head_assets %}
     <link rel="stylesheet" href="{% static 'assets/jsonviewer/jsoneditor.css' %}" />
@@ -20,26 +18,33 @@
     <h2 class="h4 mb-4">{{title}}</h2>
     <div class="card">
         <div class="card-body">
+            <ul class="nav nav-tabs">
+                {% for item in menus %}
+                <li class="nav-item">
+                    <a class="nav-link {% if item.name == nav_active %} active {% endif %}" href="{{ item.link }}">{{ item.label }}</a>
+                </li>
+                {% endfor %}
+            </ul>
             <div class="row">
                 <div class="col-md-12">
+                    <div id="jsoneditor"></div>
+                    {% if nav_active != 'currency' %}
                     <form action="POST">
                         <div class="form-row align-items-center">
                             <div class="form-group col-8">
                                 <div class="input-group">
                                     <input  type="text"  class="form-control" id="name" {%if name == 'hide'%} hidden {% endif %}value={{rows.name}}>
                                 </div>
-                            </div> 
+                            </div>
                         </div>
                         <buttton class="btn btn-primary" id="save">Save</buttton>
                         <div class="form-group">
-                            <!-- <textarea class="form-control" id="info" rows="3" value="{{rows.info}}" hidden></textarea> -->
-                            <small id="help" class="form-text text-muted">Json configuration</small>
+                            <small id="help" class="form-text">Json configuration</small>
                         </div>
-                        
                     </form>
-                    <div id="jsoneditor"></div>
+                    {% endif %}
                 </div>
-                
+
             </div>
             {% if rows %}
 
@@ -57,76 +62,66 @@
             const today = new Date().toISOString();
             var start = new Date(Date.parse("{{rows.effective|date:'Y-m-d'}}" || today));
             var end = new Date(Date.parse("{{rows.expire|date:'Y-m-d'|default:''}}" || today));
-            
 
-            $("#from_date").datepicker({ 
-                    autoclose: true, 
-                    todayHighlight: true,
-                    format: 'yyyy-mm-dd',
-            }).datepicker('update', new Date(start));
-            $("#to_date").datepicker({ 
-                    autoclose: true, 
-                    todayHighlight: true,
-                    format: 'yyyy-mm-dd',
-            }).datepicker('update', new Date(end));
-            
+            if ($("#from_date").length > 0) {
+                $("#from_date").datepicker({
+                        autoclose: true,
+                        todayHighlight: true,
+                        format: 'yyyy-mm-dd',
+                }).datepicker('update', new Date(start));
+                $("#to_date").datepicker({
+                        autoclose: true,
+                        todayHighlight: true,
+                        format: 'yyyy-mm-dd',
+                }).datepicker('update', new Date(end));
+            }
+
+            var container = document.getElementById('jsoneditor');
+
+            var options = {
+                modes: ['code', 'tree']
+            };
+            var json = JSON.parse(document.getElementById('json').textContent);
+            if (allow_keys.length > 3) {
+                for (const property in json) {
+                    if (allow_keys.indexOf(property) == -1) {
+                        delete json[property];
+                    }
+                }
+            }
+
+            var editor = new JSONEditor(container, options, json);
+            var submit = document.getElementById('save');
+            submit.addEventListener('click', function() {
+                const name = document.getElementById('name').value;
+                var info = {};
+                try {
+                    info = editor.get();
+                } catch (error) {
+                    alert('Invalid JSON configuration!');
+                    return;
+                }
+                if (!name) {
+                    alert('Empty name!');
+                    return;
+                }
+                $.post(
+                    '', // url
+                    {
+                        'name': name,
+                        'info': JSON.stringify(info)
+                    }
+                ).done(function(res) {
+                    if (res.error) {
+                        alert( res.error );
+                    } else {
+                        alert( 'Done!' );
+                    }
+                })
+                .fail(function() {
+                    alert( "Server error!" );
+                })
+            });
         });
-        var container = document.getElementById('jsoneditor');
-      
-        var options = {
-            modes: ['code', 'tree']
-        };
-        // var label = `{{ xxx |default:'{}'|safe}}`;
-        // label = label.replace(/\\n/g, "\\n")  
-        //              .replace(/\\'/g, "\\'")
-        //              .replace(/\\"/g, '\\"')
-        //              .replace(/\\&/g, "\\&")
-        //              .replace(/\\r/g, "\\r")
-        //              .replace(/\\t/g, "\\t")
-        //              .replace(/\\b/g, "\\b")
-        //              .replace(/\\f/g, "\\f");
-        // // remove non-printable and other non-valid JSON chars
-        // label = label.replace(/[\u0000-\u0019]+/g,""); 
-        // console.log(label);
-        // var json = JSON.parse(label);
-        var json = JSON.parse(document.getElementById('json').textContent);
-        for (const property in json) {
-            if (allow_keys.indexOf(property) == -1) {
-                delete json[property];
-            }    
-        }
-
-        var editor = new JSONEditor(container, options, json);
-        var submit = document.getElementById('save');
-        submit.addEventListener('click', function() {
-            const name = document.getElementById('name').value;
-            var info = {};
-            try {
-                info = editor.get();
-            } catch (error) {
-                alert('Invalid JSON configuration!');
-                return;
-            }
-            if (!name) {
-                alert('Empty name!');
-                return;
-            }
-            $.post(
-                '', // url
-                {
-                    'name': name,
-                    'info': JSON.stringify(info)
-                }
-            ).done(function(res) {
-                if (res.error) {
-                    alert( res.error );
-                } else {
-                    alert( 'Done!' );
-                }
-            })
-            .fail(function() {
-                alert( "Server error!" );
-            })
-        })
     </script>
 {% endblock %}
