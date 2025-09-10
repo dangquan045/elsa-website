@@ -7,14 +7,14 @@
     }
 
     .count-down {
-        width: 50%; 
-        margin: 0 auto; 
+        width: 50%;
+        margin: 0 auto;
         color: white;
     }
 
     @media (max-width: 768px) {
         .count-down {
-            width: 75%; 
+            width: 75%;
         }
 
         .count-down h1 {
@@ -30,6 +30,16 @@
             top: 33%;
             right: 0;
             font-size: 2rem;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .count-down h1 {
+            font-size: 2.5rem;;
+        }
+
+        .count-down .time-caption {
+            font-size: 1.5rem;
         }
     }
 
@@ -87,7 +97,7 @@
             }
         } else {
             if (Date.parse(real_countdown) <= Date.now()) {
-                document.querySelector(".count-down").style.visibility = "hidden";
+                document.querySelector(".count-down").style.display = "none";
             } else {
                 if (document.body.contains(document.getElementById("day"))) {
                     // Get todays date and time
@@ -128,8 +138,8 @@
                     document.getElementById("seconds").innerHTML = seconds;
                 }
             }
-            
+
         }
-        
+
     }, 1000);
 </script>

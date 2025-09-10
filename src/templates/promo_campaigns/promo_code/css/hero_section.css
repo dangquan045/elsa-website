@@ -407,7 +407,7 @@
     border-radius: 6px;
     background: var(--dark-typography-content-icons-white, #FFF);
     text-align: center;
-    
+
 }
 .plan-offer span {
     font-family: Roboto;
@@ -514,4 +514,19 @@
 }
 .promo-code-inform__box-close {
     cursor: pointer;
+}
+
+.promo-title {
+    font-size: 24px;
+}
+
+.promo-title .discount-code {
+    display: inline-block;
+    color: #71e47f;
+    font-weight: 500;
+    text-transform: uppercase;
+    padding: 0 10px;
+    border: solid 1px #71e47f;
+    border-radius: 8px;
+    line-height: 1.3;
 }
