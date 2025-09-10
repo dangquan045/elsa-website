@@ -1,0 +1,238 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description" content="ELSA's team of world class English Speaking coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="keywords" content="Learn English, improve pronunciation, ELSA speak, mobile, speak English, pronunciation, accent reduction, Elsa, Vietnam, soccer, football, World Cup">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="Elsa Super Sale!">
+    <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
+
+    <title>ELSA {{ deal_name }} </title>
+
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+
+    <script defer src="{% static "assets/v2/scripts/dlp/gtag-defer.js" %}?t=1539184854"></script>
+    <style>
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: normal;
+            font-style: normal;
+            src: url(https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf);
+        }
+
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 500;
+            font-style: normal;
+            src: url(https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf);
+        }
+
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 600;
+            font-style: normal;
+            src: url(https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf);
+        }
+
+        @font-face {
+            font-family: 'SF Pro Display';
+            font-weight: 700;
+            font-style: normal;
+            src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Bold.ttf');
+        }
+
+        .hero-section {
+            padding-bottom: 5vw;
+            background: #1D1961 url(https://d1t11jpd823i7r.cloudfront.net/new-inf/Updating.svg) no-repeat center top / cover;
+            color: #fff;
+        }
+
+        :root {
+            --blue-bg: #59A0FF;
+            --title-gradient: linear-gradient(135.04deg, #22F8E9 -5.99%, #7F2AFF 117.17%);
+            --button-gradient:  linear-gradient(314deg, #713FF4 0%, #CD55FF 100%);
+            --button-hover-gradient: linear-gradient(1deg, #6EE8FF 0%, #3A87FF 100%);
+            --button-gradient-old:  linear-gradient(180.04deg, #6EE8FF 0.45%, #3A87FF 101.21%);
+            --button-hover-gradient-old: linear-gradient(1deg,#29f4ff -46.11%,#5257ff 151.97%);
+            --button-gradient-sa:  linear-gradient(314deg, #4E4AFE 0%, #0501B3 100%);
+            --highlight-text-color: #22F8E9;
+            --dark-gradients-07: linear-gradient(314deg, #713FF4 0%, #CD55FF 100%);
+            --section-margin-dk:  14.4em;
+            --section-padding-dk:  8em;
+            --section-margin-mb:  1.6em;
+            --section-padding-mb:  0;
+            --gray-text-color: #E3E3E3;
+            --alpha-white-10: rgba(255, 255, 255, 0.10);
+            --alpha-black-60: rgba(18, 17, 49, 0.60);
+        }
+
+        .section {
+            /*font-size: 10px;*/
+            font-size: 0.6944444444vw;
+            z-index: 2;
+            position: relative;
+            width: 80vw;
+            margin-left: auto;
+            margin-right: auto;
+            color: white;
+            width: 68.9vw;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        @media (min-width: 1441px) {
+            .section {
+                font-size: 0.6944444444vw;
+            }
+        }
+
+
+        @media (min-width: 769px) {
+            .mobile-only {
+                display: none!important;
+            }
+            .desktop-only {
+                display: block;
+            }
+        }
+        @media (max-width: 768px) {
+            .section {
+                width: 92.27vw;
+            }
+            .mobile-only {
+                display: block;
+            }
+            .desktop-only {
+                display: none!important;
+            }
+        }
+        /*------------------------------------------------*/
+        .btn-cta-benefit {
+            border-radius: 2.2em;
+            width: -moz-fit-content;
+            width:  fit-content;
+            margin: auto;
+            padding: 0.9em 3.1em;
+            border: none;
+            background: var(--button-gradient, linear-gradient(314deg, #713FF4 0%, #CD55FF 100%));
+            color: white;
+            font-size: 1.8em;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 1.33;
+            z-index: 2;
+        }
+        .mouse-up {
+            cursor: pointer;
+            margin:  auto;
+            margin-top: 5.0em;
+            padding: 1.2em;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 1.6em;
+            background: rgba(255, 255, 255, 0.10);
+            z-index: 1;
+        }
+        .mouse_text {
+            margin-top: 0.4em;
+            font-size: 1.8em;
+            line-height: 1.33;
+            letter-spacing: -0.013em;
+        }
+        .available img {
+            width: 1.33em;
+            height: auto;
+            padding: 0.4em;
+            border-radius: 1.33em;
+            background: #FFF;
+            box-sizing: content-box;
+        }
+        .available {
+            font-size: 1.8em;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 1.33; /* 133.333% */
+            letter-spacing: -0.025em;
+            color: var(--gray-text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            column-gap: 0.66em;
+        }
+    </style>
+    <style>
+        {% include "promo_campaigns/promo_code/css/hero_section.css" %}
+    </style>
+
+    {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% endif %}
+
+    {% block payment_css %}{% endblock %}
+
+    <style>
+        .count-down {
+            width: 75%!important;
+            transform: scale(0.75);
+        }
+        .time-divider {
+            top: 0!important;
+        }
+        .hero-section .content-container .content .count-down h1 {
+            margin-top: 0;
+        }
+        @media (max-width: 768px) {
+            .count-down {
+                transform: scale(1)
+            }
+        }
+    </style>
+    <script>
+        var media_source_app = "{{catalog_json_paywall.site.media_source_app|default_if_none:''}}";
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+    <!-- End Google Tag Manager -->
+    <script>
+        {% include "promo_campaigns/influencer/js/appsflyer.js" %}
+        var width = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+        if(width >= 840) {
+            {% include "promo_campaigns/influencer/js/qrcode.min.js" %}
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+{% include "promo_campaigns/section/brazil_kol_main.html" %}
+<!-- Payment  -->
+{% block payment %}{% endblock %}
+
+</body>
+</html>

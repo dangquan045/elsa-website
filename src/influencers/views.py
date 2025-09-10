@@ -135,6 +135,7 @@ class InfluencerView(BaseLandingView):
 
     def get(self, request, influencer_id):
         promo_code = request.GET.get('promocode', '')
+        promo_code_templates = ['promo_campaigns/promo_code/promo_template.html', 'promo_campaigns/promo_code/promo_latam_template.html']
         try:
             influencer = Influencer.objects.get(
                 influencer_id=str(influencer_id)
@@ -246,14 +247,14 @@ class InfluencerView(BaseLandingView):
             prices_2nd = {}
             paywall_static_tpl = {}
 
-            if template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
+            if template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html', 'promo_campaigns/promo_code/promo_latam_template.html']:
                 price_catalog = True
                 translated_lang = ['en', 'ja', 'es']
                 if user_language not in translated_lang:
                     user_language = 'en'
                     set_lang(request, lang=user_language)
                 available_langs = ','.join(translated_lang)
-            if promo_code and template == 'promo_campaigns/promo_code/promo_template.html':
+            if promo_code and template in promo_code_templates:
                 catalog_json_paywall = self.get_catalog_json_paywall_promo_code(influencer_id, country, promo_code=promo_code, lang=user_language)
                 if catalog_json_paywall and catalog_json_paywall.get('promo') and len(catalog_json_paywall.get('catalogs', [])) > 0:
                     promo_code_check = catalog_json_paywall.get('promo')
@@ -284,13 +285,15 @@ class InfluencerView(BaseLandingView):
 
             if template in ['promo_campaigns/influencer/inf_static_tpl_br.html']:
                 paywall_static_tpl = self.get_package_config_from_paywall(catalog_json_paywall)
+
+            if template in ['promo_campaigns/promo_code/promo_latam_template.html', 'promo_campaigns/influencer/inf_static_tpl_br.html'] and promo_code == '':
                 promo_code = influencer.extra_info.get('promo_code', '')
 
             # TODO: validate memberships
             package_of_discount_code = []
             if 'discount_prices' in prices:
                 package_of_discount_code = list(prices['discount_prices'].keys())
-                if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html']:
+                if price_catalog or template in ['promo_campaigns/influencer/premium.html', 'promo_campaigns/promo_code/promo_template.html', 'promo_campaigns/promo_code/promo_latam_template.html']:
                     memberships = package_of_discount_code
                 else:
                     if len(memberships) > 0:
@@ -315,6 +318,7 @@ class InfluencerView(BaseLandingView):
                 'promo_campaigns/influencer/premium.html',
                 'promo_campaigns/influencer/nova_premium.html',
                 'promo_campaigns/promo_code/promo_template.html',
+                'promo_campaigns/promo_code/promo_latam_template.html',
                 'promo_campaigns/influencer/nova_influencer_template_jp.html',
             ]
             auth_data = {}

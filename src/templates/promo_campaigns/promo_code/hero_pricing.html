@@ -11,19 +11,24 @@
           {% blocktrans  asvar the_title %}Advance your spoken English with Exclusive offer from “{{influencer_name}}”{% endblocktrans %}
             <h1>{{ catalog_json_paywall.site.title|default:the_title|safe}}</h1>
           {% endwith %}
+          {% if template == 'promo_campaigns/promo_code/promo_latam_template.html' %}
+          <p class="promo-title">
+            {% blocktrans with code=promo_code %}
+              Use code <span class="discount-code">{{ code }}</span> to enjoy a special promotion!
+            {% endblocktrans %}
+          </p>
+          {% endif %}
           {% if extra_info and extra_info.premium_countdown %}
           {% include "pieces/countdown_inf.html" %}
           {% endif %}
           {% if prices.product_type_count.premium and prices.product_type_count.elsa_pro %}
           <ul class="nav nav-pills nav-justified">
-            
               <li class="nav-item">
                 <a class="nav-link active" data-toggle="tab" href="#menu-premium">{% trans 'Premium' %}</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" data-toggle="tab" href="#menu-elsa_pro">{% trans 'Pro' %}</a>
               </li>
-            
           </ul>
           {% endif %}
           <!-- Tab panes -->
@@ -129,7 +134,7 @@
                                 </p>
                               {% endif %}
                               <p class="plan-price">
-                                
+
                               </p>
                             </div>
                             <a class="select-plan plan-button-blue btn-cta select-plan-btn-cta" href="javascript:;" id="{{membership}}" data-type="{{membership}}" onclick="selectInfPackage('{{membership}}')">{% trans 'Select' %}</a>
@@ -188,7 +193,7 @@
   try {
     document.getElementById('HaveAPromoCode').href=`/en/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
   } catch (error) {
-    
+
   }
 
   function gotoPromocodePage() {
@@ -197,7 +202,7 @@
       if (window.sendGTMEvent) sendGTMEvent('promo_option_click');
       location.href = `/en/redeem-promo-code/?utm_source=${location.href}&EntryPoint=HaveAPromoCode`;
     } catch (error) {
-      
+
     }
   }
 
@@ -210,7 +215,7 @@
       location.href = url.href;
     }catch(err) {
     }
-    
+
   }
   async function close_promo_no_redirect() {
     // Issue: HTML contains Variables declaration so just rewrite it will create conflict
