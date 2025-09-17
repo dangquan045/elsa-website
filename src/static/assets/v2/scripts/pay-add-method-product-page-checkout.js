@@ -246,7 +246,7 @@ var goToCheckoutPage = function() {
 var handleRedirectLogin = function () {
     saveSessionInfo('', '', '', '', '')
     localStorage.setItem('universal_signin_source_page', window.location.href)
-    
+
     const params = {
         'from_url': window.location.href,
         'discount_code': DISCOUNT_CODE,
@@ -326,7 +326,7 @@ var logOut = function () {
     if (!redirectUrl || !redirectUrl.startsWith('https://')) {
         redirectUrl = `${window.location.origin}/en/product`;
     }
-    
+
     const queryString = new URLSearchParams({
         'redirectUrl': redirectUrl
     }).toString()
@@ -370,7 +370,7 @@ var afterLoginCallback = async function () {
         code = userTier.code || 'free';
         expire_at=userTier.expire_at || null;
     }
-  
+
     if (selected_package == 'lifetime_membership_ai_role_play_sa') {
         if(code == 'pro' && !expire_at) {
             console.log('lifetime_membership_ai_role_play_sa');
@@ -380,7 +380,7 @@ var afterLoginCallback = async function () {
         }
     }
 
-    
+
     if (code == 'free') {
         goToCheckoutPage();
     } else if (code == 'pro' || code == 'premium') {
@@ -435,6 +435,22 @@ function initPackageButtonText() {
             const text = $('.plan-box a[data-type="one_year_credit_premium"]').text().replace('7', prices.trial_period_days.one_year_credit_premium);
             $('.plan-box a[data-type="one_year_credit_premium"]').text(text)
         }
+    }
+}
+
+var loadPaymentSDK = function () {
+    try {
+        ElsaPaymentSDK.createPaymentForm('#payment-container', PAYMENT_CONFIG, {
+            onSuccess: (data) => {
+                console.log('Payment succeeded:', data)
+                var thankYouUrl = getThankYouUrl(data.id, data.order_id);
+                console.log(thankYouUrl);
+                location.href = thankYouUrl;
+            },
+            onError: (error) => console.error('Payment failed:', error)
+        })
+    } catch(e) {
+        console.log(e);
     }
 }
 

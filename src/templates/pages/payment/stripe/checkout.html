@@ -149,74 +149,20 @@
                                 </div>
                                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                                     <form class="input-group" id="package-form" style="margin-bottom:20px;">
-                                        <select class="form-control form-select active" style="" hidden>                
-                                        </select>
-                                        <div class="input-group-text label-change form-select active">  
-                                        </div>
-                                        <div class="dropdown-packages d-none">
-                                        </div>
+                                        <select class="form-control form-select active" name="pck_name" style="display: none;"></select>
+                                        <div class="input-group-text label-change form-select active"></div>
+                                        <div class="dropdown-packages d-none"></div>
                                     </form>
                                 </div>
                             </div>
-                            <div class="elsa-payment-method row" id="elsa-payment-method">
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    {% comment %} <label for="card-element"
-                                        id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label> {% endcomment %}
-                                    <label for="card-element" id="tooltip-question" class="desktop">
-                                        <div class="tooltip">
-                                            <img width="16px" height="16px" title="" src="{% static "assets/v2/images/help.svg" %}" alt="">
-                                            <span class="tooltiptext">
-                                                We ask for your payment information now so you can enjoy ELSA uninterruptedly after your 7-day trial ends.
-                                                <br />
-                                                If you cancel anytime before the end of the 7-day trial, you won’t be charged.
-                                            </span>
-                                          </div>
-                                          {% trans 'Why do we ask for your payment now?' %}
-                                    </label>
-                                    <label for="card-element"
-                                        id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
-                                </div>
-                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
-                                    <div class="card elsa-card active" style="height: 56px;">
-                                        <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: 0px;">
-                                            <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
-                                            <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
-                                            <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
-                                            <span class="float-left text-body font-weight-semibold name"></span>
-                                            <span class="toggle-icon"></span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                                    <label for="card-element" id="tooltip-question" class="mobile">
-                                        <div class="tooltip">
-                                            <img width="16px" height="16px" title="" src="{% static "assets/v2/images/help.svg" %}" alt="">
-                                            <span class="tooltiptext">
-                                                We ask for your payment information now so you can enjoy ELSA uninterruptedly after your 7-day trial ends.
-                                                <br />
-                                                If you cancel anytime before the end of the 7-day trial, you won’t be charged.
-                                            </span>
-                                          </div>
-                                          {% trans 'Why do we ask for your payment now?' %}
-                                    </label>
-                                </div>
-                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
-                                    <div class="card elsa-card">
-                                        <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
-                                            <i class="elsa-svg icon-paypal mr-3"></i>
-                                            <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
-                                            <span class="toggle-icon"></span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display: none;">
-                                {% include "vn/payment/section/paypal_new_form.html" %}
+                            <h4 class="mb-3">{% trans 'Select a payment method' %}</h4>
+                            <!-- Payment SDK container -->
+                            <div id="payment-container" class="col-12">
+                                <p>Initializing payment SDK...</p>
                             </div>
                             <!-- Stripe -->
                             <div style="margin-top: 20px;">
                                 <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                                    <select class="form-control" id="exampleFormControlSelect1"></select>
                                 </form>
                                 <form id="stripe-form">
                                     <input type="hidden" name="item_name">
@@ -238,30 +184,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="form-group stripe-form-group name hide">
-                                        <h4>{% trans 'Enter your credit card information' %}</h4>
-                                        <label for="name">{% trans 'Name (as appears on your card)' %}</label>
-                                        <input id="name" name="name" class="form-control" value="" required/>
-                                    </div>
-                                    <div class="stripe-form-group cardbox hide">
-                                        <label>{% trans 'Card details' %}</label>
-                                        <div id="card-element" class="card-element"><!--Stripe.js injects the Card Element--></div>
-                                    </div>
-                                    <!-- We'll put the error messages in this element -->
-                                    <p id="card-error" role="alert"></p>
-                                    <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                                    <button id="submit-stripe" type="submit">
-                                        <div class="spinner hidden" id="spinner"></div>
-                                        <span id="button-text">{% trans 'Start My Free 7 Day Trial' %}</span>
-                                    </button>
-                                    {% with package_list='two_years_credit one_year_credit six_months_credit three_months_credit one_month_credit one_year_credit_premium six_months_credit_premium three_months_credit_premium one_month_credit_premium' %}
-                                        {% for membership in package_list.split %}
-                                        <p id="{{ membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                            {% blocktrans with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency days='7' %}A recurring charge of {{ price }} will automatically apply at the end of your trial, starting on <span class="pro-date"></span>. You may cancel at any time before the next billing date. By clicking 'Start My Free {{ days }} Day Trial’, you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
-                                        </p>
-                                        {% endfor %}
-                                    {% endwith %}
-                                    <p>{% blocktrans trimmed %}Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.{% endblocktrans %}</p>
                                 </form>
                             </div>
                         </div>
@@ -305,7 +227,7 @@
                 </div>
             </div>
         </div>
-        
+
     </div>
     <script>
         {% include "promo_campaigns/influencer/js/appsflyer.js" %}
@@ -314,13 +236,12 @@
     {% include "promo_campaigns/main/pro_stripe_checkout.html" %}
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
     <script type="text/javascript">
-
         $('document').ready(() => {
             saveSessionInfo(
-                "{{universal_data.access_token}}", 
-                "{{universal_data.user_id}}", 
-                "{{universal_data.email}}", 
-                "{{universal_data.type}}", 
+                "{{universal_data.access_token}}",
+                "{{universal_data.user_id}}",
+                "{{universal_data.email}}",
+                "{{universal_data.type}}",
                 "{{universal_data.nova_mode}}"
             );
         });
@@ -448,7 +369,7 @@
                 }
             })
         }
-        
+
         $("document").ready(function () {
             const payAsGuest = localStorage.getItem('PAY_AS_GUEST');
             if (payAsGuest === 'true') {
