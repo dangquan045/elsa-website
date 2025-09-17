@@ -1,14 +1,17 @@
 {% load static %}
 {% load i18n %}
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+{% if environ != 'PROD' %}
+<script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% else %}
+<script src="https://elsa-config.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% endif %}
 <script>
 {% if environ != 'PROD' %}
-    <script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
     var base_payment_url = "https://payment-stag.elsanow.io";
     var be_api = "https://staging.elsanow.co";
     var stripe_pk = "pk_test_51IvgVsFCHl1SIGfYdUDl7A8vSoDN79L9ncjYflvs23YeQLORTJ3zB2moa25pKCQKvGRBsnpkGQY78pvLH4AJjUKB006VZC5A0r";
 {% else %}
-    <script src="https://elsa-config.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
     var base_payment_url = "https://pool.elsanow.io/payment";
     var be_api = "https://pool.elsanow.io";
     var stripe_pk = "pk_live_51J4uLjGQZ6mLMCAoCX9rzCjujMZUrqL5OIEW3l6mDVIQkIDafWsa8RHxgASZ1GJ4LGBPFDuFvE3vE4fIZXnPiCU300DSbvpyq1";
