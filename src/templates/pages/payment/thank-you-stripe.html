@@ -278,7 +278,7 @@
 
         .QRcode, #QRcode img {
             display: inline-flex !important;
-        } 
+        }
 
         .download-now {
             display: none;
@@ -294,7 +294,7 @@
         @media (max-width: 768px) {
             .QRcode, #QRcode img {
                 display: none !important;
-            } 
+            }
 
             .download-now {
                 width: 153px;
@@ -385,7 +385,7 @@
         !function (w, d, t) {
         w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++
     )ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-        
+
         ttq.load('CMDOERBC77U483ARVD50');
         }(window, document, 'ttq');
     </script>
@@ -417,7 +417,7 @@
             <div class="row voucher">
                 <div class="loadersmall" style="display: none;"></div>
                 <div class="voucher-redeem" style="display: none;">
-                    {% blocktrans %}Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank"> see the instruction here.</a>{% endblocktrans %} 
+                    {% blocktrans %}Please click the button below to install ELSA Speak application on your mobile device and begin studying. Your login account will be the same one that you used to sign up for ELSA. If you are not sure how to log in, please <a href="https://www.youtube.com/watch?v=y47q6wwvGwA" target="_blank"> see the instruction here.</a>{% endblocktrans %}
                 </div>
                 <div class="voucher-redeem-bogo" style="display: none;">
                     {% trans 'You now have access to ELSA Pro.<br/>Please check your inbox for your gift code.<br/>Open the app and start practicing now.' %}
@@ -459,21 +459,21 @@
                 </div>
                 </br>
                 <div class="row download-below-sub-text" style="display: none; align-items: center;">
-                    {% trans 'If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %} 
+                    {% trans 'If your account has not been upgraded successfully, try to log out and log in to your account again to refresh the content.' %}
                 </div>
             </div>
             <div class="row download-below-content" style="display: inline-flex;align-items: flex-start;flex-direction: column;">
                 <h2>
-                    {% trans 'Just a heads-up!' %} 
+                    {% trans 'Just a heads-up!' %}
                 </h2>
                 <p>
-                    {% trans 'If you previously subscribed to a different subscription or to a free trial of ELSA Speak (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals.' %} 
+                    {% trans 'If you previously subscribed to a different subscription or to a free trial of ELSA Speak (Google Play/ iTunes/ELSA website), please note that you must cancel the subscriptions to stop auto-renewals.' %}
                 </p>
                 <li>
-                    {% trans 'To cancel your in-app subscriptions, <a href="https://support.apple.com/en-us/HT202039" target="_blank">click here for Apple</a> and <a href="https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%3DAndroid&hl=en" target="_blank">here for Google.</a>' %} 
+                    {% trans 'To cancel your in-app subscriptions, <a href="https://support.apple.com/en-us/HT202039" target="_blank">click here for Apple</a> and <a href="https://support.google.com/googleplay/answer/7018481?co=GENIE.Platform%3DAndroid&hl=en" target="_blank">here for Google.</a>' %}
                 </li>
                 <li>
-                    {% trans 'To cancel a subscription subscribed from ELSA website, contact <a href="mailto:support@elsanow.io" target="_blank">support@elsanow.io</a> with your account information for further assistance.' %} 
+                    {% trans 'To cancel a subscription subscribed from ELSA website, contact <a href="mailto:support@elsanow.io" target="_blank">support@elsanow.io</a> with your account information for further assistance.' %}
                 </li>
             </div>
             <div id="access-sa-section" style="display: none;">
@@ -505,7 +505,7 @@
         <div id="payment_redirect" class="flex flex-column align-center px-16 none">
             <div class="flex w-100 justify-between">
                 <img src="{% static "assets/v2/images/logo.svg" %}" alt="logo" class="logo-mb">
-                <a href="/en/profile" id="back-to-profile" style="display: none;" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %} 
+                <a href="/en/profile" id="back-to-profile" style="display: none;" class="grey text align-center flex gap-8 decoration-none">{% trans 'Back to Profile' %}
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M18.7071 6.70711C19.0976 6.31658 19.0976 5.68342 18.7071 5.29289C18.3166 4.90237 17.6834 4.90237 17.2929 5.29289L12 10.5858L6.70711 5.29289C6.31658 4.90237 5.68342 4.90237 5.29289 5.29289C4.90237 5.68342 4.90237 6.31658 5.29289 6.70711L10.5858 12L5.29289 17.2929C4.90237 17.6834 4.90237 18.3166 5.29289 18.7071C5.68342 19.0976 6.31658 19.0976 6.70711 18.7071L12 13.4142L17.2929 18.7071C17.6834 19.0976 18.3166 19.0976 18.7071 18.7071C19.0976 18.3166 19.0976 17.6834 18.7071 17.2929L13.4142 12L18.7071 6.70711Z" fill="#8F8EA1"/>
                     </svg>
@@ -566,7 +566,7 @@
         </div>
     </div>
     {% include "pieces/loader.html" %}
-    
+
     <script>
         {% include "promo_campaigns/influencer/js/appsflyer.js" %}
 
@@ -586,7 +586,7 @@
             }
             return "desktop";
         };
-        
+
         var sendAppsFlyerEvent = (eventName, _product_type, _amount=null) => {
             try {
                 const device_type = getDeviceType();
@@ -606,7 +606,7 @@
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
                     event_properties.site_code = object.page?.pageId || '';
                     const userId = object.profile?.userId || '';
-                    if (userId) {   
+                    if (userId) {
                         event_properties.user_id = userId;
                         if(window.AF) window.AF('pba', 'setCustomerUserId', userId);
                     }
@@ -627,10 +627,10 @@
                     event_properties.login_option = loginOption;
                 }
                 if (window.AF) {
-                    window.AF('pba', 'event', { 
-                        eventType: 'EVENT', 
-                        eventName: eventName, 
-                        eventValue: event_properties 
+                    window.AF('pba', 'event', {
+                        eventType: 'EVENT',
+                        eventName: eventName,
+                        eventValue: event_properties
                     });
                 }
             } catch (e) {
@@ -644,7 +644,7 @@
                     } catch (error) {}
                 }, 2000)
             }
-            
+
         };
 
         var sendGTMEvent = (eventName, _product_type, _amount=null) => {
@@ -666,7 +666,7 @@
                     event_properties.url = object.page?.source_url || window?.document?.referrer || '';
                     event_properties.site_code = object.page?.pageId || '';
                     const userId = object.profile?.userId || '';
-                    if (userId) {   
+                    if (userId) {
                         event_properties.user_id = userId;
                     }
                 }
@@ -701,7 +701,7 @@
                     } catch (error) {}
                 }, 2000)
             }
-            
+
         };
     </script>
     <script src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
@@ -736,10 +736,10 @@
             }
             else {
                 if(media_source_app != ""){
-                    app_download_CTA.setAttribute("href", onelink + "?pid=" + media_source_app + "&&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");   
+                    app_download_CTA.setAttribute("href", onelink + "?pid=" + media_source_app + "&&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");
                 }
                 else {
-                    app_download_CTA.setAttribute("href", onelink + "?&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");   
+                    app_download_CTA.setAttribute("href", onelink + "?&c=thank_you_page&af_custom_action=goto&af_custom_location=elsa_ai");
                 }
             }
         }
@@ -784,7 +784,7 @@
             var OS = getMobileOperatingSystem();
             if(OS != 'unknown')
                 $('#premium-cta-text').removeClass('none');
-            if(OS == 'iOS') 
+            if(OS == 'iOS')
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
                 $('#google1').removeClass('none');
@@ -801,7 +801,7 @@
             var OS = getMobileOperatingSystem();
             if(OS != 'unknown')
                 $('#premium-cta-text').removeClass('none');
-            if(OS == 'iOS') 
+            if(OS == 'iOS')
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
                 $('#google1').removeClass('none');
@@ -820,7 +820,7 @@
             var OS = getMobileOperatingSystem();
             if(OS != 'unknown')
                 $('#pro-cta-text').removeClass('none');
-            if(OS == 'iOS') 
+            if(OS == 'iOS')
                 $('#apple1').removeClass('none');
             else if(OS == 'Android')
                 $('#google1').removeClass('none');
@@ -975,7 +975,7 @@
                             $('.success').show();
                             if (data.description.includes('bogosa') || data.product_type == 'premium') {
                                 $('.voucher-redeem-bogosa').show();
-                                // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1) 
+                                // if (document.referrer.indexOf('/profile/upgrade-checkout') > -1)
                                 //     $('#access-sa-section').hide();
                                 // else
                                 //     $('#access-sa-section').show();
@@ -999,7 +999,7 @@
                         } else if (data.status == 'pending') {
                             $('.voucher-not-created').show();
                         }
-                        
+
                         //showProductPageContent();
                         stopLoadingL();
                     },
@@ -1068,8 +1068,8 @@
                             checkVoucher = setInterval(checkVoucherCreated, 15000);
                         }
 
-                        // stopLoadingL();
-                        
+                        stopLoadingL();
+
                     },
                     error: function (jqXhr, textStatus, errorThrown) {
                         console.log(errorThrown);

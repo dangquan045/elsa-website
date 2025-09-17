@@ -23,6 +23,7 @@ from elsawebsite.utils import ELSA_INFO, s3
 import logging
 from django.utils import timezone
 from datetime import datetime
+import time
 logger = logging.getLogger(__name__)
 
 
@@ -71,7 +72,7 @@ class GrowthLandingPage(BaseLandingView):
             return json.loads(base64.b64decode(encoded_auth_data.replace('"', '')).decode("utf-8"))
         except:
             return None
-        
+
     @classmethod
     def _get_user_profile(cls, access_token: str):
         try:
@@ -89,7 +90,7 @@ class GrowthLandingPage(BaseLandingView):
         except Exception as e:
             logger.error("[UNIVERSAL_SIGNIN][CRM] Get user profile failed by {e}")
             return None
-    
+
     @classmethod
     def _get_user_entitlement(cls, access_token: str):
         try:
@@ -107,16 +108,16 @@ class GrowthLandingPage(BaseLandingView):
         except Exception as e:
             logger.error("[UNIVERSAL_SIGNIN][CRM] Get user entitlement failed by {e}")
             return None
-        
-    
+
+
     @classmethod
     def _get_selected_package_product_type(cls, product_type, selected_package):
         if selected_package in product_type:
             return product_type.get(selected_package)
-        
+
         if isinstance(selected_package, str) and 'premium' in selected_package:
             return 'premium'
-        
+
         return None
 
 
@@ -201,7 +202,7 @@ class GrowthLandingPage(BaseLandingView):
 
             if pricing_boxes_setting.get('lifetime_membership_combo_elsa_pro_ai_role_play_sa'):
                 benefit_product_type = 'combo_lt_cb'
-            
+
             auth_data = {}
             encoded_auth_data = request.COOKIES.get('auth_data', None)
             selected_package = request.GET.get('selected_package')
@@ -238,11 +239,11 @@ class GrowthLandingPage(BaseLandingView):
                                         is_redirect_to_profile_page = False
                                     if selected_package in self.PRO_PRODUCTS:
                                         is_redirect_to_profile_page = False
-                                        
+
                                 if is_redirect_to_profile_page:
                                     logger.info(f'[UNIVERSAL_SIGNIN][CRM] Redirect to /en/profile')
                                     return HttpResponseRedirect("/en/profile")
-                                
+
                     auth_data = {
                         'is_b2b_user': user_profile.get('is_b2b_user'),
                         'nova_mode': user_profile.get('nova_mode'),
@@ -255,7 +256,7 @@ class GrowthLandingPage(BaseLandingView):
                     logger.info(f'[UNIVERSAL_SIGNIN][CRM] Redirect to {request.path}')
                 else:
                     logger.error(f'[UNIVERSAL_SIGNIN][CRM] decode encoded_auth_data failed')
-                            
+
             exchange_price_value = 0
             exchange_price_data = {}
             if pricing_boxes_setting.get('lifetime_membership_premium', {}).get('discount_type', '') == 'exchange_price':
@@ -296,6 +297,7 @@ class GrowthLandingPage(BaseLandingView):
                 'auth_data': auth_data,
                 'selected_package': request.GET.get("selected_package"),
                 'exchange_price_value': exchange_price_value,
+                'timestamp': int(time.time())
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }

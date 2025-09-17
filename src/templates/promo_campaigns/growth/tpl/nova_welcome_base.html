@@ -59,7 +59,7 @@
     {% elif query_json and query_json.for_qa_only %}
 
         <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
-        
+
     {% endif %}
     <style>
       {% include "promo_campaigns/growth/css/nova_feature.css" %}
@@ -68,7 +68,7 @@
         .td {
             width: 655px;
         }
-  
+
         .welcome-header-bg {
             background: url({{info.section_background_desktop|default:"https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-new.png"}});
             /* background-size: 100% 100%; */
@@ -85,7 +85,7 @@
               /* min-height: 720px; */
               height: 100vw;
           }
-          
+
         }
         .hide {
             display: None !important;
@@ -201,10 +201,10 @@
     {% if info.nova_show_pro_pre_comparison %}
       {% include "promo_campaigns/growth/nova_pro-pre_comparison.html" %}
     {% endif %}
-    
+
     <div class="nova"></div>
     {% include "promo_campaigns/growth/nova_feature.html" %}
-    
+
     {% include "promo_campaigns/growth/nova_testimonial.html" %}
 
     <section id="body-section-4" class="text-center">
@@ -312,6 +312,7 @@
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+<script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>

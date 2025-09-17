@@ -354,88 +354,15 @@
                     </div>
                     <div class="elsa-payment-method row" id="elsa-payment-method">
                         <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                            <label for="card-element"
-                                   id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>
-                            <label for="card-element"
-                                   id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
+                            <h4 class="mb-3">{% trans 'Select a payment method' %}</h4>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
-                            <div class="card elsa-card active" style="height: 56px;">
-                                <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
-                                    <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
-                                    <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
-                                    <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
-                                    <span class="float-left text-body font-weight-semibold name"></span>
-                                    <span class="toggle-icon"></span>
-                                </a>
-                            </div>
+                        <!-- Payment SDK container -->
+                        <div id="payment-container" class="col-12">
+                            <p>Initializing payment SDK...</p>
                         </div>
-                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
-                            <div class="card elsa-card">
-                                <a class="card-header collapsed" data-membership="" href="javascript:;" id="elsa-paypal">
-                                    <i class="elsa-svg icon-paypal mr-3"></i>
-                                    <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
-                                    <span class="toggle-icon"></span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div style="display: none;">
-                        {% include "vn/payment/section/paypal_new_form.html" %}
-                    </div>
-                    <!-- Stripe -->
-                    <div style="margin-top: 20px;">
-                        <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                            <select class="form-control" id="exampleFormControlSelect1"></select>
-                        </form>
-                        <form id="stripe-form">
+                        <form action="/" method="POST" id="stripe-form">
                             <input type="hidden" name="item_name">
                             <input type="hidden" name="order_no">
-                            <div class="form-group stripe-form-group hide" id="email-form-group">
-                                <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
-                                <input id="email" name="email" class="form-control" value="" required/>
-                            </div>
-                            <div class="form-group stripe-form-group name hide">
-                                <label for="name">{% trans 'Name (as appears on your card)' %}</label>
-                                <input id="name" name="name" class="form-control" value="" required/>
-                            </div>
-                            <div class="stripe-form-group cardbox hide">
-                                <label>{% trans 'Card details' %}</label>
-                                <div id="card-element" class="card-element"><!--Stripe.js injects the Card Element--></div>
-                            </div>
-                            <!-- We'll put the error messages in this element -->
-                            <p id="card-error" role="alert"></p>
-                            <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                            <div id="pay-conflict-error" style="display: none;">
-                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">{% trans 'Sign out and use another account.' %}</a>
-                            </div>
-                            <button id="submit-stripe" type="submit">
-                                <div class="spinner hidden" id="spinner"></div>
-                                {% if content.pricing_boxes %}
-                                    {% for membership in prices.base_prices %}
-                                        {% with button=content.pricing_boxes|get_item:membership %}
-                                            {% if button.payment_box_button_text %}
-                                                <span class="{{membership}}-trial-days payment-sub-button" style="display: none">
-                                                    {{ button.payment_box_button_text }}
-                                                </span>
-                                            {% else %}
-                                                <span id="button-text" class="{{membership}}-trial-days payment-sub-button" style="display: none">{% trans 'Subscribe' %}</span>
-                                            {% endif %}
-                                        {% endwith %}
-                                    {% endfor %}
-                                {% else %}
-                                    <span id="button-text" >{% trans 'Subscribe' %}</span>
-                                {% endif %}
-                            </button>
-                            {% for membership in prices.discount_prices %}
-                                <p id="{{membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                    {% if prices.trial_period_days|get_item:membership == 0 %}
-                                    {% blocktrans with intro_price=prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A charge of {{ intro_price }} will apply today. After that a recurring charge of {{ price }} will apply for next billing dates starting on <span class="date"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
-                                    {% else %}
-                                    {% blocktrans with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
-                                    {% endif %}
-                                </p>
-                            {% endfor%}
                         </form>
                     </div>
                 </div>

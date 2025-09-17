@@ -58,13 +58,13 @@
     {% elif query_json and query_json.for_qa_only %}
 
         <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
-        
+
     {% endif %}
     <style>
         .td {
             width: 655px;
         }
-  
+
         .welcome-header-bg {
             background: url({{info.section_background_desktop|default:"https://d1t11jpd823i7r.cloudfront.net/dlp/header-bg-new.png"}});
             /* background-size: 100% 100%; */
@@ -81,7 +81,7 @@
               /* min-height: 720px; */
               height: 100vw;
           }
-          
+
         }
         .hide {
             display: None !important;
@@ -173,9 +173,9 @@
     {% if info.show_premium_pro_feature %}
       {% include "promo_campaigns/growth/premium_pro_feature.html" %}
     {% endif %}
-    
+
     {% include "promo_campaigns/growth/benefits.html" %}
-    
+
     {% include "promo_campaigns/growth/testimonial.html" %}
 
     <section id="body-section-4" class="text-center">
@@ -284,6 +284,7 @@
 <script defer src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
+<script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 

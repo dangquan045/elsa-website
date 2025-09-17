@@ -97,6 +97,16 @@ class Tweak2(Tweak):
         return _.split('__')
 
     @classmethod
+    def get_order_id_by_session(cls, session):
+        try:
+            today = timezone.now().date()
+            _order = cls._model.objects.filter(session=session, created__date=today).order_by('-created').first()
+            return _order.order_no if _order else None
+        except:
+            logger.exception(f'No record found for session {session} in {cls._model.__name__}')
+            return None
+
+    @classmethod
     def get_user_info(cls, order_no):
         session = cls.get_order_session(order_no)
         return cls.break_info(session)
@@ -1996,9 +2006,13 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
                               discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
                               extra_info={}):
     order_id = crm_id  # generate
-    request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
+    request_id = StripeSubTweak.combine_info(membership, phone, email, discount_code,
                                              price_reducing_code, data_type,
                                              name, lead_source)
+    order_no = StripeSubTweak.get_order_id_by_session(request_id)
+    if order_no is not None:
+        return order_no
+
     data = {
         "crm_id": crm_id,
         "membership": membership,
@@ -2032,8 +2046,11 @@ def generate_stripe_onetime_order(amount_order, order_description, membership, n
                                               name,
                                               str(amount_order),
                                               currency,
-                                              lead_source,
-                                              crm_id)
+                                              lead_source)
+    order_id = StripeOnetimeTweak.get_order_id_by_session(session)
+    if order_id is not None:
+        return order_id
+
     data = {
         "crm_id": crm_id,
         "membership": membership,

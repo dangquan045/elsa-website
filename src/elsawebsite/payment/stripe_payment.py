@@ -68,38 +68,40 @@ class StripeSubOrder(BaseStripePayment):
 
         if not record_id:
             record_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
-                                                                                         discount_code=discount_code,
-                                                                                         currency=currency)
 
-        user_token = ''
-        extra_info = {
-            'token': session_token,
-            'pay_with_account': pay_with_account,
-            'country': get_country(request),
-            'language': request.LANGUAGE_CODE
-        }
+        try:
+            order_description, amount_order = self.get_first_discount_amount_and_description(membership, discount_code=discount_code, currency=currency)
 
-        if pay_with_account == 'true':
-            msg = f"{session_token} {int(time.time())}"
-            base64_bytes = base64.b64encode(msg.encode('ascii'))
-            user_token = base64_bytes.decode('ascii')
+            user_token = ''
+            extra_info = {
+                'token': session_token,
+                'pay_with_account': pay_with_account,
+                'country': get_country(request),
+                'language': request.LANGUAGE_CODE
+            }
 
-        obj = {
-            'order_id': payment_portal.generate_stripe_sub_order(amount_order,
-                                                                 order_description,
-                                                                 membership,
-                                                                 name,
-                                                                 phone,
-                                                                 email,
-                                                                 record_id,
-                                                                 discount_code,
-                                                                 data_type=_type,
-                                                                 lead_source=lead_source,
-                                                                 extra_info=extra_info),
-            'user_token': user_token,
-        }
-        return HttpResponse(json.dumps(obj), content_type='application/json')
+            if pay_with_account == 'true':
+                msg = f"{session_token} {int(time.time())}"
+                base64_bytes = base64.b64encode(msg.encode('ascii'))
+                user_token = base64_bytes.decode('ascii')
+
+            obj = {
+                'order_id': payment_portal.generate_stripe_sub_order(amount_order,
+                                                                    order_description,
+                                                                    membership,
+                                                                    name,
+                                                                    phone,
+                                                                    email,
+                                                                    record_id,
+                                                                    discount_code,
+                                                                    data_type=_type,
+                                                                    lead_source=lead_source,
+                                                                    extra_info=extra_info),
+                'user_token': user_token,
+            }
+            return HttpResponse(json.dumps(obj), content_type='application/json')
+        except Exception as e:
+            raise e
 
 
 def get_sub_payment_type(event):
@@ -463,9 +465,7 @@ class StripeOnetimeOrder(BaseStripePayment):
 
         if not crm_id:
             crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        order_description, amount_order = self.get_first_discount_amount_and_description(membership,
-                                                                                         discount_code=discount_code,
-                                                                                         currency=currency)
+        order_description, amount_order = self.get_first_discount_amount_and_description(membership,discount_code=discount_code, currency=currency)
 
         user_token = ''
         extra_info = {
@@ -782,7 +782,8 @@ class StripeCheckout(BaseLandingView):
             'prices': self.get_prices(request),
             'configuration_global': configuration(),
             'query_json': self.get_query_json(request),
-            'universal_data': universal_signin_data
+            'universal_data': universal_signin_data,
+            'timestamp': int(time.time()),
         })
 
 
