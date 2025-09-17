@@ -284,7 +284,11 @@
 <script defer src="{% static "assets/v2/scripts/dlp/jquery-3.6.0.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/dlp/jquery.lazy.min.js" %}?t=1539184848"></script>
+{% if environ != 'PROD' %}
 <script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% else %}
+<script src="https://elsa-config.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% endif %}
 <script defer src="{% static "assets/v2/scripts/dlp/owl.carousel.min.js" %}?t=1539184848"></script>
 <script defer src="{% static "assets/v2/scripts/countdown.js" %}"></script>
 
