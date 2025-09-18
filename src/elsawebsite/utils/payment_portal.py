@@ -2006,12 +2006,9 @@ def generate_stripe_sub_order(amount_order, order_description, membership, name,
                               discount_code, price_reducing_code='', data_type='LEAD', lead_source='',
                               extra_info={}):
     order_id = crm_id  # generate
-    request_id = StripeSubTweak.combine_info(membership, phone, email, discount_code,
+    request_id = StripeSubTweak.combine_info(crm_id, membership, phone, email, discount_code,
                                              price_reducing_code, data_type,
                                              name, lead_source)
-    order_no = StripeSubTweak.get_order_id_by_session(request_id)
-    if order_no is not None:
-        return order_no
 
     data = {
         "crm_id": crm_id,
