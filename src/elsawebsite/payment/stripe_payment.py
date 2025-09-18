@@ -264,7 +264,7 @@ class StripeSubNotify(BaseStripePayment):
                           campaign_info={},
                           package_dict=package_dict)
 
-    def get_order_no(self, _id, payment_info):
+    def get_order_no(self, _id):
         # unique id on dynamodb table
         return self._tweak.build_order_no(_id)
 
@@ -330,7 +330,7 @@ class StripeSubNotify(BaseStripePayment):
         status = data.get('status')
         next_bill = data.get('next_bill')
         start = data.get('start')
-        order_no = payment_request_id
+        order_no = self.get_order_no(payment_request_id)
         all_data = self._tweak.get_all_data(order_no)
         product_type = data.get('product_type')
         try:
