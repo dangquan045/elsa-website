@@ -65,8 +65,11 @@
                 content_name: method
             });
         } else {
-            const event_id = 'Purchase_325175681738700_{{ order_no }}'
-            if (currency.toUpperCase() === 'VND') {
+            if (currency.toUpperCase() === 'VND' || currency.toUpperCase() === 'TWD') {
+                let event_id = 'Purchase_325175681738700_{{ order_no }}'
+                if (currency.toUpperCase() === 'TWD') {
+                    event_id = 'Purchase_378771627757579_{{ order_no }}'
+                }
                 fbq('track', 'Purchase', {
                     value: amt,
                     currency: currency.toUpperCase(),
@@ -91,7 +94,7 @@
                 value: 0,
                 currency: currency.toUpperCase(),
             });
-        } 
+        }
     }
     // {{method}} {{amt}} {{currency}} {{ is_trial|yesno:"true,false" }}
     {% if method != 'stripe' %}  // for stripe need to check if payment success
