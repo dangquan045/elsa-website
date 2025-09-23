@@ -42,6 +42,12 @@
     {% if currency == "IDR" %}
     fbq('init', '743114263958892');
     {% endif %}
+    {% if currency == "TWD" %}
+    fbq('init', '378771627757579');
+    {% endif %}
+    {% if currency == "HKD" %}
+    fbq('init', '972997310730275');
+    {% endif %}
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
     function facebookEvent(amt, currency, is_trial, method, is_global=false) {
@@ -65,10 +71,12 @@
                 content_name: method
             });
         } else {
-            if (currency.toUpperCase() === 'VND' || currency.toUpperCase() === 'TWD') {
+            if (currency.toUpperCase() === 'VND' || currency.toUpperCase() === 'TWD' || currency.toUpperCase() === 'HKD') {
                 let event_id = 'Purchase_325175681738700_{{ order_no }}'
                 if (currency.toUpperCase() === 'TWD') {
                     event_id = 'Purchase_378771627757579_{{ order_no }}'
+                } else if (currency.toUpperCase() === 'HKD') {
+                    event_id = 'Purchase_972997310730275_{{ order_no }}'
                 }
                 fbq('track', 'Purchase', {
                     value: amt,
