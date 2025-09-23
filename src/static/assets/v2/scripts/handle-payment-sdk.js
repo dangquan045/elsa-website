@@ -48,7 +48,9 @@ let PAYMENT_CONFIG = {
     email: null,
     payment_type: null,
     user_id: null,
-    access_token: null
+    access_token: null,
+    source_url: null,
+    site_code: null
 }
 
 let PAYMENT_METHOD_ID = '-1';
@@ -315,7 +317,8 @@ function checkStripe() {
         // not call first time
         stopLoadingL();
     } else {
-        // if (_package.startsWith('lifetime_membership') || _package.startsWith('two_year')) {
+        PAYMENT_CONFIG.source_url = getSourceUrl();
+        PAYMENT_CONFIG.site_code = getSiteId();
         if (getPackageType(_package) == 'onetime') {
             data.product_id = prices['onetime'][data.membership];
             stripeOnetimeOrder(data).then(stopLoadingL);
@@ -462,6 +465,11 @@ function makeOnetimeOrder() {
                         // if package not exist in onetime then show error
                         showUpgradeErrorModal();
                     }
+                    if (prices.promo && prices.promo.onetime && prices.promo.onetime[membership] && prices.promo.onetime[membership].is_promotion_applied) {
+                        PAYMENT_CONFIG['promotion_code'] =  prices.promo.code.code || ''
+                        PAYMENT_CONFIG['promotion_token'] = prices.promo.onetime[membership].promotion_token
+                    }
+                    PAYMENT_CONFIG['return_url'] = `${location.origin}/payment/thank-you/stripe`;
                     // save for another call
                     Object.assign(STRIPE_DATA, {
                         [order.membership]: payment.order_id
@@ -589,13 +597,18 @@ function makeSubscriptionOrder() {
                     PAYMENT_CONFIG.access_token = order.session_token;
                 }
 
-
                 if (prices.subscription && (order.membership in prices.subscription)) {
                     PAYMENT_CONFIG.product_id = prices.subscription[order.membership];
                 } else {
                     // if package not exist in subscription then show error
                     showUpgradeErrorModal();
                 }
+
+                if (prices.promo && prices.promo.subscription && prices.promo.subscription[membership] && prices.promo.subscription[membership].is_promotion_applied) {
+                    PAYMENT_CONFIG['promotion_code'] =  prices.promo.code.code || ''
+                    PAYMENT_CONFIG['promotion_token'] = prices.promo.subscription[membership].promotion_token
+                }
+                PAYMENT_CONFIG['return_url'] = `${location.origin}/payment/thank-you/sub_stripe`;
                 // save for another call
                 Object.assign(STRIPE_DATA, {
                     [order.membership]: payment.order_id
