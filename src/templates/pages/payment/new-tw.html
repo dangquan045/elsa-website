@@ -233,7 +233,7 @@
             margin-left: 16px;
             margin-right: 16px;
         }
-        
+
         .welcome-title {
             font-size: 24px;
         }
@@ -259,12 +259,21 @@
 {%endblock%}
 {%block scriptGTM%}
 <!-- Google Tag Manager -->
+{% if currency == "TWD" %}
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 	})(window,document,'script','dataLayer','GTM-N2M8XH49');</script>
-	<!-- End Google Tag Manager -->
+{% endif %}
+{% if currency == "HKD" %}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W2C467CD');</script>
+{% endif %}
+<!-- End Google Tag Manager -->
 <script>
     var membership = '{{voucher_list.0|split_description|lower}}'.replaceAll(' ', '_');
     window.dataLayer.push({
@@ -281,8 +290,12 @@
 {%endblock%}
 {%block content%}
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2M8XH49"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{% if currency == "TWD" %}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2M8XH49" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{% endif %}
+{% if currency == "HKD" %}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W2C467CD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{% endif %}
 <!-- End Google Tag Manager (noscript) -->
 <nav class="navbar">
     <div class="navbar__logo">
@@ -374,7 +387,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             {% endif %}
 
             {% for voucher in voucher_list %}
-                
+
                 <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
                 <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
                 <script type="text/javascript">
