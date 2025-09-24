@@ -22,9 +22,11 @@
                     </p>
                     {% endif %}
                     {% if discount_percent and discount_percent != 0 %}
-                        <p class="discount inf-flex inf-align-center">
+                        {% if not extra_info.hide_discount %}
+                        <p class="discount inf-flex inf-align-center a">
                             <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                         </p>
+                        {% endif %}
                         <p class="price">
                             {{ discount_prices|intcomma:False|currency:prices.currency }}
                         </p>

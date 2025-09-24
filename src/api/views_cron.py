@@ -339,10 +339,15 @@ class PaypalCron(PayPal):
         }
 
         # ------------------------------------------------------------------------------------
-        voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
+        try:
+            voucher_list = self.success_payment(tx, crm_id, _type, customer_name, customer_country, customer_email, phone,
                                             lead_source, discount_code, price_reducing_code, membership, quantity,
                                             amt, currency,
                                             device, settings.PAYPAL_METHOD, payment_info, language=language)
+        except Exception as e:
+            logger.error(f"cron/paypal: could not handle success payment: {str(e)}")
+            voucher_list = []
+            pass
 
         row.voucher = ','.join(voucher_list)
         try:
@@ -350,9 +355,13 @@ class PaypalCron(PayPal):
         except:
             logger.exception('save paypal voucher')
 
-        is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
-        self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
-                        is_auto_redeem=is_auto_redeem, product_types=self.get_product_types(self.package_dict))
+        try:
+            is_auto_redeem = self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
+            self.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
+                            is_auto_redeem=is_auto_redeem, product_types=self.get_product_types(self.package_dict))
+        except Exception as e:
+            logger.error(f"cron/paypal: the redeem/send email not working correctly: {str(e)}")
+            pass
         return HttpResponse('[done]')
 
 
