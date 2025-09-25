@@ -55,7 +55,7 @@
 
 {% else %}
 
-    <script defer src="{% static "assets/v2/scripts/handle-payment-sdk.js" %}?v=1.0.3"></script>
+    <script defer src="{% static "assets/v2/scripts/handle-payment-sdk.js" %}?v=1.0.4"></script>
 
 {% endif %}
 <script defer src="/api/hmacapi.js"></script>
@@ -73,11 +73,11 @@
 
 {% else %}
 
-<script defer src="{% static "assets/v2/scripts/pay-add-method-product-page-checkout.js" %}?v=1.1.0"></script>
+<script defer src="{% static "assets/v2/scripts/pay-add-method-product-page-checkout.js" %}?v=2.0.0"></script>
 
 {% endif %}
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
-<script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script>
+<!-- <script defer src="https://js.stripe.com/v3/" onload="stripeReadyHandler()"></script> -->
 {% if environ != 'DEV' %}
     <script defer src="{% static "assets/js/tool/sentry.js" %}?v=1.0"></script>
     {% include "promo_campaigns/section/amplitude.html" %}

@@ -448,6 +448,7 @@ function makeOnetimeOrder() {
             order,
             function (data, _status, _xhr) {
                 if (data['order_no']) {
+                    const membership = order.membership;
                     PAYMENT_CONFIG.order_id = data.order_no;
                     PAYMENT_CONFIG.email = order.email;
                     PAYMENT_CONFIG.user_id = getSessionUserId();
@@ -584,6 +585,7 @@ function makeSubscriptionOrder() {
             data: order,
             dataType: 'json',
             success: function (data) {
+                const membership = order.membership;
                 PAYMENT_CONFIG.order_id = data.order_id;
                 PAYMENT_CONFIG.email = order.email;
                 PAYMENT_CONFIG.user_id = getSessionUserId();

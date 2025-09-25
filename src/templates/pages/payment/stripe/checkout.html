@@ -162,28 +162,9 @@
                             </div>
                             <!-- Stripe -->
                             <div style="margin-top: 20px;">
-                                <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                                </form>
                                 <form id="stripe-form">
                                     <input type="hidden" name="item_name">
                                     <input type="hidden" name="order_no">
-                                    <div class="form-group stripe-form-group hide" id="email-form-group">
-                                        <h4>{% trans 'Checkout information' %}</h4>
-                                        <p class="note hidden">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.54175 1.11208C8.19688 0.958733 7.80317 0.958733 7.45829 1.11208C7.19194 1.23052 7.01892 1.43913 6.89852 1.60911C6.78014 1.77624 6.6534 1.99519 6.51402 2.23599L1.00258 11.7557C0.862641 11.9974 0.735472 12.217 0.649245 12.4034C0.561611 12.5928 0.466542 12.8475 0.496841 13.1381C0.536048 13.5142 0.733076 13.8559 1.03889 14.0782C1.27522 14.2501 1.54321 14.2954 1.75105 14.3144C1.95555 14.3332 2.20932 14.3332 2.48858 14.3332H13.5114C13.7907 14.3332 14.0445 14.3332 14.249 14.3144C14.4568 14.2954 14.7248 14.2501 14.9612 14.0782C15.267 13.8559 15.464 13.5142 15.5032 13.1381C15.5335 12.8475 15.4384 12.5928 15.3508 12.4034C15.2646 12.217 15.1374 11.9974 14.9975 11.7558L9.48601 2.23596C9.34664 1.99518 9.2199 1.77623 9.10153 1.60911C8.98113 1.43913 8.80811 1.23052 8.54175 1.11208ZM8.66671 5.99984C8.66671 5.63165 8.36823 5.33317 8.00004 5.33317C7.63185 5.33317 7.33337 5.63165 7.33337 5.99984V8.6665C7.33337 9.03469 7.63185 9.33317 8.00004 9.33317C8.36823 9.33317 8.66671 9.03469 8.66671 8.6665V5.99984ZM8.00004 10.6665C7.63185 10.6665 7.33337 10.965 7.33337 11.3332C7.33337 11.7014 7.63185 11.9998 8.00004 11.9998H8.00671C8.3749 11.9998 8.67337 11.7014 8.67337 11.3332C8.67337 10.965 8.3749 10.6665 8.00671 10.6665H8.00004Z" fill="#FF9500"/>
-                                            </svg>
-                                            {% trans 'Note that you will use this email to login in the ELSA app later.' %}
-                                        </p>
-                                        <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
-                                        <div class="email-input">
-                                            <input id="email" name="email" class="form-control" value="" required/>
-                                            <div class="edit-email hidden">
-                                                {% trans 'Not sure?' %}
-                                                <span>{% trans 'Edit email' %}</span>
-                                            </div>
-                                        </div>
-                                    </div>
                                 </form>
                             </div>
                         </div>

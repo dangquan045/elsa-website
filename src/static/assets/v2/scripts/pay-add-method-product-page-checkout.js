@@ -97,12 +97,6 @@ function selectPackageGeneral(package) {
     }
     $(".plan-summary").hide();
     $(`#${package}_summary`).show();
-    var e = $(this).data("type");
-
-    $('#paypal-form input[name="item_name"]').val(membership);
-    // we using currency USD for currency not support paypal
-    $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership] : prices.discount_prices[membership]);
-    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
 
     $('#stripe-form input[name="item_name"]').val(membership);
 
@@ -170,12 +164,6 @@ function selectPackage(package) {
 
     $(".plan-summary").hide();
     $(`#${package}_summary`).show();
-    var e = $(this).data("type");
-
-    $('#paypal-form input[name="item_name"]').val(membership);
-    // we using currency USD for currency not support paypal
-    $('#paypal-form input[name="amount"]').val((prices.usd_require || _getParam('currency') == 'usd') ? prices.usd[membership] : prices.discount_prices[membership]);
-    $('#paypal-form input[name="currency_code"]').val((prices.usd_require || _getParam('currency') == 'usd') ? 'USD' : prices.currency.toUpperCase());
 
     $('#stripe-form input[name="item_name"]').val(membership);
 }
