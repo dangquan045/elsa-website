@@ -352,9 +352,30 @@
                         {% endfor %}
                         </div>
                     </div>
+                    <h4 class="mb-3">{% trans 'Select a payment method' %}</h4>
                     <div class="elsa-payment-method row" id="elsa-payment-method">
-                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                            <h4 class="mb-3">{% trans 'Select a payment method' %}</h4>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
+                            <div class="card elsa-card active" style="height: 56px;">
+                                <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
+                                    <img src="{% static "assets/v2/images/mastercard.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/visa.png" %}?v=0.0.13" width="36">&nbsp;&nbsp;
+                                    <img src="{% static "assets/v2/images/amex.png" %}?v=0.0.13" width="36">
+                                    <span class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
+                            <div class="card elsa-card">
+                                <a class="card-header collapsed" href="javascript:;" data-membership="{{membership}}" id="elsa-paypal">
+                                    <i class="elsa-svg icon-paypal mr-3"></i>
+                                    <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
+                                    <span class="toggle-icon"></span>
+                                </a>
+                            </div>
+                        </div>
+                        <div style="display: none;">
+                            {% include "vn/payment/section/paypal_new_form.html" %}
                         </div>
                         <!-- Payment SDK container -->
                         <div id="payment-container" class="col-12">
