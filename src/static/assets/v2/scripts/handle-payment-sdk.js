@@ -473,7 +473,7 @@ function makeOnetimeOrder() {
                     PAYMENT_CONFIG['return_url'] = `${location.origin}/payment/thank-you/stripe`;
                     // save for another call
                     Object.assign(STRIPE_DATA, {
-                        [order.membership]: payment.order_id
+                        [membership]: payment.order_id
                     });
                 } else {
                     stopLoadingL();
@@ -613,7 +613,7 @@ function makeSubscriptionOrder() {
                 PAYMENT_CONFIG['return_url'] = `${location.origin}/payment/thank-you/sub_stripe`;
                 // save for another call
                 Object.assign(STRIPE_DATA, {
-                    [order.membership]: payment.order_id
+                    [membership]: payment.order_id
                 });
             }
         }).fail(function (_xhr, _status, _error) {

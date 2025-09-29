@@ -293,20 +293,17 @@ nav img {
 }
 
 #package-form:after {
-    content: '\f078';
-    font: normal normal normal 15px/1 FontAwesome;
-    color: #478DFF;
-    -webkit-transform: rotate(0deg);
-    -moz-transform: rotate(0deg);
-    -ms-transform: rotate(0deg);
-    transform: rotate(0deg);
+    content: "";
+    border-bottom: 3px solid #478DFD;
+    border-right: 3px solid #478dfd;
+    transform: rotate(45deg);
     right: 30px;
     top: 25px;
-    padding: 0 0 2px;
     position: absolute;
     z-index: 103;
     cursor: pointer;
-    pointer-events: none;
+    width: 12px;
+    height: 12px;
 }
 
 #tooltip-question {

@@ -16,7 +16,7 @@
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM"/>
 
     <title>ELSA {{ deal_name }} </title>
-    
+
     <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
 
     <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -1412,7 +1412,7 @@
             flex-direction: row;
             padding-bottom: 5em;
         }
-        
+
         .testimonials h1 {
             width: 100%;
             margin: 1.75em 0;
@@ -1423,13 +1423,13 @@
             line-height: 1.5em;
             letter-spacing: 0.2px;
         }
-        
+
         .testimonials .slider-item {
             max-width: 120em;
             width: 100%;
             justify-content: space-between;
         }
-        
+
         .testimonials .slider-item .testimonial {
             max-width: 50.4em;
             width: 100%;
@@ -1439,11 +1439,11 @@
             background: rgba(18, 17, 49, 0.02);
             border-radius: 1.6em;
         }
-        
+
         .testimonials .slider-item .testimonial .double-quote {
             width: 5.6em;
         }
-        
+
         .testimonials .slider-item .testimonial .name {
             font-size: 1.6em;
             font-weight: 600;
@@ -1452,7 +1452,7 @@
             line-height: 1.5em;
             letter-spacing: 0.2px;
         }
-        
+
         .testimonials .slider-item .testimonial .desig {
             font-size: 1.6em;
             margin: 0;
@@ -1460,8 +1460,8 @@
             letter-spacing: 0.2px;
             color: #8181A5;
         }
-        
-        .testimonials .slider-item .testimonial .description { 
+
+        .testimonials .slider-item .testimonial .description {
             font-size: 1.6em;
             line-height: 1.5em;
             letter-spacing: 0.2px;
@@ -1470,17 +1470,17 @@
             flex-grow: 1;
             color: #121131;
         }
-        
+
         .testimonials .show {
             display: none;
         }
-        
+
         .testimonials .slider-item .testimonial .avatar {
             width: 4.8em;
             height: 4.8em;
             border-radius: 10em;
         }
-        
+
         .testimonials .carousel-indicators {
             position: relative;
             right: 0;
@@ -1495,7 +1495,7 @@
             padding-left: 0;
             list-style: none;
         }
-        
+
         .testimonials .carousel-indicators li {
             width: 0.8em;
             height: 0.8em;
@@ -1513,31 +1513,31 @@
             opacity: 1;
             border: none;
         }
-        
+
         .testimonials .carousel-indicators .active {
             background: #478DFF;
             width: 6.7em;
         }
-        
+
         .testimonial-nav {
             position: absolute !important;
             top: 32em;
             width: 100%;
             z-index: 15;
         }
-        
+
         .testimonial-nav span {
             margin-top: -6px;
         }
-        
+
         .testimonial-nav .prev {
             left: 3%;
         }
-        
+
         .testimonial-nav .next {
             right: 3%;
         }
-        
+
         .testimonial-nav .prev, .testimonial-nav .next {
             z-index: 15;
             position: absolute;
@@ -1555,55 +1555,55 @@
             align-items: center;
             opacity: 0.5;
         }
-        
+
         @media (max-width: 1440px) {
             .testimonials {
                 font-size: 10px;
             }
         }
-        
+
         @media (max-width: 1400px) {
             .testimonials {
                 font-size: 8.5px;
             }
         }
-        
+
         @media (max-width: 1200px) {
             .testimonials {
                 font-size: 7.5px;
             }
         }
-        
+
         @media (max-width: 1100px) {
             .testimonials {
                 font-size: 7px;
             }
         }
-        
+
         @media (max-width: 992px) {
             .testimonials {
                 font-size: 6px;
             }
         }
-        
+
         @media (min-width: 1536px) {
             .testimonials {
                 font-size: 0.651vw !important;
             }
         }
-        
+
         @media (max-width: 840px) {
             .testimonials {
                 font-size: 12px;
                 padding-bottom: 0;
             }
-        
+
             .testimonials h1 {
                 margin: 2em 0;
                 font-size: 2em;
                 padding: 0 2em;
             }
-        
+
             .testimonials .slider-item {
                 max-width: 32.7em;
                 width: 100%;
@@ -1611,44 +1611,44 @@
                 flex-direction: column;
                 justify-content: space-between;
             }
-        
+
             .testimonials .slider-item .testimonial {
                 max-width: 24.7em;
                 margin-bottom: 2.4em;
             }
-        
+
             .testimonial-nav {
                 display: none;
             }
-        
+
             .testimonials .carousel-indicators {
                 top: 1.4em;
             }
         }
-        
+
         @media (max-width: 768px) {
             .testimonials {
                 font-size: 11.5px;
             }
         }
-        
+
         @media (max-width: 610px) {
             .testimonials {
                 font-size: 11px;
             }
         }
-        
+
         @media (max-width: 500px) {
             .testimonials {
                 font-size: 10px;
             }
         }
-        
+
         @media (max-width: 440px) {
             .testimonials {
                 font-size: 10px;
             }
-        } 
+        }
     </style>
     <!-- Section Banner  -->
     <style type="text/css">
@@ -2135,12 +2135,7 @@
                 {% include "promo_campaigns/influencer/pricing_boxes.html" %}
             </div>
             {% if extra_info and extra_info.vimeo %}
-            <iframe class="vimeo-video" 
-                frameborder="0"
-                allow=“autoplay;fullscreen;picture-in-picture” 
-                allowfullscreen
-                src="{{extra_info.vimeo}}">
-            </iframe>
+            <iframe class="vimeo-video" frameborder="0" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen src="{{extra_info.vimeo}}"></iframe>
             {% endif %}
         </div>
     </section>

@@ -1,5 +1,5 @@
 {% load static %}
-{% load i18n %} 
+{% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
 <!DOCTYPE html>
@@ -60,7 +60,7 @@
 	<link href="{% static "assets/vn/css/owl.carousel.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/owl.theme.default.min.css" %}" rel="stylesheet">
 	<link href="{% static "assets/vn/css/style.css" %}?v=0.0.6" rel="stylesheet">
-	
+
 	<link href="{% static "assets/vn/css/payment-form.css" %}?v=0.0.4" rel="stylesheet">
 	<link href="{% static "assets/vn/css/banner.css" %}" rel="stylesheet">
 
@@ -165,7 +165,7 @@
 								{% blocktrans %}Use discount code {{show_discount}} to get another {{show_discount_percent}}% off{% endblocktrans %}
 								{% endif %}
 							</strong></p>
-							
+
 						</div>
 					</div>
 					<div class="row">
@@ -419,15 +419,15 @@
 											{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
-											
+
 												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
-											
+
 											</div>
 											{% else %}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
 
 												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>{% trans "discount" %}
-											
+
 											</div>
 											{% endif %}
 											{% endif %}
@@ -516,7 +516,7 @@
 								<!-- NAME/NUMBER/EMAIL FORM -->
 							{% if LANGUAGE_CODE == 'vi' %}
 							<div class="row" id="register-form">
-								<div class="col-md-12 col-xs-12">		
+								<div class="col-md-12 col-xs-12">
 									<div id="info-form">
 										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
 										<input type="text" placeholder="{% trans 'name' %} *" class="form-control" id="name" name="name" required><br />
@@ -539,11 +539,11 @@
 						</div>
 						{% endif %}
 					</form>
-	
+
 					<!-- $("#elsa-paypal").on("click",function(){$("#paypal-form").submit()}) -->
 				</div>
 			</div>
-			
+
 		</div>
 	</footer>
 	{% endif %}
@@ -1185,15 +1185,15 @@
 											{% if prices.discount_percent.one_year_credit %}
 											{% if LANGUAGE_CODE == 'vi'%}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
-											
+
 												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>
-											
+
 											</div>
 											{% else %}
 											<div class="elsa-sale-badge elsa-sale-badge-right font-weight-bold text-uppercase bg-1year">
-											
+
 												<span class="rate">{{ prices.discount_percent.one_year_credit }}%</span>{% trans "discount" %}
-											
+
 											</div>
 											{% endif %}
 											{% endif %}
@@ -1278,7 +1278,7 @@
 								<!-- NAME/NUMBER/EMAIL FORM -->
 						{% if LANGUAGE_CODE == 'vi' %}
 							<div class="row" id="register-form">
-								<div class="col-md-12 col-xs-12">		
+								<div class="col-md-12 col-xs-12">
 									<div id="info-form">
 										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
 										<input type="text" placeholder="{% trans 'name' %} *" class="form-control" id="name" name="name" required><br />
@@ -1306,7 +1306,7 @@
 						{% endif %}
 						{% if lead_source == 'AFF' and LANGUAGE_CODE != 'vi' %}
 							<div class="row" id="register-form">
-								<div class="col-md-12 col-xs-12">		
+								<div class="col-md-12 col-xs-12">
 									<div id="info-form">
 										<p style="margin-bottom: 30px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
 										<input type="email" placeholder="Email *" class="form-control" id="email" name="email" required>
@@ -1319,7 +1319,7 @@
 							<input type="hidden" name="package_current" value="{{membership|default:'life_time'}}">
 						</div>
 						<div class="row text-center buttonfinal">
-							<button type="button" class="btn buttonred btn-register" id="submit_lead" style="width: 250px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i> 
+							<button type="button" class="btn buttonred btn-register" id="submit_lead" style="width: 250px;" data-loading-text="<i class='fa fa-circle-o-notch fa-spin'></i>
 								Processing">
                                 {% trans "REGISTER NOW" %}
                             </button>
@@ -1330,7 +1330,7 @@
 						</div>
 						{% endif %}
 					</form>
-	
+
 					<!-- $("#elsa-paypal").on("click",function(){$("#paypal-form").submit()}) -->
 				</div>
 			</div>
@@ -1343,7 +1343,7 @@
 				</p>
 			</div>
 			{% endif %}
-			
+
 			<div class="row">
 				<div class="col-md-3 col-xs-12 desktop" style="margin-top: 40px;">
 					<center>
@@ -1495,7 +1495,7 @@
 	{% if LANGUAGE_CODE != 'vi'%}
 	<script>
 		{% autoescape off %}
-		const prices = {{ prices }};
+		const prices = {{ prices_json }};
 		const order_description = {{ order_description|default:'{}' }};
 		{% endautoescape %}
 		var DISCOUNT_CODE = "{{discount_code|default:''}}";
@@ -1520,7 +1520,7 @@
     <script src="{% static "assets/vn/js/myscript.js" %}?v=0.0.9" async></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
 	{% if LANGUAGE_CODE == 'vi'%}
-	{% include "vn/payment/section/modal_paypal.html" %} 
+	{% include "vn/payment/section/modal_paypal.html" %}
 	{% endif %}
     <script type="text/javascript">
         var today = moment();

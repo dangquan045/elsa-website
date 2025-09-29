@@ -31,6 +31,22 @@ var showPayErrorAlert = function (message) {
     }, 4000);
 }
 
+var loadPaymentSDK = function () {
+    try {
+        ElsaPaymentSDK.createPaymentForm('#payment-container', PAYMENT_CONFIG, {
+            onSuccess: (data) => {
+                console.log('Payment succeeded:', data)
+                var thankYouUrl = getThankYouUrl(data.id, data.order_id);
+                console.log(thankYouUrl);
+                location.href = thankYouUrl;
+            },
+            onError: (error) => console.error('Payment failed:', error)
+        })
+    } catch(e) {
+        console.log(e);
+    }
+}
+
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
         trackingError({
@@ -114,14 +130,14 @@ function getCookieByKey(key) {
     const name = key + "=";
     const decodedCookie = decodeURIComponent(document.cookie);
     const cookies = decodedCookie.split(';');
-  
+
     for (let cookie of cookies) {
       cookie = cookie.trim();
       if (cookie.startsWith(name)) {
         return cookie.substring(name.length);
       }
     }
-  
+
     return null; // Return null if the cookie is not found
   }
 
@@ -175,7 +191,7 @@ var afterLoginCallback = async function () {
         code = userTier.code || 'free';
         expire_at=userTier.expire_at || null;
     }
-  
+
     if (selected_package == 'lifetime_membership_ai_role_play_sa') {
         if(code == 'pro' && !expire_at) {
             console.log('lifetime_membership_ai_role_play_sa');
@@ -403,7 +419,7 @@ $("document").ready(function () {
             };
 
             $.ajax(settings).done(function (response) {
-                
+
                 saveSessionInfo(authData.access_token, response?.external_id, response?.email, null, response?.nova_mode);
 
                 const is_b2b = response?.is_b2b_user;

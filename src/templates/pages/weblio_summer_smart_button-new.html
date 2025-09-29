@@ -38,45 +38,45 @@
         .free-membership {
             color: #ffd577 !important;
         }
-        
+
         .time-caption {
             color: #20af57!important;
         }
-        
+
         .time-divider {
             position: absolute;
             top: 20%;
             right: 0;
             font-size: 3rem;
         }
-        
+
         .time-digit {
             font-weight: bold;
             font-size: 4rem !important;
         }
-        
+
         .time-caption {
             margin: -5%;
             font-size: 1.5rem;
         }
-        
+
         .elsa-sale-badge {
             width: 100px !important;
             height: 100px !important;
         }
-        
+
         .elsa-sale-badge-left {
             left: 0 !important;
             transform: translate(-50%, -45%) !important;
         }
-        
+
         @media (max-width: 450px) {
             .count-down {
                 width: 100% !important;
                 padding-bottom: 20px;
             }
         }
-        
+
         .elsa-sale-badge-left {
             left: 0 !important;
             transform: translate(-10%, -45%) !important;
@@ -134,7 +134,7 @@
             color: #5376ce !important;
             text-transform: uppercase !important;
         }
-    
+
         .hide {
             display: None !important;
         }
@@ -155,10 +155,10 @@
 }
 
 #text-tool-caret {
-    animation-name: caretBlink;  
-    animation-iteration-count: infinite;  
+    animation-name: caretBlink;
+    animation-iteration-count: infinite;
     animation-timing-function: cubic-bezier(1.0,0,0,1.0);
-    animation-duration: 1s; 
+    animation-duration: 1s;
 }
 
 #en-markup-loading-spinner {
@@ -393,12 +393,12 @@
     </header>
     <!-- https://elsanow.jp/wp-content/uploads/2020/08/background-scaled.jpg -->
     <section class="elsa-section" style="background: #112e4e url({{extra_info.section_background}}) no-repeat; background-position: center center; background-size: cover;">
-	<div class="row no-gutters" style="height: 80px;">    	
-	
+	<div class="row no-gutters" style="height: 80px;">
+
 
 	</div>
 
-   
+
 
 
 
@@ -462,9 +462,9 @@
                                                     ¥ {{prices.discount_prices.three_months_credit}}
                                                     {% endif %}
                                                 </font></font></div>
-                                            
+
                                                 <div class="cta">
-                                                        <a href="javascript:;" 
+                                                        <a href="javascript:;"
                                                            onclick="selectPackageGeneral('three_months_credit')"
                                                            data-type="three_months_credit" class="select-plan btn btn-cta btn-info btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                          ３ヶ月プランの購入
@@ -514,7 +514,7 @@
                                                         ¥ {{prices.base_prices.lifetime_membership}}
                                                 </font></font></div>
                                                 <div class="cta">
-                                                        <a href="javascript:;" data-type="lifetime_membership" 
+                                                        <a href="javascript:;" data-type="lifetime_membership"
                                                         onclick="selectPackageGeneral('lifetime_membership')"
                                                         class="select-plan btn btn-cta btn-success btn-block btn-lg-smaller text-uppercase font-weight-bold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
                                                              永久会員プランの購入
@@ -549,10 +549,10 @@
                         <div class="col-12 col-lg-4 order-lg-3 order-3">
                                 <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
                                         <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                                                
+
                                                 <span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
                                                 オフ
-                                                
+
                                         </div>
                                         <div class="elsa-pricing-info">
                                                 <div class="name text-dark font-weight-semibold"><font style="vertical-align: inherit;"><font style="vertical-align: inherit;">
@@ -675,23 +675,23 @@
                             <div class="text">
                             	自分の<br>
                             	ネイティブ度も
-                                <br>即時確認	
+                                <br>即時確認
                             </div>
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="item bg-danger h-100 text-white font-weight-bold">
                             <div class="text">
-                                
+
                                 毎日5分の<br>
                                 ゲーム形式の<br>
-                                レッスン	
+                                レッスン
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </section>
 
@@ -823,7 +823,7 @@
         </div>
     </section>
 
- 
+
 <!-- Modal Login-->
 
   {% include "vn/payment/section/login_api_form.html" %}
@@ -873,7 +873,7 @@
     {% include "pieces/loader.html" %}
     <script>
         {% autoescape off %}
-        const prices = {{prices}};
+        const prices = {{prices_json}};
         const order_description = {{ order_description|default:'{}' }};
         {% endautoescape %}
         var DISCOUNT_CODE = "{{discount_code}}";
