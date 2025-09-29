@@ -15,9 +15,8 @@
     <noscript><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></noscript>
     <link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927"></noscript>
-    <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211925" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?t=202204211925"></noscript>
-    <style type="text/css">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/checkout.css" %}?t=20250922" media="print" onload="this.media='all'">
+    <style>
         /* TODO: merge with checkout.css */
         /* start newtheme.css */
         .elsa-modal .modal-body {
@@ -351,6 +350,11 @@
         .modal-header .header-text {
             margin: 0px !important
         }
+        .elsa-payment-method .input-group {
+            border: 0;
+            padding: 0;
+            border-radius: 0;
+        }
     </style>
 {% endblock %}
 
@@ -406,7 +410,7 @@
 
         {% include "promo_campaigns/section/login_api_form.html" %}
 
-    {% else %}  
+    {% else %}
 
         {% include "vn/payment/section/login_api_form.html" %}
 
@@ -443,7 +447,7 @@
                         </div>
                         <div class="input">
                             <form class="input-group" id="package-form" style="margin-bottom:20px;">
-                                <select class="form-control form-select active" style="" hidden></select>
+                                <select class="form-control form-select active" name="package-list" hidden></select>
                                 <div class="input-group-text label-change form-select active"></div>
                                 <div class="dropdown-packages d-none">
                                     <div style="display: grid">
@@ -490,11 +494,8 @@
                             </form>
                         </div>
                     </div>
+                    <h4 class="mb-3">{% trans 'Select a payment method' %}</h4>
                     <div class="elsa-payment-method" id="elsa-payment-method">
-                        <div class="label">
-                            <!--<label for="card-element" id="only-stripe-payment-method-label">{% trans 'Enter your credit card information' %}</label>-->
-                            <label for="card-element" id="all-payment-method-label">{% trans 'Select a payment method' %}</label>
-                        </div>
                         <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 5px; flex-grow: 1;" id="elsa-stripe-option-btn">
                             <div class="card elsa-card active" style="height: 56px;">
                                 <a class="card-header collapsed" href="javascript:;" id="elsa-stripe" style="text-align: center;margin-top: -3px;">
@@ -508,74 +509,23 @@
                         </div>
                         <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" id="elsa-paypal-option-btn">
                             <div class="card elsa-card">
-                                <a class="card-header collapsed" href="javascript:;" id="elsa-paypal">
+                                <a class="card-header collapsed" href="javascript:;" data-membership="{{membership}}" id="elsa-paypal">
                                     <i class="elsa-svg icon-paypal mr-3"></i>
                                     <span id="checkout-paypal" class="float-left text-body font-weight-semibold name"></span>
                                     <span class="toggle-icon"></span>
                                 </a>
                             </div>
                         </div>
-                    </div>
-                    <div style="display: none;">
-                        {% include "vn/payment/section/paypal_new_form.html" %}
-                    </div>
-                    <!-- Stripe -->
-                    <div style="margin-top: 20px;">
-                        <form id="payment-method-form" style="display:none; margin-bottom:20px;">
-                            <select class="form-control" id="exampleFormControlSelect1"></select>
-                        </form>
+                        <div style="display: none;">
+                            {% include "vn/payment/section/paypal_new_form.html" %}
+                        </div>
+                        <!-- Payment SDK container -->
+                        <div id="payment-container" class="col-12">
+                            <p>Initializing payment SDK...</p>
+                        </div>
                         <form id="stripe-form">
                             <input type="hidden" name="item_name">
                             <input type="hidden" name="order_no">
-                            <div class="form-group stripe-form-group hide" id="email-form-group">
-                                <h4>{% trans 'Checkout information' %}</h4>
-                                <p class="note hidden">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.54175 1.11208C8.19688 0.958733 7.80317 0.958733 7.45829 1.11208C7.19194 1.23052 7.01892 1.43913 6.89852 1.60911C6.78014 1.77624 6.6534 1.99519 6.51402 2.23599L1.00258 11.7557C0.862641 11.9974 0.735472 12.217 0.649245 12.4034C0.561611 12.5928 0.466542 12.8475 0.496841 13.1381C0.536048 13.5142 0.733076 13.8559 1.03889 14.0782C1.27522 14.2501 1.54321 14.2954 1.75105 14.3144C1.95555 14.3332 2.20932 14.3332 2.48858 14.3332H13.5114C13.7907 14.3332 14.0445 14.3332 14.249 14.3144C14.4568 14.2954 14.7248 14.2501 14.9612 14.0782C15.267 13.8559 15.464 13.5142 15.5032 13.1381C15.5335 12.8475 15.4384 12.5928 15.3508 12.4034C15.2646 12.217 15.1374 11.9974 14.9975 11.7558L9.48601 2.23596C9.34664 1.99518 9.2199 1.77623 9.10153 1.60911C8.98113 1.43913 8.80811 1.23052 8.54175 1.11208ZM8.66671 5.99984C8.66671 5.63165 8.36823 5.33317 8.00004 5.33317C7.63185 5.33317 7.33337 5.63165 7.33337 5.99984V8.6665C7.33337 9.03469 7.63185 9.33317 8.00004 9.33317C8.36823 9.33317 8.66671 9.03469 8.66671 8.6665V5.99984ZM8.00004 10.6665C7.63185 10.6665 7.33337 10.965 7.33337 11.3332C7.33337 11.7014 7.63185 11.9998 8.00004 11.9998H8.00671C8.3749 11.9998 8.67337 11.7014 8.67337 11.3332C8.67337 10.965 8.3749 10.6665 8.00671 10.6665H8.00004Z" fill="#FF9500"/>
-                                    </svg>
-                                    {% trans 'Note that you will use this email to login in the ELSA app later.' %}
-                                </p>
-                                <label for="name">{% trans 'Email (Add email address to receives invoices)' %}</label>
-                                <div class="email-input">
-                                    <input id="email" name="email" class="form-control" value="" required/>
-                                    <div class="edit-email hidden">
-                                        {% trans 'Not sure?' %}
-                                        <span>{% trans 'Edit email' %}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-group stripe-form-group name hide">
-                                <h4>{% trans 'Enter your credit card information' %}</h4>
-                                <label for="name">{% trans 'Name (as appears on your card)' %}</label>
-                                <input id="name" name="name" class="form-control" value="" required/>
-                            </div>
-                            <div class="stripe-form-group cardbox hide">
-                                <label>{% trans 'Card details' %}</label>
-                                <div id="card-element" class="card-element">
-                                    <!--Stripe.js injects the Card Element-->
-                                </div>
-                            </div>
-                            <!-- We'll put the error messages in this element -->
-                            <p id="card-error" role="alert"></p>
-                            <div class="alert alert-danger" role="alert" id="pay-error" style="display:none;"></div>
-                            <div id="pay-conflict-error" style="display: none;">
-                                <a href="javascript:;" onclick="logoutAndShowLoginModal()">{% trans 'Sign out and use another account.' %}</a>
-                            </div>
-                            <button id="submit-stripe" type="submit">
-                                {% trans 'Subscribe' %}
-                            </button>
-                            {% for membership in prices.discount_prices %}
-                                <p id="{{membership}}_text" class="recurring-alert" style="margin-top: 0.5rem; display:none; text-align: justify;">
-                                    {% if prices.first_cycle_percent|get_item:membership %}
-                                    {% blocktrans with intro_price=prices.first_cycle_prices|get_item:membership|intcomma:False|currency:prices.currency price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A charge of {{ intro_price }} will apply today. After that a recurring charge of {{ price }} will apply for next billing dates starting on <span class="date"></span>. You may cancel at any time. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
-                                    {% else %}
-                                    {% blocktrans with price=prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency %}A recurring charge of {{ price }} will automatically apply, starting on <span class="date"></span>. You may cancel at any time before the next billing date. By clicking 'Subscribe', you agree to our <a href="https://elsaspeak.com/terms">Terms of Service</a> and authorize this recurring charge.{% endblocktrans %}
-                                    {% endif %}
-                                </p>
-                                <p id="{{ membership }}_second_text" class="recurring-alert" style="display:none; text-align: justify;">
-                                    {% blocktrans trimmed %}Please reach out to us at <a href="mailto:support@elsanow.io">support@elsanow.io</a> for subscription cancellation 24 hours before the last day of trial.{% endblocktrans %}
-                                </p>
-                            {% endfor %}
                         </form>
                     </div>
                 </div>

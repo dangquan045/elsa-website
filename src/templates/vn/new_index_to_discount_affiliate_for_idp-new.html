@@ -1,6 +1,6 @@
 
 {% load static %}
-{% load i18n %} 
+{% load i18n %}
 {% load humanize %}
 {% load ui_filters %}
 <!DOCTYPE html>
@@ -72,7 +72,7 @@
 
     {% include "vn/ad_channel_tracking/linkedin.html" %}
 	<style>
-		
+
 		@media (min-width: 1026px){
 			.package_box {
 				display: flex;
@@ -91,7 +91,7 @@
 			padding-top: 0px !important;
 		}
 		#banner {
-			margin-bottom: 310px; 
+			margin-bottom: 310px;
 			/* in myscript.js (lin 50) it scroll 310px */
 		}
 		.desktop-banner {
@@ -168,7 +168,7 @@
 							KÍCH HOẠT NGAY
 							</button>
 					</div>
-				
+
 				</div>
 			</div>
 			<div style="width: 100%;background: #F3F3F7;margin-top: 64px; padding-top: 64px; padding-bottom: 64px;">
@@ -198,7 +198,7 @@
 					</div>
 				</div>
 			</div>
-			
+
 		</div>
 		<div class="mobile-pricing">
 			<div style="width: 100%;">
@@ -252,7 +252,7 @@
 	<div style="background: none;">
 		<form id="payment-form" action="{{payment_url|default:'/new-payment'}}" method="POST">
 				<!-- NAME/NUMBER/EMAIL FORM -->
-				<div style="width: 100%;" id="register-form">	
+				<div style="width: 100%;" id="register-form">
 						<div id="info-form" style="background: rgba(13, 171, 57, 0.15);border-radius: 10px; padding-bottom: 69px; margin-top: 64px;">
 							<p style="margin-bottom: 30px;font-size: 38px;"><strong>{% trans "FILL IN YOUR INFORMATION TO REGISTER" %}</strong></p>
 							<p style="font-weight: bold;">(Vui lòng nhập đúng thông tin email bạn đã sử dụng để đăng ký thi IELTS và du học cùng IDP)</p>
@@ -275,7 +275,7 @@
 		</form>
 	</div>
 	<!--end dk-->
-	
+
 	<section id="section1">
 		<div class="container">
 			<div class="col-md-10 col-md-offset-1 col-xs-12">
@@ -674,7 +674,7 @@
 					{% trans "With ELSA Speak, anyone can speak English" %}
 				</p>
 			</div>
-			
+
 			<div class="row">
 				<div class="col-md-3 col-xs-12 desktop" style="margin-top: 40px;">
 					<center>
@@ -817,7 +817,7 @@
     {% include "pieces/loader.html" %}
 	<script>
 		{% autoescape off %}
-		const prices = {{ prices }};
+		const prices = {{ prices_json }};
 		const order_description = {{ order_description|default:'{}' }};
 		{% endautoescape %}
 		var DISCOUNT_CODE = "{{discount_code|default:''}}";

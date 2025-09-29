@@ -31,6 +31,23 @@ var showPayErrorAlert = function (message) {
     }, 4000);
 }
 
+var loadPaymentSDK = function () {
+    try {
+        console.log(PAYMENT_CONFIG);
+        ElsaPaymentSDK.createPaymentForm('#payment-container', PAYMENT_CONFIG, {
+            onSuccess: (data) => {
+                console.log('Payment succeeded:', data)
+                var thankYouUrl = getThankYouUrl(data.id, data.order_id);
+                console.log(thankYouUrl);
+                location.href = thankYouUrl;
+            },
+            onError: (error) => console.error('Payment failed:', error)
+        })
+    } catch(e) {
+        console.log(e);
+    }
+}
+
 var showModal = function () {
     if ($("#js-elsa-signup").length == 0) {
         trackingError({
@@ -120,7 +137,7 @@ var afterLoginCallback = async function () {
         code = userTier.code || 'free';
         expire_at=userTier.expire_at || null;
     }
-  
+
     if (selected_package == 'lifetime_membership_ai_role_play_sa') {
         if(code == 'pro' && !expire_at) {
             console.log('lifetime_membership_ai_role_play_sa');

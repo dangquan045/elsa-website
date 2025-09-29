@@ -94,7 +94,7 @@ function selectPackageGeneral(package) {
         $("#elsa-stripe-option-btn").css("width", "100%");
     }
 
-    
+
     // var e = $(this).data("type");
 
     $('#paypal-form input[name="item_name"]').val(membership);
@@ -215,7 +215,7 @@ function selectInfPackage(package) {
         var trial_days = 0;
         if (prices.trial_period_days[membership])
             trial_days = prices.trial_period_days[membership];
-        
+
         if (trial_days > 0) {
             var year = new Date().getFullYear();
             var month = new Date().getMonth();
@@ -284,6 +284,23 @@ var showPayErrorAlert = function (message) {
     setTimeout(function () {
         $("#pay-error").fadeOut(1500);
     }, 4000);
+}
+
+var loadPaymentSDK = function () {
+    try {
+        console.log(PAYMENT_CONFIG);
+        ElsaPaymentSDK.createPaymentForm('#payment-container', PAYMENT_CONFIG, {
+            onSuccess: (data) => {
+                console.log('Payment succeeded:', data)
+                var thankYouUrl = getThankYouUrl(data.id, data.order_id);
+                console.log(thankYouUrl);
+                location.href = thankYouUrl;
+            },
+            onError: (error) => console.error('Payment failed:', error)
+        })
+    } catch(e) {
+        console.log(e);
+    }
 }
 
 var showModal = function () {

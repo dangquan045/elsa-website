@@ -289,7 +289,7 @@ class GrowthLandingPage(BaseLandingView):
                 'discount_code': discount_code,
                 'lead_source': config.info.get('lead_source', 'Growth'),
                 'web_tracking_lead_source': config.info.get('lead_source', 'Growth'),
-                'stripe_version': 'v2',
+                'stripe_version': 'v3',
                 'page_id': url_id,
                 'benefit_product_type': benefit_product_type,
                 'configuration_global': configuration(),

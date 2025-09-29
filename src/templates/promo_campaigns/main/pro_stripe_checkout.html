@@ -44,20 +44,18 @@
 </script>
 </script>
 <script defer src="{% static "assets/v2/scripts/tracking-guest.js" %}?v=0.0.1"></script>
-<script defer src="{% static "assets/v2/scripts/pay_with_paypal.js" %}?v=0.5.0"></script>
 {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest_product  %}
 
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.11.3"></script>
 
 {% elif query_json and query_json.for_qa_only %}
-
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.11.3"></script>
-
 {% else %}
 
     <script defer src="{% static "assets/v2/scripts/handle-payment-sdk.js" %}?v=1.0.4"></script>
 
 {% endif %}
+
 <script defer src="/api/hmacapi.js"></script>
 <script defer src="{% static "assets/v2/scripts/login-api_new.js" %}?v=1.0.3"></script>
 {% comment %} <script defer src="{% static "assets/v2/scripts/creditcard.js" %}?v=0.0.1"></script> {% endcomment %}
