@@ -1004,12 +1004,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     searching = search_deal_by_lead_id(lead_id=record_id)
                     data = json.loads(searching)['data'][0]
                     logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
-                    crm_deal_id = data.get("id", None)
-                    subform_info = []
-                    if crm_deal_id:
-                        deal_info = cache_get_deal_from_deal_zoho(crm_deal_id)
-                        if deal_info:
-                            subform_info = deal_info.get("Order_info_by_products", [])
                     data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
                     if membership_str:
                         data_tracking_map['Package'] = membership_str
@@ -1017,14 +1011,13 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     deal_data = {
                         "data": [
                             {
-                                "Deal_Name": f"{deal_name} (Copy)",
+                                "Deal_Name": f"{deal_name} (Clone)",
                                 "Payment_method": payment_method,
                                 "Amount": int(amount),
                                 "Code": str(code),
                                 "crm_lead_id": record_id,
                                 "Stage": "Proposal",
                                 "Pipeline": "Standard (Standard)",
-                                "Order_info_by_products": subform_data if len(subform_data) > 0 else subform_info,
                                 **data_tracking_map
                             }]}
 
@@ -1034,8 +1027,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                         logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
                         update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
                     else:
-                        logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal "
-                                     f"{deal_response.text}")
+                        logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal {deal_response.text}")
 
                 except Exception as e:
                     raise e
