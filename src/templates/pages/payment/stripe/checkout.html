@@ -330,6 +330,10 @@
         function sortObjectEntries(obj){
             return  Object.entries(obj).sort((a,b)=>b[1]-a[1]).map(el=>el[0])
         }
+        function _getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
         var renderPackageSelector = function() {
             packages_sorted = sortObjectEntries(prices.discount_prices)
             let _package_list = localStorage.getItem('package_list');
