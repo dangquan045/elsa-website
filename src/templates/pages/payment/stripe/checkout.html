@@ -259,7 +259,6 @@
             if (!e) {
                 e = $(this).attr('data-type');
             }
-            paypal(e);
             if (window.PAY_AS_GUEST === false) checkStripe();
             var t = $("#js-elsa-plan");
             t.find(".item.active").removeClass("active");
