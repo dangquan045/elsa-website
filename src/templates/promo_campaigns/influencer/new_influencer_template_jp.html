@@ -286,6 +286,9 @@
         }
 
         @media (max-width: 575px) {
+            #elsa-paypal-option-btn {
+                padding-left: 0;
+            }
             .card-box {
                 margin-bottom: 5px;
                 flex-grow: 1;
@@ -503,7 +506,7 @@
                             {% include "vn/payment/section/paypal_new_form.html" %}
                         </div>
                         <!-- Payment SDK container -->
-                        <div id="payment-container" class="col-12">
+                        <div id="payment-container" class="col-12 mt-3 p-0">
                             <p>Initializing payment SDK...</p>
                         </div>
                         <form id="stripe-form">
