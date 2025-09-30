@@ -362,7 +362,8 @@ class StripeSubNotify(BaseStripePayment):
                                  f'order_no: {order_no} \n'
                                  f'Data post: {body}')
         else:
-            raise ValueError(f'Not Found stripe sub order: {body}')
+            logger.warning(f'Not Found stripe sub order: {body}')
+            return HttpResponse(f'Not Found stripe sub order: {body}', status=400)
         customer_email = c_email
         customer_name = name
         subject, template = self.get_email_confirmation_template(event, product_type)

@@ -117,8 +117,8 @@ class Tweak2(Tweak):
             _order = cls._model.get(order_no)
             return _order.session
         except:
-            # return ''
-            logger.exception(f'No record found for order no {order_no} in {cls._model.__name__}')
+            logger.warning(f'No record found for order no {order_no} in {cls._model.__name__}')
+            return ''
             raise
 
     @classmethod
