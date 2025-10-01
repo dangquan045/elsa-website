@@ -68,7 +68,6 @@ urlpatterns = [
     url(r"^cron/hubspot-lead$", views_cron.HubSpotLeadCron.as_view(), name="hubspot-lead"),
     url(r"^cron/hubspot-deal$", views_cron.HubSpotDealCron.as_view(), name="hubspot-deal"),
     url(r"^cron/clear-crm-lead$", views_cron.ClearCRMLead.as_view(), name="clear-crm-lead"),
-    url(r"^cron/clear-stripe-order$", views_cron.ClearStripeOrder.as_view(), name="clear-stripe-order"),
     url(r"^cron/clear-crm-lead-fake$", views_cron.ClearCRMLeadFake.as_view(), name="clear-crm-lead-fake"),
     url(r"^cron/cpql$", views_cron.AccessTradeCPQLCron.as_view(), name="accesstrade-cpql"),
     url(r"^cron/insert-crm-lead-fake$", views_cron.CRMInsertLeadFake.as_view(), name="insert-crm-lead-fake"),
