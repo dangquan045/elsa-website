@@ -668,27 +668,6 @@ where zl.created <= %s"""
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
 
 
-class ClearStripeOrder(View):
-    @pf.run_async_in_thread
-    def handle(self):
-        try:
-            sub_delete_query = """DELETE from payoo_stripesuborder sub where sub.created <= %s"""
-            one_time_delete_query = """DELETE from payoo_stripeonetimeorder onetime where onetime.created <= %s"""
-            today = timezone.now()
-            previous_week = today - timedelta(days=90)
-            query_params = [previous_week.strftime('%Y-%m-%d')]
-            with transaction.atomic():
-                with connection.cursor() as cursor:
-                    cursor.execute(sub_delete_query, query_params)
-                    cursor.execute(one_time_delete_query, query_params)
-        except:
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'exception: {traceback.format_exc()}', bcc_to_admins=False)
-
-    def get(self, request):
-        self.handle()
-        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
-
-
 class ClearCRMLeadFake(View):
     @pf.run_async_in_thread
     def handle(self):
