@@ -69,7 +69,31 @@
 
 {% else %}
 
+    {% if template in universal_signin_integrated_templates %}
+    <script type="text/javascript">
+        const universalSigninClientId = "{{universal_signin_client_id|default:''}}";
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log("{{ template }}");
+            saveSessionInfo(
+                "{{auth_data.access_token}}",
+                "{{auth_data.user_id}}",
+                "{{auth_data.email}}",
+                "{{auth_data.type}}",
+                "{{auth_data.nova_mode}}"
+            );
+
+            const selectedPackage = {% if selected_package %}"{{ selected_package }}"{% else %}null{% endif %};
+            const stripeFormInput = document.querySelector('#stripe-form input[name="item_name"]')
+            if (selectedPackage && stripeFormInput) {
+                stripeFormInput.value = selectedPackage;
+            }
+        });
+    </script>
+
+    <script defer src="{% static "assets/v2/scripts/pay-addition-method-universal-signin.js" %}?v=2.0.0"></script>
+    {% else %}
     <script defer src="{% static "assets/v2/scripts/pay-addition-method.js" %}?v=2.0.0"></script>
+    {% endif %}
 
 {% endif %}
 <script defer src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=6LdKlJAfAAAAAEIWX0i-spPCQipZ7jNMW7Rk-vVh"></script>
