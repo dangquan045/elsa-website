@@ -296,7 +296,7 @@ var loadPaymentSDK = function () {
                 console.log(thankYouUrl);
                 location.href = thankYouUrl;
             },
-            onError: (error) => console.error('Payment failed:', error)
+            onError: (error) => alert('Payment failed:\n' + JSON.stringify(error))
         })
     } catch(e) {
         console.log(e);
