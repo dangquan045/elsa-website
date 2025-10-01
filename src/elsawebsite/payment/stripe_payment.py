@@ -363,7 +363,16 @@ class StripeSubNotify(BaseStripePayment):
                                  f'Data post: {body}')
         else:
             logger.warning(f'Not Found stripe sub order: {body}')
-            return HttpResponse(f'Not Found stripe sub order: {body}', status=400)
+            name = data.get('payment_method', {}).get('name', '')
+            crm_id = data.get('order_id', '')
+            membership = data.get('extra', {}).get('source_package', '')
+            discount_code = data.get('extra', {}).get('code', '').upper()
+            price_reducing_code = ''
+            c_email = 'cs@elsanow.io'
+            phone = ''
+            lead_source = ''
+            data_type = 'LEAD'
+
         customer_email = c_email
         customer_name = name
         subject, template = self.get_email_confirmation_template(event, product_type)
