@@ -320,6 +320,10 @@ class InfluencerView(BaseLandingView):
                 'promo_campaigns/promo_code/promo_template.html',
                 'promo_campaigns/promo_code/promo_latam_template.html',
                 'promo_campaigns/influencer/nova_influencer_template_jp.html',
+                'pages/weblio_smart_button-new.html',
+                'vn/new_index_to_discount_br-new.html',
+                'vn/new_index_to_discount_affiliate-new.html',
+                'promo_campaigns/influencer/new_influencer_template_v2.html'
             ]
             auth_data = {}
             if template in universal_signin_integrated_templates:
