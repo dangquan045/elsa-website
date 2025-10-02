@@ -9,9 +9,13 @@ class RedeemPromoCodeRedirectTo(View):
     def get(self, request):
         return redirect('/en/redeem-promo-code/')
 
+class AccountPageRedirect(View):
+    def get(self, request):
+        return redirect('/en/profile/account/')
+
 
 urlpatterns = [
-    url(r"^account$", account_views.Dashboard.as_view(), name="dashboard"),
+    url(r"^account$", AccountPageRedirect.as_view(), name="dashboard"),
     url(r"^login$", account_views.LoginView.as_view(), name="login"),
     url(r"^passwordReset$", account_views.resetPassword, name="passwordReset"),
     url(r"^reset-password$", account_views.ResetPassView.as_view(), name="reset-password"),
