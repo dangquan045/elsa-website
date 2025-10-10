@@ -345,15 +345,13 @@ $("document").ready(function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('landing_visit');
     if (window.sendGTMEvent) sendGTMEvent('landing_visit');
     initAccount();
-    if (STRIPE_VERSION == 'v2') {
-        if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
-            $(".select-plan").on("click", showConfirmAccountPopup);
-        } else {
-            $(".select-plan").on("click", showLoginModal);
-        }
+    
+    if (typeof PAY_WITH_ACCOUNT === 'undefined' && (USER_EXTERNAL_ID.length > 0 && USER_EMAIL.length > 0)) {
+        $(".select-plan").on("click", showConfirmAccountPopup);
     } else {
         $(".select-plan").on("click", showLoginModal);
     }
+    
 
     setTimeout(() => {
         var session_token = getSessionToken();
