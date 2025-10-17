@@ -3518,8 +3518,8 @@ msgstr "Analyseur de discours (Web) <small>Exercez-vous pour des réunions, des 
 msgid "banner-title"
 msgstr "Le coach d'anglais parlant <br>IA le plus intelligent du monde"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "Utilisez le code <span class=\"discount-code\">%(code)s</span> pour profiter d'une promotion spéciale !"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "Utilisez le code ci-dessous pour profiter d'une promotion spéciale!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>L'application n°1 pour apprendre la communication en anglais</strong>, soutenue par Google, notée 4,8 sur l'App Store et Google Play."

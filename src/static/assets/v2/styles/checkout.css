@@ -382,23 +382,12 @@ nav img {
     opacity: 1;
 }
 
-.mobile {
-    display: none;
-}
-
-.desktop {
-    display: unset;
-}
-
 @media (max-width: 575px) {
     .tooltip .tooltiptext {
         width: 270px !important;
     }
     .tooltip .tooltiptext::after {
         left: 37% !important;
-    }
-    .mobile {
-        display: unset;
     }
 
     .desktop {
@@ -498,5 +487,11 @@ nav img {
 
     .elsa-modal .modal-content {
         border: unset;
+    }
+}
+
+@media (min-width: 576px) {
+    .mobile {
+        display: none;
     }
 }
