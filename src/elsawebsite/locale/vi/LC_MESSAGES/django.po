@@ -2911,8 +2911,8 @@ msgstr "Hướng dẫn tải ứng dụng"
 msgid "banner-title"
 msgstr "Huấn luyện viên nói tiếng Anh AI <br>thông minh nhất thế giới"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "Sử dụng mã <span class=\"discount-code\">%(code)s</span> để tận hưởng khuyến mãi đặc biệt!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "Sử dụng mã dưới đây để tận hưởng khuyến mãi đặc biệt!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>Ứng dụng số 1 để học giao tiếp tiếng Anh</strong>, được Google hỗ trợ, được đánh giá 4.8 trên App Store và Google Play."

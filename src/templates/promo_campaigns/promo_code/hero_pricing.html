@@ -13,9 +13,7 @@
           {% endwith %}
           {% if template == 'promo_campaigns/promo_code/promo_latam_template.html' %}
           <p class="promo-title">
-            {% blocktrans with code=promo_code %}
-              Use code <span class="discount-code">{{ code }}</span> to enjoy a special promotion!
-            {% endblocktrans %}
+            {% trans "Use code below to enjoy a special promotion!" %}<br><span class="discount-code">{{ promo_code }}</span>
           </p>
           {% endif %}
           {% if extra_info and extra_info.premium_countdown %}

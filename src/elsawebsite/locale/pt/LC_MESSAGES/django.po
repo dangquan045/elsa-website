@@ -3037,8 +3037,8 @@ msgstr "Guia para download do aplicativo"
 msgid "banner-title"
 msgstr "O Coach de Conversação em Inglês por <br>IA Mais Inteligente do Mundo"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "Use o código <span class=\"discount-code\">%(code)s</span> para aproveitar uma promoção especial!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "Use o código abaixo para aproveitar uma promoção especial!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>O aplicativo nº 1 para aprender comunicação em inglês</strong>, apoiado pelo Google, classificado com 4.8 na App Store e Google Play."

@@ -3006,8 +3006,8 @@ msgstr "音声解析（ウェブ） <small>会議、面接、プレゼンテー�
 msgid "banner-title"
 msgstr "世界で最も賢い<br>AI 英会話コーチ"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "特別プロモーションを楽しむには、コード <span class=\"discount-code\">%(code)s</span> を使用してください！"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "以下のコードを使用して特別プロモーションをお楽しみください!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>英語コミュニケーション学習のためのナンバーワンアプリ</strong>、Googleのバックアップ、App StoreとGoogle Playで4.8の評価。"

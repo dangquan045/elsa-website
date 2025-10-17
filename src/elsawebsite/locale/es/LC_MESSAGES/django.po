@@ -3005,8 +3005,8 @@ msgstr "Analizador de voz (Web) <small>Practica para reuniones, entrevistas, pre
 msgid "banner-title"
 msgstr "El entrenador de conversación en inglés por <br>IA más inteligente del mundo"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "¡Usa el código <span class=\"discount-code\">%(code)s</span> para disfrutar de una promoción especial!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "¡Usa el código a continuación para disfrutar de una promoción especial!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>La aplicación número 1 para aprender comunicación en inglés</strong>, respaldada por Google, con una calificación de 4.8 en la App Store y Google Play."

@@ -3027,8 +3027,8 @@ msgstr "स्पीच एनालाइजर (वेब) <small>मीटि
 msgid "banner-title"
 msgstr "दुनिया का सबसे स्मार्ट<br>AI अंग्रेजी बोलने वाला कोच"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "विशेष प्रमोशन का आनंद लेने के लिए कोड <span class=\"discount-code\">%(code)s</span> का उपयोग करें!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "विशेष प्रमोशन का आनंद लेने के लिए नीचे दिए गए कोड का उपयोग करें!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>अंग्रेजी संचार सीखने के लिए नंबर 1 ऐप</strong>, गूगल द्वारा समर्थित, ऐप स्टोर और गूगल प्ले पर 4.8 रेटिंग।"

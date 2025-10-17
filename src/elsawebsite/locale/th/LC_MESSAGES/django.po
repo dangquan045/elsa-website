@@ -3417,8 +3417,8 @@ msgstr "คำแนะนำในการดาวน์โหลดแอป
 msgid "banner-title"
 msgstr "โค้ชพูดภาษาอังกฤษ <br>AI ที่ฉลาดที่สุดในโลก"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "ใช้รหัส <span class=\"discount-code\">%(code)s</span> เพื่อรับโปรโมชั่นพิเศษ!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "ใช้โค้ดด้านล่างเพื่อรับโปรโมชั่นพิเศษ!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>แอปอันดับ 1 สำหรับการเรียนรู้การสื่อสารภาษาอังกฤษ</strong> ได้รับการสนับสนุนจาก Google ได้รับคะแนน 4.8 ใน App Store และ Google Play"

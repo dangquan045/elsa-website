@@ -3039,8 +3039,8 @@ msgstr "App Installation Steps"
 msgid "banner-title"
 msgstr "The World's Smartest<br>AI English-Speaking Coach"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "Use code below to enjoy a special promotion!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>The #1 app for learning English communication</strong>, backed by Google, rated 4.8 on the App Store and Google Play."

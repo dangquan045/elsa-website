@@ -3530,8 +3530,8 @@ msgstr "Panduan cara mengunduh aplikasi"
 msgid "banner-title"
 msgstr "Pelatih Berbicara Bahasa Inggris <br>AI Tercerdas di Dunia"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "Gunakan kode <span class=\"discount-code\">%(code)s</span> untuk menikmati promosi khusus!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "Gunakan kode di bawah ini untuk menikmati promosi khusus!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>Aplikasi nomor 1 untuk belajar komunikasi bahasa Inggris</strong>, didukung oleh Google, dinilai 4.8 di App Store dan Google Play."

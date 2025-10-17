@@ -3003,8 +3003,8 @@ msgstr "음성 분석기 (웹) <small>회의, 면접, 프레젠테이션 등을 
 msgid "banner-title"
 msgstr "세계에서 가장 똑똑한<br>AI 영어 말하기 코치"
 
-msgid "Use code <span class=\"discount-code\">%(code)s</span> to enjoy a special promotion!"
-msgstr "특별 프로모션을 즐기려면 코드 <span class=\"discount-code\">%(code)s</span>를 사용하세요!"
+msgid "Use code below to enjoy a special promotion!"
+msgstr "특별 프로모션을 즐기려면 코드 를 사용하세요!"
 
 msgid "why-elsa-title1"
 msgstr "<strong>영어 커뮤니케이션 학습을 위한 1위 앱</strong>, Google의 지원을 받으며, 앱 스토어와 Google Play에서 4.8점으로 평가되었습니다."
