@@ -23,7 +23,7 @@ Improve faster with Live Feedback & Speech Analyzer
 
     TRY SPEECH ANALYZER [https://speechanalyzer.elsaspeak.com/sign-in?utm_source=crm&utm_medium=email&utm_campaign=premium_paid_confirmation]
 
-To ensure you have the latest version of ELSA and full access to all Premium features, please reinstall the app. For detailed instructions, check out our FAQs here [https://elsaspeak.com/en/faqs2/] or contact our support team at support@elsanow.io.
+To ensure you have the latest version of ELSA and full access to all Premium features, please reinstall the app. For detailed instructions, check out our FAQs here [https://elsanow.freshdesk.com/en/support/solutions/folders/31000114092] or contact our support team at support@elsanow.io.
 
 Your {{membership_name}} subscription will start on {{end_trial_date}}. If you wish to stop your recurring payment, you can cancel your subscription anytime before {{end_trial_date}} to ensure you are not charged.
 

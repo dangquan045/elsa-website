@@ -21,7 +21,7 @@ Your complimentary 7-day trial of ELSA Pro begins on {{ start_trial_date }}, gra
 
 Your {{ membership_name }} subscription will start on {{ end_trial_date }}. If you wish to stop your recurring payment, you can cancel your subscription anytime before {{ end_trial_date }} to ensure you are not charged.
 
-For instructions on how to cancel subscriptions, please visit our FAQ page here [https://elsaspeak.com/faqs/how-to-cancel-elsa-subscriptions/]. 
+For instructions on how to cancel subscriptions, please visit our FAQ page here [https://elsanow.freshdesk.com/en/support/solutions/articles/31000176410-how-to-cancel-elsa-subscriptions].
 
 If you encounter any problems, please send us a message at support@elsanow.io
 and our dedicated team will be happy to help!
