@@ -11,7 +11,7 @@
           {% blocktrans  asvar the_title %}Advance your spoken English with Exclusive offer from “{{influencer_name}}”{% endblocktrans %}
             <h1>{{ catalog_json_paywall.site.title|default:the_title|safe}}</h1>
           {% endwith %}
-          {% if template == 'promo_campaigns/promo_code/promo_latam_template.html' %}
+          {% if promo_code and template == 'promo_campaigns/promo_code/promo_latam_template.html' %}
           <p class="promo-title">
             {% trans "Use code below to enjoy a special promotion!" %}<br><span class="discount-code">{{ promo_code }}</span>
           </p>
@@ -178,10 +178,14 @@
               <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
             </div>
           {% elif not configuration_global or not configuration_global.release or configuration_global.release.show_have_a_promo_code %}
+          {% if promo_code == '' and template == 'promo_campaigns/promo_code/promo_latam_template.html' %}
+          <div></div>
+          {% else %}
           <div class="promo-code-asking">
             <a href="#0" id="HaveAPromoCode" onclick="gotoPromocodePage()" class="promo-code-asking__link"><p class="promo-code-asking__message">{% trans 'Have a Promo Code?' %}</p></a>
             <p class="promo-code__applicable">{% blocktrans %}Promo Code is applicable for <strong>“Free account”</strong> and <br/>on the first billing cycle of the subscription{% endblocktrans %}</p>
           </div>
+          {% endif %}
           {% endif %}
         </div>
       </div>
