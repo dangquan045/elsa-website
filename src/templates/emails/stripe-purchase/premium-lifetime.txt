@@ -32,7 +32,7 @@ Get Live Feedback With Speech Analyzer
 
 If you have subscribed to a different subscription or to a free-trial of ELSA Pro or Premium from in-app purchases (Google Play/ iTunes), please note that you must cancel the subscriptions to stop the auto-renewal.
 
-For instructions on how to cancel subscriptions, please visit our FAQ page here [https://elsaspeak.com/faqs/how-to-cancel-elsa-subscriptions/].
+For instructions on how to cancel subscriptions, please visit our FAQ page here [https://elsanow.freshdesk.com/en/support/solutions/articles/31000176410-how-to-cancel-elsa-subscriptions].
 
 If you encounter any problems, please send us a message at support@elsanow.io
 and our dedicated team will be happy to help!
