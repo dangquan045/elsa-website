@@ -1028,28 +1028,21 @@ class HubspotAddNewContact(LandingPageB2BView):
         }
 
         hubspotAPI = HubspotAPI()
-        contact_id = hubspotAPI.get_contact_id(contact_email)
-        if contact_id is None:
-            try:
-                contact = hubspotAPI.create_new_contact(company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=note, ads_kwargs=ads_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
-                country_locale = 'Global'
-                mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
-                if "japan" in country.lower() or phone_number.startswith("81"):
-                    country_locale = "Japan"
-                    mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
 
-                self.send_email_to_client(contact_name=name, contact_email=contact_email, subject=mail_subject, country=country_locale)
-                return HttpResponse(content=json.dumps({"success": True, "msg": "Contact added"}))
-            except Exception as e:
-                logger.exception(e)
-                return HttpResponse(status=400, content=json.dumps({"success": False, "msg": "Property values were not valid"}))
-        else:
-            json_resp = {
-                "success": False,
-                "msg": "Contact already exists"
-            }
+        try:
+            contact = hubspotAPI.create_or_update_contact(company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=note, ads_kwargs=ads_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
+            country_locale = 'Global'
+            mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
+            if "japan" in country.lower() or phone_number.startswith("81"):
+                country_locale = "Japan"
+                mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
 
-            return HttpResponse(status=400, content=json.dumps(json_resp))
+            self.send_email_to_client(contact_name=name, contact_email=contact_email, subject=mail_subject, country=country_locale)
+            logger.info(f"Hubspot Add/Update the contact with informations: {contact}")
+            return HttpResponse(content=json.dumps({"success": True, "msg": "Contact added"}))
+        except Exception as e:
+            logger.exception(e)
+            return HttpResponse(status=400, content=json.dumps({"success": False, "msg": "There was an error occurred. Please try again later."}))
 
 
 class ConvertLeadAPI(View):
