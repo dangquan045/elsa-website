@@ -244,7 +244,7 @@ class VNTweak(Tweak2):
         if cls._model is not VietnamOrder:
             cls._model.update_or_create(order_no=order_no, session=session, data=data)
             # TODO: migrate/backup to 1 database
-            vietnam_order(order_no=order_no, session=session, data=data)
+            # vietnam_order(order_no=order_no, session=session, data=data)
         else:
             VietnamOrder.update_or_create(order_no=order_no, session=session, data=data)
         return order_no
