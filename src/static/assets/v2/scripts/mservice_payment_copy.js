@@ -159,13 +159,13 @@ payment.payWithMomoPostPaid = function () {
                     showError()
                 }
             },
-            error: function (jqXhr, textStatus, errorMessage) { // error callback 
+            error: function (jqXhr, textStatus, errorMessage) { // error callback
                 logError('postpaid momo error', {error: errorMessage});
                 showError()
             }
         })
 
-        
+
     }
 }
 
@@ -246,7 +246,7 @@ payment.getPrice = function () {
     var pay_price = payment.price;
     var discount = 0;
     var unused_money = $('#unused-money').val() ? parseInt($('#unused-money').val()) : 0;
-    
+
 
     payment.pay_price = pay_price - unused_money;
     pay_price = payment.pay_price.toLocaleString('it-IT', {style: 'currency', currency: 'VND'});
@@ -298,9 +298,9 @@ payment.Order = function () {
         ttq.track('InitiateCheckout', {
             value: payment.orderInformation['voucher_apply_price'] || payment.pay_price,
             currency: 'VND'
-        }) 
+        })
     }
-    
+
     if ($('#vat-checkbox').prop("checked")) {
         if (!payment.validate('vat-number')) {
             alert('Vui lòng điền Mã số thuế');
@@ -470,7 +470,7 @@ payment.handleQRCode = function (result, show_qr = false) {
                     payment.obj_need = qr
                 }
             }
-            payment.linkQR = !payment.obj_need ? result.response.QRCodeLink : payment.obj_need.QRCodeLink
+            payment.linkQR = Object.keys(payment.obj_need).length === 0 ? result.response.QRCodeLink : payment.obj_need.QRCodeLink
         } catch (e) {
             logError('Payoo QR error', result);
             var alert_text = 'Cám ơn quý học viên đã tin dùng ELSA Speak!\n' +
