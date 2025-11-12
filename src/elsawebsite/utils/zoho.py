@@ -977,15 +977,15 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
 
         if response.status_code == 401:
             logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
-            crm_client = crm_client_handler(refresh=True)
-            response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-            logger.info(f"zoho convert_lead_to_deal for {record_id}, response: {response.text}")
             try:
+                crm_client = crm_client_handler(refresh=True)
+                response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
+                logger.info(f"zoho convert_lead_to_deal for {record_id}, response: {response.text}")
                 deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
                 update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
             except:
                 pass
-                logger.error(f"Could not update deal cause deal_id invalid. Response: {response.text}")
+                logger.error(f"Could not convert/update deal cause deal_id invalid {record_id}. Response: {response.text}")
 
         elif response.status_code == 200:
             deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
