@@ -1834,7 +1834,8 @@ class MomoReturn(BasePaymentMultiVN):
         data = json.loads(body)
         logger.info(f'MomoReturn Post :: {data}')
         try:
-            return self.process(request, data)
+            result = self.process(request, data)
+            return HttpResponse(content=result)
         except Exception as e:
             logger.exception(f'MomoReturn exception: {str(e)}')
             raise e
@@ -1847,7 +1848,8 @@ class MomoPostPaidNotify(MomoReturn):
     def post(self, request):
         logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
         try:
-            return self.process(request, json.loads(request.body.decode('utf-8')))
+            result = self.process(request, json.loads(request.body.decode('utf-8')))
+            return HttpResponse(content=result)
         except:
             logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
             raise
