@@ -91,7 +91,7 @@ class VNPaymentFailCases(View):
         context['to_date'] = to_date
         context['method'] = method
         return render(request, self._template, context)
-    
+
     def post(self, request):
         query = request.POST.get('query', '')
         context = {
@@ -247,7 +247,7 @@ class RerunPayPalLocal(View):
         if _:
             res = _.process(request, data_post, form_data={})
             return render(request, self._template)
-    
+
     def post(self, request):
         local_name = request.POST.get('local_name')
         order_id = request.POST.get('order_id')
@@ -345,6 +345,34 @@ class CheckMomo(View):
     def rerun(self, request, order_id):
         return MomoFix().base_momo_request_id(request, order_id)
 
+
+class CheckPayoo(View):
+    template_path = 'vn/payment-portal/views/payoo_payment_checking.html'
+    title = 'Check Payoo Order'
+
+    def get(self, request):
+        order_id = request.GET.get('order_id', '')
+        context = {
+            'title': self.title,
+            'order_id': order_id
+        }
+        if order_id:
+            from elsawebsite.utils.payment_portal import PayooTweak
+            data = PayooTweak.get_data(order_id)
+            if data:
+                context['data'] = data
+                context['success'] = True
+            return render(request, self.template_path, context)
+        else:
+            return render(request, self.template_path, {})
+
+    def post(self, request):
+        order_id = request.POST.get('order_id')
+        return self.rerun(request, order_id)
+
+    def rerun(self, request, order_id):
+        from elsawebsite.payment.vietnam_payment import PayooFix
+        return PayooFix().base_payoo_order_id(request, order_id)
 
 class GsheetFailCases(View):
     _models = Gsheet

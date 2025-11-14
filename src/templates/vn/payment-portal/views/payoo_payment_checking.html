@@ -1,0 +1,152 @@
+{% extends "vn/payment-portal/base.html" %}
+{% load static %}
+
+{% block head_assets %}
+<style>
+    .btn-container{
+        display: table-cell;
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .btn-container label {
+        font-size: 13px;
+        color: #424242;
+        font-weight: 500;
+    }
+
+    .btn-color-mode-switch{
+        display: inline-block;
+        margin: 0px;
+        position: relative;
+    }
+
+    .btn-color-mode-switch > label.btn-color-mode-switch-inner{
+        margin: 0px;
+        width: 200px;
+        height: 40px;
+        background: #E0E0E0;
+        border-radius: 26px;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: block;
+    }
+
+    .btn-color-mode-switch-inner::before, .btn-color-mode-switch-inner::after {
+        top: 50%;
+        width: 50%;
+        text-align: center;
+        transform: translateY(-50%);
+    }
+    .btn-color-mode-switch > label.btn-color-mode-switch-inner::before{
+        content: attr(data-on);
+        position: absolute;
+        font-size: 12px;
+        font-weight: 500;
+        right: 0;
+    }
+
+    .btn-color-mode-switch > label.btn-color-mode-switch-inner::after{
+        content: attr(data-off);
+        height: 100%;
+        background: #fff;
+        border-radius: 26px;
+        position: absolute;
+        left: 0;
+        transition: all 0.3s ease;
+        box-shadow: 0px 0px 6px -2px #111;
+        line-height: 40px;
+    }
+
+    .btn-color-mode-switch > .alert{
+        display: none;
+        background: #FF9800;
+        border: none;
+        color: #fff;
+    }
+
+    .btn-color-mode-switch input[type="checkbox"]{
+        cursor: pointer;
+        opacity: 0;
+        position: absolute;
+        top: 0;
+        z-index: 1;
+    }
+
+    .btn-color-mode-switch input[type="checkbox"]:checked + label.btn-color-mode-switch-inner::after{
+        content: attr(data-on);
+        left: 50%;
+    }
+
+    .btn-color-mode-switch input[type="checkbox"]:checked + label.btn-color-mode-switch-inner::before{
+        content: attr(data-off);
+        right: auto;
+        left: 0;
+    }
+
+    .btn-color-mode-switch input[type="checkbox"]:checked ~ .alert{
+        display: block;
+    }
+</style>
+{% endblock %}
+
+{% block body_content %}
+    <h2 class="h4">{{ title }}</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="box" id="check-order-id">
+                <form method="GET">
+                    <div class="mb-3">
+                        <label class="form-label" for="order_id">Order ID</label>
+                        <input class="form-control" type="text" name="order_id" value="{{ order_id }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Check</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <fieldset class="border p-2">
+        <legend class="float-none w-auto p-2"><h1>Result/Re-run</h1></legend>
+        <p>Note: {{message}}</p>
+        {% if data %}
+        <fieldset class="border p-2">
+            <legend class="float-none w-auto p-2">Payment Information</legend>
+            <pre><code>{{data}}</code></pre>
+        </fieldset>
+        {% endif %}
+        {% if success %}
+        <div class="box">
+            <p class="text-info">If the payment has not been processed, check the order_id and click Re-run button</p>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label" for="order_id">Order ID</label>
+                    <input class="form-control" type="text" name="order_id" value="{{order_id}}">
+                </div>
+                <button type="submit" class="btn btn-primary">Re-run</button>
+            </form>
+        </div>
+        {% endif %}
+    </fieldset>
+    <hr>
+    <hr>
+    <hr>
+{% endblock %}
+{% block foot_assets %}
+<script>
+    $(document).ready(function() {
+        $('#check-order-id').show();
+        $("#check-option").on("change", function () {
+            if ($(this).is(':checked')) {
+                $('#check-order-id').show();
+                $('#check-crm-id').hide();
+            } else {
+                $('#check-order-id').hide();
+                $('#check-crm-id').show();
+            }
+        });
+    });
+</script>
+{% endblock %}

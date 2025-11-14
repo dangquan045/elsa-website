@@ -26,8 +26,6 @@ urlpatterns = [
     url(r"^stripe/check-lead-source", stripe_payment.AjaxCheckLeadByOrder.as_view(), name="stripe_check_lead_source"),
 
     # Vietnam endpoints for payment process: check payment and send voucher
-    url(r"^momo-fix$", login_required(vietnam_payment.MomoFix.as_view()), name="momo-fix"),
-    url(r"^payoo-fix$", login_required(vietnam_payment.PayooFix.as_view()), name="payoo-fix"),
     url(r"^shopee-fix$", login_required(vietnam_payment.ShopeeFix.as_view()), name="shopee-fix"),
     url(r"^get-momo-url$", vietnam_payment.MomoUrl.as_view(), name="get-momo-url"),
     url(r"^get-payoo-form$", vietnam_payment.PayooForm.as_view(), name="get-payoo-form"),
