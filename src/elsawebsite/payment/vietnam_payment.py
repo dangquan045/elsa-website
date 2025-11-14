@@ -1752,10 +1752,11 @@ class MomoReturn(BasePaymentMultiVN):
 
         if not self.check_signature(data_post):
             logger.warning(f'MomoReturn check signature: Signature invalid!')
-            # return render(request, page_template,
-            #               {"error_message": "Signature invalid! Please try again"})
+            return render(request, page_template,
+                          {"error_message": "Signature invalid! Please try again"})
         if str(errorCode) == '0':
-            return self.process_successful_case(request, order_no, amount, data_post)
+            result = self.process_successful_case(request, order_no, amount, data_post)
+            return result
         else:
             logger.warning(f'Payment by Momo unsuccess with errorCode {errorCode}')
             return render(request, page_template,
@@ -1829,9 +1830,11 @@ class MomoReturn(BasePaymentMultiVN):
         return voucher_list
 
     def post(self, request):
-        logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
+        body = request.body.decode('utf-8')
+        data = json.loads(body)
+        logger.info(f'MomoReturn Post :: {data}')
         try:
-            return self.process(request, request.POST.dict())
+            return self.process(request, data)
         except Exception as e:
             logger.exception(f'MomoReturn exception: {str(e)}')
             raise e
