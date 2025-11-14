@@ -9,6 +9,7 @@ urlpatterns = [
     url(r"payment-fail-case$", login_required(views.VNPaymentFailCases.as_view()), name="payment_fail_cases"),
     url(r"botcake-momo$", login_required(views.RerunBotcakeMomo.as_view()), name="check_botcache_momo"),
     url(r"check-momo$", login_required(views.CheckMomo.as_view()), name="get_check_momo"),
+    url(r"check-payoo$", login_required(views.CheckPayoo.as_view()), name="get_post_check_payoo"),
     url(r"^gsheet$", views.GsheetFailCases.as_view(), name="gsheet_report"),
     url(r"^fundiin-order$", login_required(views_fundiin.FundiinOrderView.as_view()), name="fundiin_view"),
     url(r"^rerun-paypal-local$", login_required(views.RerunPayPalLocal.as_view()), name="rerun_paypal"),

@@ -3273,29 +3273,13 @@ class PayooFix(PaymentFix):
         request.POST = request.GET
         return PayooNotify().post(request)
 
-    def base_payoo_order_id(self, request):
+    def base_payoo_order_id(self, request, order_id):
         currency = 'vnd'
         count_discount_code_applied = True
-        data = request.GET.dict()
-        order_id = data.get('order_id')
-        # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_id)
         data = payment_portal.PayooTweak.get_data(order_id)
-        # {"name": "Paul Nhan Nguyen",
-        #     "combo": false,
-        #     "email": "daonhan@gmail.com",
-        #     "phone": "0909614929", "amount": 1499000.0,
-        #     "crm_id": "3360854000215893651",
-        #     "membership": "lifetime_membership",
-        #     "lead_source": "Pancake", "actual_amount": 1499000, "discount_code": "VNBOT", "price_reducing_code": "UP3M", "check_external_vouchers": []}
+
         if data:
             try:
-                # _ = payment_portal.PayooTweak.break_info(session)
-                # try:
-                #     membership, phone, customer_email, discount_code, price_reducing_code, _type, name = _[:7]
-                #     lead_source = _[7]
-                # except (ValueError, IndexError):
-                #     logger.info(f'Old payoo payment {_}')
-                #     return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                 customer_name = data.get('name', '')
                 crm_id = data.get('crm_id', '')
                 membership = data.get('membership', '')
@@ -3316,15 +3300,11 @@ class PayooFix(PaymentFix):
                                            total_amount, vnd_amount, customer_name, customer_email, phone, _type,
                                            order_id, crm_id,
                                            method='PAYOO', lead_source=lead_source)
-            except:
-                pass
+            except Exception as e:
+                logger.error(f'Error in PayooFix base_payoo_order_id: {e}')
+                raise e
 
-        return self.base_zoho(request, order_id, crm_id, method='PAYOO')
-
-    def get(self, request):
-        API_KEY = request.GET.get('api_key')
-        if API_KEY == settings.API_KEY:
-            return self.base_payoo_order_id(request)
+        return HttpResponse("Order ID not found")
 
 
 class ShopeeFix(ShopeeNotify):
