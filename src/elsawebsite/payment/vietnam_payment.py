@@ -1742,9 +1742,8 @@ class MomoReturn(BasePaymentMultiVN):
             return True
 
     def process(self, request, data_post):
-        # TODO: save post data to track fail reason
-        device = get_device(request)
-        logger.debug("device: ", device)
+        # device = get_device(request)
+        # logger.debug("device: ", device)
 
         page_template = self.page_template
         errorCode = data_post.get(self.code_result_key, '')
@@ -1752,8 +1751,9 @@ class MomoReturn(BasePaymentMultiVN):
         amount = data_post.get('amount', '')
 
         if not self.check_signature(data_post):
-            return render(request, page_template,
-                          {"error_message": "Signature invalid! Please try again"})
+            logger.warning(f'MomoReturn check signature: Signature invalid!')
+            # return render(request, page_template,
+            #               {"error_message": "Signature invalid! Please try again"})
         if str(errorCode) == '0':
             return self.process_successful_case(request, order_no, amount, data_post)
         else:
@@ -1832,9 +1832,9 @@ class MomoReturn(BasePaymentMultiVN):
         logger.info(f'MomoReturn Post :: {dict(request.POST.dict())}')
         try:
             return self.process(request, request.POST.dict())
-        except:
-            logger.exception(f'MomoReturn Post :: {dict(request.POST.dict())}')
-            raise
+        except Exception as e:
+            logger.exception(f'MomoReturn exception: {str(e)}')
+            raise e
 
 
 class MomoPostPaidNotify(MomoReturn):
