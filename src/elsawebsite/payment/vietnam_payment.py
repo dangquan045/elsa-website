@@ -914,6 +914,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
                             self.payment_error_timeout_msg = '⚠️這筆付款沒有完成，請重新操作一次。'
                         elif result == '2':
                             self.payment_error_timeout_msg = '🚫付款未成功，請改用其他付款方式完成結帳。'
+                        else:
+                            self.payment_error_timeout_msg = '抱歉，系統處理時間過長，請聯絡客服尋求協助！'
                     else:
                         self.payment_error_timeout_msg = 'Sorry, the system is taking too long to process, please contact customer service for support!'
                 return render(request, fail_template,
