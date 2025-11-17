@@ -1750,10 +1750,10 @@ class MomoReturn(BasePaymentMultiVN):
         order_no = data_post.get('orderId', '')
         amount = data_post.get('amount', '')
 
-        if not self.check_signature(data_post):
-            logger.warning(f'MomoReturn check signature: Signature invalid!')
-            return render(request, page_template,
-                          {"error_message": "Signature invalid! Please try again"})
+        # if not self.check_signature(data_post):
+        #     logger.warning(f'MomoReturn check signature: Signature invalid!')
+        #     return render(request, page_template,
+        #                   {"error_message": "Signature invalid! Please try again"})
         if str(errorCode) == '0':
             result = self.process_successful_case(request, order_no, amount, data_post)
             return result
