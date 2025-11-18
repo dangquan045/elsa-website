@@ -1718,7 +1718,6 @@ class MomoReturn(BasePaymentMultiVN):
         orderType = data_post.get('orderType', '')
         transId = data_post.get('transId', '')
         message = data_post.get('message', '')
-        localMessage = data_post.get('localMessage', '')
         responseTime = data_post.get('responseTime', '')
         errorCode = data_post.get(self.code_result_key, '')
         payType = data_post.get('payType', '')
@@ -1739,6 +1738,14 @@ class MomoReturn(BasePaymentMultiVN):
         else:
             return True
 
+    def verify_merchant(self, data_post):
+        partnerCode = data_post.get('partnerCode', '')
+        accessKey = data_post.get('accessKey', '')
+        if partnerCode != settings.MOMO_PARTNER_CODE or accessKey != settings.MOMO_ACCESS_KEY:
+            return False
+        return True
+
+
     def process(self, request, data_post):
         # device = get_device(request)
         # logger.debug("device: ", device)
@@ -1748,10 +1755,14 @@ class MomoReturn(BasePaymentMultiVN):
         order_no = data_post.get('orderId', '')
         amount = data_post.get('amount', '')
 
-        if not self.check_signature(data_post):
-            logger.warning(f'MomoReturn check signature: Signature invalid!')
+        # if not self.check_signature(data_post):
+        #     logger.warning(f'MomoReturn check signature: Signature invalid!')
+        #     return render(request, page_template,
+        #                   {"error_message": "Signature invalid! Please try again"})
+        if not self.verify_merchant(data_post):
+            logger.warning(f'MomoReturn verify merchant informations: merchant invalid!')
             return render(request, page_template,
-                          {"error_message": "Signature invalid! Please try again"})
+                          {"error_message": "Merchant info is invalid! Please try again"})
         if str(errorCode) == '0':
             result = self.process_successful_case(request, order_no, amount, data_post)
             return result
