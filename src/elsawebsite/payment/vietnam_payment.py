@@ -1738,13 +1738,6 @@ class MomoReturn(BasePaymentMultiVN):
         else:
             return True
 
-    def verify_merchant(self, data_post):
-        partnerCode = data_post.get('partnerCode', '')
-        accessKey = data_post.get('accessKey', '')
-        if partnerCode != settings.MOMO_PARTNER_CODE or accessKey != settings.MOMO_ACCESS_KEY:
-            return False
-        return True
-
 
     def process(self, request, data_post):
         # device = get_device(request)
@@ -1759,10 +1752,6 @@ class MomoReturn(BasePaymentMultiVN):
             logger.warning(f'MomoReturn check signature: Signature invalid!')
             return render(request, page_template,
                           {"error_message": "Signature invalid! Please try again"})
-        if not self.verify_merchant(data_post):
-            logger.warning(f'MomoReturn verify merchant informations: merchant invalid!')
-            return render(request, page_template,
-                          {"error_message": "Merchant info is invalid! Please try again"})
         if str(errorCode) == '0':
             result = self.process_successful_case(request, order_no, amount, data_post)
             return result
