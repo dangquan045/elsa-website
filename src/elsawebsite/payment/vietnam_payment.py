@@ -1718,6 +1718,7 @@ class MomoReturn(BasePaymentMultiVN):
         orderType = data_post.get('orderType', '')
         transId = data_post.get('transId', '')
         message = data_post.get('message', '')
+        localMessage = data_post.get('localMessage', '')
         responseTime = data_post.get('responseTime', '')
         errorCode = data_post.get(self.code_result_key, '')
         payType = data_post.get('payType', '')
@@ -1725,9 +1726,8 @@ class MomoReturn(BasePaymentMultiVN):
         signature = data_post.get('signature', '')
 
         serectkey = settings.MOMO_SECRET_KEY
-        rawSignature = f"accessKey={accessKey}&amount={amount}&extraData={extraData}&message={message}&orderId={order_no}&orderInfo={orderInfo}&orderType={orderType}&partnerCode={partnerCode}&payType={payType}&requestId={requestId}&responseTime={responseTime}&resultCode={errorCode}&transId={transId}"
+        rawSignature = f"partnerCode={partnerCode}&accessKey={accessKey}&requestId={requestId}&amount={amount}&orderId={order_no}&orderInfo={orderInfo}&orderType={orderType}&transId={transId}&message={message}&localMessage={localMessage}&responseTime={responseTime}&errorCode={errorCode}&payType={payType}&extraData={extraData}"
 
-        logger.info('MomoReturn rawSignature {}'.format(rawSignature))
         h = hmac.new(serectkey.encode(), rawSignature.encode(), hashlib.sha256)
         check_signature = h.hexdigest()
 
@@ -1755,10 +1755,10 @@ class MomoReturn(BasePaymentMultiVN):
         order_no = data_post.get('orderId', '')
         amount = data_post.get('amount', '')
 
-        # if not self.check_signature(data_post):
-        #     logger.warning(f'MomoReturn check signature: Signature invalid!')
-        #     return render(request, page_template,
-        #                   {"error_message": "Signature invalid! Please try again"})
+        if not self.check_signature(data_post):
+            logger.warning(f'MomoReturn check signature: Signature invalid!')
+            return render(request, page_template,
+                          {"error_message": "Signature invalid! Please try again"})
         if not self.verify_merchant(data_post):
             logger.warning(f'MomoReturn verify merchant informations: merchant invalid!')
             return render(request, page_template,
