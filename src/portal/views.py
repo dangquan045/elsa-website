@@ -245,7 +245,7 @@ class RerunPayPalLocal(View):
         }
         _ = self.get_class(local_name)
         if _:
-            res = _.process(request, data_post, form_data={})
+            res = _.process(request, data_post, form_data={}, is_rerun=True)
             return res
 
     def post(self, request):
