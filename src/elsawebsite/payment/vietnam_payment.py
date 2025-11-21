@@ -2672,7 +2672,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
-    def process(self, request, data_post, form_data):
+    def process(self, request, data_post, form_data, is_rerun=False):
         error_detail = data_post.get("details")[0] if data_post.get("details") else None
         if error_detail:
             if error_detail.get("issue") == "INSTRUMENT_DECLINED":
@@ -2713,45 +2713,50 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
             logger.exception(f"No voucher created for: {order_no}. Will create new one.")
             voucher_list = False
         if not voucher_list:
-            quantity = 1
-            device = ''
-            method = self._method
-            currency = order_capture["amount"].get(self._currency_key)
-            self._default_currency = currency
-            amount = float(order_capture["amount"].get(self._amount_key))
+            try:
+                quantity = 1
+                device = ''
+                method = self._method
+                currency = order_capture["amount"].get(self._currency_key)
+                self._default_currency = currency
+                amount = float(order_capture["amount"].get(self._amount_key))
 
-            payment_info = {
-                'data': data_post,
-                'data_order': self._tweak.get_data(order_no),
-            }
-            if currency.lower() != payment_info['data_order']['currency'].lower() \
-                    or amount < int(float(payment_info['data_order']['actual_amount'])):
-                # TODO: save to check
-                logger.warning(f'PayPal SEA need to check currency/amount: {data_post}')
-                return {}
+                payment_info = {
+                    'data': data_post,
+                    'data_order': self._tweak.get_data(order_no),
+                }
+                if currency.lower() != payment_info['data_order']['currency'].lower() \
+                        or amount < int(float(payment_info['data_order']['actual_amount'])):
+                    # TODO: save to check
+                    logger.warning(f'PayPal SEA need to check currency/amount: {data_post}')
+                    return {}
 
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
-                payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
-                payment_info['data_order']['phone'], payment_info['data_order']['email'], \
-                payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
-                payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
-                payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
-            if not discount_code:
-                discount_code = self._default_discount_code
-            customer_email = payer_email
-            customer_name = name
-            customer_country = self._country_code
-            if currency in ['MXN']:
-                customer_country = 'MX'
-            if is_upgrade:
-                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
-            else:
-                voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
-                                                customer_email, phone,
-                                                lead_source, discount_code, price_reducing_code, membership,
-                                                quantity,
-                                                amount, self._default_currency.lower(),
-                                                device, method, payment_info, check_voucher_created=False)
+                crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                    payment_info['data_order']['crm_id'], payment_info['data_order']['membership'], \
+                    payment_info['data_order']['phone'], payment_info['data_order']['email'], \
+                    payment_info['data_order']['discount_code'], payment_info['data_order']['price_reducing_code'], \
+                    payment_info['data_order']['data_type'], payment_info['data_order']['name'], \
+                    payment_info['data_order']['lead_source'], payment_info['data_order'].get('is_upgrade', False)
+                if not discount_code:
+                    discount_code = self._default_discount_code
+                customer_email = payer_email
+                customer_name = name
+                customer_country = self._country_code
+                if currency in ['MXN']:
+                    customer_country = 'MX'
+                if is_rerun:
+                    is_upgrade = False
+                if is_upgrade:
+                    self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+                else:
+                    voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
+                                                    customer_email, phone,
+                                                    lead_source, discount_code, price_reducing_code, membership,
+                                                    quantity,
+                                                    amount, self._default_currency.lower(),
+                                                    device, method, payment_info, check_voucher_created=False)
+            except Exception as e:
+                raise e
 
         return {"return_url": f"{settings.DOMAIN}/payment/thank-you/{self._thank_you_slug}?order_no={order_no}"}
 
