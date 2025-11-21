@@ -249,13 +249,17 @@ class RerunPayPalLocal(View):
             return render(request, self._template)
 
     def post(self, request):
-        local_name = request.POST.get('local_name')
-        order_id = request.POST.get('order_id')
-        amount = request.POST.get('amount')
-        currency = request.POST.get('currency')
-        if not order_id or not amount or not local_name:
-            return HttpResponse('Local name, Order ID and amount could not be empty.')
-        self.handle(request, local_name, order_id, amount, currency)
+        try:
+            local_name = request.POST.get('local_name')
+            order_id = request.POST.get('order_id')
+            amount = request.POST.get('amount')
+            currency = request.POST.get('currency')
+            if not order_id or not amount or not local_name:
+                return HttpResponse('Local name, Order ID and amount could not be empty.')
+            self.handle(request, local_name, order_id, amount, currency)
+            return HttpResponse('Re-run request was sent successfully.')
+        except Exception as e:
+            return HttpResponse(f'Error occurred: {str(e)}')
 
 
 class CheckMomo(View):
