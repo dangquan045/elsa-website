@@ -45,8 +45,11 @@ def handle_redeem(voucher, user_ip, session_token):
 
 
 def render_login_template(request, context={}, status=200):
-    template_login = 'pages/login.html'
+    template_login = 'pages/universal-signin.html'
+    universal_signin_url = f"{settings.UNIVERSAL_SIGNIN_URL}?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={settings.DOMAIN}/app/activate-voucher-code"
+
     return render(request, template_name=template_login, context={**context,
+                                                      'universal_signin_url': universal_signin_url,
                                                       'login_url': login_api(),
                                                       'signup_url': signup_api()}, status=status)
 
@@ -200,18 +203,18 @@ class LoginView(View):
 
     # @method_decorator(ratelimit(key='ip', method='GET', rate=settings.DEFAULT_LIMIT_RATE, block=True))
     def get(self, request):
-        encoded_auth_data = request.COOKIES.get('auth_data', None)
-        login_url = f"{settings.UNIVERSAL_SIGNIN_URL}?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={settings.DOMAIN}/app/activate-voucher-code"
-
-        if not encoded_auth_data:
-            return HttpResponseRedirect(login_url)
-
-        return HttpResponseRedirect('/app/activate-voucher-code')
+        self.captcha_context.update(s3.IS_CAPTCHA)
+        self.captcha = self.captcha_context['captcha']
+        set_lang(request, self.lang)
+        self.country = get_ip(request)
+        # template_login, _ = self.get_template()
+        return render_login_template(request, {**self.captcha_context,
+                                                'captcha_invalid': ugettext_lazy('Invalid captcha')})
 
     def get_template(self):
         # template_login = 'pages/login_vn.html' if self.country == 'VN' else 'pages/login.html'
         # template_redeem = 'pages/redeem_vn.html' if self.country == 'VN' else 'pages/redeem.html'
-        template_login = 'pages/login.html'
+        template_login = 'pages/universal-signin.html'
         template_redeem = 'pages/redeem.html'
         return template_login, template_redeem
 
@@ -404,22 +407,31 @@ class RedeemVoucherView(LoginView):
     def get(self, request):
 
         encoded_auth_data = request.COOKIES.get('auth_data', None)
-        logger.info(f"[UNIVERSAL_SIGNIN][CRM] {'found' if encoded_auth_data else 'not found'} encoded_auth_data")
+        logger.info(f"[UNIVERSAL_SIGNIN][REDEEM_VOUCHER] {'found' if encoded_auth_data else 'not found'} encoded_auth_data")
 
+        _, template_redeem = self.get_template()
         login_url = f"{settings.UNIVERSAL_SIGNIN_URL}?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={request.build_absolute_uri()}"
+        logout_url = f"{settings.UNIVERSAL_SIGNIN_URL}/logout?redirectUrl={request.build_absolute_uri()}"
+
+        login_context = {
+            **self.captcha_context,
+            'is_login': False,
+            'universal_signin_url': login_url,
+            'captcha_invalid': ugettext_lazy('Invalid captcha'),
+        }
 
         if not encoded_auth_data:
-            return HttpResponseRedirect(login_url)
+            return render(request, template_redeem, login_context)
         
         decoded_auth_data = self._decode_auth_data(encoded_auth_data)
         if not decoded_auth_data:
-            return HttpResponseRedirect(login_url)
+            return render(request, template_redeem, login_context)
         
         access_token = decoded_auth_data.get('access_token')
         user_profile = self._get_user_profile(access_token)
 
         if not access_token or not user_profile:
-            return HttpResponseRedirect(login_url)
+            return render(request, template_redeem, login_context)
 
         voucher = request.GET.get('voucher')
 
@@ -429,17 +441,17 @@ class RedeemVoucherView(LoginView):
             'is_b2b': user_profile.get('is_b2b_user'), 
             'nova_mode': user_profile.get('nova_mode'),
             'user_email': user_profile.get('email'),
-            'logout_url': f"{settings.UNIVERSAL_SIGNIN_URL}/logout?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={request.build_absolute_uri()}",
+            'logout_url': logout_url,
             'captcha_invalid': ugettext_lazy('Invalid captcha')
         }
         
-        _, template_redeem = self.get_template()
+        
         return render(request, template_redeem, {
             **session_context, 
             **self.captcha_context,
+            'is_login': True,
             'voucher': voucher
         })
-            
 
 
     # @method_decorator(ratelimit(key='ip', method='POST', rate=settings.DEFAULT_LIMIT_RATE, block=True))
@@ -673,9 +685,10 @@ class ResetPassView(View):
     def get(self, request):
         set_lang(request)
         hash = request.GET.get('h')
+        universal_signin_reset_password_url = f"{settings.UNIVERSAL_SIGNIN_URL}/forgot-password?clientId={settings.UNIVERSAL_SIGNIN_CLIENT_ID}&redirectUrl={settings.DOMAIN}/app/activate-voucher-code"
         redirect_url = request.GET.get('redirect_url', "/login")
         if not hash:
-            return redirect('login')
+            return redirect(universal_signin_reset_password_url)
         return render(request, 'pages/reset-password.html', {"hash": hash, "redirect_url": redirect_url,
                                                              'captcha_invalid': ugettext_lazy('Invalid captcha')})
 

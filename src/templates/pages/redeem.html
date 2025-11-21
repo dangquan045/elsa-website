@@ -106,6 +106,17 @@
             color: #e15d5d !important;
             font-weight: bold;
         }
+        .universal-signin-btn {
+            font-size: 125%;
+            font-weight: 500;
+            text-shadow: 0 0 10px black;
+            border: none;
+            padding: 5px 20px;
+            border-radius: 20px;
+            background: linear-gradient(to left, #34c3e8, #30c774);
+            display: inline-block;
+            color: white;
+        }
     </style>
     {% if captcha %}
         <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -125,6 +136,7 @@
                 <div class="screen">
                     <img src="{% static "assets/img/backgrounds/elsa-logo-01.png" %}" alt="ELSA" width="30%;">
                     <div id="redeem-voucher-screen">
+                        {% if is_login %}
                         <div class="flex-box">
                             <div class="start-flex-item">
                                 <p><strong>{{ user_email|default:'' }}</strong></p>
@@ -133,6 +145,7 @@
                                 <a href={{ logout_url }}>{% trans 'Logout' %}</a>
                             </div>
                         </div>
+                        {% endif %}
                         <h3><strong>{% trans 'Welcome to Elsa!' %}</strong></h3>
                         {% if is_b2b %}
                             <p style="color: #e65100; font-weight: bold;">
@@ -142,6 +155,7 @@
                         <h3 style="color: black;"><strong>{% trans 'Have a voucher? Redeem it here!' %}</strong></h3>
                         <p style="color: red; font-weight: bold;">{{ error }}</p>
                         <form action="/app/activate-voucher-code" method="post" id="frm">
+                            {% if is_login %}
                             <div class="input-group">
                                 <input type="hidden" name="g-recaptcha-version" value="2">
                                 <input type="hidden" name="server" value={{ server }}>
@@ -152,6 +166,9 @@
                                 <input type="text" class="form-control" name="voucher" value="{{ voucher|default:'' }}" required placeholder="{% trans 'Enter your code here' %}" style="margin: 0;" autofocus>
                             </div>
                             <button class='screen-btn g-recaptcha' data-sitekey="{{GOOGLE_RECAPTCHA_INVISIBLE_SITE_KEY}}" data-callback='onSubmit' style="margin-top: 5%; width: 100%;" id="redeem-btn">{% trans 'Redeem' %}</button>
+                            {% else %}
+                            <a class="universal-signin-btn" href="{{universal_signin_url}}">{% trans 'Access your account to redeem voucher' %}</a>
+                            {% endif %}
                             {% if not nova_mode %}
                             <div class="classic-user-warning">
                                 <h3>🎉 {% trans "classic_user_warning_message_title" %} 🎉</h3>
