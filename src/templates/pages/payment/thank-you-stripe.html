@@ -984,7 +984,7 @@
                             }
                             if(data.product_type == 'ai_role_play_sa') {
                                 showConversationBundleThankYouPage();
-                            } else if (data.product_type.includes('premium')) {
+                            } else if (data.product_type.includes('premium') || data.product_type.includes('professional')) {
                                 showPremiumThankYouPage();
                             } else if (data.product_type == 'elsa_pro') {
                                 showProThankYouPage();
@@ -1047,7 +1047,7 @@
                             $('.voucher-not-created').show();
                             if(data.product_type == 'ai_role_play_sa') {
                                 showConversationBundleThankYouPage();
-                            } else if (data.product_type.includes('premium')) {
+                            } else if (data.product_type.includes('premium') || data.product_type.includes('professional')) {
                                 showPremiumThankYouPage();
                             } else if (data.product_type == 'elsa_pro') {
                                 showProThankYouPage();

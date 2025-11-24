@@ -1,0 +1,525 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description" content="ELSA's team of world class English Speaking coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="{{content.banner_title|default:'Presale Premium professional'}}">
+
+    <meta name="google-site-verification" content=""/>
+    <title>{{ content.banner_title|default:'ELSA' }} </title>
+    <link rel="preload" href="https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20251120" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20251120"></noscript>
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
+
+    {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% endif %}
+
+    <style>
+        .td {
+          width: 655px;
+        }
+        .header-bg {
+          background: url('{{info.section_background_desktop}}');
+          background-size: cover;
+          background-repeat: no-repeat;
+        }
+        .hide {
+          display: None !important;
+        }
+        @media (max-width: 768px) {
+          .header-bg {
+            background: url('{{info.section_background_mobile}}');
+            background-size: cover;
+            background-repeat: no-repeat;
+          }
+        }
+      {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+        @media (min-width: 575px) {
+          #body-section {
+            height: 420px;
+          }
+        }
+      {% else %}
+        @media (min-width: 575px) {
+          #body-section {
+            height: auto;
+          }
+        }
+      {% endif %}
+      {% if package_count == 1 %}
+        @media (max-width: 575px) {
+          #body-section {
+            height: 570px;
+          }
+        }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (max-width: 575px) {
+            #body-section {
+              height: 420px;
+            }
+          }
+        {% endif %}
+      {% else %}
+        @media (max-width: 575px) {
+          #body-section {
+            height: 850px;
+          }
+        }
+        {% if distance_status == 0 or info.countdown_option == 'no_countdown' %}
+          @media (max-width: 575px) {
+            #body-section {
+              height: 740px;
+            }
+          }
+        {% endif %}
+      {% endif %}
+      {% if lang == 'ja' %}
+        .slider-img {
+          height: 1441px;
+        }
+      {% endif %}
+      {% if lang == 'vi' %}
+        .vn-padder {
+          padding:2rem 2rem;
+        }
+      {% endif %}
+  </style>
+  <style>
+    /* fix newtheme css */
+    .plans-list {
+      position: relative!important;
+      padding-top: 2rem!important;
+      overflow-y: hidden;
+    }
+    /* #body-section {
+        height: auto!important;
+    } */
+    .plans-list > .col-12 > .row {
+        row-gap: 20px;
+    }
+  </style>
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style-pre-plus.css" %}?t=20251124">
+    {% block CustomStyle %}{% endblock %}
+</head>
+<body class="pre-plus-seasonal-tpl lang-{{ lang }}">
+
+    <div class="wrapper">
+        <header class="header">
+            <a href="https://elsaspeak.com/en/" class="header__logo"><img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA" width="132"></a>
+        </header>
+        <main class="main">
+            <div class="header-banner">
+                <div class="header-banner__wrap">
+                    <div class="row">
+                        <div class="header-banner__info col-md-5">
+                            <div class="header-banner__badge"><span>{% trans 'head-banner-sub-title' %}</span></div>
+                            <h1 class="header-banner__title">{% trans 'head-banner-title' %}</h1>
+                            <p class="header-banner__desc">{% trans 'head-banner-desc' %}</p>
+                            <a href="#" class="js-trigger-purchase header-banner__btn">{% blocktrans with amount=prices.discount_prices.one_year_credit_bundle_elsa_professional|intcomma:False|currency:prices.currency %}Reserve all 10 coaches for only {{amount}} now!{% endblocktrans %}</a>
+                            <p class="header-banner__txt-muted">{% trans 'head-banner-note' %}</p>
+                            <p class="header-banner__promo">{% trans 'head-banner-hint' %}</p>
+                        </div>
+                        <div class="header-banner__coaches col-md-7">
+                            <div class="header-banner__label">{% trans 'Agentic AI Coaching' %}</div>
+                            <div class="header-coach__list js-header-coach-slider">
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach1.png" alt="1-on-1 Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">1-on-1 Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach2.png" alt="Meeting Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Meeting Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach3.png" alt="Negotiation Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Negotiation Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach4.png" alt="Interview Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Interview Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach5.png" alt="Presentation Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Presentation Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach6.png" alt="Storytelling Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Storytelling Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach7.png" alt="Storytelling Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Storytelling Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach8.png" alt="Public Speaking Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Public Speaking Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach9.png" alt="Networking Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Networking Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                                <div class="header-coach__item">
+                                    <figure class="header-coach__thumb"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach10.png" alt="Client Communication Coach" width="120"></figure>
+                                    <div class="header-coach__pane">
+                                        <h2 class="header-coach__title">Client Communication Coach</h2>
+                                        <div class="header-coach__price"><strong>{{prices.base_prices.one_year_credit_bundle_elsa_professional|division:10|intcomma:False|currency:prices.currency}}</strong>/{% trans 'year' %}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-box">
+                <div class="container">
+                    <ul class="progress-box__list">
+                        <li>{% blocktrans %}<strong>Today:</strong> Purchase ELSA Professional{% endblocktrans %}</li>
+                        <li>
+                            {% if country|upper == 'JP' %}
+                                {% blocktrans with amount="¥22,400" %}<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at {{ amount }}/year){% endblocktrans %}
+                            {% else %}
+                                {% blocktrans with amount="$100" %}<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at {{ amount }}/year){% endblocktrans %}
+                            {% endif %}
+                        </li>
+                        <li>{% blocktrans %}<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!{% endblocktrans %}</li>
+                    </ul>
+                </div>
+            </div>
+
+            <section class="elsa-coach">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Your Personalized Team of AI Coaches' %}</h2>
+                    <p class="sub-title">{% trans 'Choose the coach you need for every professional situation' %}</p>
+                    <div class="elsa-coach__list">
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle1.png" alt="Miles"></figure>
+                            <h3 class="elsa-coach__name">Miles</h3>
+                            <div class="elsa-coach__role">1-on-1 Coach</div>
+                            <div class="elsa-coach__desc">{% trans 'Improve your everyday conversations with colleagues or clients.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle2.png" alt="Elle"></figure>
+                            <h3 class="elsa-coach__name">Elle</h3>
+                            <div class="elsa-coach__role">Meeting</div>
+                            <div class="elsa-coach__desc">{% trans 'Guides you to run clear, productive meetings that keep everyone aligned.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle3.png" alt="Ethan"></figure>
+                            <h3 class="elsa-coach__name">Ethan</h3>
+                            <div class="elsa-coach__role">Negotiation</div>
+                            <div class="elsa-coach__desc">{% trans 'Builds your ability to negotiate strategically and persuade with impact.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle4.png" alt="Claire"></figure>
+                            <h3 class="elsa-coach__name">Claire</h3>
+                            <div class="elsa-coach__role">Interview</div>
+                            <div class="elsa-coach__desc">{% trans 'Helps you present your strengths confidently and stand out in any interview.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle5.png" alt="Liam"></figure>
+                            <h3 class="elsa-coach__name">Liam</h3>
+                            <div class="elsa-coach__role">Presentation </div>
+                            <div class="elsa-coach__desc">{% trans 'Guides you to deliver structured, compelling presentations with confidence.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle6.png" alt="Chloe"></figure>
+                            <h3 class="elsa-coach__name">Chloe</h3>
+                            <div class="elsa-coach__role">Storytelling</div>
+                            <div class="elsa-coach__desc">{% trans 'Teaches you to craft engaging stories that communicate ideas effectively.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle7.png" alt="Lucas"></figure>
+                            <h3 class="elsa-coach__name">Lucas</h3>
+                            <div class="elsa-coach__role">Leadership</div>
+                            <div class="elsa-coach__desc">{% trans 'Strengthens your leadership presence and ability to communicate with influence.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle8.png" alt="Ruby"></figure>
+                            <h3 class="elsa-coach__name">Ruby</h3>
+                            <div class="elsa-coach__role">Public Speaking </div>
+                            <div class="elsa-coach__desc">{% trans 'Helps you speak confidently, clearly, and engagingly in any setting.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle9.png" alt="Owen"></figure>
+                            <h3 class="elsa-coach__name">Owen</h3>
+                            <div class="elsa-coach__role">Networking</div>
+                            <div class="elsa-coach__desc">{% trans 'Supports you in building strong, authentic professional connections.' %}</div>
+                        </div>
+                        <div class="elsa-coach__item">
+                            <figure class="elsa-coach__img"><img src="https://content-media.elsanow.co/_extras_/premium-plus/coach-circle10.png" alt="Grace"></figure>
+                            <h3 class="elsa-coach__name">Grace</h3>
+                            <div class="elsa-coach__role">Client Communication</div>
+                            <div class="elsa-coach__desc">{% trans 'Manage information updates, complaints, and negotiations with clients.' %}</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="coach-owner">
+                <div class="container">
+                    <h2 class="sec-title">{% trans "Powered by ELSA's Agentic AI" %}</h2>
+                    <p class="sub-title">This isn't just practice - your coaches guide, simulate real-world scenarios, and provide actionable feedback to accelerate your professional growth.</p>
+                    <picture class="master-interview__img">
+                        <source srcset="https://content-media.elsanow.co/_extras_/premium-plus/agentic-ai.png" media="(min-width: 768px)">
+                        <img src="https://content-media.elsanow.co/_extras_/premium-plus/agentic-ai-mb.png" width="1157" alt="Powered by ELSA's Agentic AI">
+                    </picture>
+                </div>
+            </section>
+
+            <section class="soft-skill">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Soft Skills Intelligence Built In' %}</h2>
+                    <p class="sub-title">{% trans 'Every coach session includes voice-based analysis' %}</p>
+                    <div class="soft-skill__boxes js-soft-skill-slider">
+                        <div class="soft-skill__item">
+                            <div class="soft-skill__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-diamond.png" width="96" alt="{% trans 'Clarity' %}"></div>
+                            <h3 class="soft-skill__title">{% trans 'Clarity' %}</h3>
+                            <div class="soft-skill__level">95%</div>
+                            <p class="soft-skill__desc">{% trans 'Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context.' %}</p>
+                        </div>
+                        <div class="soft-skill__item">
+                            <div class="soft-skill__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-star.png" width="96" alt="{% trans 'Confidence' %}"></div>
+                            <h3 class="soft-skill__title">{% trans 'Confidence' %}</h3>
+                            <div class="soft-skill__level">87%</div>
+                            <p class="soft-skill__desc">{% trans 'Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence.' %}</p>
+                        </div>
+                        <div class="soft-skill__item">
+                            <div class="soft-skill__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-dictionary.png" width="96" alt="{% trans 'Vocabulary' %}"></div>
+                            <h3 class="soft-skill__title">{% trans 'Vocabulary' %}</h3>
+                            <div class="soft-skill__level">Level 4</div>
+                            <p class="soft-skill__desc">{% trans 'Evaluates language richness, professional terminology usage, and suggests vocabulary improvements.' %}</p>
+                        </div>
+                        <div class="soft-skill__item">
+                            <div class="soft-skill__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-tone.png" width="96" alt="{% trans 'Tone & Pacing' %}"></div>
+                            <h3 class="soft-skill__title">{% trans 'Tone & Pacing' %}</h3>
+                            <div class="soft-skill__level">92%</div>
+                            <p class="soft-skill__desc">{% trans 'Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts.' %}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="career">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Designed for Real Career Outcomes' %}</h2>
+                    <div class="career__list">
+                        <div class="career__item"><span class="career__icon icon-job"></span><h3 class="career__title">{% trans 'Get the job you deserve' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-light"></span><h3 class="career__title">{% trans 'Resolve tough workplace issues with confidence' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-back"></span><h3 class="career__title">{% trans 'Earn the raise or promotion you’re aiming for' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-idea"></span><h3 class="career__title">{% trans 'Help anyone understand your ideas clearly' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-bookmark"></span><h3 class="career__title">{% trans 'Stand out with a story that grows your career' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-cup"></span><h3 class="career__title">{% trans 'Win people over with engaging presentations' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-people"></span><h3 class="career__title">{% trans 'Show up like a leader others want to follow' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-voice"></span><h3 class="career__title">{% trans 'Speak with confidence in any professional setting' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-shake-hands"></span><h3 class="career__title">{% trans 'Build meaningful connections that advance your career' %}</h3></div>
+                        <div class="career__item"><span class="career__icon icon-yoga"></span><h3 class="career__title">{% trans 'Stay calm and in control when the pressure is on' %}</h3></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="why-us">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Why You Need Multiple AI Coaches' %}</h2>
+                    <div class="why-us__list">
+                        <div class="why-us__item">
+                            <div class="why-us__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-users.svg" alt="" width="64"></div>
+                            <h3 class="why-us__title">{% trans 'Specialized Expertise' %}</h3>
+                            <p class="why-us__desc">{% trans "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation." %}</p>
+                        </div>
+                        <div class="why-us__item">
+                            <div class="why-us__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-target.svg" alt="" width="64"></div>
+                            <h3 class="why-us__title">{% trans 'Personalized Approach' %}</h3>
+                            <p class="why-us__desc">{% trans 'Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals.' %}</p>
+                        </div>
+                        <div class="why-us__item">
+                            <div class="why-us__icon"><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-featured.svg" alt="" width="64"></div>
+                            <h3 class="why-us__title">{% trans 'Diverse Perspectives' %}</h3>
+                            <p class="why-us__desc">{% trans 'Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions.' %}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pricing-box">
+                <div class="container">
+                    <h2 class="sec-title">{% blocktrans with amount=prices.discount_prices.one_year_credit_bundle_elsa_professional|intcomma:False|currency:prices.currency %}Get Full Marketplace Access — Only {{amount}}/year{% endblocktrans %}</h2>
+                    <div class="pricing-box__stitle">{% trans 'Early Access Pricing · Launch price will increase' %}</div>
+                    <div class="row align-items-md-end flex-row-md-reverse">
+                        <div class="col-md-6 text-center">
+                            <div class="pricing-box__price">
+                                <div class="base-price">{% trans 'worth' %} <strong>{{ prices.base_prices.one_year_credit_bundle_elsa_professional|intcomma:False|currency:prices.currency }}+</strong></div>
+                                <div class="discount-price">{% trans 'for only' %} <strong>{{ prices.discount_prices.one_year_credit_bundle_elsa_professional|intcomma:False|currency:prices.currency }}</strong>/{% trans 'year' %}</div>
+                            </div>
+                            <ul class="pricing-box__benefit">
+                                <li>{% blocktrans with base_amount='$100' %}Full access to ELSA Premium immediately (usually {{base_amount}}/ yr).{% endblocktrans %}</li>
+                                <li>{% trans 'Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026.' %}</li>
+                            </ul>
+                            <a href="#" class="common-btn select-plan js-init-purchase" data-type="one_year_credit_bundle_elsa_professional" onclick="selectOriginPackage('one_year_credit_bundle_elsa_professional')">{% trans 'Reserve My Early Access' %}</a>
+                            <p class="pricing-box__note text-center">*{% trans '100% refundable before launch' %}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <picture class="pricing-box__thumb">
+                                <source media="(min-width: 768px)" srcset="https://content-media.elsanow.co/_extras_/premium-plus/seller.png">
+                                <img src="https://content-media.elsanow.co/_extras_/premium-plus/seller-mb.png" alt="Black Friday" width="612">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="faq">
+                <div class="container">
+                    <h2 class="sec-title">FAQ</h2>
+                    <div class="faq__content">
+                        <h3 class="faq__title">{% trans 'What you should know' %}</h3>
+                        <ul class="faq__txt">
+                            <li>{% blocktrans %}This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>.{% endblocktrans %}</li>
+                            <li>{% blocktrans %}<strong>Right now</strong>: you get access to our current Premium plan.{% endblocktrans %}</li>
+                            <li>{% blocktrans %}You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund.{% endblocktrans %}</li>
+                            <li>{% blocktrans %}If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date. {% endblocktrans %}</li>
+                            <li>{% blocktrans %}Your plan <strong>renews annually</strong> at the same price that you buy today.{% endblocktrans %}</li>
+                            <li>{% blocktrans %}Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year.{% endblocktrans %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="join-us text-center">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Join the Future of Professional English Powered by ELSA!' %}</h2>
+                    <a class="js-trigger-purchase common-btn" href="#">{% trans 'Get ELSA Professional Early Access' %}</a>
+                    <p class="join-us__note">{% trans 'Instant value · Unlimited coaching · First to access new AI agents' %}</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <h3 class="footer__logo mobile"><img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA" width="150"></h3>
+                <div class="footer__inner">
+                    <div class="footer__right">
+                        <ul class="footer__info">
+                            <li><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-envelope.png" alt="" width="30"> <a href="mailto:support@elsanow.io">support@elsanow.io</a></li>
+                            <li><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-facebook.png" alt="" width="30"> <a href="https://www.facebook.com/elsaspeak/" target="_blank" rel="noopener noreferrer">ELSA Speak</a></li>
+                            <li><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-map.png" alt="" width="30"> 139 Old Orchard Dr, Los Gatos, CA 95032</li>
+                        </ul>
+                    </div>
+                    <div class="footer__left">
+                        <h3 class="footer__logo desktop"><img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA" width="200"></h3>
+                        <ul class="footer__download">
+                            <li><a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios" target="_blank" rel="noopener noreferrer"><img src="https://content-media.elsanow.co/_extras_/premium-plus/appstore.png" class="Appstore" width="139"></a></li>
+                            <li><a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android" target="_blank" rel="noopener noreferrer"><img src="https://content-media.elsanow.co/_extras_/premium-plus/googleplay.png" class="googleplay" width="139"></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
+    <input type="hidden" name="discount_code" value="{{ discount_code }}">
+    <input type="hidden" name="online_code" value="{{ discount_code }}">
+    <input type="hidden" name="lead_source" value="{{ lead_source }}">
+    <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
+    <input type="hidden" name="utm_source" value="{{ utm_source }}">
+
+{% include "pieces/loader.html" %}
+{{ prices|json_script:"json" }}
+{{ info|json_script:"json_info" }}
+{{ content|json_script:"json_content" }}
+<script type="text/javascript">
+    const True = true;
+    const False = false;
+    const prices = JSON.parse(document.getElementById('json').textContent);
+    const info = JSON.parse(document.getElementById('json_info').textContent);
+    const content = JSON.parse(document.getElementById('json_content').textContent);
+    {% autoescape off %}
+    const lang = "{{lang}}";
+    var LANGUAGE_CODE = "{{lang|default:'en'}}";
+    const order_description = {{ order_description|default:'{}' }};
+    {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code|default:''}}";
+    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
+    var ENVIRON = "{{environ|default:'PROD'}}";
+    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var pageId = "{{page_id|default:''|safe}}";
+    var country = "{{country|default:'US'}}";
+    var media_source_app = "{{info.media_source_app|default_if_none:''}}";
+    var upgrade_rule = "{{info.upgrade_rule|default_if_none:'premium_only'|default:'premium_only'}}";
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+{% if environ != 'PROD' %}
+<script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% else %}
+<script src="https://elsa-config.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% endif %}
+<script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function () {
+            $('.name').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                    'label': 'card_name'
+                });
+            });
+        });
+    });
+</script>
+{% block Payment %}{% endblock %}
+
+<script defer src="{% static "assets/v2/scripts/premium-plus.js" %}?t=20251120"></script>
+</body>
+
+</html>

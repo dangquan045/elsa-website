@@ -284,6 +284,7 @@ class StripeSubNotify(BaseStripePayment):
         mapp = {
             'premium': 'ELSA Premium',
             'nova_premium': 'ELSA Premium',
+            'bundle_elsa_professional': 'ELSA Premium',
             'elsa_pro': 'ELSA Pro',
             'elsa_speak': 'ELSA Pro',
             'speech_analyzer': 'Speech Analyzer',
@@ -299,7 +300,7 @@ class StripeSubNotify(BaseStripePayment):
                 template = 'stripe-purchase/pro-trial'
         elif event == 'NewSubscription':
             subject = f'Welcome to {mapp.get(product_type, "ELSA Pro")} family!'
-            if 'premium' in product_type:
+            if 'premium' in product_type or 'professional' in product_type:
                 template = 'stripe-purchase/premium-sub'
             elif product_type == 'ai_role_play_sa':
                 template = 'stripe-purchase/cb'
@@ -744,6 +745,7 @@ class StripeNotify(BaseStripePayment):
                     mapp = {
                         'premium': 'Elsa Premium',
                         'nova_premium': 'Elsa Premium',
+                        'bundle_elsa_professional': 'Elsa Premium',
                         'elsa_pro': 'Elsa Pro',
                         'elsa_speak': 'Elsa Pro',
                         'speech_analyzer': 'Speech Analyzer',
@@ -758,7 +760,7 @@ class StripeNotify(BaseStripePayment):
                         template = 'stripe-purchase/pro-onetime'
                     # if product_type == 'premium' or product_type == 'ai_role_play_sa':
                         # template = 'premium/en'
-                    if 'premium' in product_type:
+                    if 'premium' in product_type or 'professional' in product_type:
                         template = 'stripe-purchase/premium-onetime'
                     elif product_type == 'ai_role_play_sa':
                         template = 'stripe-purchase/cb'

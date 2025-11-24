@@ -3142,3 +3142,251 @@ msgstr "Planes ELSA Pro"
 
 msgid "form-ads-text"
 msgstr "¡Reclama tu oferta especial ahora!"
+
+msgid "head-banner-sub-title"
+msgstr "Próximamente - Plan ELSA Professional"
+
+msgid "head-banner-title"
+msgstr "Presentamos 10 nuevos coaches de inglés empresarial"
+
+msgid "head-banner-desc"
+msgstr "ELSA Professional te trae el primer marketplace de coaches de IA del mundo, con orientación personalizada para tu trayectoria profesional"
+
+msgid "Reserve all 10 coaches for only %(amount)s now!"
+msgstr "¡Reserva ahora los 10 coaches por solo %(amount)s!"
+
+msgid "head-banner-note"
+msgstr "Desbloquea todos los coaches · Acceso ilimitado · El precio subirá en el lanzamiento"
+
+msgid "head-banner-hint"
+msgstr "Oferta válida: Solo por hoy"
+
+msgid "1-on-1 Coach"
+msgstr "Coach 1-a-1"
+
+msgid "Meeting Coach"
+msgstr "Coach de"
+"reuniones"
+
+msgid "Negotiation Coach"
+msgstr "Coach de"
+"negociación"
+
+msgid "Interview Coach"
+msgstr "Coach de"
+"entrevistas"
+
+msgid "Presentation Coach"
+msgstr "Coach de"
+"Presentaciones"
+
+msgid "Storytelling Coach"
+msgstr "Coach de"
+"Storytelling"
+
+msgid "Leadership Coach"
+msgstr "Coach de"
+"Liderazgo"
+
+msgid "Public Speaking Coach"
+msgstr "Coach de"
+"Oratoria"
+
+msgid "Networking Coach"
+msgstr "Coach de"
+"Networking"
+
+msgid "Client Communication Coach"
+msgstr "Coach de Comunicación con Clientes"
+
+msgid "Agentic AI Coaching"
+msgstr "Coach de Comunicación con Clientes"
+
+msgid "Your Personalized Team of AI Coaches"
+msgstr "Tu equipo personalizado de entrenadores de IA"
+
+msgid "Choose the coach you need for every professional situation"
+msgstr "Elige el coach que necesitas para cada situación profesional"
+
+msgid "Improve your everyday conversations with colleagues or clients."
+msgstr "Mejora tus conversaciones cotidianas con colegas o clientes."
+
+msgid "Guides you to run clear, productive meetings that keep everyone aligned."
+msgstr "Te guía para dirigir reuniones claras y productivas que mantienen a todos alineados."
+
+msgid "Builds your ability to negotiate strategically and persuade with impact."
+msgstr "Fortalece tu capacidad para negociar estratégicamente y persuadir con impacto."
+
+msgid "Helps you present your strengths confidently and stand out in any interview."
+msgstr "Te ayuda a presentar tus fortalezas con confianza y a destacar en cualquier entrevista."
+
+msgid "Guides you to deliver structured, compelling presentations with confidence."
+msgstr "Te guía para ofrecer presentaciones estructuradas y convincentes con confianza."
+
+msgid "Teaches you to craft engaging stories that communicate ideas effectively."
+msgstr "Te enseña a crear historias atractivas que comuniquen ideas de forma eficaz."
+
+msgid "Strengthens your leadership presence and ability to communicate with influence."
+msgstr "Refuerza tu presencia como líder y tu capacidad para comunicar con influencia."
+
+msgid "Helps you speak confidently, clearly, and engagingly in any setting."
+msgstr "Te ayuda a hablar con confianza, claridad y de forma atractiva en cualquier contexto."
+
+msgid "Supports you in building strong, authentic professional connections."
+msgstr "Te ayuda a construir conexiones profesionales sólidas y auténticas."
+
+msgid "Manage information updates, complaints, and negotiations with clients."
+msgstr "Gestiona actualizaciones de información, reclamaciones y negociaciones dengan clientes."
+
+msgid "Why You Need Multiple AI Coaches"
+msgstr "Por qué necesitas varios entrenadores de IA"
+
+msgid "Specialized Expertise"
+msgstr "Experiencia especializada"
+
+msgid "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+msgstr "Cada coach aporta una experiencia única para abordar desafíos profesionales específicos. Desde el desarrollo de liderazgo hasta el crecimiento técnico, contarás con orientación especializada para cada situación."
+
+msgid "Personalized Approach"
+msgstr "Enfoque personalizado"
+
+msgid "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+msgstr "Diferentes coaches utilizan metodologías distintas adaptadas a tus necesidades. Cambia entre coaches para encontrar el enfoque que se ajuste a tu estilo de aprendizaje y a tus objetivos."
+
+msgid "Diverse Perspectives"
+msgstr "Perspectivas diversas"
+
+msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+msgstr "Accede a múltiples puntos de vista sobre el mismo desafío. Nuestros coaches de IA ofrecen perspectivas complementarias que te ayudan a ver el panorama completo y a tomar mejores decisiones."
+
+msgid "Powered by ELSA's Agentic AI"
+msgstr "Impulsado por la Agentic AI de ELSA"
+
+msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
+msgstr "Esto no es solo práctica: tus coaches te guían, simulan situaciones reales y ofrecen comentarios aplicables para acelerar tu crecimiento profesional."
+
+msgid "Soft Skills Intelligence Built In"
+msgstr "Inteligencia en habilidades blandas integrada"
+
+msgid "Every coach session includes voice-based analysis"
+msgstr "Cada sesión de coaching incluye análisis basado en la voz."
+
+msgid "Clarity"
+msgstr "Claridad"
+
+msgid "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+msgstr "Mide con qué claridad y concisión comunicas ideas complejas. Mejora tu capacidad de ser comprendido en cualquier contexto."
+
+msgid "Confidence"
+msgstr "Confianza"
+
+msgid "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+msgstr "Analiza la modulación de la voz, el ritmo y las vacilaciones para medir y mejorar la confianza que proyectas."
+
+msgid "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+msgstr "Evalúa la riqueza del lenguaje, el uso de terminología profesional y sugiere mejoras de vocabulario."
+
+msgid "Tone & Pacing"
+msgstr "Tono y ritmo"
+
+msgid "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+msgstr "Evalúa el ritmo del discurso, la adecuación del tono y te ayuda a ajustarte a distintos contextos profesionales."
+
+msgid "Designed for Real Career Outcomes"
+msgstr "Diseñado para resultados profesionales reales"
+
+msgid "Get the job you deserve"
+msgstr "Consigue el trabajo que mereces"
+
+msgid "Resolve tough workplace issues with confidence"
+msgstr "Resuelve los problemas difíciles del lugar de trabajo con confianza"
+
+msgid "Earn the raise or promotion you’re aiming for"
+msgstr "Consigue el aumento o la promoción a la que aspiras"
+
+msgid "Help anyone understand your ideas clearly"
+msgstr "Ayuda a que cualquiera comprenda claramente tus ideas"
+
+msgid "Stand out with a story that grows your career"
+msgstr "Destácate con una historia que impulse tu carrera"
+
+msgid "Win people over with engaging presentations"
+msgstr "Conquista a las personas con presentaciones cautivadoras"
+
+msgid "Show up like a leader others want to follow"
+msgstr "Preséntate como un líder al que los demás quieran seguir"
+
+msgid "Speak with confidence in any professional setting"
+msgstr "Habla con confianza en cualquier entorno profissional"
+
+msgid "Build meaningful connections that advance your career"
+msgstr "Crea conexiones significativas que impulsen tu carrera"
+
+msgid "Stay calm and in control when the pressure is on"
+msgstr "Mantén la calma y el control cuando la presión aumente"
+
+msgid "Get Full Marketplace Access — Only %(amount)s/year"
+msgstr "Acceso completo al Marketplace — Solo %(amount)s/año"
+
+msgid "Early Access Pricing · Launch price will increase"
+msgstr "Precio de acceso anticipado · El precio de lanzamiento aumentará"
+
+msgid "worth"
+msgstr "por valor de"
+
+msgid "for only"
+msgstr "solo por"
+
+msgid "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+msgstr "Acceso completo a ELSA Premium de inmediato (normalmente %(base_amount)s/ año)."
+
+msgid "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+msgstr "Actualización automática a ELSA Professional durante 1 año completo tras el lanzamiento en marzo de 2026."
+
+msgid "Reserve My Early Access"
+msgstr "Reservar mi acceso anticipado"
+
+msgid "100%% refundable before launch"
+msgstr "Reembolsable al 100 % antes del lanzamiento"
+
+msgid "What you should know"
+msgstr "Lo que debes saber"
+
+msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
+msgstr "Este es un precio especial de <strong>preventa</strong> para nuestro nuevo plan ELSA Professional, que se lanzará en <strong>Q1 2025</strong>."
+
+msgid "<strong>Right now:</strong> get access to our current Premium plan."
+msgstr "<strong>Ahora mismo:</strong> obtén acceso a nuestro plan Premium actual."
+
+msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
+msgstr "Puedes <strong>solicitar un reembolso completo en cualquier momento antes del lanzamiento</strong>; si sufrimos retrasos, te avisaremos y te ofreceremos un reembolso."
+
+msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "Tu plan se <strong>renueva anualmente</strong> al mismo precio que pagas hoy."
+
+msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+msgstr "Las estimaciones de precio, valor y descuento se basan en nuestra estructura de precios prevista para coaches y pueden actualizarse antes del lanzamiento del próximo año."
+
+msgid "Join the Future of Professional English Powered by ELSA!"
+msgstr "Únete al futuro del inglés profesional, impulsado por ELSA."
+
+msgid "Get ELSA Professional Early Access"
+msgstr "Obtén acceso anticipado a ELSA Professional"
+
+msgid "Instant value · Unlimited coaching · First to access new AI agents"
+msgstr "Valor instantáneo · Coaching ilimitado · Los primeros en acceder a nuevos agentes de IA"
+
+msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+msgstr "Si nuestro lanzamiento se retrasa más allá del plazo previsto, te avisaremos y te ofreceremos otra opción de reembolso. Tu acceso Premium continuará hasta la nueva fecha de lanzamiento y tu siguiente ciclo de facturación será un año después de la fecha de inicio de tu ELSA Professional."
+
+msgid "<strong>Today:</strong> Purchase ELSA Professional"
+msgstr "<strong>Hoy:</strong> Comprar ELSA Professional"
+
+msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+msgstr "<strong>Marzo de 2026:</strong> ¡Actualización automática a ELSA Professional durante 1 año completo!"
+
+msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+msgstr "<strong>Hoy:</strong> ¡Desbloquea de inmediato ELSA Premium, nuestro plan de nivel más alto! (valorado en %(amount)s/año)"
+
+msgid "year"
+msgstr "año"

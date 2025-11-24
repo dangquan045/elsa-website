@@ -3176,3 +3176,251 @@ msgstr "ELSA Pro plans"
 
 msgid "form-ads-text"
 msgstr "Claim your special offer now!"
+
+msgid "head-banner-sub-title"
+msgstr "Coming soon - ELSA Professional Plan"
+
+msgid "head-banner-title"
+msgstr "Introducing 10 New Business English AI Coaches"
+
+msgid "head-banner-desc"
+msgstr "ELSA Professional brings you the world's first AI Coach Marketplace with personalized guidance for your career journey"
+
+msgid "Reserve all 10 coaches for only %(amount)s now!"
+msgstr "Reserve all 10 coaches for only %(amount)s now!"
+
+msgid "head-banner-note"
+msgstr "Unlock all coaches · Unlimited access · Price increases at launch"
+
+msgid "head-banner-hint"
+msgstr "Deal expires today: Only for first 1000 customers"
+
+msgid "1-on-1 Coach"
+msgstr "1-on-1 Coach"
+
+msgid "Meeting Coach"
+msgstr "Meeting"
+"Coach"
+
+msgid "Negotiation Coach"
+msgstr "Negotiation"
+"Coach"
+
+msgid "Interview Coach"
+msgstr "Interview"
+"Coach"
+
+msgid "Presentation Coach"
+msgstr "Presentation"
+"Coach"
+
+msgid "Storytelling Coach"
+msgstr "Storytelling"
+"Coach"
+
+msgid "Leadership Coach"
+msgstr "Leadership"
+"Coach"
+
+msgid "Public Speaking Coach"
+msgstr "Public Speaking"
+"Coach"
+
+msgid "Networking Coach"
+msgstr "Networking"
+"Coach"
+
+msgid "Client Communication Coach"
+msgstr "Client Communication Coach"
+
+msgid "Agentic AI Coaching"
+msgstr "Agentic AI Coaching"
+
+msgid "Your Personalized Team of AI Coaches"
+msgstr "Your Personalized Team of AI Coaches"
+
+msgid "Choose the coach you need for every professional situation"
+msgstr "Choose the coach you need for every professional situation"
+
+msgid "Improve your everyday conversations with colleagues or clients."
+msgstr "Improve your everyday conversations with colleagues or clients."
+
+msgid "Guides you to run clear, productive meetings that keep everyone aligned."
+msgstr "Guides you to run clear, productive meetings that keep everyone aligned."
+
+msgid "Builds your ability to negotiate strategically and persuade with impact."
+msgstr "Builds your ability to negotiate strategically and persuade with impact."
+
+msgid "Helps you present your strengths confidently and stand out in any interview."
+msgstr "Helps you present your strengths confidently and stand out in any interview."
+
+msgid "Guides you to deliver structured, compelling presentations with confidence."
+msgstr "Guides you to deliver structured, compelling presentations with confidence."
+
+msgid "Teaches you to craft engaging stories that communicate ideas effectively."
+msgstr "Teaches you to craft engaging stories that communicate ideas effectively."
+
+msgid "Strengthens your leadership presence and ability to communicate with influence."
+msgstr "Strengthens your leadership presence and ability to communicate with influence."
+
+msgid "Helps you speak confidently, clearly, and engagingly in any setting."
+msgstr "Helps you speak confidently, clearly, and engagingly in any setting."
+
+msgid "Supports you in building strong, authentic professional connections."
+msgstr "Supports you in building strong, authentic professional connections."
+
+msgid "Manage information updates, complaints, and negotiations with clients."
+msgstr "Manage information updates, complaints, and negotiations with clients."
+
+msgid "Why You Need Multiple AI Coaches"
+msgstr "Why You Need Multiple AI Coaches"
+
+msgid "Specialized Expertise"
+msgstr "Specialized Expertise"
+
+msgid "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+msgstr "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+
+msgid "Personalized Approach"
+msgstr "Personalized Approach"
+
+msgid "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+msgstr "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+
+msgid "Diverse Perspectives"
+msgstr "Diverse Perspectives"
+
+msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+msgstr "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+
+msgid "Powered by ELSA's Agentic AI"
+msgstr "Powered by ELSA's Agentic AI"
+
+msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
+msgstr "This isn't just practice - your coaches guide, simulate real-world scenarios, and provide actionable feedback to accelerate your professional growth."
+
+msgid "Soft Skills Intelligence Built In"
+msgstr "Soft Skills Intelligence Built In"
+
+msgid "Every coach session includes voice-based analysis"
+msgstr "Every coach session includes voice-based analysis"
+
+msgid "Clarity"
+msgstr "Clarity"
+
+msgid "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+msgstr "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+
+msgid "Confidence"
+msgstr "Confidence"
+
+msgid "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+msgstr "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+
+msgid "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+msgstr "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+
+msgid "Tone & Pacing"
+msgstr "Tone & Pacing"
+
+msgid "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+msgstr "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+
+msgid "Designed for Real Career Outcomes"
+msgstr "Designed for Real Career Outcomes"
+
+msgid "Get the job you deserve"
+msgstr "Get the job you deserve"
+
+msgid "Resolve tough workplace issues with confidence"
+msgstr "Resolve tough workplace issues with confidence"
+
+msgid "Earn the raise or promotion you’re aiming for"
+msgstr "Earn the raise or promotion you’re aiming for"
+
+msgid "Help anyone understand your ideas clearly"
+msgstr "Help anyone understand your ideas clearly"
+
+msgid "Stand out with a story that grows your career"
+msgstr "Stand out with a story that grows your career"
+
+msgid "Win people over with engaging presentations"
+msgstr "Win people over with engaging presentations"
+
+msgid "Show up like a leader others want to follow"
+msgstr "Show up like a leader others want to follow"
+
+msgid "Speak with confidence in any professional setting"
+msgstr "Speak with confidence in any professional setting"
+
+msgid "Build meaningful connections that advance your career"
+msgstr "Build meaningful connections that advance your career"
+
+msgid "Stay calm and in control when the pressure is on"
+msgstr "Stay calm and in control when the pressure is on"
+
+msgid "Get Full Marketplace Access — Only %(amount)s/year"
+msgstr "Get Full Marketplace Access — Only %(amount)s/year"
+
+msgid "Early Access Pricing · Launch price will increase"
+msgstr "Early Access Pricing · Launch price will increase"
+
+msgid "worth"
+msgstr "worth"
+
+msgid "for only"
+msgstr "for only"
+
+msgid "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+msgstr "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+
+msgid "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+msgstr "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+
+msgid "Reserve My Early Access"
+msgstr "Reserve My Early Access"
+
+msgid "100%% refundable before launch"
+msgstr "100% refundable before launch"
+
+msgid "What you should know"
+msgstr "What you should know"
+
+msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
+msgstr "This is a special <strong>early access</strong> price for our new ELSA Professional plan launching in <strong>March 2026</strong>."
+
+msgid "<strong>Right now:</strong> get access to our current Premium plan."
+msgstr "<strong>Right now:</strong> You get full access to our Premium plan."
+
+msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
+msgstr "You can request a <strong>refund within 7 days</strong> of purchase under our standard policy. Because ELSA Professional is an early-access sale, we will notify you by email when the new features are ready in March 2026, and you will have an additional 7-day window to cancel if you prefer not to continue at that time."
+
+msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "Your plan <strong>renews annually</strong> at the same price that you buy today."
+
+msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+msgstr "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+
+msgid "Join the Future of Professional English Powered by ELSA!"
+msgstr "Join the Future of Professional English Powered by ELSA!"
+
+msgid "Get ELSA Professional Early Access"
+msgstr "Get ELSA Professional Early Access"
+
+msgid "Instant value · Unlimited coaching · First to access new AI agents"
+msgstr "Instant value · Unlimited coaching · First to access new AI agents"
+
+msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+msgstr "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+
+msgid "<strong>Today:</strong> Purchase ELSA Professional"
+msgstr "<strong>Today:</strong> Purchase ELSA Professional"
+
+msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+msgstr "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+
+msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+msgstr "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+
+msgid "year"
+msgstr "year"
