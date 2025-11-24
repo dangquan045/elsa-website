@@ -3164,3 +3164,248 @@ msgstr "ELSA प्रो योजनाएँ"
 
 msgid "form-ads-text"
 msgstr "अपना विशेष ऑफर अभी प्राप्त करें!"
+
+msgid "head-banner-sub-title"
+msgstr "जल्द आ रहा है - ELSA प्रोফেশনल प्लान"
+
+msgid "head-banner-title"
+msgstr "हम पेश कर रहे हैं 10 नए बिज़नेस इंग्लिश कोच"
+
+msgid "head-banner-desc"
+msgstr "ELSA Professional आपके करियर सफर के लिए व्यक्तिगत मार्गदर्शन के साथ दुनिया का पहला AI कोच मार्केटप्लेस लाता है"
+
+msgid "Reserve all 10 coaches for only %(amount)s now!"
+msgstr "अभी केवल %(amount)s में सभी 10 कोच रिज़र्व करें!"
+
+msgid "head-banner-note"
+msgstr "सभी कोच अनলॉक करें · असीमित एक्सेस · लॉन्च पर कीमत बढ़ेगी"
+
+msgid "head-banner-hint"
+msgstr "ऑफर मान्य: केवल आज के लिए"
+
+msgid "1-on-1 Coach"
+msgstr "एक-से-एक कोच"
+
+msgid "Meeting Coach"
+msgstr "मीटিং"
+"कोच"
+
+msgid "Negotiation Coach"
+msgstr "वार्ता"
+"कोচ"
+
+msgid "Interview Coach"
+msgstr "इंटरভ्यू"
+"कोच"
+
+msgid "Presentation Coach"
+msgstr "प्रस्तुति"
+"कोच"
+
+msgid "Storytelling Coach"
+msgstr "स्टोरीटेलिंग"
+"कोच"
+
+msgid "Leadership Coach"
+msgstr "नेतृत्व"
+"कोच"
+
+msgid "Public Speaking Coach"
+msgstr "पब्लिक स्पीकিং"
+"कोच"
+
+msgid "Networking Coach"
+msgstr "नेटवर्कিং"
+"कोच"
+
+msgid "Client Communication Coach"
+msgstr "ग्राहक संचार कोच"
+
+msgid "Agentic AI Coaching"
+msgstr "ग्राहक संचार कोच"
+
+msgid "Your Personalized Team of AI Coaches"
+msgstr "आपकी व्यक्तिगत एआई कोचों की टीम"
+
+msgid "Choose the coach you need for every professional situation"
+msgstr "हर पेशेवर स्थिति के लिए अपनी जरूरत का कोच चुनें"
+
+msgid "Improve your everyday conversations with colleagues or clients."
+msgstr "सहकर्मियों या ग्राहकों के साथ अपनी रोज़मर्रा की बातचीत में सुधार करें।"
+
+msgid "Guides you to run clear, productive meetings that keep everyone aligned."
+msgstr "आपको स्पष्ट और उत्पादक मीटिंग्स संचालित करने के लिए मार्गदर्शन देता है, ताकि सभी एकमत बने रहें।"
+
+msgid "Builds your ability to negotiate strategically and persuade with impact."
+msgstr "रणनीतिक रूप से बातचीत करने और प्रभाव के साथ मनाने की आपकी क्षमता को विकसित करता है।"
+
+msgid "Helps you present your strengths confidently and stand out in any interview."
+msgstr "आपको अपनी खूबियाँ आत्मविश्वास से प्रस्तुत करने और किसी भी साक्षात्कार में अलग दिखने में मदद करता है।"
+
+msgid "Guides you to deliver structured, compelling presentations with confidence."
+msgstr "आपको संरचित और प्रभावशाली प्रेजेंटेशन आत्मविश्वास के साथ देने के लिए मार्गदर्शन करता है।"
+
+msgid "Teaches you to craft engaging stories that communicate ideas effectively."
+msgstr "ऐसी रोचक कहानियाँ गढ़ना सिखाता है जो विचारों को प्रभावी ढंग से संप्रेषित करें।"
+
+msgid "Strengthens your leadership presence and ability to communicate with influence."
+msgstr "आपकी नेतृत्व उपस्थिति और प्रभावशाली ढंग से संवाद करने की क्षमता को मजबूत करता है।"
+
+msgid "Helps you speak confidently, clearly, and engagingly in any setting."
+msgstr "किसी भी माहौल में आत्मविश्वास, स्पष्टता और रुचिकर तरीके से बोलने में मदद करता है।"
+
+msgid "Supports you in building strong, authentic professional connections."
+msgstr "मजबूत और प्रामाणिक पेशेवर संबंध बनाने में आपका साथ देता है।"
+
+msgid "Manage information updates, complaints, and negotiations with clients."
+msgstr "क्लाइंट्स के साथ जानकारी के अपडेट, शिकायतें और बातचीत प्रबंधित करें।"
+
+msgid "Why You Need Multiple AI Coaches"
+msgstr "आपको कई AI कोच की आवश्यकता क्यों है"
+
+msgid "Specialized Expertise"
+msgstr "विशेषीकृत विशेषज्ञता"
+
+msgid "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+msgstr "हर कोच विशिष्ट करियर चुनौतियों से नিপटने के लिए अपनी अनोखी विशेषज्ञता लाता है। नेतृत्व विकास से लेकर तकनीकी प्रगति तक, आपको हर स्थिति के लिए विशेष मार्गदर्शन मिलेगा।"
+
+msgid "Personalized Approach"
+msgstr "व्यक्तिगत दृष्टिकोण"
+
+msgid "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+msgstr "अलग-अलग कोच आपकी जरूरतों के अनुसार तैयार की गई अलग-अलग कार्यप्रणালियाँ अपनाते हैं। अपने सीखने के अंदाज़ और लक्ष्यों से मेल खाने वाला दृष्टिकोण खोजने के लिए कोचों के बीच स्विच करें।"
+
+msgid "Diverse Perspectives"
+msgstr "विविध दृष्टिकोण"
+
+msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+msgstr "एक ही चुनौती पर अनेक दृष्टिकोण प्राप्त करें। हमारे एआई कोच पूरक अंतर्दृष्टि प्रदान करते हैं, जो आपको पूरी तस्वीर देखने और बेहतर निर्णय लेने में मदद करती हैं।"
+
+msgid "Powered by ELSA's Agentic AI"
+msgstr "ELSA की Agentic AI द्वारा संचालित"
+
+msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
+msgstr "यह सिर्फ अभ्यास नहीं है — आपके कोच मार्गदर्शन करते हैं, वास्तविक दुनिया की परिस्थितियों का सिमुलेशन करते हैं, और आपके पेशेवर विकास को तेज करने के लिए अमलयोग्य फीडबैक देते हैं।"
+
+msgid "Soft Skills Intelligence Built In"
+msgstr "अंतर्निर्मित सॉफ्ट स्किल्स इंटेलिजेंस"
+
+msgid "Every coach session includes voice-based analysis"
+msgstr "हर कोচिंग सत्र में वॉयस-आधारित विश्लेषण शामिल होता है।"
+
+msgid "Clarity"
+msgstr "स्पष्टता"
+
+msgid "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+msgstr "यह मापता है कि आप जटिल विचारों को कितनी स्पष्टता और संक्षेप में संप्रेषित करते हैं। किसी भी संदर्भ में समझे जाने की अपनी क्षमता में सुधार करें।"
+
+msgid "Confidence"
+msgstr "आत्मविश्वास"
+
+msgid "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+msgstr "आवाज़ के उतार-चढ़ाव, बोलने की गति और हिचकिचाहट का विश्लेषण करता है, ताकि आपके प्रदर्शित आत्मविश्वास को मापा और सुधारा जा सके।"
+
+msgid "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+msgstr "भाषा की समृद्धि और पेशेवर शब्दावली के उपयोग का मूल्यांकन करता है, तथा शब्दावली सुधार के सुझाव देता है।"
+
+msgid "Tone & Pacing"
+msgstr "स्वर और गति"
+
+msgid "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+msgstr "बोलने की लय और टोन की उपयुक्तता का आकलन करता है और अलग-अलग पेशेवर संदर्भों के लिए स्वयं को समायोजित करने में मदद करता है।"
+
+msgid "Designed for Real Career Outcomes"
+msgstr "वास्तविक करियर परिणामों के लिए डिज़ाइन किया गया"
+
+msgid "Get the job you deserve"
+msgstr "वह नौकरी पाएं जिसकी आप हकदार हैं"
+
+msgid "Resolve tough workplace issues with confidence"
+msgstr "आत्मविश्वास के साथ कार्यस्थल की कठिन समस्याओं का समाधान करें"
+
+msgid "Earn the raise or promotion you’re aiming for"
+msgstr "जिस वेतन वृद्धि या पदोन्नति का आप लक्ष्य कर रहे हैं, उसे हासिल करें"
+
+msgid "Help anyone understand your ideas clearly"
+msgstr "हर किसी को आपके विचार स्पष्ट रूप से समझने में मदद करें"
+
+msgid "Stand out with a story that grows your career"
+msgstr "ऐसी कहानी के साथ अलग दिखें जो आपके करियर को आगे बढ़ाए"
+
+msgid "Win people over with engaging presentations"
+msgstr "रोमांचक प्रस्तुतियों से लोगों का दिल जीतें"
+
+msgid "Show up like a leader others want to follow"
+msgstr "ऐसे नेता की तरह সামনে आएँ जिसे लोग अनुसरण करना चाहें"
+
+msgid "Speak with confidence in any professional setting"
+msgstr "किसी भी पेशेवर माहौल में आत्मविश्वास से बोलें"
+
+msgid "Build meaningful connections that advance your career"
+msgstr "ऐसे सार्थक संबंध बनाइए जो आपके करियर को आगे बढ़ाएँ"
+
+msgid "Stay calm and in control when the pressure is on"
+msgstr "दबाव बढ़ने पर शांत रहें और स्थिति पर नियंत्रण रखें"
+
+msgid "Get Full Marketplace Access — Only %(amount)s/year"
+msgstr "मार्केटप্লेस का पूर्ण एक्सेस — सिर्फ %(amount)s/वर्ष"
+
+msgid "Early Access Pricing · Launch price will increase"
+msgstr "अर्ली एक्सেস प्राइसিং · लॉन्च कीमत बढ़ेगी"
+
+msgid "worth"
+msgstr "मूल्य"
+
+msgid "for only"
+msgstr "केवल"
+
+msgid "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+msgstr "ELSA Premium तक तुरंत पूर्ण पहुँच (आमतौर पर %(base_amount)s/ वर्ष)।"
+
+msgid "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+msgstr "मार्च 2026 में लॉन्च के बाद पूरे 1 वर्ष के लिए ELSA Professional में स्वतः अपग्रेड।"
+
+msgid "Reserve My Early Access"
+msgstr "मेरी अग्रिम पहुँच आरक्षित करें"
+
+msgid "100%% refundable before launch"
+msgstr "लॉन्च से पहले 100% रिफंड योग्य"
+
+msgid "What you should know"
+msgstr "जो आपको जानना चाहिए"
+
+msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
+msgstr "यह हमारे नए ELSA Professional प्लान के लिए विशेष <strong>प्री-सेल</strong> कीमत है, जिसका लॉन्च <strong>Q1 2025</strong> में होगा।"
+
+msgid "<strong>Right now:</strong> get access to our current Premium plan."
+msgstr "<strong>अभी:</strong> हमारे मौजूदा Premium प्लान का एक्सेस पाएं।"
+
+msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
+msgstr "आप <strong>लॉन्च से पहले कभी भी पूर्ण रिफंड का अनुरोध कर सकते हैं</strong>, और यदि देरी होती है, तो हम आपको सूचित करेंगे और रিফंड की पेशकश करेंगे।"
+
+msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "आपकी योजना <strong>हर साल नवीनीकृत</strong> होती है, उसी कीमत पर जो आप आज भुगतान करते हैं।"
+
+msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+msgstr "कीमत, मूल्य और छूट के अनुमान हमारी नियोजित कोचिंग मूल्य निर्धारण पर आधारित हैं और अगले वर्ष लॉन्च से पहले अपडेट किए जा सकते हैं।"
+
+msgid "Join the Future of Professional English Powered by ELSA!"
+msgstr "ELSA द्वारा संचालित व्यावसायिक अंग्रेज़ी के futuro se जुड़ें!"
+
+msgid "Get ELSA Professional Early Access"
+msgstr "ELSA Professional का अर्ली एक्सेस प्राप्त करें"
+
+msgid "Instant value · Unlimited coaching · First to access new AI agents"
+msgstr "तुरंत मूल्य · असीमित कोचिंग · नए AI एजेंट्स तक सबसे पहले पहुँच"
+
+msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+msgstr "यदि हमारा लॉन्च अपेक्षित समय-सीमा से आगे विलंबित होता है, तो हम आपको सूचित करेंगे और एक वैकल्पिक रिफंड विकल्प प्रदान करेंगे। आपका Premium एक्सेस नई लॉन्च तिथि तक जारी रहेगा और आपका अगला बिलिंग चक्र आपके ELSA Professional शुरू होने की तारीख के एक वर्ष बाद होगा।"
+
+msgid "<strong>Today:</strong> Purchase ELSA Professional"
+msgstr "<strong>आज:</strong> ELSA Professional खरीदें"
+
+msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+msgstr "<strong>मार्च 2026:</strong> पूरे 1 वर्ष के लिए ELSA Professional पर स्वचालित अपग्रেড!"
+
+msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+msgstr "<strong>आज:</strong> हमारे सबसे उच्च-स्तरीय प्लान ELSA Premium को तुरंत अनलॉक करें! (मूल्य: %(amount)s/वर्ष)"

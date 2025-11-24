@@ -3143,3 +3143,251 @@ msgstr "ELSA Pro プラン"
 
 msgid "form-ads-text"
 msgstr "今すぐ特別オファーを請求してください！"
+
+msgid "head-banner-sub-title"
+msgstr "近日公開 - ELSA プロフェッショナルプラン"
+
+msgid "head-banner-title"
+msgstr "10人のビジネス英語AIコーチが新登場"
+
+msgid "head-banner-desc"
+msgstr "ELSA Professional は、キャリアの歩みに寄り添うパーソナライズされたガイダンスを備えた世界初のAIコーチ・マーケットプレイスをお届けします"
+
+msgid "Reserve all 10 coaches for only %(amount)s now!"
+msgstr "今なら%(amount)sで10名のコーチをすべて予約！"
+
+msgid "head-banner-note"
+msgstr "全コーチ利用可能 · 使い放題 · 値上げ前の今だけ"
+
+msgid "head-banner-hint"
+msgstr "本日まで：先着1000名限定"
+
+msgid "1-on-1 Coach"
+msgstr "1対1コーチ"
+
+msgid "Meeting Coach"
+msgstr "ミーティング"
+"コーチ"
+
+msgid "Negotiation Coach"
+msgstr "交渉"
+"コーチ"
+
+msgid "Interview Coach"
+msgstr "面接"
+"コーチ"
+
+msgid "Presentation Coach"
+msgstr "プレゼンテーション"
+"コーチ"
+
+msgid "Storytelling Coach"
+msgstr "ストーリーテリング"
+"コーチ"
+
+msgid "Leadership Coach"
+msgstr "リーダーシップ"
+"コーチ"
+
+msgid "Public Speaking Coach"
+msgstr "パブリックスピーキング"
+"コーチ"
+
+msgid "Networking Coach"
+msgstr "ネットワーキング"
+"コーチ"
+
+msgid "Client Communication Coach"
+msgstr "顧客コミュニケーションコーチ"
+
+msgid "Agentic AI Coaching"
+msgstr "顧客コミュニケーションコーチ"
+
+msgid "Your Personalized Team of AI Coaches"
+msgstr "あなた専用のAIコーチチーム"
+
+msgid "Choose the coach you need for every professional situation"
+msgstr "あらゆるプロの場面に必要なコーチを選びましょう"
+
+msgid "Improve your everyday conversations with colleagues or clients."
+msgstr "同僚や顧客との日常の会話を改善しましょう。"
+
+msgid "Guides you to run clear, productive meetings that keep everyone aligned."
+msgstr "明確で生産的な会議を運営し、全員の方向性をそろえるよう導きます。"
+
+msgid "Builds your ability to negotiate strategically and persuade with impact."
+msgstr "戦略的に交渉し、強い説得力で相手を動かす力を高めます。"
+
+msgid "Helps you present your strengths confidently and stand out in any interview."
+msgstr "自分の強みを自信を持って伝え、どんな面接でも際立てる手助けをします。"
+
+msgid "Guides you to deliver structured, compelling presentations with confidence."
+msgstr "構成の整った魅力的なプレゼンを、自信を持って行えるように導きます。"
+
+msgid "Teaches you to craft engaging stories that communicate ideas effectively."
+msgstr "アイデアを効果的に伝える魅力的なストーリーの作り方を教えます。"
+
+msgid "Strengthens your leadership presence and ability to communicate with influence."
+msgstr "リーダーとしての存在感と、影響力のあるコミュニケーション力を強化します。"
+
+msgid "Helps you speak confidently, clearly, and engagingly in any setting."
+msgstr "あらゆる場面で、自信を持って明瞭かつ魅力的に話せるようサポートします。"
+
+msgid "Supports you in building strong, authentic professional connections."
+msgstr "強く誠実なプロフェッショナルなつながりを築くことを支援します。"
+
+msgid "Manage information updates, complaints, and negotiations with clients."
+msgstr "顧客との情報更新、クレーム対応、交渉を管理します。"
+
+msgid "Why You Need Multiple AI Coaches"
+msgstr "なぜ複数のAIコーチが必要なのか"
+
+msgid "Specialized Expertise"
+msgstr "専門的な知見"
+
+msgid "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+msgstr "各コーチは、特定のキャリア課題に取り組むための独自の専門性を提供します。リーダーシップ開発から技術的な成長まで、あらゆる状況で特化したガイダンスが得られます。"
+
+msgid "Personalized Approach"
+msgstr "パーソナライズされたアプローチ"
+
+msgid "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+msgstr "コーチによって、あなたのニーズに合わせた異なる手法を用います。複数のコーチを切り替えて、学習スタイルや目標に響くアプローチを見つけましょう。"
+
+msgid "Diverse Perspectives"
+msgstr "多様な視点"
+
+msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+msgstr "同じ課題について複数の観点にアクセスできます。私たちのAIコーチは相互に補完し合うインサイトを提供し、全体像を把握してより良い意思決定ができるよう支援します。"
+
+msgid "Powered by ELSA's Agentic AI"
+msgstr "ELSA の Agentic AI 搭載"
+
+msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
+msgstr "これは単なる練習ではありません。コーチが指導し、実世界のシナリオをシミュレートし、実行可能なフィードバックを提供して、あなたのプロとしての成長を加速させます。"
+
+msgid "Soft Skills Intelligence Built In"
+msgstr "ソフトスキルのインテリジェンスを内蔵"
+
+msgid "Every coach session includes voice-based analysis"
+msgstr "すべてのコーチングセッションに、音声ベースの分析が含まれます。"
+
+msgid "Clarity"
+msgstr "明瞭さ"
+
+msgid "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+msgstr "複雑なアイデアをどれだけ明瞭かつ簡潔に伝えられているかを測定します。あらゆる状況で理解してもらえる力を高めましょう。"
+
+msgid "Confidence"
+msgstr "自信"
+
+msgid "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+msgstr "声の抑揚、話す速度、ためらいを分析し、表に現れる自信を測定・向上させます。"
+
+msgid "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+msgstr "言語の豊かさや専門用語の使用状況を評価し、語彙の改善を提案します。"
+
+msgid "Tone & Pacing"
+msgstr "トーンとペース"
+
+msgid "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+msgstr "話のリズムやトーンの適切さを評価し、さまざまなビジネスシーンに合わせて調整できるよう支援します。"
+
+msgid "Designed for Real Career Outcomes"
+msgstr "実際のキャリア成果のために設計"
+
+msgid "Get the job you deserve"
+msgstr "ふさわしい仕事を手に入れましょう"
+
+msgid "Resolve tough workplace issues with confidence"
+msgstr "自信を持って難しい職場の課題を解決しましょう"
+
+msgid "Earn the raise or promotion you’re aiming for"
+msgstr "目指している昇給や昇進を手に入れましょう"
+
+msgid "Help anyone understand your ideas clearly"
+msgstr "誰もがあなたのアイデアを明確に理解できるよう手助けしましょう"
+
+msgid "Stand out with a story that grows your career"
+msgstr "キャリアの成長につながるストーリーで際立ちましょう"
+
+msgid "Win people over with engaging presentations"
+msgstr "魅力的なプレゼンで人々の心をつかみましょう"
+
+msgid "Show up like a leader others want to follow"
+msgstr "人がついていきたいと思うリーダーとして振る舞いましょう"
+
+msgid "Speak with confidence in any professional setting"
+msgstr "あらゆるビジネスの場で自信を持って話しましょう"
+
+msgid "Build meaningful connections that advance your career"
+msgstr "キャリアを前進させる意味のあるつながりを築きましょう"
+
+msgid "Stay calm and in control when the pressure is on"
+msgstr "プレッシャーがかかっても冷静さと主導権を保ちましょう"
+
+msgid "Get Full Marketplace Access — Only %(amount)s/year"
+msgstr "マーケットプレイスへのフルアクセス — 年額わずか %(amount)s"
+
+msgid "Early Access Pricing · Launch price will increase"
+msgstr "アーリーアクセス価格 · ローンチ価格は値上げ予定"
+
+msgid "worth"
+msgstr "価値"
+
+msgid "for only"
+msgstr "わずか"
+
+msgid "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+msgstr "ELSA Premium に今すぐフルアクセス（通常は %(base_amount)s/年）。"
+
+msgid "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+msgstr "2026年3月のリリース後、ELSA Professional へ自動アップグレードが丸1年間適用されます。"
+
+msgid "Reserve My Early Access"
+msgstr "早期アクセスを予約する"
+
+msgid "100%% refundable before launch"
+msgstr "リリース前は100％返金可能"
+
+msgid "What you should know"
+msgstr "知っておくべきこと"
+
+msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
+msgstr "これは、<strong>Q1 2025</strong>にリリース予定の新しい ELSA Professional プラン向けの特別な<strong>先行販売</strong>価格です。"
+
+msgid "<strong>Right now:</strong> get access to our current Premium plan."
+msgstr "<strong>今すぐ:</strong> 現行の Premium プランにアクセスできます。"
+
+msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
+msgstr "リリース前であれば<strong>いつでも全額返金をリクエストできます</strong>。遅延が発生した場合は、こちらからご連絡のうえ返金をご提案します。"
+
+msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "ご契約は<strong>毎年自動更新</strong>され、価格は本日ご購入時と同じです。"
+
+msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+msgstr "価格・価値・割引の試算は、当社が予定しているコーチングの料金設定に基づいており、来年のローンチ前に更新される場合があります。"
+
+msgid "Join the Future of Professional English Powered by ELSA!"
+msgstr "ELSA が支えるプロフェッショナル英語の未来に参加しましょう！"
+
+msgid "Get ELSA Professional Early Access"
+msgstr "ELSA Professional の早期アクセスを入手"
+
+msgid "Instant value · Unlimited coaching · First to access new AI agents"
+msgstr "即時の価値 · 無制限のコーチング · 新しい AI エージェントに最優先でアクセス"
+
+msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+msgstr "予定していた期間を超えてローンチが遅れた場合は、ご連絡のうえ、別の返金オプションをご案内します。Premium のアクセスは新しいローンチ日まで継続し、次回の請求は ELSA Professional の開始日から1年後になります。"
+
+msgid "<strong>Today:</strong> Purchase ELSA Professional"
+msgstr "<strong>本日:</strong> ELSA Professional を購入"
+
+msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+msgstr "<strong>2026年3月:</strong> 1年間、ELSA Professional に自動アップグレード！"
+
+msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+msgstr "<strong>本日:</strong> 最高位プランの ELSA Premium を今すぐアンロック！(価値：%(amount)s/年)"
+
+msgid "year"
+msgstr "年"

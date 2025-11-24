@@ -162,6 +162,8 @@ class GrowthLandingPage(BaseLandingView):
                         template = 'promo_campaigns/growth/tpl/nova_welcome_global.html'
                 elif 'nova' in config.info.get('template'):
                     template = 'promo_campaigns/growth/tpl/seasonal_nova_global.html'
+                elif 'premium-plus' in config.info.get('template'):
+                    template = 'promo_campaigns/growth/tpl/presale_pre_plus.html'
 
                 if country.lower() == 'vn':
                     if config.info.get('use_vietnam_local_payment'):

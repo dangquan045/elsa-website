@@ -3540,3 +3540,251 @@ msgstr "ELSA Pro 計劃"
 
 msgid "form-ads-text"
 msgstr "立即領取您的特別優惠！"
+
+msgid "head-banner-sub-title"
+msgstr "即將上線 - ELSA 專業版方案"
+
+msgid "head-banner-title"
+msgstr "隆重推出 10 位全新商務英語教練"
+
+msgid "head-banner-desc"
+msgstr "ELSA Professional 為您帶來全球首創的 AI 教練市集，為您的職涯旅程提供個人化指引"
+
+msgid "Reserve all 10 coaches for only %(amount)s now!"
+msgstr "立即以 %(amount)s 預訂全部 10 位教練！"
+
+msgid "head-banner-note"
+msgstr "解鎖全部教練 · 無限存取 · 上線後價格調漲"
+
+msgid "head-banner-hint"
+msgstr "優惠有效：僅限今日"
+
+msgid "1-on-1 Coach"
+msgstr "一對一教練"
+
+msgid "Meeting Coach"
+msgstr "會議"
+"教練"
+
+msgid "Negotiation Coach"
+msgstr "談判"
+"教練"
+
+msgid "Interview Coach"
+msgstr "面試"
+"教練"
+
+msgid "Presentation Coach"
+msgstr "簡報"
+"教練"
+
+msgid "Storytelling Coach"
+msgstr "說故事"
+"教練"
+
+msgid "Leadership Coach"
+msgstr "領導力"
+"教練"
+
+msgid "Public Speaking Coach"
+msgstr "公開演講"
+"教練"
+
+msgid "Networking Coach"
+msgstr "人脈拓展"
+"教練"
+
+msgid "Client Communication Coach"
+msgstr "客戶溝通教練"
+
+msgid "Agentic AI Coaching"
+msgstr "客戶溝通教練"
+
+msgid "Your Personalized Team of AI Coaches"
+msgstr "為你量身打造的 AI 教練團隊"
+
+msgid "Choose the coach you need for every professional situation"
+msgstr "為每種職場情境選擇你所需要的教練"
+
+msgid "Improve your everyday conversations with colleagues or clients."
+msgstr "提升你與同事或客戶的日常溝通。"
+
+msgid "Guides you to run clear, productive meetings that keep everyone aligned."
+msgstr "引導你舉行清楚、有效率的會議，讓所有人保持步調一致。"
+
+msgid "Builds your ability to negotiate strategically and persuade with impact."
+msgstr "強化你進行策略性談判與具影響力說服的能力。"
+
+msgid "Helps you present your strengths confidently and stand out in any interview."
+msgstr "幫助你自信地展現優勢，在任何面試中脫穎而出。"
+
+msgid "Guides you to deliver structured, compelling presentations with confidence."
+msgstr "引導你自信地進行結構清晰、引人入勝的簡報。"
+
+msgid "Teaches you to craft engaging stories that communicate ideas effectively."
+msgstr "教你打造引人入勝的故事，能有效傳達想法。"
+
+msgid "Strengthens your leadership presence and ability to communicate with influence."
+msgstr "強化你的領導風範與具影響力的溝通能力。"
+
+msgid "Helps you speak confidently, clearly, and engagingly in any setting."
+msgstr "幫助你在任何情境中自信、清楚且具吸引力地表達。"
+
+msgid "Supports you in building strong, authentic professional connections."
+msgstr "支持你建立穩固且真誠的職場人脈。"
+
+msgid "Manage information updates, complaints, and negotiations with clients."
+msgstr "管理與客戶之間的資訊更新、投訴與談判。"
+
+msgid "Why You Need Multiple AI Coaches"
+msgstr "為什麼你需要多位 AI 教練"
+
+msgid "Specialized Expertise"
+msgstr "專業專長"
+
+msgid "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+msgstr "每位教練都具備獨特的專長，協助你應對特定的職涯挑戰。從領導力培養到技術成長，你都能獲得針對各種情況的專業指導。"
+
+msgid "Personalized Approach"
+msgstr "個人化方法"
+
+msgid "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+msgstr "不同的教練會採用符合你需求的不同方法論。可在教練之間切換，找到最符合你學習風格與目標的做法。"
+
+msgid "Diverse Perspectives"
+msgstr "多元觀點"
+
+msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+msgstr "針對同一個挑戰，取得多元觀點。我們的 AI 教練提供相輔相成的洞見，幫助你看清全局並做出更佳決策。"
+
+msgid "Powered by ELSA's Agentic AI"
+msgstr "由 ELSA 的 Agentic AI 驅動"
+
+msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
+msgstr "這不只是練習——你的教練會引導你、模擬真實情境，並提供可採取行動的回饋，幫助你加速職涯成長。"
+
+msgid "Soft Skills Intelligence Built In"
+msgstr "內建軟技能智慧"
+
+msgid "Every coach session includes voice-based analysis"
+msgstr "每場教練課程皆包含以語音為基礎的分析"
+
+msgid "Clarity"
+msgstr "清晰度"
+
+msgid "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+msgstr "衡量你在傳達複雜想法時的清晰與精簡程度。提升你在任何情境下的可理解性。"
+
+msgid "Confidence"
+msgstr "自信"
+
+msgid "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+msgstr "透過分析聲調變化、語速與猶豫停頓，用於衡量並提升你所展現的自信。"
+
+msgid "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+msgstr "評估語言的豐富度、專業術語的使用，並提出詞彙改進建議。"
+
+msgid "Tone & Pacing"
+msgstr "語氣與節奏"
+
+msgid "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+msgstr "評估說話節奏與語氣的適切性，並協助你調整以因應不同的職場情境。"
+
+msgid "Designed for Real Career Outcomes"
+msgstr "為實際的職涯成果而設計"
+
+msgid "Get the job you deserve"
+msgstr "拿下你應得的工作"
+
+msgid "Resolve tough workplace issues with confidence"
+msgstr "以自信解決棘手的職場問題"
+
+msgid "Earn the raise or promotion you’re aiming for"
+msgstr "獲得你所追求的加薪或升遷"
+
+msgid "Help anyone understand your ideas clearly"
+msgstr "幫助任何人清楚理解你的想法"
+
+msgid "Stand out with a story that grows your career"
+msgstr "用能推動你職涯發展的故事脫穎而出"
+
+msgid "Win people over with engaging presentations"
+msgstr "用引人入勝的簡報贏得人心"
+
+msgid "Show up like a leader others want to follow"
+msgstr "展現出讓他人願意追隨的領導者風範"
+
+msgid "Speak with confidence in any professional setting"
+msgstr "在任何職場場合自信表達"
+
+msgid "Build meaningful connections that advance your career"
+msgstr "建立能推動你職涯發展的有意義人脈"
+
+msgid "Stay calm and in control when the pressure is on"
+msgstr "在壓力襲來時保持冷靜並掌控局面"
+
+msgid "Get Full Marketplace Access — Only %(amount)s/year"
+msgstr "取得完整的Marketplace存取權 — 每年僅 %(amount)s"
+
+msgid "Early Access Pricing · Launch price will increase"
+msgstr "早期存取價格 · 上線價格將調漲"
+
+msgid "worth"
+msgstr "價值"
+
+msgid "for only"
+msgstr "只需"
+
+msgid "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+msgstr "立即取得 ELSA Premium 的完整存取權限（通常為 %(base_amount)s/ 年）。"
+
+msgid "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+msgstr "於 2026 年 3 月發佈後，自動升級至 ELSA Professional，長達整整 1 年。"
+
+msgid "Reserve My Early Access"
+msgstr "預約我的搶先體驗"
+
+msgid "100%% refundable before launch"
+msgstr "在發佈前可 100% 退款"
+
+msgid "What you should know"
+msgstr "你應該知道的事"
+
+msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
+msgstr "這是我們將於 <strong>Q1 2025</strong> 推出的全新 ELSA Professional 方案的特別<strong>預售</strong>價格。"
+
+msgid "<strong>Right now:</strong> get access to our current Premium plan."
+msgstr "<strong>立即：</strong>取得我們目前 Premium 方案的存取權。"
+
+msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
+msgstr "您可以在發佈前<strong>隨時申請全額退款</strong>；若有延遲，我們會通知您並提供退款。"
+
+msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "您的方案<strong>每年續訂</strong>，價格與您今天購買時相同。"
+
+msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+msgstr "價格、價值與折扣的估算係基於我們規劃中的教練服務定價，並可能在明年上線前更新。"
+
+msgid "Join the Future of Professional English Powered by ELSA!"
+msgstr "加入由 ELSA 驅動的專業英語未來！"
+
+msgid "Get ELSA Professional Early Access"
+msgstr "取得 ELSA Professional 的搶先體驗"
+
+msgid "Instant value · Unlimited coaching · First to access new AI agents"
+msgstr "即時價值 · 無限次教練指導 · 優先體驗全新 AI 智能體"
+
+msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+msgstr "若我們的上線延遲超過預期時程，我們會通知您並提供另一種退款選項。您的 Premium 存取權將持續有效至新的上線日期，下一個計費週期將在您的 ELSA Professional 開始日期後一整年。"
+
+msgid "<strong>Today:</strong> Purchase ELSA Professional"
+msgstr "<strong>今天：</strong> 購買 ELSA Professional"
+
+msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+msgstr "<strong>2026 年 3 月：</strong> 自動升級為 ELSA Professional，長達整整 1 年！"
+
+msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+msgstr "<strong>今天：</strong> 立即解鎖我們最高等級的方案 ELSA Premium！（價值 %(amount)s/年）"
+
+msgid "year"
+msgstr "年"

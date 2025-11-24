@@ -3048,3 +3048,252 @@ msgstr "Các gói ELSA Pro"
 
 msgid "form-ads-text"
 msgstr "Yêu cầu ưu đãi đặc biệt của bạn ngay bây giờ!"
+
+msgid "head-banner-sub-title"
+msgstr "Sắp ra mắt - Gói ELSA Professional"
+
+msgid "head-banner-title"
+msgstr "Giới thiệu 10 Huấn luyện viên Tiếng Anh Thương mại mới"
+
+msgid "head-banner-desc"
+msgstr "ELSA Professional mang đến sàn giao dịch Coach AI đầu tiên trên thế giới, với hướng dẫn cá nhân hóa cho hành trình sự nghiệp của bạn"
+
+msgid "Reserve all 10 coaches for only %(amount)s now!"
+msgstr "Đặt trước cả 10 huấn luyện viên ngay với giá chỉ %(amount)s!"
+
+msgid "head-banner-note"
+msgstr "Mở khóa tất cả huấn luyện viên · Truy cập không giới hạn · Giá tăng khi ra mắt"
+
+msgid "head-banner-hint"
+msgstr "Ưu đãi có hiệu lực: Chỉ hôm nay"
+
+msgid "1-on-1 Coach"
+msgstr "Huấn luyện viên 1-kèm-1"
+
+msgid "Meeting Coach"
+msgstr "Huấn luyện viên"
+"Họp"
+
+msgid "Negotiation Coach"
+msgstr "Huấn luyện viên"
+"Đàm phán"
+
+msgid "Interview Coach"
+msgstr "Huấn luyện viên"
+"Phỏng vấn"
+
+msgid "Presentation Coach"
+msgstr "Huấn luyện viên"
+"trình bày"
+
+msgid "Storytelling Coach"
+msgstr "Huấn luyện viên"
+"kể chuyện"
+
+msgid "Leadership Coach"
+msgstr "Huấn luyện viên"
+"lãnh đạo"
+
+msgid "Public Speaking Coach"
+msgstr "Huấn luyện viên"
+"nói trước đám đông"
+
+msgid "Networking Coach"
+msgstr "Huấn luyện viên"
+"kết nối"
+
+msgid "Client Communication Coach"
+msgstr "Huấn luyện viên giao tiếp khách hàng"
+
+#, fuzzy
+msgid "Agentic AI Coaching"
+msgstr "Huấn luyện viên giao tiếp khách hàng"
+
+msgid "Your Personalized Team of AI Coaches"
+msgstr "Đội ngũ huấn luyện viên AI được cá nhân hóa của bạn"
+
+msgid "Choose the coach you need for every professional situation"
+msgstr "Chọn huấn luyện viên bạn cần cho mọi tình huống nghề nghiệp"
+
+msgid "Improve your everyday conversations with colleagues or clients."
+msgstr "Cải thiện các cuộc trò chuyện hằng ngày của bạn với đồng nghiệp hoặc khách hàng."
+
+msgid "Guides you to run clear, productive meetings that keep everyone aligned."
+msgstr "Hướng dẫn bạn điều hành các cuộc họp rõ ràng, hiệu quả, giữ mọi người đồng thuận."
+
+msgid "Builds your ability to negotiate strategically and persuade with impact."
+msgstr "Phát triển khả năng đàm phán có chiến lược và thuyết phục đầy sức ảnh hưởng của bạn."
+
+msgid "Helps you present your strengths confidently and stand out in any interview."
+msgstr "Giúp bạn trình bày điểm mạnh một cách tự tin và nổi bật trong mọi buổi phỏng vấn."
+
+msgid "Guides you to deliver structured, compelling presentations with confidence."
+msgstr "Hướng dẫn bạn trình bày các bài thuyết trình mạch lạc, thuyết phục với sự tự tin."
+
+msgid "Teaches you to craft engaging stories that communicate ideas effectively."
+msgstr "Dạy bạn xây dựng những câu chuyện cuốn hút truyền tải ý tưởng hiệu quả."
+
+msgid "Strengthens your leadership presence and ability to communicate with influence."
+msgstr "Củng cố sự hiện diện lãnh đạo và khả năng giao tiếp đầy ảnh hưởng của bạn."
+
+msgid "Helps you speak confidently, clearly, and engagingly in any setting."
+msgstr "Giúp bạn nói chuyện tự tin, rõ ràng và lôi cuốn trong mọi bối cảnh."
+
+msgid "Supports you in building strong, authentic professional connections."
+msgstr "Hỗ trợ bạn xây dựng các mối quan hệ nghề nghiệp vững chắc và chân thật."
+
+msgid "Manage information updates, complaints, and negotiations with clients."
+msgstr "Quản lý cập nhật thông tin, khiếu nại và đàm phán với khách hàng."
+
+msgid "Why You Need Multiple AI Coaches"
+msgstr "Vì sao bạn cần nhiều huấn luyện viên AI"
+
+msgid "Specialized Expertise"
+msgstr "Chuyên môn chuyên sâu"
+
+msgid "Each coach brings unique expertise to address specific career challenges. From leadership development to technical growth, you'll have specialized guidance for every situation."
+msgstr "Mỗi coach mang đến chuyên môn độc đáo để giải quyết các thách thức nghề nghiệp cụ thể. Từ phát triển lãnh đạo đến tăng trưởng kỹ thuật, bạn sẽ nhận được sự hướng dẫn chuyên biệt cho mọi tình huống."
+
+msgid "Personalized Approach"
+msgstr "Cách tiếp cận cá nhân hóa"
+
+msgid "Different coaches use different methodologies tailored to your needs. Switch between coaches to find the approach that resonates with your learning style and goals."
+msgstr "Các coach khác nhau sử dụng các phương pháp khác nhau phù hợp với nhu cầu của bạn. Hãy chuyển đổi giữa các coach để tìm cách tiếp cận phù hợp nhất với phong cách học và mục tiêu của bạn."
+
+msgid "Diverse Perspectives"
+msgstr "Góc nhìn đa dạng"
+
+msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer complementary insights that help you see the complete picture and make better decisions."
+msgstr "Tiếp cận nhiều góc nhìn về cùng một thách thức. Các coach AI của chúng tôi cung cấp những nhận định bổ trợ giúp bạn nhìn được bức tranh tổng thể và đưa ra quyết định tốt hơn."
+
+msgid "Powered by ELSA's Agentic AI"
+msgstr "Được hỗ trợ bởi Agentic AI của ELSA"
+
+msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
+msgstr "Đây không chỉ là luyện tập — các coach hướng dẫn bạn, mô phỏng các tình huống thực tế và đưa ra phản hồi có thể hành động để tăng tốc phát triển nghề nghiệp của bạn."
+
+msgid "Soft Skills Intelligence Built In"
+msgstr "Tích hợp trí tuệ về kỹ năng mềm"
+
+msgid "Every coach session includes voice-based analysis"
+msgstr "Mỗi phiên coaching đều có phân tích dựa trên giọng nói."
+
+msgid "Clarity"
+msgstr "Độ rõ ràng"
+
+msgid "Measures how clearly and concisely you communicate complex ideas. Improve your ability to be understood in any context."
+msgstr "Đo lường mức độ rõ ràng và súc tích khi bạn truyền đạt các ý tưởng phức tạp. Cải thiện khả năng được người khác hiểu trong mọi bối cảnh."
+
+msgid "Confidence"
+msgstr "Sự tự tin"
+
+msgid "Analyzes voice modulation, pacing, and hesitation to measure and improve your projected confidence."
+msgstr "Phân tích độ lên xuống giọng, nhịp độ và sự do dự để đo lường và cải thiện mức độ tự tin bạn thể hiện."
+
+msgid "Evaluates language richness, professional terminology usage, and suggests vocabulary improvements."
+msgstr "Đánh giá độ phong phú của ngôn ngữ, việc sử dụng thuật ngữ chuyên môn và đề xuất cải thiện vốn từ vựng."
+
+msgid "Tone & Pacing"
+msgstr "Tông giọng và nhịp độ"
+
+msgid "Assesses speech rhythm, tone appropriateness, and helps you adjust for different professional contexts."
+msgstr "Đánh giá nhịp điệu lời nói, sự phù hợp của tông giọng và giúp bạn điều chỉnh cho các bối cảnh nghề nghiệp khác nhau."
+
+msgid "Designed for Real Career Outcomes"
+msgstr "Thiết kế cho những kết quả nghề nghiệp thực tế"
+
+msgid "Get the job you deserve"
+msgstr "Nhận được công việc bạn xứng đáng có"
+
+msgid "Resolve tough workplace issues with confidence"
+msgstr "Giải quyết các vấn đề khó khăn tại nơi làm việc với sự tự tin"
+
+msgid "Earn the raise or promotion you’re aiming for"
+msgstr "Đạt được mức tăng lương hoặc thăng chức mà bạn đang hướng tới"
+
+msgid "Help anyone understand your ideas clearly"
+msgstr "Giúp bất kỳ ai hiểu rõ ý tưởng của bạn"
+
+msgid "Stand out with a story that grows your career"
+msgstr "Nổi bật với một câu chuyện giúp sự nghiệp của bạn thăng tiến"
+
+msgid "Win people over with engaging presentations"
+msgstr "Chinh phục mọi người bằng những bài thuyết trình cuốn hút"
+
+msgid "Show up like a leader others want to follow"
+msgstr "Hãy xuất hiện như một nhà lãnh đạo mà người khác muốn đi theo"
+
+msgid "Speak with confidence in any professional setting"
+msgstr "Nói chuyện tự tin trong mọi môi trường chuyên nghiệp"
+
+msgid "Build meaningful connections that advance your career"
+msgstr "Xây dựng các mối quan hệ ý nghĩa giúp sự nghiệp của bạn thăng tiến"
+
+msgid "Stay calm and in control when the pressure is on"
+msgstr "Giữ bình tĩnh và làm chủ tình hình khi áp lực tăng cao"
+
+msgid "Get Full Marketplace Access — Only %(amount)s/year"
+msgstr "Truy cập đầy đủ Marketplace — Chỉ %(amount)s/năm"
+
+msgid "Early Access Pricing · Launch price will increase"
+msgstr "Giá truy cập sớm · Giá ra mắt sẽ tăng"
+
+msgid "worth"
+msgstr "trị giá"
+
+msgid "for only"
+msgstr "chỉ với"
+
+msgid "Full access to ELSA Premium immediately (usually %(base_amount)s/ yr)."
+msgstr "Truy cập đầy đủ ELSA Premium ngay lập tức (thường là %(base_amount)s/ năm)."
+
+msgid "Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026."
+msgstr "Tự động nâng cấp lên ELSA Professional trong suốt 1 năm sau khi ra mắt vào tháng 3 năm 2026."
+
+msgid "Reserve My Early Access"
+msgstr "Giữ chỗ quyền truy cập sớm của tôi"
+
+msgid "100%% refundable before launch"
+msgstr "Hoàn tiền 100% trước khi ra mắt"
+
+msgid "What you should know"
+msgstr "Điều bạn nên biết"
+
+msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
+msgstr "Đây là mức giá <strong>bán trước</strong> đặc biệt cho gói ELSA Professional mới của chúng tôi sẽ ra mắt vào <strong>Q1 2025</strong>."
+
+msgid "<strong>Right now:</strong> get access to our current Premium plan."
+msgstr "<strong>Ngay bây giờ:</strong> truy cập gói Premium hiện tại của chúng tôi."
+
+msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
+msgstr "Bạn có thể <strong>yêu cầu hoàn tiền đầy đủ bất kỳ lúc nào trước khi ra mắt</strong>; nếu có chậm trễ, chúng tôi sẽ thông báo và đề nghị hoàn tiền."
+
+msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "Gói của bạn sẽ <strong>gia hạn hằng năm</strong> với cùng mức giá như khi bạn mua hôm nay."
+
+msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
+msgstr "Ước tính về giá, giá trị và mức giảm dựa trên bảng giá dự kiến cho dịch vụ huấn luyện của chúng tôi và có thể được cập nhật trước khi ra mắt vào năm sau."
+
+msgid "Join the Future of Professional English Powered by ELSA!"
+msgstr "Hãy tham gia vào tương lai của tiếng Anh chuyên nghiệp do ELSA hỗ trợ!"
+
+msgid "Get ELSA Professional Early Access"
+msgstr "Nhận quyền truy cập sớm vào ELSA Professional"
+
+msgid "Instant value · Unlimited coaching · First to access new AI agents"
+msgstr "Giá trị tức thì · Coaching không giới hạn · Truy cập sớm các tác nhân AI mới"
+
+msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
+msgstr "Nếu việc ra mắt của chúng tôi bị trì hoãn vượt quá khung thời gian dự kiến, chúng tôi sẽ thông báo cho bạn và cung cấp một lựa chọn hoàn tiền khác. Quyền truy cập Premium của bạn sẽ tiếp tục cho đến ngày ra mắt mới và chu kỳ thanh toán tiếp theo sẽ diễn ra sau một năm kể từ ngày bạn bắt đầu ELSA Professional."
+
+msgid "<strong>Today:</strong> Purchase ELSA Professional"
+msgstr "<strong>Hôm nay:</strong> Mua ELSA Professional"
+
+msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
+msgstr "<strong>Tháng 3\\/2026:</strong> Tự động nâng cấp lên ELSA Professional trong trọn 1 năm!"
+
+msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
+msgstr "<strong>Hôm nay:</strong> Mở khóa ngay ELSA Premium, gói cao cấp nhất của chúng tôi! (trị giá %(amount)s/năm)"
+
+msgid "year"
+msgstr "năm"
