@@ -3181,7 +3181,7 @@ msgid "head-banner-sub-title"
 msgstr "Coming soon - ELSA Professional Plan"
 
 msgid "head-banner-title"
-msgstr "Introducing 10 New Business English AI Coaches"
+msgstr "Introducing 10 New<br>Business English<br>AI Coaches"
 
 msgid "head-banner-desc"
 msgstr "The first AI Coach Marketplace with personalized guidance for your career journey"

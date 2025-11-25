@@ -3179,7 +3179,7 @@ msgid "head-banner-sub-title"
 msgstr "Em breve - Plano ELSA Professional"
 
 msgid "head-banner-title"
-msgstr "Apresentamos 10 novos coaches de Inglês Empresarial"
+msgstr "Apresentamos 10<br>novos coaches de<br>Inglês Empresarial"
 
 msgid "head-banner-desc"
 msgstr "O ELSA Professional traz-lhe o primeiro Marketplace de Coaches de IA do mundo, com orientação personalizada para a sua carreira"
