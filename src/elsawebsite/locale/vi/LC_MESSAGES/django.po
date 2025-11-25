@@ -3053,7 +3053,7 @@ msgid "head-banner-sub-title"
 msgstr "Sắp ra mắt - Gói ELSA Professional"
 
 msgid "head-banner-title"
-msgstr "Giới thiệu 10 Huấn luyện viên Tiếng Anh Thương mại mới"
+msgstr "Giới thiệu 10<br>Huấn luyện viên <br>Tiếng Anh Thương mại mới"
 
 msgid "head-banner-desc"
 msgstr "ELSA Professional mang đến sàn giao dịch Coach AI đầu tiên trên thế giới, với hướng dẫn cá nhân hóa cho hành trình sự nghiệp của bạn"

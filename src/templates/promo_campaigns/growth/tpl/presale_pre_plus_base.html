@@ -119,7 +119,7 @@
         row-gap: 20px;
     }
   </style>
-    <link rel="stylesheet" href="{% static "assets/v2/styles/style-pre-plus.css" %}?t=20251125">
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style-pre-plus.css" %}?t=20251125-01">
     {% block CustomStyle %}{% endblock %}
 </head>
 <body class="pre-plus-seasonal-tpl lang-{{ lang }}">
@@ -400,7 +400,11 @@
                                 <div class="discount-price">{% trans 'for only' %} <strong>{{ prices.discount_prices.one_year_credit_bundle_elsa_professional|intcomma:False|currency:prices.currency }}</strong>/{% trans 'year' %}</div>
                             </div>
                             <ul class="pricing-box__benefit">
-                                <li>{% blocktrans with base_amount='$100' %}Full access to ELSA Premium immediately (usually {{base_amount}}/ yr).{% endblocktrans %}</li>
+                                {% if country|upper == 'JP' %}
+                                <li>{% blocktrans with base_amount="¥22,400" %}Full access to ELSA Premium immediately (usually {{base_amount}}/ yr).{% endblocktrans %}</li>
+                                {% else %}
+                                <li>{% blocktrans with base_amount="$100" %}Full access to ELSA Premium immediately (usually {{base_amount}}/ yr).{% endblocktrans %}</li>
+                                {% endif %}
                                 <li>{% trans 'Auto upgrade to ELSA Professional for 1 whole year post launch in March 2026.' %}</li>
                             </ul>
                             <a href="#" class="common-btn select-plan js-init-purchase" data-type="one_year_credit_bundle_elsa_professional" onclick="selectOriginPackage('one_year_credit_bundle_elsa_professional')">{% trans 'Reserve My Early Access' %}</a>
@@ -422,9 +426,9 @@
                         <h3 class="faq__title">{% trans 'What you should know' %}</h3>
                         <ul class="faq__txt">
                             <li>{% blocktrans %}This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>.{% endblocktrans %}</li>
-                            <li>{% blocktrans %}<strong>Right now</strong>: you get access to our current Premium plan.{% endblocktrans %}</li>
+                            <li>{% blocktrans %}<strong>Right now:</strong> get access to our current Premium plan.{% endblocktrans %}</li>
                             <li>{% blocktrans %}You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund.{% endblocktrans %}</li>
-                            <li>{% blocktrans %}If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date. {% endblocktrans %}</li>
+                            <li>{% blocktrans %}If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date.{% endblocktrans %}</li>
                             <li>{% blocktrans %}Your plan <strong>renews annually</strong> at the same price that you buy today.{% endblocktrans %}</li>
                             <li>{% blocktrans %}Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year.{% endblocktrans %}</li>
                         </ul>

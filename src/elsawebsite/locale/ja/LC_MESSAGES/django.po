@@ -3148,10 +3148,10 @@ msgid "head-banner-sub-title"
 msgstr "近日公開 – ELSA Professional Plan"
 
 msgid "head-banner-title"
-msgstr "10人のビジネス英語AIコーチが新登場"
+msgstr "新登場<br>10人のビジネス英語<br>AIコーチ"
 
 msgid "head-banner-desc"
-msgstr "キャリアに合わせて選べるAIコーチマーケットプレイス"
+msgstr "キャリアに合わせて選べる<br>AIコーチマーケットプレイス"
 
 msgid "Reserve all 10 coaches for only %(amount)s now!"
 msgstr "10人のコーチを今だけ %(amount)s！"

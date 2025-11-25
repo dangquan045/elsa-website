@@ -3545,7 +3545,7 @@ msgid "head-banner-sub-title"
 msgstr "即將上線 - ELSA 專業版方案"
 
 msgid "head-banner-title"
-msgstr "隆重推出 10 位全新商務英語教練"
+msgstr "隆重推出 10<br>位全新商務英<br>語教練"
 
 msgid "head-banner-desc"
 msgstr "ELSA Professional 為您帶來全球首創的 AI 教練市集，為您的職涯旅程提供個人化指引"

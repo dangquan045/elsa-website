@@ -3145,7 +3145,7 @@ msgid "head-banner-sub-title"
 msgstr "곧 출시 - ELSA 프로페셔널 플랜"
 
 msgid "head-banner-title"
-msgstr "새로운 비즈니스 영어 코치 10명 소개"
+msgstr "새로운<br>비즈니스 영어 코치<br>10명 소개"
 
 msgid "head-banner-desc"
 msgstr "ELSA Professional은 경력 여정을 위한 맞춤형 가이드를 제공하는 세계 최초의 AI 코치 마켓플레이스를 제공합니다"

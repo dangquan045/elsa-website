@@ -3147,7 +3147,7 @@ msgid "head-banner-sub-title"
 msgstr "Próximamente - Plan ELSA Professional"
 
 msgid "head-banner-title"
-msgstr "Presentamos 10 nuevos coaches de inglés empresarial"
+msgstr "Presentamos 10<br>nuevos coaches de<br>inglés empresarial"
 
 msgid "head-banner-desc"
 msgstr "ELSA Professional te trae el primer marketplace de coaches de IA del mundo, con orientación personalizada para tu trayectoria profesional"
