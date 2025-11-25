@@ -3145,16 +3145,16 @@ msgid "form-ads-text"
 msgstr "今すぐ特別オファーを請求してください！"
 
 msgid "head-banner-sub-title"
-msgstr "近日公開 - ELSA プロフェッショナルプラン"
+msgstr "近日公開 – ELSA Professional Plan"
 
 msgid "head-banner-title"
 msgstr "10人のビジネス英語AIコーチが新登場"
 
 msgid "head-banner-desc"
-msgstr "ELSA Professional は、キャリアの歩みに寄り添うパーソナライズされたガイダンスを備えた世界初のAIコーチ・マーケットプレイスをお届けします"
+msgstr "キャリアに合わせて選べるAIコーチマーケットプレイス"
 
 msgid "Reserve all 10 coaches for only %(amount)s now!"
-msgstr "今なら%(amount)sで10名のコーチをすべて予約！"
+msgstr "10人のコーチを今だけ %(amount)s！"
 
 msgid "head-banner-note"
 msgstr "全コーチ利用可能 · 使い放題 · 値上げ前の今だけ"
@@ -3261,10 +3261,10 @@ msgid "Access multiple viewpoints on the same challenge. Our AI coaches offer co
 msgstr "同じ課題について複数の観点にアクセスできます。私たちのAIコーチは相互に補完し合うインサイトを提供し、全体像を把握してより良い意思決定ができるよう支援します。"
 
 msgid "Powered by ELSA's Agentic AI"
-msgstr "ELSA の Agentic AI 搭載"
+msgstr "ELSAのエージェントAI搭載"
 
 msgid "This isn't just practice - your coaches guide, simulate real-world scenarios,and provide actionable feedback to accelerate your professional growth."
-msgstr "これは単なる練習ではありません。コーチが指導し、実世界のシナリオをシミュレートし、実行可能なフィードバックを提供して、あなたのプロとしての成長を加速させます。"
+msgstr "これは単なる英語学習ではありません。コーチが指導し、実践さながらのシーンを再現し、成長につながる具体的なフィードバックを行います。"
 
 msgid "Soft Skills Intelligence Built In"
 msgstr "ソフトスキルのインテリジェンスを内蔵"
@@ -3327,7 +3327,7 @@ msgid "Stay calm and in control when the pressure is on"
 msgstr "プレッシャーがかかっても冷静さと主導権を保ちましょう"
 
 msgid "Get Full Marketplace Access — Only %(amount)s/year"
-msgstr "マーケットプレイスへのフルアクセス — 年額わずか %(amount)s"
+msgstr "マーケット全体を一年間使い放題  -  %(amount)s！"
 
 msgid "Early Access Pricing · Launch price will increase"
 msgstr "アーリーアクセス価格 · ローンチ価格は値上げ予定"
@@ -3354,19 +3354,19 @@ msgid "What you should know"
 msgstr "知っておくべきこと"
 
 msgid "This is a special <strong>pre-sale</strong> price for our new ELSA Professional plan launching in <strong>Q1 2025</strong>."
-msgstr "これは、<strong>Q1 2025</strong>にリリース予定の新しい ELSA Professional プラン向けの特別な<strong>先行販売</strong>価格です。"
+msgstr "この価格は、<strong>2026年3月</strong>に公開予定の新プラン「ELSA Professional」<strong>の早期アクセス限定価格です</strong>。"
 
 msgid "<strong>Right now:</strong> get access to our current Premium plan."
-msgstr "<strong>今すぐ:</strong> 現行の Premium プランにアクセスできます。"
+msgstr "<strong>現在は、</strong> ELSA Premium の全機能がすぐに利用できます。"
 
 msgid "You can <strong>request a full refund any time before launch</strong>, and if we experience delays, we’ll notify you and offer a refund."
-msgstr "リリース前であれば<strong>いつでも全額返金をリクエストできます</strong>。遅延が発生した場合は、こちらからご連絡のうえ返金をご提案します。"
+msgstr "<strong>購入後7日以内であれば</strong>、通常の返金ポリシーに基づき返金を申請できます。ELSA Professional は早期アクセス販売のため、2026年3月に新機能が利用可能になった時点でメールでご案内し、その際にも7日間のキャンセル期間が追加で付与されます。"
 
 msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
-msgstr "ご契約は<strong>毎年自動更新</strong>され、価格は本日ご購入時と同じです。"
+msgstr "ご購入いただいた価格のまま、<strong>毎年自動更新されます</strong>。自動アップグレード日から1年後に、同じ価格で請求されます。"
 
 msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
-msgstr "価格・価値・割引の試算は、当社が予定しているコーチングの料金設定に基づいており、来年のローンチ前に更新される場合があります。"
+msgstr "価格・価値・割引率は、来年予定しているコーチ料金に基づく見積もりであり、正式リリース前に変更される場合があります。"
 
 msgid "Join the Future of Professional English Powered by ELSA!"
 msgstr "ELSA が支えるプロフェッショナル英語の未来に参加しましょう！"
@@ -3378,16 +3378,16 @@ msgid "Instant value · Unlimited coaching · First to access new AI agents"
 msgstr "即時の価値 · 無制限のコーチング · 新しい AI エージェントに最優先でアクセス"
 
 msgid "If our launch is delayed beyond the expected window, we will notify you and offer another refund option. Your Premium access will continue until the new launch date and your next billing cycle will be one year after your ELSA Professional start date."
-msgstr "予定していた期間を超えてローンチが遅れた場合は、ご連絡のうえ、別の返金オプションをご案内します。Premium のアクセスは新しいローンチ日まで継続し、次回の請求は ELSA Professional の開始日から1年後になります。"
+msgstr "もしリリースが予定より遅れた場合は、事前にご連絡し、追加の返金オプションをご提供します。その間も Premium の利用は継続でき、次回の請求日は「ELSA Professional」の開始日から1年後となります。"
 
 msgid "<strong>Today:</strong> Purchase ELSA Professional"
-msgstr "<strong>本日:</strong> ELSA Professional を購入"
+msgstr "<strong>本日限定：</strong>ELSA Professional を購入"
 
 msgid "<strong>March 2026:</strong> Auto upgrade to ELSA Professional for 1 whole year!"
-msgstr "<strong>2026年3月:</strong> 1年間、ELSA Professional に自動アップグレード！"
+msgstr "<strong>2026年3月：</strong>自動で1年間のELSA Professionalへアップグレード！"
 
 msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
-msgstr "<strong>本日:</strong> 最高位プランの ELSA Premium を今すぐアンロック！(価値：%(amount)s/年)"
+msgstr "<strong>本日限定：</strong>最上位「ELSA Premium」を利用開始！（%(amount)s/年 相当）"
 
 msgid "year"
 msgstr "年"

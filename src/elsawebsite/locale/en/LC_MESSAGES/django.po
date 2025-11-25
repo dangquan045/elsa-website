@@ -3184,7 +3184,7 @@ msgid "head-banner-title"
 msgstr "Introducing 10 New Business English AI Coaches"
 
 msgid "head-banner-desc"
-msgstr "ELSA Professional brings you the world's first AI Coach Marketplace with personalized guidance for your career journey"
+msgstr "The first AI Coach Marketplace with personalized guidance for your career journey"
 
 msgid "Reserve all 10 coaches for only %(amount)s now!"
 msgstr "Reserve all 10 coaches for only %(amount)s now!"
@@ -3396,7 +3396,7 @@ msgid "You can <strong>request a full refund any time before launch</strong>, an
 msgstr "You can request a <strong>refund within 7 days</strong> of purchase under our standard policy. Because ELSA Professional is an early-access sale, we will notify you by email when the new features are ready in March 2026, and you will have an additional 7-day window to cancel if you prefer not to continue at that time."
 
 msgid "Your plan <strong>renews annually</strong> at the same price that you buy today."
-msgstr "Your plan <strong>renews annually</strong> at the same price that you buy today."
+msgstr "Our plan <strong>renews annually</strong> at the same price you buy today. Next billing date will be a year after the auto upgrade date"
 
 msgid "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
 msgstr "Price, value and discount estimates are based on our planned coach pricing and may be updated before launch next year."
