@@ -2571,6 +2571,8 @@ class My2C2PNotify(My2C2PReturn):
                 customer_country = data_post.get(self._country_key, self._country_code)
             else:
                 customer_country = self._country_code
+            if is_rerun:
+                is_upgrade = False
             if is_upgrade:
                 self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
             else:
