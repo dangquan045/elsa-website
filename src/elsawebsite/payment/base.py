@@ -157,7 +157,7 @@ class BasePayment(View, Converter):
             htmly_file = f'{self.email_template_folder}/voucher-en.html'
         return plaintext_file, htmly_file
 
-    def get_email_presale_template(self, name, to_email, discount_code, country, **kwargs):
+    def get_email_presale_template(self, discount_code, country):
         if country == 'TH' or discount_code.startswith('TH'):
             plaintext_file = f'{self.email_template_folder}/elsa-professional/welcome-th.txt'
             htmly_file = f'{self.email_template_folder}/elsa-professional/welcome-th.html'
@@ -200,17 +200,18 @@ class BasePayment(View, Converter):
         except:
             logger.exception("Send Email failed")
 
-    def send_email_presale(self, name, to_email, discount_code, country, **kwargs):
+    def send_email_presale(self, name, to_email, discount_code, country):
         try:
             to_list = [parse.unquote(to_email), self.to_email]
-            plaintext_file, htmly_file, subject = self.get_email_presale_template(name, to_email, discount_code, country, **kwargs)
+            plaintext_file, htmly_file, subject = self.get_email_presale_template(discount_code, country)
             plaintext = get_template(plaintext_file)
             htmly = get_template(htmly_file)
-            d = {'name': (name if name else 'customer')}
+            d = {'name': name}
 
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
             email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
+            logger.info(f'send_email_presale to {to_email}')
         except:
             logger.exception("Send Email failed")
 
