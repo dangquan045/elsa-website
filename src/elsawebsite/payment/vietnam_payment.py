@@ -1254,7 +1254,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
                                                           discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade, is_rerun=is_rerun)
-                # self.voucher_dict = {'one_year_credit_premium': ['THTELHFRGGNTFHA2Q']}
+                # self.voucher_dict = {'one_year_credit_bundle_elsa_professional': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
                 if method == settings.BOTCAKE_MOMO_METHOD:
@@ -1376,13 +1376,17 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 # auto redeem
                 self.auto_redeem(crm_id, self.voucher_dict, order_no, membership)
             else:
-                self.send_email(customer_name, customer_email, voucher_list,
-                                discount_code, customer_country,
-                                **self.bonus(price_reducing_code, membership=membership),
-                                **self.external_codes,
-                                membership=membership,
-                                package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
-                                product_types=self.get_product_types(package_dict))
+                product_types = self.get_product_types(package_dict)
+                if 'BUNDLE_ELSA_PROFESSIONAL' in product_types:
+                    self.send_email_presale(customer_name, customer_email, discount_code, customer_country)
+                else:
+                    self.send_email(customer_name, customer_email, voucher_list,
+                                    discount_code, customer_country,
+                                    **self.bonus(price_reducing_code, membership=membership),
+                                    **self.external_codes,
+                                    membership=membership,
+                                    package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
+                                    product_types=product_types)
 
                 if phone and customer_country == 'VN' and 'lifetime_membership_ai_role_play_sa' not in membership:
                     try:

@@ -157,6 +157,17 @@ class BasePayment(View, Converter):
             htmly_file = f'{self.email_template_folder}/voucher-en.html'
         return plaintext_file, htmly_file
 
+    def get_email_presale_template(self, name, to_email, discount_code, country, **kwargs):
+        if country == 'TH' or discount_code.startswith('TH'):
+            plaintext_file = f'{self.email_template_folder}/elsa-professional/welcome-th.txt'
+            htmly_file = f'{self.email_template_folder}/elsa-professional/welcome-th.html'
+            subject = 'ยืนยันสิทธิ์การเข้าใช้งาน ELSA Professional ล่วงหน้าของคุณแล้ว'
+        else:
+            plaintext_file = f'{self.email_template_folder}/elsa-professional/welcome-vn.txt'
+            htmly_file = f'{self.email_template_folder}/elsa-professional/welcome-vn.html'
+            subject = 'ELSA Speak - Xác nhận đơn đặt trước gói học ELSA Professional'
+        return plaintext_file, htmly_file, subject
+
     def send_email_custom_template(self, name, to_email, voucher_list, discount_code, country, **kwargs):
         try:
             plaintext_file, htmly_file = kwargs['email_text_template_file'], kwargs['email_html_template_file']
@@ -182,6 +193,20 @@ class BasePayment(View, Converter):
             plaintext = get_template(plaintext_file)
             htmly = get_template(htmly_file)
             d = {'name': name, 'voucher_list': voucher_list, 'discount_code': discount_code, 'customer_email': to_email, 'country': country, **kwargs}
+
+            text_content = plaintext.render(d)
+            html_content = htmly.render(d)
+            email_sender.send_mail_v2_async(to_list, subject, text_content, html_content)
+        except:
+            logger.exception("Send Email failed")
+
+    def send_email_presale(self, name, to_email, discount_code, country, **kwargs):
+        try:
+            to_list = [parse.unquote(to_email), self.to_email]
+            plaintext_file, htmly_file, subject = self.get_email_presale_template(name, to_email, discount_code, country, **kwargs)
+            plaintext = get_template(plaintext_file)
+            htmly = get_template(htmly_file)
+            d = {'name': (name if name else 'customer')}
 
             text_content = plaintext.render(d)
             html_content = htmly.render(d)
