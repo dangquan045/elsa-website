@@ -2240,7 +2240,7 @@ class ShopeeNotify(BasePaymentMultiVN):
                 'data_order': self._tweak.get_data(order_no),
             }
             if is_upgrade:
-                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
+                voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
             else:
                 voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, self._country_code,
                                                     customer_email, phone,
@@ -2574,7 +2574,7 @@ class My2C2PNotify(My2C2PReturn):
             if is_rerun:
                 is_upgrade = False
             if is_upgrade:
-                self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+                voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
             else:
                 voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                 customer_email, phone,
@@ -2753,7 +2753,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                 if is_rerun:
                     is_upgrade = False
                 if is_upgrade:
-                    self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
+                    voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, amount, self._default_currency.lower(), device, method, payment_info)
                 else:
                     voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                     customer_email, phone,
@@ -3004,7 +3004,7 @@ class PagSeguroReturn(BasePaymentMultiVN):
                 customer_name = name
                 customer_country = self._country_code
                 if is_upgrade:
-                    self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, total_amount, self._default_currency.lower(), device, method, payment_info)
+                    voucher_list = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, customer_country, customer_email, phone, lead_source, discount_code, membership, quantity, total_amount, self._default_currency.lower(), device, method, payment_info)
                 else:
                     voucher_list = self.success_payment(order_no, crm_id, data_type, customer_name, customer_country,
                                                     customer_email, phone,
