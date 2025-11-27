@@ -164,6 +164,8 @@ class GrowthLandingPage(BaseLandingView):
                     template = 'promo_campaigns/growth/tpl/seasonal_nova_global.html'
                 elif 'premium-plus' in config.info.get('template'):
                     template = 'promo_campaigns/growth/tpl/presale_pre_plus.html'
+                elif 'black-friday' in config.info.get('template'):
+                    template = 'promo_campaigns/growth/tpl/black_friday.html'
 
                 if country.lower() == 'vn':
                     if config.info.get('use_vietnam_local_payment'):
@@ -173,12 +175,12 @@ class GrowthLandingPage(BaseLandingView):
 
             benefit_product_type = 'pro'
             catalog_json_paywall = {}
-            if config.info.get('price_catalog'):
+            try:
                 if not catalog_json_paywall or len(catalog_json_paywall.get('catalogs', [])) == 0:
                     catalog_json_paywall = self.get_catalog_json_paywall(url_id, country, lang=user_language)
                 # prices = self.get_prices_new(request, influencer_id)
                 prices = self.get_prices_from_json_paywall(catalog_json_paywall, lang=user_language, country=country)
-            else:
+            except:
                 ROTW = config.info.get('price_discount_code', {}).get('ROTW')  # rest of the world
                 self.prefix = config.info.get('price_discount_code', {}).get(country, ROTW)
                 if not self.prefix:

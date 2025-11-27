@@ -1036,7 +1036,7 @@ msgid "Minutes"
 msgstr "MINUTES"
 
 msgid "Seconds"
-msgstr "SECONDS"
+msgstr "Seconds"
 
 msgid "Discount"
 msgstr "Discount"
@@ -3424,3 +3424,114 @@ msgstr "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tie
 
 msgid "year"
 msgstr "year"
+
+msgid "End of Year Sale"
+msgstr "End of Year Sale"
+
+msgid "Unlock your English potential with our biggest sale of the year"
+msgstr "Unlock your English potential with our biggest sale of the year"
+
+msgid "Pricing"
+msgstr "Pricing"
+
+msgid "Best Deal"
+msgstr "Best Deal"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Why ELSA Beats Other English Learning Apps"
+msgstr "Why ELSA Beats Other English Learning Apps"
+
+msgid "Other Apps"
+msgstr "Other Apps"
+
+msgid "AI-powered speech correction"
+msgstr "AI-powered speech correction"
+
+msgid "Proprietary voice recognition technology"
+msgstr "Proprietary voice recognition technology"
+
+msgid "Personalized learning path"
+msgstr "Personalized learning path"
+
+msgid "Real-time feedback"
+msgstr "Real-time feedback"
+
+msgid "All certificate courses included (IELTS, TOEFL, TOEIC, Oxford, EIKEN, Pearson PTE, U.S. Citizenship)"
+msgstr "All certificate courses included (IELTS, TOEFL, TOEIC, Oxford, EIKEN, Pearson PTE, U.S. Citizenship)"
+
+msgid "Guided practice (Interviews, Presentations, Exams)"
+msgstr "Guided practice (Interviews, Presentations, Exams)"
+
+msgid "Start 1-Week Free Trial"
+msgstr "Start 1-Week Free Trial"
+
+msgid "Limited-time offer. Prices will increase after December 8."
+msgstr "Limited-time offer. Prices will increase after December 8."
+
+msgid "Choose Your Plan & Save Big"
+msgstr "Choose Your Plan & Save Big"
+
+msgid "Don't miss your chance to upgrade at the best price of the year. Join 90 million users improving their English with ELSA."
+msgstr "Don't miss your chance to upgrade at the best price of the year.<br>Join 90 million users improving their English with ELSA."
+
+msgid "Get this deal"
+msgstr "Get this deal"
+
+msgid "Our Black Friday deal is available from Nov 24 – Dec 8. Don't miss your chance to upgrade at the best price of the year."
+msgstr "Our Black Friday deal is available from Nov 24 – Dec 8.<br>Don't miss your chance to upgrade at the best price of the year."
+
+msgid "Free 7-Day Trial included"
+msgstr "Free 7-Day Trial included"
+
+msgid "Unlimited access forever"
+msgstr "Unlimited access forever"
+
+msgid "All premium features"
+msgstr "All premium features"
+
+msgid "All future updates"
+msgstr "All future updates"
+
+msgid "One-time payment"
+msgstr "One-time payment"
+
+msgid "1 year of premium access"
+msgstr "1 year of premium access"
+
+msgid "Affordable yearly payment"
+msgstr "Affordable yearly payment"
+
+msgid "Everything You Need to Speak English Confidently"
+msgstr "Everything You Need to Speak English Confidently"
+
+msgid "Follow a personalized learning journey tailored to your goals."
+msgstr "Follow a personalized learning journey tailored to your goals."
+
+msgid "Make your lessons fun, challenging, and rewarding."
+msgstr "Make your lessons fun, challenging, and rewarding."
+
+msgid "Vocabulary & Intonation"
+msgstr "Vocabulary & Intonation"
+
+msgid "Improve your vocabulary and master natural English intonation patterns."
+msgstr "Improve your vocabulary and master natural English intonation patterns."
+
+msgid "IELTS Speaking Training"
+msgstr "IELTS Speaking Training"
+
+msgid "Prepare for IELTS speaking tests with specialized exercises and feedback."
+msgstr "Prepare for IELTS speaking tests with specialized exercises and feedback."
+
+msgid "Real-time Pronunciation Feedback"
+msgstr "Real-time Pronunciation Feedback"
+
+msgid "Get instant feedback on your pronunciation with our AI-powered technology."
+msgstr "Get instant feedback on your pronunciation with our AI-powered technology."
+
+msgid "Limited-Time Offer"
+msgstr "Limited-Time Offer"
+
+msgid "No commitment. Cancel anytime."
+msgstr "No commitment. Cancel anytime."

@@ -3391,3 +3391,114 @@ msgstr "<strong>本日限定：</strong>最上位「ELSA Premium」を利用開�
 
 msgid "year"
 msgstr "年"
+
+msgid "End of Year Sale"
+msgstr "年末セール"
+
+msgid "Unlock your English potential with our biggest sale of the year"
+msgstr "今年最大のセールで、あなたの英語力を一気に伸ばしましょう"
+
+msgid "Pricing"
+msgstr "料金"
+
+msgid "Best Deal"
+msgstr "お得なプラン"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Why ELSA Beats Other English Learning Apps"
+msgstr "ELSAが他の英語学習アプリより優れている理由"
+
+msgid "Other Apps"
+msgstr "他のアプリ"
+
+msgid "AI-powered speech correction"
+msgstr "AIによる発音矯正"
+
+msgid "Proprietary voice recognition technology"
+msgstr "独自の音声認識技術"
+
+msgid "Personalized learning path"
+msgstr "パーソナライズ学習プラン"
+
+msgid "Real-time feedback"
+msgstr "リアルタイムフィードバック"
+
+msgid "All certificate courses included (IELTS, TOEFL, TOEIC, Oxford, EIKEN, Pearson PTE, U.S. Citizenship)"
+msgstr "AI講座（IELTS、TOEFL、TOEIC、EIKENなど）"
+
+msgid "Guided practice (Interviews, Presentations, Exams)"
+msgstr "面接・プレゼン・試験向けガイド付き練習"
+
+msgid "Start 1-Week Free Trial"
+msgstr "1週間の無料トライアルを開始"
+
+msgid "Limited-time offer. Prices will increase after December 8."
+msgstr "期間限定オファー。12月8日以降は価格が上がります。"
+
+msgid "Choose Your Plan & Save Big"
+msgstr "プランを選んで大幅に節約しよう"
+
+msgid "Don't miss your chance to upgrade at the best price of the year. Join 90 million users improving their English with ELSA."
+msgstr "今年最安値でアップグレードできるチャンスをお見逃しなく。<br>9,000万人がELSAで英語を上達させています。"
+
+msgid "Get this deal"
+msgstr "今すぐお得に購入する"
+
+msgid "Our Black Friday deal is available from Nov 24 – Dec 8. Don't miss your chance to upgrade at the best price of the year."
+msgstr "ブラックフライデーセールは 11月24日〜12月8日まで。<br>今年最安値でアップグレードできるチャンスをお見逃しなく。"
+
+msgid "Free 7-Day Trial included"
+msgstr "7日間の無料トライアル付き"
+
+msgid "Unlimited access forever"
+msgstr "すべての機能が永久に使い放題"
+
+msgid "All premium features"
+msgstr "全プレミアム機能"
+
+msgid "All future updates"
+msgstr "すべての将来アップデートを含む"
+
+msgid "One-time payment"
+msgstr "買い切り"
+
+msgid "1 year of premium access"
+msgstr "1年間のプレミアムアクセス"
+
+msgid "Affordable yearly payment"
+msgstr "お手頃な年額プラン"
+
+msgid "Everything You Need to Speak English Confidently"
+msgstr "英語を自信を持って話すためのすべてがここに"
+
+msgid "Follow a personalized learning journey tailored to your goals."
+msgstr "あなたの目標に合わせた最適な学習ルートをご提案します。"
+
+msgid "Make your lessons fun, challenging, and rewarding."
+msgstr "学習をより楽しく、魅力的で、やりがいのある体験に。"
+
+msgid "Vocabulary & Intonation"
+msgstr "楽しく学べるインタラクティブゲーム"
+
+msgid "Improve your vocabulary and master natural English intonation patterns."
+msgstr "学習をより楽しく、魅力的で、やりがいのある体験に。"
+
+msgid "IELTS Speaking Training"
+msgstr "語彙とイントネーション"
+
+msgid "Prepare for IELTS speaking tests with specialized exercises and feedback."
+msgstr "専門的な練習とフィードバックでIELTSに備える。"
+
+msgid "Real-time Pronunciation Feedback"
+msgstr "リアルタイム発音フィードバック"
+
+msgid "Get instant feedback on your pronunciation with our AI-powered technology."
+msgstr "AIがあなたの発音を瞬時に分析し、改善点を提示します。"
+
+msgid "Limited-Time Offer"
+msgstr "期間限定オファー"
+
+msgid "No commitment. Cancel anytime."
+msgstr "契約の縛りなし。いつでも解約できます。"
