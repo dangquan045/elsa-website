@@ -1,0 +1,637 @@
+{% load static %}
+{% load i18n %}
+{% load humanize %}
+{% load ui_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="description" content="ELSA's team of world class English Speaking coaches and artificial intelligence experts created a proven technology to teach you how to speak English fluently">
+    <meta name="author" content="ELSA Corporation">
+    <meta propery="og:title" content="{{content.banner_title|default:'Presale Premium professional'}}">
+
+    <meta name="google-site-verification" content=""/>
+    <title>{{ content.banner_title|default:'ELSA' }} </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/bootstrap.min.css" %}?t=1539184901"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="preload" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/login-modal.css" %}?t=202204211927"></noscript>
+    <link rel="preload" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20251120" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{% static "assets/v2/styles/dlp/newtheme.css" %}?t=20251120"></noscript>
+    <link rel="shortcut icon" href="{% static "assets/ico.ico/favicon-32x32.png" %}">
+    <script defer src="{% static "assets/v2/scripts/dlp/lazysizes.min.js" %}?t=1539184848"></script>
+
+    {% if configuration_global and configuration_global.release and configuration_global.release.checkout_as_guest %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% elif query_json and query_json.for_qa_only %}
+
+        <link rel="stylesheet" href="{% static 'assets/v2/styles/checkout_as_guest.css' %}?t=202412050752">
+
+    {% endif %}
+  </style>
+  <style>
+    /* fix newtheme css */
+    .plans-list {
+      position: relative!important;
+      padding-top: 2rem!important;
+      overflow-y: hidden;
+    }
+    /* #body-section {
+        height: auto!important;
+    } */
+    .plans-list > .col-12 > .row {
+        row-gap: 20px;
+    }
+  </style>
+    <link rel="stylesheet" href="{% static "assets/v2/styles/style-black-friday.css" %}?t=20251127">
+    {% block CustomStyle %}{% endblock %}
+</head>
+<body class="black-friday-tpl lang-{{ lang }}">
+
+    <div class="wrapper">
+        <header class="header">
+            <div class="container">
+                <div class="header__inner">
+                    <div class="header__brand"><a href="https://elsaspeak.com/en/" class="header__logo"><img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA" width="132"></a></div>
+                    <nav class="header__nav desktop">
+                        <ul class="header__menu">
+                            <li><a href="#pricing-box" class="js-scroll">Pricing</a></li>
+                            <li><a href="#features" class="js-scroll">Features</a></li>
+                            <li><a href="#banner" class="js-scroll">Best Deal</a></li>
+                            <li>
+                                <div class="dropdown">
+                                    <a class="dropdown-toggle" href="#" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        {% if lang == 'ja' %}
+                                            <span class="flag flag--ja"></span> 日本語
+                                        {% else %}
+                                            <span class="flag flag--en"></span> English
+                                        {% endif %}
+                                    </a>
+                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                        <a class="dropdown-item lang-switch {% if lang|lower != 'ja' %}active{% endif %}" href="#" data-lang="en"><span class="flag flag--en"></span> English</a>
+                                        <a class="dropdown-item lang-switch {% if lang|lower == 'ja' %}active{% endif %}" href="#" data-lang="ja"><span class="flag flag--ja"></span> 日本語</a>
+                                        <noscript>
+                                            <div class="no-js-language-form">
+                                                <form action="{% url 'set_language' %}" method="post">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                                    <button class="dropdown-item" type="submit" name="language" value="en">English</button>
+                                                </form>
+                                                <form action="{% url 'set_language' %}" method="post">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                                    <button class="dropdown-item" type="submit" name="language" value="ja">日本語</button>
+                                                </form>
+                                            </div>
+                                        </noscript>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </header>
+        <main class="main">
+            <section class="banner" id="banner">
+                <picture class="banner__img">
+                    <source media="(min-width: 768px)" srcset="{{info.section_background_desktop}}">
+                    <img src="{{info.section_background_mobile}}" alt="End of Year Sale">
+                </picture>
+                <div class="container">
+                    <div class="banner__content">
+                        <h1 class="banner__title">{% trans 'End of Year Sale' %}</h1>
+                        <p class="banner__desc">{% trans 'Unlock your English potential with our biggest sale of the year' %}</p>
+                        <div class="deal-option">
+                            <div class="deal-option__wrap">
+                            {% for membership in info.pricing_boxes_setting  %}
+                                {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership base_price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership package=order_description|get_item:membership onetime_item=prices.interface.onetime|get_item:membership subscription_item=prices.interface.subscription|get_item:membership %}
+                                <label class="deal-option__item{% if onetime_item.sort %} order-{{onetime_item.sort}}{% endif %}{% if subscription_item.sort %} order-{{subscription_item.sort}}{% endif %}">
+                                    {% if onetime_item.is_featured or subscription_item.is_featured %}
+                                    <div class="deal-option__badge">BEST DEAL</div>
+                                    {% endif %}
+                                    <div class="deal-option__discount">-{{ discount_percent|floatformat:"0" }}%</div>
+                                    <div class="deal-option__detail">
+                                        <h2 class="deal-option__name">
+                                        {% if texts.payment_box_package_name %}
+                                            {{ texts.payment_box_package_name }}
+                                        {% elif onetime_item and onetime_item.package_name %}
+                                            {{ onetime_item.package_name }}
+                                        {% elif subscription_item.package_name %}
+                                            {{ subscription_item.package_name }}
+                                        {% else %}
+                                            {{ membership }}
+                                        {% endif %}
+                                        </h2>
+                                        <div class="deal-option__price">
+                                            <del class="deal-option__base-price">{{ base_price|intcomma:False|currency:prices.currency }}</del>
+                                            <strong class="deal-option__discount-price">{{ discount_price|intcomma:False|currency:prices.currency }}</strong>
+                                        </div>
+                                    </div>
+                                    <div class="deal-option__checkbox"><input type="radio" name="deal_option_top" id="{{ membership }}_top" value="{{ membership }}" checked> <span class="deal-option__label-check">&nbsp;</span></div>
+                                </label>
+                                {% endwith %}
+                            {% endfor %}
+                            </div>
+                            <button class="deal-option__submit common-btn js-trigger-purchase" type="button">{% trans 'Get this deal' %}</button>
+                            <p class="text-gray text-center">{% trans 'No commitment. Cancel anytime.' %}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pricing-box" id="pricing-box">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Limited-Time Offer' %}</h2>
+                    <p class="sec-description text-gray text-center">{% trans "Our Black Friday deal is available from Nov 24 – Dec 8. Don't miss your chance to upgrade at the best price of the year." %}</p>
+                    <div class="countdown">
+                        <div class="countdown__wrap">
+                            <div class="countdown__inner js-countdown"></div>
+                        </div>
+                    </div>
+                    <div class="pricing-box__list">
+                    {% for membership in info.pricing_boxes_setting  %}
+                        {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership base_price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership package=order_description|get_item:membership onetime_item=prices.interface.onetime|get_item:membership subscription_item=prices.interface.subscription|get_item:membership %}
+                        <div class="pricing-box__item {% if onetime_item.is_featured or subscription_item.is_featured %}pricing-box__item--featured{% endif %}{% if onetime_item.sort %} order-{{onetime_item.sort}}{% endif %}{% if subscription_item.sort %} order-{{subscription_item.sort}}{% endif %}">
+                            {% if onetime_item.is_featured or subscription_item.is_featured %}
+                            <div class="pricing-box__badge">BEST DEAL</div>
+                            {% endif %}
+                            <div class="pricing-box__inner">
+                                <h3 class="pricing-box__name">
+                                {% if texts.payment_box_package_name %}
+                                    {{ texts.payment_box_package_name }}</h3>
+                                {% elif onetime_item and onetime_item.package_name %}
+                                    {{ onetime_item.package_name }}
+                                {% elif subscription_item.package_name %}
+                                    {{ subscription_item.package_name }}
+                                {% else %}
+                                    {{ membership }}
+                                {% endif %}
+                                </h3>
+                                <div class="pricing-box__promo-price">
+                                    <del class="text-gray">{{ base_price|intcomma:False|currency:prices.currency }}</del>
+                                    <span class="discount-percent">{{ discount_percent|floatformat:"0" }}% OFF</span>
+                                </div>
+                                <div class="pricing-box__price">{{ discount_price|intcomma:False|currency:prices.currency }}</div>
+                                <a href="javascript:;" class="select-plan common-btn pricing-box__btn btn-cta" data-type="{{ membership }}" onclick="selectOriginPackage('{{membership}}');">
+                                    {% if texts.payment_box_button_text %}
+                                        {{ texts.payment_box_button_text }}
+                                    {% elif onetime_item.button_text %}
+                                        {{ onetime_item.button_text }}
+                                    {% elif subscription_item.button_text %}
+                                        {{ subscription_item.button_text }}
+                                    {% else %}
+                                        Subscribe now
+                                    {% endif %}
+                                </a>
+                                <p class="pricing-box__trial text-gray">{% trans 'Free 7-Day Trial included' %}</p>
+                                <ul class="pricing-box__feature">
+                                    {% if 'lifetime_membership' in membership %}
+                                    <li>{% trans 'Unlimited access forever' %}</li>
+                                    <li>{% trans 'All premium features' %}</li>
+                                    <li>{% trans 'All future updates' %}</li>
+                                    <li>{% trans 'One-time payment' %}</li>
+                                    {% else %}
+                                    <li>{% trans '1 year of premium access' %}</li>
+                                    <li>{% trans 'All premium features' %}</li>
+                                    <li>{% trans 'All future updates' %}</li>
+                                    <li>{% trans 'Affordable yearly payment' %}</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+                        {% endwith %}
+                    {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <section class="elsa-feature" id="features">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Everything You Need to Speak English Confidently' %}</h2>
+                    <div class="elsa-feature__row flex-row-md-reverse">
+                        <figure class="elsa-feature__thumb"><img src="https://content-media.elsanow.co/_extras_/black-friday/elsaspeak-features.png" alt="Everything You Need to Speak English Confidently"></figure>
+                        <ul class="elsa-feature__list">
+                            <li>
+                                <div class="elsa-feature__icon"><img src="https://content-media.elsanow.co/_extras_/black-friday/path-icon.svg" alt="Hyper-personalized Learning Path" width="40"></div>
+                                <div class="elsa-feature__content">
+                                    <h3 class="elsa-feature__title">{% trans 'hyper_personalized_learning_path' %}</h3>
+                                    <div class="elsa-feature__desc">{% trans 'Follow a personalized learning journey tailored to your goals.' %}</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="elsa-feature__icon"><img src="https://content-media.elsanow.co/_extras_/black-friday/game-control-icon.svg" alt="Learn with fun and interactive games" width="40"></div>
+                                <div class="elsa-feature__content">
+                                    <h3 class="elsa-feature__title">{% trans 'learn_with_fun_and_interactive_games' %}</h3>
+                                    <div class="elsa-feature__desc">{% trans 'Make your lessons fun, challenging, and rewarding.' %}</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="elsa-feature__icon"><img src="https://content-media.elsanow.co/_extras_/black-friday/note-list-icon.svg" alt="Vocabulary & Intonation" width="40"></div>
+                                <div class="elsa-feature__content">
+                                    <h3 class="elsa-feature__title">{% trans 'Vocabulary & Intonation' %}</h3>
+                                    <div class="elsa-feature__desc">{% trans 'Improve your vocabulary and master natural English intonation patterns.' %}</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="elsa-feature__icon"><img src="https://content-media.elsanow.co/_extras_/black-friday/medal-icon.svg" alt="IELTS Speaking Training" width="40"></div>
+                                <div class="elsa-feature__content">
+                                    <h3 class="elsa-feature__title">{% trans 'IELTS Speaking Training' %}</h3>
+                                    <div class="elsa-feature__desc">{% trans 'Prepare for IELTS speaking tests with specialized exercises and feedback.' %}</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="elsa-feature__icon"><img src="https://content-media.elsanow.co/_extras_/black-friday/voice-icon.svg" alt="Real-time Pronunciation Feedback" width="40"></div>
+                                <div class="elsa-feature__content">
+                                    <h3 class="elsa-feature__title">{% trans 'Real-time Pronunciation Feedback' %}</h3>
+                                    <div class="elsa-feature__desc">{% trans 'Get instant feedback on your pronunciation with our AI-powered technology.' %}</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="comparison">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Why ELSA Beats Other English Learning Apps' %}</h2>
+                    <div class="comparison__wrap">
+                        <table class="comparison__table">
+                            <thead>
+                                <tr>
+                                    <th>{% trans 'Features' %}</th>
+                                    <th>ELSA</th>
+                                    <th>{% trans 'Other Apps' %}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>{% trans 'AI-powered speech correction' %}</th>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#ff00ff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                    <td><img src="https://content-media.elsanow.co/_extras_/black-friday/icon-close.svg" alt=""></td>
+                                </tr>
+                                <tr>
+                                    <th>{% trans 'Proprietary voice recognition technology' %}</th>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#ff00ff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                    <td><img src="https://content-media.elsanow.co/_extras_/black-friday/icon-close.svg" alt=""></td>
+                                </tr>
+                                <tr>
+                                    <th>{% trans 'Personalized learning path' %}</th>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#ff00ff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#99a1af" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                </tr>
+                                <tr>
+                                    <th>{% trans 'Real-time feedback' %}</th>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#ff00ff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                    <td><img src="https://content-media.elsanow.co/_extras_/black-friday/icon-close.svg" alt=""></td>
+                                </tr>
+                                <tr>
+                                    <th>{% trans 'All certificate courses included (IELTS, TOEFL, TOEIC, Oxford, EIKEN, Pearson PTE, U.S. Citizenship)' %}</th>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#ff00ff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                    <td><img src="https://content-media.elsanow.co/_extras_/black-friday/icon-close.svg" alt=""></td>
+                                </tr>
+                                <tr>
+                                    <th>{% trans 'Guided practice (Interviews, Presentations, Exams)' %}</th>
+                                    <td><svg width="15" height="11" viewBox="0 0 15 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.1666 0.833252L4.99992 9.99992L0.833252 5.83325" stroke="#ff00ff" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/></svg></td>
+                                    <td><img src="https://content-media.elsanow.co/_extras_/black-friday/icon-close.svg" alt=""></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="text-center"><a href="#pricing-box" class="common-btn">{% trans 'Start 1-Week Free Trial' %}</a></div>
+                        <p class="comparison__note text-gray text-center">{% trans 'Limited-time offer. Prices will increase after December 8.' %}</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="our-plan">
+                <div class="container">
+                    <h2 class="sec-title">{% trans 'Choose Your Plan & Save Big' %}</h2>
+                    <p class="sec-description text-gray text-center">{% trans "Don't miss your chance to upgrade at the best price of the year. Join 90 million users improving their English with ELSA." %}</p>
+                    <div class="countdown">
+                        <div class="countdown__wrap">
+                            <div class="countdown__inner js-countdown"></div>
+                        </div>
+                    </div>
+
+                    <div class="deal-option">
+                        <div class="deal-option__wrap">
+                        {% for membership in info.pricing_boxes_setting  %}
+                            {% with settings=info.pricing_boxes_setting|get_item:membership texts=content.pricing_boxes|get_item:membership price=prices.base_prices|get_item:membership intro_price=prices.first_cycle_prices|get_item:membership discount_price=prices.discount_prices|get_item:membership base_price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership package=order_description|get_item:membership onetime_item=prices.interface.onetime|get_item:membership subscription_item=prices.interface.subscription|get_item:membership %}
+                            <label class="deal-option__item{% if onetime_item.sort %} order-{{onetime_item.sort}}{% endif %}{% if subscription_item.sort %} order-{{subscription_item.sort}}{% endif %}">
+                                {% if onetime_item.is_featured or subscription_item.is_featured %}
+                                <div class="deal-option__badge">BEST DEAL</div>
+                                {% endif %}
+                                <div class="deal-option__discount">-{{ discount_percent|floatformat:"0" }}%</div>
+                                <div class="deal-option__detail">
+                                    <h2 class="deal-option__name">
+                                    {% if texts.payment_box_package_name %}
+                                        {{ texts.payment_box_package_name }}
+                                    {% elif onetime_item and onetime_item.package_name %}
+                                        {{ onetime_item.package_name }}
+                                    {% elif subscription_item.package_name %}
+                                        {{ subscription_item.package_name }}
+                                    {% else %}
+                                        {{ membership }}
+                                    {% endif %}
+                                    </h2>
+                                    <div class="deal-option__price">
+                                        <del class="deal-option__base-price">{{ base_price|intcomma:False|currency:prices.currency }}</del>
+                                        <strong class="deal-option__discount-price">{{ discount_price|intcomma:False|currency:prices.currency }}</strong>
+                                    </div>
+                                </div>
+                                <div class="deal-option__checkbox"><input type="radio" name="deal_option_bot" id="{{ membership }}_bot" value="{{ membership }}" checked> <span class="deal-option__label-check">&nbsp;</span></div>
+                            </label>
+                            {% endwith %}
+                        {% endfor %}
+                        </div>
+                        <button class="deal-option__submit common-btn js-trigger-purchase" type="button">{% trans 'Get this deal' %}</button>
+                        <p class="text-gray text-center pl-2 pr-2">{% trans 'Limited-time offer. Prices will increase after December 8.' %}</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <h3 class="footer__logo mobile"><img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA" width="150"></h3>
+                <div class="footer__inner">
+                    <div class="footer__right">
+                        <ul class="footer__info">
+                            <li><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-envelope.png" alt="" width="30"> <a href="mailto:support@elsanow.io">support@elsanow.io</a></li>
+                            <li><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-facebook.png" alt="" width="30"> <a href="https://www.facebook.com/elsaspeak/" target="_blank" rel="noopener noreferrer">ELSA Speak</a></li>
+                            <li><img src="https://content-media.elsanow.co/_extras_/premium-plus/icon-map.png" alt="" width="30"> 139 Old Orchard Dr, Los Gatos, CA 95032</li>
+                        </ul>
+                    </div>
+                    <div class="footer__left">
+                        <h3 class="footer__logo desktop"><img src="https://d1t11jpd823i7r.cloudfront.net/influencer/ELSA.svg" alt="ELSA" width="200"></h3>
+                        <ul class="footer__download">
+                            <li><a href="https://apps.apple.com/vn/app/elsa-learn-and-speak-english/id1083804886" id="download-ios" target="_blank" rel="noopener noreferrer"><img src="https://content-media.elsanow.co/_extras_/premium-plus/appstore.png" class="Appstore" width="139"></a></li>
+                            <li><a href="https://play.google.com/store/apps/details?id=us.nobarriers.elsa" id="download-android" target="_blank" rel="noopener noreferrer"><img src="https://content-media.elsanow.co/_extras_/premium-plus/googleplay.png" class="googleplay" width="139"></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <input type="hidden" name="paypal_code" value="{{ paypal_code }}">
+    <input type="hidden" name="discount_code" value="{{ discount_code }}">
+    <input type="hidden" name="online_code" value="{{ discount_code }}">
+    <input type="hidden" name="lead_source" value="{{ lead_source }}">
+    <input type="hidden" name="web_tracking_lead_source" value="{{ web_tracking_lead_source|default:''}}">
+    <input type="hidden" name="utm_source" value="{{ utm_source }}">
+
+{% include "pieces/loader.html" %}
+{{ prices|json_script:"json" }}
+{{ info|json_script:"json_info" }}
+{{ content|json_script:"json_content" }}
+<script type="text/javascript">
+    const True = true;
+    const False = false;
+    const prices = JSON.parse(document.getElementById('json').textContent);
+    const info = JSON.parse(document.getElementById('json_info').textContent);
+    const content = JSON.parse(document.getElementById('json_content').textContent);
+    {% autoescape off %}
+    const lang = "{{lang}}";
+    var LANGUAGE_CODE = "{{lang|default:'en'}}";
+    const order_description = {{ order_description|default:'{}' }};
+    {% endautoescape %}
+    var DISCOUNT_CODE = "{{discount_code|default:''}}";
+    var LEAD_SOURCE = "{{lead_source|safe|default:''}}";
+    var ENVIRON = "{{environ|default:'PROD'}}";
+    var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
+    var pageId = "{{page_id|default:''|safe}}";
+    var country = "{{country|default:'US'}}";
+    var media_source_app = "{{info.media_source_app|default_if_none:''}}";
+    var upgrade_rule = "{{info.upgrade_rule|default_if_none:'premium_only'|default:'premium_only'}}";
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+{% if environ != 'PROD' %}
+<script src="https://elsa-config-staging.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% else %}
+<script src="https://elsa-config.elsanow.io/elsa-payment-sdk/html.umd.js?_={{ timestamp }}"></script>
+{% endif %}
+<script defer src="{% static "assets/v2/scripts/dlp/bootstrap.bundle.min.js" %}?t=1539184848"></script>
+<script>
+
+    const countdownLabel = {
+        days: "{% trans 'Days'|escapejs %}",
+        hours: "{% trans 'Hours'|escapejs %}",
+        minutes: "{% trans 'Minutes'|escapejs %}",
+        seconds: "{% trans 'Seconds'|escapejs %}"
+    };
+    document.addEventListener('DOMContentLoaded', function () {
+        $(document).ready(function () {
+            $('.name').change(function () {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'input',
+                    'label': 'card_name'
+                });
+            });
+        });
+    });
+    $(function () {
+        $('.js-scroll').on('click', function (event) {
+            var target = $(this.getAttribute('href'));
+            if (target.length) {
+            event.preventDefault();
+            $('html, body').stop().animate(
+                {
+                scrollTop: target.offset().top,
+                },
+                1000
+            );
+            }
+        });
+
+        $('.js-trigger-purchase').on('click', function (event) {
+            event.preventDefault();
+            var membership = $(this).parent().find('input[type="radio"]:checked').val();
+            $('.select-plan[data-type="' + membership + '"]').trigger('click');
+        });
+
+        function getEndOfToday() {
+            var t = new Date();
+            t.setHours(23, 59, 59, 999);
+            return t;
+        }
+
+        function parseTargetDate(dateStr) {
+            if (!dateStr) return null;
+            var s = String(dateStr).trim();
+            var m1 = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+            if (m1) {
+                var month = parseInt(m1[1], 10) - 1;
+                var day = parseInt(m1[2], 10);
+                var year = parseInt(m1[3], 10);
+                var hour = m1[4] ? parseInt(m1[4], 10) : 23;
+                var minute = m1[5] ? parseInt(m1[5], 10) : 59;
+                var second = m1[6] ? parseInt(m1[6], 10) : 59;
+                var d = new Date(year, month, day, hour, minute, second, 999);
+                return isNaN(d.getTime()) ? null : d;
+            }
+
+            var m2 = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+            if (m2) {
+                var year = parseInt(m2[1], 10);
+                var month = parseInt(m2[2], 10) - 1;
+                var day = parseInt(m2[3], 10);
+                var hour = m2[4] ? parseInt(m2[4], 10) : 23;
+                var minute = m2[5] ? parseInt(m2[5], 10) : 59;
+                var second = m2[6] ? parseInt(m2[6], 10) : 59;
+                var d = new Date(year, month, day, hour, minute, second, 999);
+                return isNaN(d.getTime()) ? null : d;
+            }
+
+            // Last resort: let the Date constructor try to parse the string
+            var d2 = new Date(s);
+            return isNaN(d2.getTime()) ? null : d2;
+        }
+
+        function pad(n) {
+            return (n < 10 ? '0' : '') + n;
+        }
+
+        function startCountdownForElement(el, targetDate) {
+            if (!el || !targetDate || !(targetDate instanceof Date)) return;
+
+            var targetMs = targetDate.getTime();
+
+            function update() {
+                var now = Date.now();
+                var secondsLeft = Math.floor((targetMs - now) / 1000);
+
+                var days = 0;
+                var hours = 0;
+                var minutes = 0;
+                var seconds = 0;
+
+                if (secondsLeft > 0) {
+                    days = pad(Math.floor(secondsLeft / 86400));
+                    secondsLeft = secondsLeft % 86400;
+
+                    hours = pad(Math.floor(secondsLeft / 3600));
+                    secondsLeft = secondsLeft % 3600;
+
+                    minutes = pad(Math.floor(secondsLeft / 60));
+                    seconds = pad(secondsLeft % 60);
+                } else {
+                    days = hours = minutes = seconds = '00';
+                }
+
+                el.innerHTML = `
+                    <div class="countdown__time">${days}
+                        <span class="label">${countdownLabel.days}</span>
+                    </div>
+                    <div class="countdown__time">${hours}
+                        <span class="label">${countdownLabel.hours}</span>
+                    </div>
+                    <div class="countdown__time">${minutes}
+                        <span class="label">${countdownLabel.minutes}</span>
+                    </div>
+                    <div class="countdown__time">${seconds}
+                        <span class="label">${countdownLabel.seconds}</span>
+                    </div>
+                `;
+
+                return (targetMs - now) <= 0;
+            }
+
+            var finished = update();
+            if (finished) {
+                el.classList.add('countdown--ended');
+                return;
+            }
+
+            var intervalId = setInterval(function () {
+                var ended = update();
+                if (ended) {
+                    clearInterval(intervalId);
+                    el.classList.add('countdown--ended');
+                }
+            }, 1000);
+        }
+
+        var countdownEls = document.querySelectorAll('.js-countdown');
+        var defaultTarget = parseTargetDate(info.countdown_end_date) || getEndOfToday();
+
+        if (countdownEls && countdownEls.length) {
+            for (var i = 0; i < countdownEls.length; i++) {
+                var el = countdownEls[i];
+                var target = defaultTarget;
+                startCountdownForElement(el, target);
+            }
+        }
+    });
+</script>
+<script>
+    // Language switcher: POST to Django's set_language view then reload with _lang_ param
+    function getCookie(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            var cookies = document.cookie.split(';');
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+    function setLanguage(lang) {
+        var url = "{% url 'set_language' %}";
+        var csrf = getCookie('csrftoken');
+        var next = window.location.pathname + window.location.search;
+        var body = new URLSearchParams({language: lang, next: next}).toString();
+        fetch(url, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'X-CSRFToken': csrf
+            },
+            body: body
+        }).then(function () {
+            // Keep _lang_ for views that use GET param (landing pages)
+            var loc = new URL(window.location.href);
+            loc.searchParams.set('_lang_', lang);
+            window.location.href = loc.toString();
+        }).catch(function (err) {
+            // Fallback: build form and submit
+            var f = document.createElement('form');
+            f.method = 'POST';
+            f.action = url;
+            var inpl = document.createElement('input'); inpl.type = 'hidden'; inpl.name = 'language'; inpl.value = lang; f.appendChild(inpl);
+            var np = document.createElement('input'); np.type = 'hidden'; np.name = 'next'; np.value = next; f.appendChild(np);
+            document.body.appendChild(f); f.submit();
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        var nodes = document.querySelectorAll('.dropdown-item.lang-switch');
+        for (var i = 0; i < nodes.length; i++) {
+            nodes[i].addEventListener('click', function(e) {
+                e.preventDefault();
+                var lang = this.getAttribute('data-lang');
+                setLanguage(lang);
+            });
+        }
+    })
+</script>
+{% block Payment %}{% endblock %}
+</body>
+
+</html>
