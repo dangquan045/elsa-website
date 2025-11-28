@@ -1557,7 +1557,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         site_code = data_order.get('site_code', '')
         method = data_order.get('method', '')
         if not user_id:
-            return ["Your session is expired, Please back to profile page and try again!"]
+            logger.error("Your session is expired, Please back to profile page and try again!")
+            try:
+                price_reducing_code = ''
+                return self.success_payment(order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
+                                    lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device, method, payment_info)
+            except Exception as ex:
+                logger.error(ex)
+                raise ex
 
         memberships = self.break_memberships(membership)
         membership_ = list(memberships.keys())[0]
