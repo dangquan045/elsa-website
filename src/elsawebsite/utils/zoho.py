@@ -972,67 +972,116 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": [], "Submit_Deal": True, "Payment_method": payment_method}]}, module="LEAD")
 
         time.sleep(1)
+        # first attempt
         response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
         logger.info(f"zoho convert_lead_to_deal for {record_id}, response code: {response.status_code} response info: {response.text}. Subform data: {subform_data}")
 
-        if response.status_code == 401:
-            logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token, refresh new one...")
+        def _parse_response_and_update(resp):
             try:
-                crm_client = crm_client_handler(refresh=True)
-                response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
-                logger.info(f"zoho convert_lead_to_deal for {record_id}, response: {response.text}")
-                deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
-                update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
-            except:
-                pass
-                logger.error(f"Could not convert/update deal cause deal_id invalid {record_id}. Response: {response.text}")
+                if resp is None:
+                    return False
+                if resp.status_code == 200:
+                    resp_json = json.loads(resp.text)
+                    deal_id = resp_json['data'][0]['details']['Deals']['id']
+                    update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
+                    return True
+                return False
+            except Exception:
+                logger.exception(f"Could not parse convert_lead response for {record_id}. Response: {getattr(resp, 'text', None)}")
+                return False
 
-        elif response.status_code == 200:
-            deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
-            update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
-            logger.info(f"lead record {record_id} is converted. Status: 200")
-
-        elif response.status_code == 400:
-            logger.warning(f"convert lead {record_id} error. Debug code key error {json.loads(response.text)}. Payload data: {data}")
-            if json.loads(response.text)['code'] == 'INVALID_DATA':
-                msg = json.loads(response.text)
-                logger.warning(f'convert_lead_to_deal INVALID_DATA::: {record_id} - {msg}')
-
-            elif json.loads(response.text)['code'] == 'ID_ALREADY_CONVERTED':
-                logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
-                try:
-                    searching = search_deal_by_lead_id(lead_id=record_id)
-                    data = json.loads(searching)['data'][0]
-                    logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
-                    data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
-                    if membership_str:
-                        data_tracking_map['Package'] = membership_str
-                        data_tracking_map['Package_Name'] = membership_str
-                    deal_data = {
-                        "data": [
-                            {
-                                "Deal_Name": f"{deal_name} (Clone)",
-                                "Payment_method": payment_method,
-                                "Amount": int(amount),
-                                "Code": str(code),
-                                "crm_lead_id": record_id,
-                                "Stage": "Proposal",
-                                "Pipeline": "Standard (Standard)",
-                                **data_tracking_map
-                            }]}
-
-                    deal_response = crm_client.DEALS.create_deal(data=deal_data)
-                    if deal_response.status_code == 201:
-                        deal_id = json.loads(deal_response.text)['data'][0]["details"]["id"]
-                        logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
-                        update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
-                    else:
-                        logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal {deal_response.text}")
-
-                except Exception as e:
-                    raise e
+        if _parse_response_and_update(response):
+            logger.info(f"lead record {record_id} is converted. Status: {response.status_code}")
         else:
-            logger.error(f'Convert_lead_to_deal failed::: {record_id} - {response.status_codes} {response.text}')
+            need_refresh = False
+            try:
+                if getattr(response, 'status_code', None) == 401:
+                    need_refresh = True
+                else:
+                    resp_json = json.loads(response.text) if response and getattr(response, 'text', '') else {}
+                    if isinstance(resp_json, dict) and resp_json.get('code') == 'INVALID_TOKEN':
+                        need_refresh = True
+            except Exception:
+                pass
+
+            if need_refresh:
+                logger.warning(f"convert_lead_to_deal::: {record_id} Invalid token or unauthorised - refreshing token and retrying...")
+                try:
+                    # refresh token and retry
+                    crm_client = crm_client_handler(refresh=True)
+                    time.sleep(0.2)  # short backoff
+                    response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
+                    logger.info(f"zoho convert_lead_to_deal RETRY for {record_id}, response code: {getattr(response, 'status_code', 'N/A')} response info: {getattr(response, 'text', '')}")
+                    if _parse_response_and_update(response):
+                        logger.info(f"lead record {record_id} is converted after token refresh. Status: {response.status_code}")
+                    else:
+                        try:
+                            logger.warning(f"convert_lead_to_deal::: {record_id} retry failed - trying full access token refresh")
+                            TokenHandler().refresh_access_token()
+                            crm_client = crm_client_handler(refresh=True)
+                            time.sleep(0.2)
+                            response = crm_client.LEADS.convert_lead(record_id=record_id, data=data)
+                            logger.info(f"zoho convert_lead_to_deal FULLREFRESH RETRY for {record_id}, response: {getattr(response, 'status_code', 'N/A')} response info: {getattr(response, 'text', '')}")
+                            if _parse_response_and_update(response):
+                                logger.info(f"lead record {record_id} is converted after full token refresh. Status: {response.status_code}")
+                        except Exception:
+                            logger.exception(f"Failed to retry convert_lead_to_deal with full token refresh for {record_id}")
+                            logger.error(f"Could not convert/update deal cause deal_id invalid {record_id}. Response: {getattr(response, 'text', None)}")
+                except Exception:
+                    logger.exception(f"convert_lead_to_deal: attempted to refresh token for {record_id} and retry, but failed.")
+
+            if _parse_response_and_update(response):
+                logger.info(f"lead record {record_id} is converted after refresh attempts. Status: {getattr(response, 'status_code', 'N/A')}")
+            elif getattr(response, 'status_code', None) == 200:
+                try:
+                    deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
+                    update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
+                    logger.info(f"lead record {record_id} is converted. Status: 200")
+                except Exception:
+                    logger.exception(f"Failed to parse convert_lead response for {record_id} even though server returned 200. Response text: {getattr(response, 'text', '')}")
+            elif getattr(response, 'status_code', None) == 400:
+                logger.warning(f"convert lead {record_id} error. Debug code key error {json.loads(response.text)}. Payload data: {data}")
+                try:
+                    err_json = json.loads(response.text)
+                    if err_json.get('code') == 'INVALID_DATA':
+                        logger.warning(f'convert_lead_to_deal INVALID_DATA::: {record_id} - {err_json}')
+                    elif err_json.get('code') == 'ID_ALREADY_CONVERTED':
+                        logger.warning(f"{record_id} already converted. Create a new deal using copy leads")
+                        try:
+                            searching = search_deal_by_lead_id(lead_id=record_id)
+                            data = json.loads(searching)['data'][0]
+                            logger.info(f"Found record {record_id} on Converted Lead. Trying create a new Deal.....")
+                            data_tracking_map: dict = zoho_helpers.deal_tracking_mapper(data)
+                            if membership_str:
+                                data_tracking_map['Package'] = membership_str
+                                data_tracking_map['Package_Name'] = membership_str
+                            deal_data = {
+                                "data": [
+                                    {
+                                        "Deal_Name": f"{deal_name} (Clone)",
+                                        "Payment_method": payment_method,
+                                        "Amount": int(amount),
+                                        "Code": str(code),
+                                        "crm_lead_id": record_id,
+                                        "Stage": "Proposal",
+                                        "Pipeline": "Standard (Standard)",
+                                        **data_tracking_map
+                                    }]}
+
+                            deal_response = crm_client.DEALS.create_deal(data=deal_data)
+                            if getattr(deal_response, 'status_code', None) == 201:
+                                deal_id = json.loads(deal_response.text)['data'][0]["details"]["id"]
+                                logger.info(f"Created new deal {deal_id} successfully, deal data: {deal_data}")
+                                update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
+                            else:
+                                logger.error(f"Convert_lead_to_deal::: {record_id} Get an error when create new deal {getattr(deal_response, 'text', '')}")
+
+                        except Exception as e:
+                            raise e
+                except Exception:
+                    logger.exception('Failed to parse error details')
+            else:
+                logger.error(f"Convert_lead_to_deal failed::: {record_id} - {getattr(response, 'status_code', 'N/A')} {getattr(response, 'text', '')}")
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
 
