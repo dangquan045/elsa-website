@@ -147,7 +147,7 @@
                </tr>
               <tr>
                 <td class="wrapper">
-                  <h1 style="color: #5041AA; font-size: 32px; text-align: center; margin: 0 0 1em;">Mã kích hoạt khóa học {% if 'PREMIUM' in product_types %}ELSA Premium{% else %}ELSA Pro{% endif %} của bạn</h1>
+                  <h1 style="color: #5041AA; font-size: 32px; text-align: center; margin: 0 0 1em;">Mã kích hoạt khóa học {% if 'PREMIUM' in product_types or 'BUNDLE_ELSA_PROFESSIONAL' in product_types %}ELSA Premium{% else %}ELSA Pro{% endif %} của bạn</h1>
                   <p>Thân gửi Quý học viên,</p>
                   <p>ELSA Speak gửi bạn mã kích hoạt khóa học <strong>{% if 'PREMIUM' in product_types %}ELSA Premium{% else %}ELSA Pro{% endif %}.</strong><br>Vui lòng kích hoạt trong vòng 30 ngày kể từ khi nhận mã.</p>
                   <h2 class="c-title">Mã kích hoạt của bạn</h2>
