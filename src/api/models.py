@@ -535,7 +535,7 @@ class PaypalPending(ElsaModel):
     def get_or_create(cls, **kwargs):
         fields = ['url', 'email', 'tx']
         return cls._get_or_create(fields, **kwargs)
-    
+
 class PaymentFailCases(ElsaModel):
     unique_fields = ['tx']
     email = models.CharField(max_length=160, null=True)
@@ -552,7 +552,7 @@ class PaymentFailCases(ElsaModel):
     def update_status(cls, **kwargs):
         fields = ['tx', 'message', 'flag']
         return cls._update_or_create(fields, **kwargs)
-    
+
     @classmethod
     def update_or_create(cls, **kwargs):
         fields = ['tx', 'email', 'message', 'method']
@@ -1048,6 +1048,40 @@ class ExternalVoucherTracking(models.Model):
     @classmethod
     def new(cls, function, args_dumped, kwarg_dumped, provider, reason=''):
         return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason[:100], provider=str(provider)[:100])
+
+class ZohoFailedConversion(models.Model):
+    """Store failed Zoho convert_lead_to_deal attempts for retry via cron.
+    Using TextField for args/kwargs to avoid size limits.
+    """
+    function = models.CharField(max_length=60)
+    args = models.TextField()
+    kwargs = models.TextField()
+    flag = models.BooleanField(default=False)
+    reason = models.CharField(max_length=255, null=True, blank=True)
+    attempts = models.IntegerField(default=0)
+    last_attempt = models.DateTimeField(null=True, blank=True)
+    created = models.DateTimeField(auto_now_add=True)
+    last_modified = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.function}(args={self.args})"
+
+    @classmethod
+    def get_fail_cases(cls, limit=20):
+        return cls.objects.filter(flag=False)[:limit]
+
+    @classmethod
+    def new(cls, function, args_dumped, kwarg_dumped, reason=''):
+        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=str(reason)[:255])
+
+    def mark_attempt(self, success=False, reason=''):
+        self.attempts = self.attempts + 1
+        self.last_attempt = timezone.now()
+        if success:
+            self.flag = True
+        if reason:
+            self.reason = str(reason)[:255]
+        self.save()
 
 
 class HubSpotForm(ElsaModel):
