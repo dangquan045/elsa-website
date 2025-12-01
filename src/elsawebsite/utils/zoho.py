@@ -1082,6 +1082,15 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     logger.exception('Failed to parse error details')
             else:
                 logger.error(f"Convert_lead_to_deal failed::: {record_id} - {getattr(response, 'status_code', 'N/A')} {getattr(response, 'text', '')}")
+                try:
+                    from api.models import ZohoFailedConversion
+                    args_dumped = json.dumps([record_id, payment_method, amount, deal_name, voucher_list])
+                    kwarg_dumped = json.dumps(kwargs)
+                    reason = getattr(response, 'text', '')[:255]
+                    row = ZohoFailedConversion.new(function='convert_lead_to_deal', args_dumped=args_dumped, kwarg_dumped=kwarg_dumped, reason=reason)
+                    logger.info(f"Saved ZohoFailedConversion id {row.id} for convert_lead_to_deal {record_id}")
+                except Exception:
+                    logger.exception(f"Failed to persist convert_lead_to_deal failure for {record_id}")
     except Exception as e:
         logger.exception(f'convert_lead_to_deal lead_id {record_id}, deal_name {deal_name} cause {e}')
 

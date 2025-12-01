@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.views import View
 from django.db import connection, transaction
 
-from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm
+from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm, ExternalVoucherTracking, ZohoFailedConversion
 from api.models_affiliate import AccessTradeCPQLModel
 from api.models_yola import YolaActivationCode
 from configuration.data import configuration, CONFIGURATION_DEV
@@ -479,6 +479,42 @@ class HubSpotLeadCron(HubSpotCron):
                 values=row['values'],
                 email=_email,
             )
+
+class ZohoFailedConversionCron(View):
+    ALLOWED_FUNCTIONS = {
+        'convert_lead_to_deal': zoho.convert_lead_to_deal,
+    }
+
+    def get(self, request):
+        logger.info('Start ZohoFailedConversion cronjob')
+        rows = ZohoFailedConversion.get_fail_cases()[:20]
+        if len(rows) < 1:
+            return HttpResponse(json.dumps({'job': 'finish no data'}), content_type='application/json', status=200)
+        reprocessed = []
+        for row in rows:
+            try:
+                function_name = row.function
+                if function_name not in self.ALLOWED_FUNCTIONS:
+                    row.flag = True
+                    row.reason = f"Function {function_name} not allowed for rerun"
+                    row.save()
+                    continue
+                func = self.ALLOWED_FUNCTIONS[function_name]
+                args = json.loads(row.args) if row.args else []
+                kwargs_auth = json.loads(row.kwargs) if row.kwargs else {}
+                try:
+                    func(*args, **kwargs_auth)
+                    row.mark_attempt(success=True)
+                except Exception as e:
+                    row.mark_attempt(success=False, reason=str(e))
+                    logger.exception(f'ZohoFailedConversion cronjob failed running {row.function} for id {row.id}')
+                    continue
+                reprocessed.append(row.id)
+            except Exception as e:
+                logger.exception(f'Unexpected error processing ZohoFailedConversion id {row.id}\n{e}')
+                continue
+
+        return HttpResponse(json.dumps({'job': 'finish', 'reprocessed': reprocessed}), content_type='application/json', status=200)
 
     @pf.run_async_in_thread
     def handle_paging_next(self, request):
