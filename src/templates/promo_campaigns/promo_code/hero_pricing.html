@@ -16,7 +16,7 @@
             {% trans "Use code below to enjoy a special promotion!" %}<br><span class="discount-code">{{ promo_code }}</span>
           </p>
           {% endif %}
-          {% if extra_info and extra_info.premium_countdown %}
+          {% if extra_info.premium_countdown or extra_info.countdown %}
           {% include "pieces/countdown_inf.html" %}
           {% endif %}
           {% if prices.product_type_count.premium and prices.product_type_count.elsa_pro %}
