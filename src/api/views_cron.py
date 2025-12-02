@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.views import View
 from django.db import connection, transaction
 
-from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm, ExternalVoucherTracking, ZohoFailedConversion
+from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm, ZohoFailedConversion
 from api.models_affiliate import AccessTradeCPQLModel
 from api.models_yola import YolaActivationCode
 from configuration.data import configuration, CONFIGURATION_DEV
@@ -743,6 +743,13 @@ class ClearPaymentFailCase(View):
             with transaction.atomic():
                 with connection.cursor() as cursor:
                     cursor.execute(delete_query, query_params)
+                # Also clear Zoho failed conversion cases older than 15 days
+                try:
+                    previous_15_days = today - timedelta(days=15)
+                    deleted_count, _ = ZohoFailedConversion.objects.filter(created__lte=previous_15_days).delete()
+                    logger.info(f'ClearPaymentFailCase: deleted {deleted_count} ZohoFailedConversion cases older than {previous_15_days}')
+                except Exception:
+                    logger.exception('ClearPaymentFailCase: failed to delete ZohoFailedConversion old records')
         except:
             email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearPaymentFailCase', f'exception: {traceback.format_exc()}', bcc_to_admins=False)
 
