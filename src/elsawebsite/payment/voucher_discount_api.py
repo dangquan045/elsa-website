@@ -57,8 +57,8 @@ class DiscountAPI(BaseLeadView):
                 _ratio = global_configuration.get('TWDVND') or settings.CRM_TWD_VND_RATIO
             elif currency_check == 'hkd':
                 _ratio = global_configuration.get('HKDVND') or settings.CRM_HKD_VND_RATIO
-            elif currency_check == 'php':
-                _ratio = global_configuration.get('PHPVND') or settings.CRM_PHP_VND_RATIO
+            elif currency_check == 'jpy':
+                _ratio = global_configuration.get('JPYVND') or settings.CRM_JPY_VND_RATIO
             elif currency_check == 'sgd':
                 _ratio = global_configuration.get('SGDVND') or settings.CRM_SGD_VND_RATIO
             else:
@@ -756,6 +756,10 @@ class DiscountAPIPaypalIndo(DiscountMultiAPI):
 class DiscountAPIPaypalSea(DiscountMultiAPI):
     default_currency = 'usd'
 
+class DiscountAPIPaypalJapan(DiscountMultiAPI):
+    default_currency = 'jpy'
+    prefix_default = 'JPTELJP'
+
 class DiscountAPIPaypalThailandOrder(DiscountAPIPaypalThailand):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
         amt = two_decimal_number(new_price)
@@ -768,7 +772,7 @@ class DiscountAPIPaypalThailandOrder(DiscountAPIPaypalThailand):
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
         # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
-        return payment_portal.generate_vietnam_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
+        return payment_portal.generate_thailand_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
                                                              order_description,
                                                              data['discount_code'], data['email'], data['phone'],
                                                              data['name'],
@@ -911,6 +915,30 @@ class DiscountAPIPaypalSeaOrder(DiscountAPIPaypalSea):
                                                   key not in ['crm_id', 'web_tracking_lead_source']})
         self.mark_using_unique_internal_voucher(data['voucher'])
         return payment_portal.generate_sea_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
+                                                             order_description,
+                                                             data['discount_code'], data['email'], data['phone'],
+                                                             data['name'],
+                                                             data['type'], price_reducing_code=data['voucher'],
+                                                             lead_source=data['lead_source'],
+                                                             check_external_vouchers=data['check_external_vouchers'],
+                                                             combo=data.get('combo'),
+                                                             is_upgrade=data['is_upgrade'],
+                                                             user_id=data.get('user_id', ''),
+                                                             site_code=data.get('site_code', ''),
+                                                             )
+
+class DiscountAPIPaypalJapanOrder(DiscountAPIPaypalJapan):
+    def generate_payment_params(self, is_valid, new_price, order_description, data):
+        amt = int(new_price)
+        crm_id = data["crm_id"]
+        if not crm_id or crm_id == 'false':
+            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
+        if data['web_tracking_lead_source']:
+            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
+                                               **{key: data[key] for key in data if
+                                                  key not in ['crm_id', 'web_tracking_lead_source']})
+        self.mark_using_unique_internal_voucher(data['voucher'])
+        return payment_portal.generate_japan_paypal_params(data['crm_id'], data['membership'], amt, data['currency'],
                                                              order_description,
                                                              data['discount_code'], data['email'], data['phone'],
                                                              data['name'],

@@ -93,6 +93,9 @@ class PaypalSeaOrder(PaymentOrder):
 class PaypalHongkongOrder(PaymentOrder):
     pass
 
+class PaypalJapanOrder(PaymentOrder):
+    pass
+
 class PaypalBrazilOrder(PaymentOrder):
     pass
 
