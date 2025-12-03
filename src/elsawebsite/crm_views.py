@@ -224,7 +224,7 @@ class BaseLeadView(BasePaymentMultiVN):
             message.append('wrong_phone_format')
 
         return {'validate_status': validate_status, 'message': message}
-    
+
     @staticmethod
     def validate_form_name(name):
         message = []
@@ -287,14 +287,14 @@ class BaseLeadView(BasePaymentMultiVN):
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         discount_code = request.POST.get('discount_code', self.prefix_default)
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", _email) else _email
-        
+
         if lead_source.strip() == "LP24B" or lead_source.strip() == 'Assessment-Test':
             validating_result = self.validate_form_name(name)
             valid_phone = utils.SMS.format_vn_phone(phone)
             if not validating_result.get('validate_status'):
                 url = request.META.get('HTTP_REFERER')
                 return HttpResponse(','.join(validating_result.get('message')))
-            
+
             if not valid_phone:
                 return HttpResponse("Số điện thoại của bạn chưa đúng định dạng. Vui lòng đăng ký lại thông tin hoặc liên hệ EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a> hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
 
@@ -497,7 +497,7 @@ class BaseLeadView(BasePaymentMultiVN):
         Create CRM lead
         """
         return self.handle_registration_form(request)
-    
+
     def get(self, request):
         return HttpResponseRedirect("/")
 
@@ -558,8 +558,8 @@ class BaseLeadView(BasePaymentMultiVN):
                 _ratio = global_configuration.get('TWDVND') or settings.CRM_TWD_VND_RATIO
             elif currency_check == 'hkd':
                 _ratio = global_configuration.get('HKDVND') or settings.CRM_HKD_VND_RATIO
-            elif currency_check == 'php':
-                _ratio = global_configuration.get('PHPVND') or settings.CRM_PHP_VND_RATIO
+            elif currency_check == 'jpy':
+                _ratio = global_configuration.get('JPYVND') or settings.CRM_JPY_VND_RATIO
             elif currency_check == 'sgd':
                 _ratio = global_configuration.get('SGDVND') or settings.CRM_SGD_VND_RATIO
             else:
@@ -627,7 +627,7 @@ class BaseLeadView(BasePaymentMultiVN):
         if request.POST.get('is_upgrade') and request.POST.get('session_token') and request.POST.get('unused_money') and request.POST.get('site_code'):
             return True
         return False
-    
+
     def get_unused_money(self, session_token, currency, site_code):
         headers = {
             "Content-Type": "application/json",
@@ -659,7 +659,7 @@ class BaseLeadView(BasePaymentMultiVN):
         if res.status_code != 200:
             return {}
         return res.json()
-    
+
     def get_prices_from_json_paywall(self, catalog_json_paywall, lang='vi', country='VN'):
         prices = {
             "version": "catalog",
@@ -731,7 +731,7 @@ class BaseLeadView(BasePaymentMultiVN):
             data['base_usd'] = prices_catalog['base_prices'][membership]
 
         return data
-    
+
     def get_prices_catalog(self, site_code, membership):
         catalog_json_paywall = self.get_catalog_json_paywall(site_code)
         catalog_pricing = self.get_prices_from_json_paywall(catalog_json_paywall)
@@ -1088,7 +1088,7 @@ class PaymentLead(BaseLeadView):
                 converted_deal = json_data.get('Converted_Deal')
                 if converted_deal:
                     deal_id = converted_deal["id"]
-                    return HttpResponseRedirect('/payment/payment-deal/' + str(deal_id))  
+                    return HttpResponseRedirect('/payment/payment-deal/' + str(deal_id))
                 email = json_data.get('Email')
                 if not email:
                     return HttpResponseRedirect(redirect_url)
