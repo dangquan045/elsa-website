@@ -325,10 +325,11 @@ class DiscountSecond:
             else:
                 price = _discount_first['discount_price']
                 _discount_price = _discount_first['discount_price']
-        if _discount_first['currency'] != 'usd' and currency == 'usd':
-            reduce_price = self.calculating_code.apply_discount_percent_only(float(price), membership)[membership]
-        else:
-            reduce_price = self.calculating_code.apply_discount(float(price), membership)[membership]
+        # if _discount_first['currency'] != 'usd' and currency == 'usd':
+        #     reduce_price = self.calculating_code.apply_discount_percent_only(float(price), membership)[membership]
+        # else:
+        reduce_price = self.calculating_code.apply_discount(float(price), membership)[membership]
+        print(f"reduce price2: {reduce_price}")
         # Make sure reduce price is not large than discount price
         reduce_price = min(float(_discount_price), reduce_price)
         # print(price, reduce_price)
