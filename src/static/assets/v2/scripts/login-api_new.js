@@ -511,8 +511,9 @@ function amplitudeEvent(email, event, label) {
         amp_user_type = "FACEBOOK_USER";
     else
         amp_user_type = "EMAIL_USER"
+    // Removed PII: Email
+    // Only sending non-PII user properties
     var userProperties = {
-        'Email': email,
         'User Type': amp_user_type
     };
     if (window.amplitude) {
