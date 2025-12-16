@@ -773,40 +773,6 @@ class ChatbotLead(ElsaModel):
         return cls._update_or_create(fields, **kwargs)
 
 
-class AffiliateTracking(models.Model):
-    # Save affiliate failed job
-    function = models.CharField(max_length=60)
-    args = models.CharField(max_length=1000)
-    kwargs = models.CharField(max_length=1000)
-    flag = models.BooleanField(default=False)
-    reason = models.CharField(max_length=100)
-
-    crm_id = models.CharField(max_length=100, null=True, blank=True)
-    tracking = models.CharField(max_length=100, null=True, blank=True)
-
-    created = models.DateTimeField(auto_now_add=True)
-    last_modified = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return f'{self.function}(args={self.args}, kwargs={self.kwargs})'
-
-    @classmethod
-    def get(cls, crm_id, tracking):
-        try:
-            return cls.objects.get(crm_id=crm_id, tracking=tracking)
-        except cls.DoesNotExist:
-            return None
-
-    @classmethod
-    def get_fail_cases(cls):
-        return cls.objects.filter(flag=False)
-
-    @classmethod
-    def new(cls, function, args_dumped, kwarg_dumped, web_tracking_lead_source, crm_id, reason=''):
-        return cls.objects.create(function=function, args=args_dumped, kwargs=kwarg_dumped, reason=reason[:100],
-                                  tracking=str(web_tracking_lead_source)[:100], crm_id=str(crm_id)[:100])
-
-
 class OrderVAT(ElsaModel):
     # This model need to improve (add order_no to handle the rare case: one lead_id can buy multiple times)
     # Other solution: mapping success payment package (need to add field package to this model)

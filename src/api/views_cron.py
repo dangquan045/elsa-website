@@ -12,8 +12,7 @@ from django.utils import timezone
 from django.views import View
 from django.db import connection, transaction
 
-from api.models import Gsheet, PaypalPayment, MojoPayment, AffiliateTracking, HubSpotJob, HubSpotForm, ZohoFailedConversion
-from api.models_affiliate import AccessTradeCPQLModel
+from api.models import Gsheet, PaypalPayment, MojoPayment, HubSpotJob, HubSpotForm, ZohoFailedConversion
 from api.models_yola import YolaActivationCode
 from configuration.data import configuration, CONFIGURATION_DEV
 from discount.models import UniqueDiscountCode, GotitDiscountCode
@@ -21,7 +20,6 @@ from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.payment.local_payment import MojoReturn
 from elsawebsite.payment.paypal_payment import PayPal
 from elsawebsite.utils import email, s3, voucher_util, payment_portal, zoho
-from elsawebsite.utils.affiliate_tracking import AffiliateRerun, AccessTradeCPQL
 from elsawebsite.utils.gsheet import GsheetWriter, post_to_tracking_hubspot
 from elsawebsite.utils.zoho import create_lead_handler, break_quantity_memberships
 from helper import profile as pf
@@ -126,30 +124,6 @@ class GheetCron(View):
         return HttpResponse(json.dumps({
             'job': 'finish',
             'rows': row_ids
-        }), content_type='application/json', status=200)
-
-
-class AffiliateRerunFailCase(View):
-    # Need to Fix database issue/code before call API -> do not run as cron jib but manuall job
-    def get(self, request):
-        rows = AffiliateTracking.get_fail_cases()
-        if len(rows) > 100:
-            email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'number cases: {len(rows)}', bcc_to_admins=False)
-        for row in rows[:20]:
-            row.flag = True
-            row.save()
-            try:
-                tm.sleep(1)
-                func = getattr(AffiliateRerun, row.function)
-                func(*json.loads(row.args), **json.loads(row.kwargs))
-            except Exception as ee:
-                # should only db error since all gsheet function is silent by decorator with exception handler
-                email.send_mail(settings.ADMIN_MAILS, 'AffiliateRerun', f'table Affiliate id: {row.id} exceptions: {ee}'
-                                , bcc_to_admins=False)
-                logger.exception('AffiliateRerun')
-                pass
-        return HttpResponse(json.dumps({
-            'job': 'finish',
         }), content_type='application/json', status=200)
 
 

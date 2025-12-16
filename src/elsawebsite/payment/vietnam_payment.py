@@ -27,7 +27,6 @@ from discount.models import DiscountCode, GotitDiscountCode, SodexotDiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, BUY1GET1, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.payment.base import BaseVoucherPayment
-from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.dsm_client import send_data_to_dsm_server
 from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
@@ -1089,9 +1088,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 'email': user_info.get('email'),
                 'package_dict': package_dict
             }
-            Affiliate.success_payment_postback(lead_source, lead_id, web_tracking_lead_source=web_tracking_lead_source,
-                                               payment_info=payment_info, method=method.upper(), close='won')
-            logger.info(f'save_payment finish')
         except Exception as eee:
             email_sender.send_mail(settings.ADMIN_MAILS, 'Success payment saving', f'Error: {eee}', bcc_to_admins=False)
             logger.exception('save_payment')
