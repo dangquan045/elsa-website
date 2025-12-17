@@ -1,0 +1,76 @@
+.elsa-feedback {
+  padding: 60px 0 40px;
+
+  @media (min-width: 768px) {
+    padding: 80px 0;
+  }
+
+  &__list {
+    @media (min-width: 991px) {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  &__item {
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 4px 4px 0px #00000040;
+
+    @media (min-width: 991px) {
+      display: flex;
+      width: calc((100% - 30px) / 2);
+    }
+
+    .feedback-profile {
+      margin-bottom: 20px;
+
+      @media (min-width: 991px) {
+        width: 150px;
+        margin-bottom: 0;
+      }
+
+      &__ietls {
+        display: block;
+        max-width: 150px;
+        padding: 8px 5px 8px 45px;
+        margin: 0 auto 6px;
+        border-radius: 20px;
+        line-height: 1.2;
+        font-size: 1.25rem;
+        background: url("https://d1t11jpd823i7r.cloudfront.net/influencer/icon-certificate.svg") no-repeat left 7px center,  linear-gradient(180deg, #ffdd40 0%, #ffb332 100%);
+        font-weight: bold;
+      }
+
+      &__img {
+        width: 150px;
+        height: 150px;
+        margin: 0 auto;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+
+      &__name {
+        margin-top: 8px;
+        font-size: 1.125rem;
+        font-weight: bold;
+        text-align: center;
+      }
+    }
+
+    .feedback-content {
+      font-size: 1.125rem;
+      color: #656488;
+      line-height: 1.333;
+      text-align: center;
+
+      @media (min-width: 991px) {
+        flex: 1 0 0;
+        padding-left: 20px;
+        text-align: left;
+      }
+    }
+  }
+}

@@ -3502,3 +3502,69 @@ msgstr "期間限定オファー"
 
 msgid "No commitment. Cancel anytime."
 msgstr "契約の縛りなし。いつでも解約できます。"
+
+msgid "Find Out Your Mistakes & Fix Them Fast"
+msgstr "自分の間違いを見つけて、すぐに直しましょう"
+
+msgid "Take an Assessment & Instantly See Your Predicted Score"
+msgstr "評価を受けて、予測スコアをその場で確認しましょう"
+
+msgid "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+msgstr "期間限定 <strong>%(percents)s%% OFF</strong> ELSA Speech Analyzer"
+
+msgid "Claim your %(percent)s%% off now"
+msgstr "今すぐ %(percent)s%% オフを手に入れましょう"
+
+msgid "Choose from “56+ real IELTS-style Speaking tests”"
+msgstr "“IELTSスタイルの実践的なスピーキングテスト（56件以上）”から選べます"
+
+msgid "New and highly practical test sets are added every month."
+msgstr "毎月、新しくて実用性の高いテストセットが追加されます。"
+
+msgid "<strong>Speech Analyzer</strong> comes with <strong>ELSA Premium</strong> which unlocks"
+msgstr "<strong>Speech Analyzer</strong> には<br> <strong>ELSA Premium</strong> が付属し、以下がアンロックされます"
+
+msgid "Introduction to IELTS Course"
+msgstr "IELTS コース入門"
+
+msgid "Native-like Pronunciation Training"
+msgstr "ネイティブのような発音トレーニング"
+
+msgid "Live AI Conversations"
+msgstr "AIとのライブ会話"
+
+msgid "Real learners - Real improvements"
+msgstr "本物の学習者 — 本物の上達"
+
+msgid "See how ELSA users became more fluent and confident in speaking."
+msgstr "ELSA ユーザーがどのようにスピーキングでより流暢かつ自信を持てるようになったかをご覧ください。"
+
+msgid "khoi-nguyen-feedback"
+msgstr "Speech Analyzer は、私の IELTS 学習において本当にゲームチェンジャーでした。<strong>スピーキングの3パートすべてを練習</strong>でき、<strong>発音・語彙・イントネーションの明確な分析</strong>を提供してくれます。何よりも気に入っているのは長期的な価値です。IELTS 受験後も、重要なプレゼンや就職面接に活用しています。コミュニケーション能力を強化する素晴らしいツールです！"
+
+msgid "duc-tran-feedback"
+msgstr "Speech Analyzer の客観的な分析を本当に高く評価しています。私のような社会人が<strong>リズム・文法・語彙の課題を明確に特定</strong>できるようになり、適切に調整できます。総合的なコミュニケーション力を鍛えるうえで価値のある投資です——試験では正確に、仕事ではキレ良く。"
+
+msgid "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span>on Premium and unlock all the assessments <br>with detailed feedback"
+msgstr "<span class=\"highlight\">Premium で FLAT %(percents)s%% OFF</span>、すべてのアセスメントをアンロック <br>詳細なフィードバック付き"
+
+msgid "24/7 AI tutor, one-on-one guidance"
+msgstr "24時間365日対応のAIチューター、マンツーマン指導"
+
+msgid "Simulated speaking test room"
+msgstr "スピーキング試験の模擬ルーム"
+
+msgid "Full detailed feedback on all 5 speaking dimensions"
+msgstr "スピーキングの5つの側面すべてに対する詳細なフィードバック"
+
+msgid "Unlimited corrections & improvements"
+msgstr "無制限の添削と改善"
+
+msgid "Grammar corrections for inaccurate structures"
+msgstr "不正確な構文に対する文法の訂正"
+
+msgid "Predicted scores for IELTS, TOEFL, CEFR"
+msgstr "IELTS、TOEFL、CEFR の予測スコア"
+
+msgid "Lifetime access option available"
+msgstr "生涯アクセスのオプションあり"

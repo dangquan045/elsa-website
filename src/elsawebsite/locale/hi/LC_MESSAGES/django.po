@@ -3409,3 +3409,69 @@ msgstr "<strong>मार्च 2026:</strong> पूरे 1 वर्ष क�
 
 msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
 msgstr "<strong>आज:</strong> हमारे सबसे उच्च-स्तरीय प्लान ELSA Premium को तुरंत अनलॉक करें! (मूल्य: %(amount)s/वर्ष)"
+
+msgid "Find Out Your Mistakes & Fix Them Fast"
+msgstr "अपनी गलतियाँ पहचानें और उन्हें जल्दी ठीक करें"
+
+msgid "Take an Assessment & Instantly See Your Predicted Score"
+msgstr "एक आकलन दें और तुरंत अपना अनुमानित स्कोर देखें"
+
+msgid "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+msgstr "सीमित समय के लिए <strong>%(percents)s%% की छूट</strong> — ELSA Speech Analyzer पर"
+
+msgid "Claim your %(percent)s%% off now"
+msgstr "अभी %(percent)s%% की छूट प्राप्त करें"
+
+msgid "Choose from “56+ real IELTS-style Speaking tests”"
+msgstr "“56+ वास्तविक IELTS-शैली के स्पीकিং टेस्टों” में से चुनें"
+
+msgid "New and highly practical test sets are added every month."
+msgstr "हर महीने नए এবং बेहद उपयोगी टेस्ट सेट जोड़े जाते हैं।"
+
+msgid "<strong>Speech Analyzer</strong> comes with <strong>ELSA Premium</strong> which unlocks"
+msgstr "<strong>Speech Analyzer</strong> के साथ<br> <strong>ELSA Premium</strong> आता है, जो अनलॉक करता है"
+
+msgid "Introduction to IELTS Course"
+msgstr "IELTS कोर्स का परिचय"
+
+msgid "Native-like Pronunciation Training"
+msgstr "मातृभाषी जैसे उच्चारण का प्रशिक्षण"
+
+msgid "Live AI Conversations"
+msgstr "लाइव एआई बातचीत"
+
+msgid "Real learners - Real improvements"
+msgstr "वास्तविक शिक्षार्थी — वास्तविक प्रगति"
+
+msgid "See how ELSA users became more fluent and confident in speaking."
+msgstr "देखें कि ELSA के उपयोगकर्ता बोलने में कैसे अधिक धाराप्रवाह और आत्मविश्वासी बने।"
+
+msgid "khoi-nguyen-feedback"
+msgstr "मेरी IELTS यात्रा में Speech Analyzer सचमुच एक गेम-चेंजर रहा है। यह मुझे <strong>Speaking के तीनों भागों का अभ्यास</strong> कराने में मदद करता है और <strong>उच्चारण, शब्दावली और स्वराघात का स्पष्ट विश्लेषण</strong> देता है। मुझे इसकी सबसे अच्छी बात इसका दीर्घकालिक लाभ लगता है—IELTS परीक्षा के बाद भी मैं इसे महत्वपूर्ण प्रेजेंटेशन और जॉब इंटरव्यू के लिए इस्तेमाल करता\\/करती हूँ। संचार कौशल को मजबूत करने का बेहतरीन टूल!"
+
+msgid "duc-tran-feedback"
+msgstr "मैं Speech Analyzer के निष्पक्ष विश्लेषण की वास्तव में सराहना करता\\/करती हूँ। यह मेरे जैसे कार्यरत पेशेवरों को <strong>लय, व्याकरण और शब्दावली की समस्याओं को स्पष्ट रूप से पहचानने</strong> में मदद करता है ताकि हम खुद को समायोजित कर सकें। समग्र संचार कौशल बनाने के लिए यह एक सार्थक निवेश है—परीक्षाओं के लिए सटीक और काम के लिए धारदार।"
+
+msgid "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span>on Premium and unlock all the assessments <br>with detailed feedback"
+msgstr "<span class=\"highlight\">Premium पर FLAT %(percents)s%% OFF</span> का लाभ लें और सभी आकलन अनलॉक करें <br>विस्तृत फीडबैक के साथ"
+
+msgid "24/7 AI tutor, one-on-one guidance"
+msgstr "24\\/7 एआई ट्यूटर, एक-से-एक मार्गदर्शन"
+
+msgid "Simulated speaking test room"
+msgstr "बोलने की परीक्षा का सिम्युलेटेड कक्ष"
+
+msgid "Full detailed feedback on all 5 speaking dimensions"
+msgstr "स्पीकिंग की सभी 5 आयामों पर पूर्ण, विस्तृत फीडबैक"
+
+msgid "Unlimited corrections & improvements"
+msgstr "असीमित संशोधन और सुधार"
+
+msgid "Grammar corrections for inaccurate structures"
+msgstr "अशुद्ध संरचनाओं के लिए व्याकरण सुधार"
+
+msgid "Predicted scores for IELTS, TOEFL, CEFR"
+msgstr "IELTS, TOEFL, CEFR के लिए अनुमानित स्कोर"
+
+msgid "Lifetime access option available"
+msgstr "आजीवन एक्सेस विकल्प उपलब्ध"

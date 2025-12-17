@@ -166,6 +166,8 @@ class GrowthLandingPage(BaseLandingView):
                     template = 'promo_campaigns/growth/tpl/presale_pre_plus.html'
                 elif 'black-friday' in config.info.get('template'):
                     template = 'promo_campaigns/growth/tpl/black_friday.html'
+                elif 'ietls' in config.info.get('template'):
+                    template = 'promo_campaigns/growth/tpl/sa_ietls.html'
 
                 if country.lower() == 'vn':
                     if config.info.get('use_vietnam_local_payment'):

@@ -3390,3 +3390,69 @@ msgstr "<strong>Hoy:</strong> ¡Desbloquea de inmediato ELSA Premium, nuestro pl
 
 msgid "year"
 msgstr "año"
+
+msgid "Find Out Your Mistakes & Fix Them Fast"
+msgstr "Detecta tus errores y corrígelos rápidamente"
+
+msgid "Take an Assessment & Instantly See Your Predicted Score"
+msgstr "Haz una evaluación y ve al instante tu puntuación prevista"
+
+msgid "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+msgstr "Por tiempo limitado: <strong>%(percents)s%% de descuento</strong> en ELSA Speech Analyzer"
+
+msgid "Claim your %(percent)s%% off now"
+msgstr "Obtén ahora tu %(percent)s%% de descuento"
+
+msgid "Choose from “56+ real IELTS-style Speaking tests”"
+msgstr "Elige entre “más de 56 pruebas reales de Speaking al estilo IELTS”"
+
+msgid "New and highly practical test sets are added every month."
+msgstr "Cada mes se añaden nuevos conjuntos de pruebas muy prácticos."
+
+msgid "<strong>Speech Analyzer</strong> comes with <strong>ELSA Premium</strong> which unlocks"
+msgstr "<strong>Speech Analyzer</strong> viene con<br> <strong>ELSA Premium</strong>, que desbloquea"
+
+msgid "Introduction to IELTS Course"
+msgstr "Introducción al curso de IELTS"
+
+msgid "Native-like Pronunciation Training"
+msgstr "Entrenamiento de pronunciación como un nativo"
+
+msgid "Live AI Conversations"
+msgstr "Conversaciones de IA en vivo"
+
+msgid "Real learners - Real improvements"
+msgstr "Estudiantes reales — Mejoras reales"
+
+msgid "See how ELSA users became more fluent and confident in speaking."
+msgstr "Descubre cómo los usuarios de ELSA se volvieron más fluidos y seguros al hablar."
+
+msgid "khoi-nguyen-feedback"
+msgstr "Speech Analyzer ha sido un auténtico antes y después en mi preparación para el IELTS. Me ayuda a <strong>practicar las tres partes del Speaking</strong> y ofrece un <strong>análisis claro de la pronunciación, el vocabulario y la entonación</strong>. Lo que más me gusta es su valor a largo plazo: incluso después del examen IELTS, sigo usándolo para presentaciones importantes y entrevistas de trabajo. ¡Una gran herramienta para fortalecer las habilidades de comunicación!"
+
+msgid "duc-tran-feedback"
+msgstr "Valoro mucho el análisis objetivo de Speech Analyzer. Ayuda a profesionales como yo a <strong>identificar con claridad problemas de ritmo, gramática y vocabulario</strong> para poder corregirnos. Es una inversión que merece la pena para desarrollar habilidades de comunicación integrales: precisa para los exámenes y afilada para el trabajo."
+
+msgid "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span>on Premium and unlock all the assessments <br>with detailed feedback"
+msgstr "<span class=\"highlight\">Disfruta de FLAT %(percents)s%% OFF</span> en Premium y desbloquea todas las evaluaciones <br>con comentarios detallados"
+
+msgid "24/7 AI tutor, one-on-one guidance"
+msgstr "Tutor de IA 24\\/7, orientación uno a uno"
+
+msgid "Simulated speaking test room"
+msgstr "Sala de examen de expresión oral simulada"
+
+msgid "Full detailed feedback on all 5 speaking dimensions"
+msgstr "Comentarios completos y detallados en las 5 dimensiones de la expresión oral"
+
+msgid "Unlimited corrections & improvements"
+msgstr "Correcciones y mejoras ilimitadas"
+
+msgid "Grammar corrections for inaccurate structures"
+msgstr "Correcciones gramaticales para estructuras inexactas"
+
+msgid "Predicted scores for IELTS, TOEFL, CEFR"
+msgstr "Puntuaciones previstas para IELTS, TOEFL, CEFR"
+
+msgid "Lifetime access option available"
+msgstr "Opción de acceso de por vida disponible"

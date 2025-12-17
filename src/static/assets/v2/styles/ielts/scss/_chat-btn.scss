@@ -1,0 +1,101 @@
+.contact-btn {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 9990;
+}
+.contact-btn__btn,
+.chat-btn {
+  border-radius: 27px;
+  border: 0;
+  cursor: pointer;
+}
+.contact-btn__btn {
+  display: flex;
+  background: #024da2;
+  align-items: center;
+  padding: 0 12px 0 2px;
+}
+.contact-btn__btn .chat-with-us__icon {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+.contact-btn__btn .chat-with-us__txt {
+  color: #fff;
+  font-size: 15px;
+}
+.chat-btn {
+  display: block;
+  padding: 0;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 8px;
+}
+.contact-btn__list {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.fb-messenger-btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.line-chat-button {
+  background: #22ba4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.line-chat-button__icon {
+  display: block;
+  width: 40px;
+  color: #fff;
+}
+.line-chat-button__icon svg {
+  display: block;
+  fill: currentColor;
+}
+.chat-active .contact-btn__list {
+  max-height: 500px;
+}
+.contact-btn__btn .close-chat {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  transition: transform 0.3s ease;
+}
+.chat-active .contact-btn__btn .open-chat {
+  display: none;
+}
+.chat-active .contact-btn__btn .close-chat {
+  transform: rotate(180deg);
+  opacity: 1;
+  position: static;
+  visibility: visible;
+}
+.freshchat-btn {
+  position: relative;
+  height: auto;
+  background-color: #fff;
+}
+.freshchat-btn .d-hotline {
+  display: block;
+  padding: 6px;
+}
+.freshchat-btn .d-hotline img {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.grecaptcha-badge {
+  width: 70px !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  left: 4px !important;
+}
