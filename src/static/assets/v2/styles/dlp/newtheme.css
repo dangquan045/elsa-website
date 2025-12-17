@@ -1,25 +1,26 @@
 @font-face {
-    font-family: 'SF Pro Display';
-    font-weight: normal;
-    font-style: normal;
-    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Regular.ttf');
-    font-display: swap;
+  font-family: 'SF Pro Display';
+  src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFProDisplay-Regular.woff2') format('woff2'),
+    url('https://d1t11jpd823i7r.cloudfront.net/font/SFProDisplay-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
-
 @font-face {
-    font-family: 'SF Pro Display';
-    font-weight: 500;
-    font-style: normal;
-    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Medium.ttf');
-    font-display: swap;
+  font-family: 'SF Pro Display';
+  src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFProDisplay-Bold.woff2') format('woff2'),
+    url('https://d1t11jpd823i7r.cloudfront.net/font/SFProDisplay-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
 }
-
 @font-face {
-    font-family: 'SF Pro Display';
-    font-weight: 600;
-    font-style: normal;
-    src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFUIDisplay-Semibold.ttf');
-    font-display: swap;
+  font-family: 'SF Pro Display';
+  src: url('https://d1t11jpd823i7r.cloudfront.net/font/SFProDisplay-Medium.woff2') format('woff2'),
+    url('https://d1t11jpd823i7r.cloudfront.net/font/SFProDisplay-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
@@ -418,7 +419,7 @@ padding: 0.25rem 1rem;
     padding: 0.25rem 1rem;
 }
 
-#body-section-sa-bundle .table-inner-box-middle p { 
+#body-section-sa-bundle .table-inner-box-middle p {
     padding: 2rem 0 !important;
 }
 
@@ -846,7 +847,7 @@ tr:first-child {
     margin-bottom: 4rem;
 }
 
-.sa-bundle-images .sa-bundle-img1 { 
+.sa-bundle-images .sa-bundle-img1 {
     margin-bottom: 4rem;
 }
 
@@ -1185,11 +1186,11 @@ tr:first-child {
 }
 
 @media (max-width: 768px) {
-    .sa-bundle-images .sa-bundle-img1 { 
+    .sa-bundle-images .sa-bundle-img1 {
         width: 17rem;
     }
 
-    .sa-bundle-images .sa-bundle-img2 { 
+    .sa-bundle-images .sa-bundle-img2 {
         width: 20rem;
     }
     #body-section-3 {
@@ -1445,7 +1446,7 @@ tr:first-child {
     }
 }
 
-@media (max-width: 415px) {  
+@media (max-width: 415px) {
     table {
         border: none;
         width: 85% !important;

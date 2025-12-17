@@ -1,0 +1,41 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    justify-content: space-between;
+  }
+
+  &__inner {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @media (min-width: 768px) {
+      justify-content: space-between;
+    }
+  }
+
+  &__logo {
+    display: block;
+  }
+
+  &__menu {
+    @media (min-width: 768px) {
+      display: flex;
+      align-items: center;
+      gap: 0 20px;
+    }
+
+    a {
+      color: inherit;
+
+      &:hover {
+        text-decoration: none;
+        opacity: 0.8;
+      }
+    }
+  }
+}

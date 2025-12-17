@@ -1,0 +1,79 @@
+.our-plan {
+  padding: 60px 0;
+
+  @media (min-width: 768px) {
+    padding: 80px 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  &__wrap {
+    padding: 1px;
+    border-radius: 30px;
+    background: linear-gradient(178.04deg, #5ab2ff 1.65%, #8a14ff 125.29%);
+    box-shadow: 10px 10px 20px 0 #0000004d;
+    width: 475px;
+    max-width: 100%;
+  }
+
+  &__item {
+    padding: 30px 20px;
+    border-radius: 30px;
+    color: #fff;
+
+    @media (min-width: 768px) {
+      padding: 30px;
+    }
+  }
+
+  &__name {
+    font-weight: bold;
+  }
+
+  &__price {
+    margin-bottom: 10px;
+    text-align: center;
+
+    @media (min-width: 768px) {
+      text-align: left;
+    }
+  }
+
+  &__base-price {
+    font-size: 1.125rem;
+
+    @media (min-width: 768px) {
+      font-size: 1.125rem;
+    }
+  }
+
+  &__discount-price {
+    font-size: 3rem;
+  }
+
+  &__benefit {
+    margin-bottom: 30px;
+
+    li {
+      padding: 4px 0 4px 30px;
+      background: url("https://d1t11jpd823i7r.cloudfront.net/influencer/circle-tick-trans.svg") no-repeat left top 5px;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    background-image: linear-gradient(97.9deg, #55ffad -10.96%, #14b9ff 105.47%);
+    text-transform: uppercase;
+  }
+
+  .sec-title .highlight {
+    display: block;
+    margin: 0 auto;
+    width: fit-content;
+  }
+}

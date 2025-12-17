@@ -3535,3 +3535,69 @@ msgstr "Limited-Time Offer"
 
 msgid "No commitment. Cancel anytime."
 msgstr "No commitment. Cancel anytime."
+
+msgid "Find Out Your Mistakes & Fix Them Fast"
+msgstr "Find Out Your Mistakes & Fix Them Fast"
+
+msgid "Take an Assessment & Instantly See Your Predicted Score"
+msgstr "Take an Assessment & Instantly See Your Predicted Score"
+
+msgid "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+msgstr "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+
+msgid "Claim your %(percent)s%% off now"
+msgstr "Claim your %(percent)s%% off now"
+
+msgid "Choose from “56+ real IELTS-style Speaking tests”"
+msgstr "Choose from “56+ real IELTS-style Speaking tests”"
+
+msgid "New and highly practical test sets are added every month."
+msgstr "New and highly practical test sets are added every month."
+
+msgid "<strong>Speech Analyzer</strong> comes with <strong>ELSA Premium</strong> which unlocks"
+msgstr "<strong>Speech Analyzer</strong> comes with<br> <strong>ELSA Premium</strong> which unlocks"
+
+msgid "Introduction to IELTS Course"
+msgstr "Introduction to IELTS Course"
+
+msgid "Native-like Pronunciation Training"
+msgstr "Native-like Pronunciation Training"
+
+msgid "Live AI Conversations"
+msgstr "Live AI Conversations"
+
+msgid "Real learners - Real improvements"
+msgstr "Real learners — Real improvements"
+
+msgid "See how ELSA users became more fluent and confident in speaking."
+msgstr "See how ELSA users became more fluent and confident in speaking."
+
+msgid "khoi-nguyen-feedback"
+msgstr "The Speech Analyzer has been a real game-changer in my IELTS journey. It helps me <strong>practice all three Speaking parts</strong> and gives <strong>clear analysis of pronunciation, vocabulary, and intonation</strong>. What I love most is its long-term value - even after my IELTS exam, I still use it for important presentations and job interviews. A great tool for strengthening communication skills!"
+
+msgid "duc-tran-feedback"
+msgstr "I really appreciate the Speech Analyzer’s objective analysis. It helps working professionals like me <strong>clearly identify issues in rhythm, grammar, and vocabulary</strong> so we can adjust ourselves. It’s a worthwhile investment for building well-rounded communication skills -precise for exams and sharp for work."
+
+msgid "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span>on Premium and unlock all the assessments <br>with detailed feedback"
+msgstr "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span> on Premium and unlock all the assessments <br>with detailed feedback"
+
+msgid "24/7 AI tutor, one-on-one guidance"
+msgstr "24/7 AI tutor, one-on-one guidance"
+
+msgid "Simulated speaking test room"
+msgstr "Simulated speaking test room"
+
+msgid "Full detailed feedback on all 5 speaking dimensions"
+msgstr "Full detailed feedback on all 5 speaking dimensions"
+
+msgid "Unlimited corrections & improvements"
+msgstr "Unlimited corrections & improvements"
+
+msgid "Grammar corrections for inaccurate structures"
+msgstr "Grammar corrections for inaccurate structures"
+
+msgid "Predicted scores for IELTS, TOEFL, CEFR"
+msgstr "Predicted scores for IELTS, TOEFL, CEFR"
+
+msgid "Lifetime access option available"
+msgstr "Lifetime access option available"

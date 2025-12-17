@@ -1,0 +1,53 @@
+.elsa-premium {
+  padding: 50px 0;
+
+  @media (min-width: 768px) {
+    padding: 80px 0;
+  }
+
+  &__feature {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 20px;
+  }
+
+  &__item {
+    background: linear-gradient(180deg, #e558e7 1.25%, #6773f8 101.25%);
+    border-radius: 10px;
+    padding: 1px;
+    position: relative;
+    width: 318px;
+    max-width: 100%;
+    margin-bottom: 50px;
+    text-align: center;
+
+    &::before {
+      content: "";
+      width: 60px;
+      height: 60px;
+      background: url("https://d1t11jpd823i7r.cloudfront.net/influencer/tick-icon.svg") no-repeat center / contain;
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      top: 0;
+      margin-top: -30px;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    &-inner {
+      border-radius: 10px;
+      position: relative;
+      height: 100%;
+      padding: 45px 20px 25px;
+      font-size: 1.5rem;
+      background: #fff;
+      font-weight: bold;
+    }
+  }
+
+  .sec-title {
+    font-weight: 500;
+  }
+}

@@ -3385,3 +3385,69 @@ msgstr "<strong>2026년 3월:</strong> 1년 내내 ELSA Professional로 자동 �
 
 msgid "<strong>Today:</strong> Immediately unlock ELSA Premium, our highest tier plan! (valued at %(amount)s/year)"
 msgstr "<strong>오늘:</strong> 최상위 요금제인 ELSA Premium을 지금 바로 잠금 해제하세요! (가치: %(amount)s/년)"
+
+msgid "Find Out Your Mistakes & Fix Them Fast"
+msgstr "실수를 찾아 빠르게 고치세요"
+
+msgid "Take an Assessment & Instantly See Your Predicted Score"
+msgstr "평가를 받고 예측 점수를 즉시 확인하세요"
+
+msgid "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+msgstr "한정 기간 <strong>%(percents)s%% 할인</strong>, ELSA Speech Analyzer"
+
+msgid "Claim your %(percent)s%% off now"
+msgstr "지금 바로 %(percent)s%% 할인을 받으세요"
+
+msgid "Choose from “56+ real IELTS-style Speaking tests”"
+msgstr "“IELTS 스타일의 실제 스피킹 테스트 56개+” 중에서 선택하세요"
+
+msgid "New and highly practical test sets are added every month."
+msgstr "매달 새롭고 실용적인 테스트 세트가 추가됩니다."
+
+msgid "<strong>Speech Analyzer</strong> comes with <strong>ELSA Premium</strong> which unlocks"
+msgstr "<strong>Speech Analyzer</strong>에는<br> <strong>ELSA Premium</strong>이 포함되어 있으며, 다음을 잠금 해제합니다"
+
+msgid "Introduction to IELTS Course"
+msgstr "IELTS 과정 입문"
+
+msgid "Native-like Pronunciation Training"
+msgstr "원어민급 발음 훈련"
+
+msgid "Live AI Conversations"
+msgstr "라이브 AI 대화"
+
+msgid "Real learners - Real improvements"
+msgstr "진짜 학습자 — 진짜 향상"
+
+msgid "See how ELSA users became more fluent and confident in speaking."
+msgstr "ELSA 사용자들이 말하기에서 어떻게 더 유창하고 자신감 있게 변했는지 확인하세요."
+
+msgid "khoi-nguyen-feedback"
+msgstr "Speech Analyzer는 제 IELTS 준비 과정에서 정말 게임 체인저였습니다. <strong>스피킹의 세 파트 모두를 연습</strong>할 수 있게 도와주고, <strong>발음, 어휘, 억양에 대한 명확한 분석</strong>을 제공합니다. 가장 마음에 드는 점은 장기적인 가치예요. IELTS 시험이 끝난 뒤에도 중요한 프레젠테이션과 취업 면접에 계속 활용하고 있습니다. 의사소통 역량을 강화하는 훌륭한 도구입니다!"
+
+msgid "duc-tran-feedback"
+msgstr "Speech Analyzer의 객관적인 분석을 정말 높이 평가합니다. 저와 같은 직장인들이 <strong>리듬, 문법, 어휘의 문제를 명확히 파악</strong>해 스스로 조정할 수 있게 도와줍니다. 균형 잡힌 의사소통 역량을 기르는 데 가치 있는 투자예요 — 시험에는 정확하고, 업무에서는 날카롭습니다."
+
+msgid "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span>on Premium and unlock all the assessments <br>with detailed feedback"
+msgstr "<span class=\"highlight\">Premium에서 FLAT %(percents)s%% 할인</span>을 누리고, 모든 평가를 <br>자세한 피드백과 함께 잠금 해제하세요"
+
+msgid "24/7 AI tutor, one-on-one guidance"
+msgstr "24\\/7 AI 튜터, 1:1 맞춤형 안내"
+
+msgid "Simulated speaking test room"
+msgstr "모의 스피킹 시험실"
+
+msgid "Full detailed feedback on all 5 speaking dimensions"
+msgstr "스피킹의 5가지 영역 전반에 대한 상세한 피드백"
+
+msgid "Unlimited corrections & improvements"
+msgstr "무제한 교정 및 개선"
+
+msgid "Grammar corrections for inaccurate structures"
+msgstr "부정확한 문장 구조에 대한 문법 교정"
+
+msgid "Predicted scores for IELTS, TOEFL, CEFR"
+msgstr "IELTS, TOEFL, CEFR 예상 점수"
+
+msgid "Lifetime access option available"
+msgstr "평생 이용 옵션 제공"

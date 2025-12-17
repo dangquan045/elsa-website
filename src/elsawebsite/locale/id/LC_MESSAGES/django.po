@@ -3667,3 +3667,69 @@ msgstr "Paket ELSA Pro"
 
 msgid "form-ads-text"
 msgstr "Klaim penawaran khusus Anda sekarang!"
+
+msgid "Find Out Your Mistakes & Fix Them Fast"
+msgstr "Temukan kesalahan Anda dan perbaiki dengan cepat"
+
+msgid "Take an Assessment & Instantly See Your Predicted Score"
+msgstr "Lakukan asesmen dan langsung lihat skor prediksi Anda"
+
+msgid "Limited-time <strong>%(percents)s%% off</strong> ELSA Speech Analyzer"
+msgstr "Diskon <strong>%(percents)s%%</strong> dalam waktu terbatas untuk ELSA Speech Analyzer"
+
+msgid "Claim your %(percent)s%% off now"
+msgstr "Klaim diskon %(percent)s%% Anda sekarang"
+
+msgid "Choose from “56+ real IELTS-style Speaking tests”"
+msgstr "Pilih dari “56+ tes Speaking bergaya IELTS yang nyata”"
+
+msgid "New and highly practical test sets are added every month."
+msgstr "Set tes baru yang sangat praktis ditambahkan setiap bulan."
+
+msgid "<strong>Speech Analyzer</strong> comes with <strong>ELSA Premium</strong> which unlocks"
+msgstr "<strong>Speech Analyzer</strong> dilengkapi dengan<br> <strong>ELSA Premium</strong> yang membuka akses ke"
+
+msgid "Introduction to IELTS Course"
+msgstr "Pengantar Kursus IELTS"
+
+msgid "Native-like Pronunciation Training"
+msgstr "Latihan pelafalan layaknya penutur asli"
+
+msgid "Live AI Conversations"
+msgstr "Percakapan AI Langsung"
+
+msgid "Real learners - Real improvements"
+msgstr "Pembelajar nyata — Peningkatan nyata"
+
+msgid "See how ELSA users became more fluent and confident in speaking."
+msgstr "Lihat bagaimana pengguna ELSA menjadi lebih fasih dan percaya diri saat berbicara."
+
+msgid "khoi-nguyen-feedback"
+msgstr "Speech Analyzer benar-benar mengubah permainan dalam perjalanan IELTS saya. Alat ini membantu saya <strong>berlatih ketiga bagian Speaking</strong> dan memberikan <strong>analisis yang jelas tentang pelafalan, kosakata, dan intonasi</strong>. Yang paling saya sukai adalah nilai jangka panjangnya—bahkan setelah ujian IELTS, saya masih menggunakannya untuk presentasi penting dan wawancara kerja. Alat yang hebat untuk memperkuat keterampilan komunikasi!"
+
+msgid "duc-tran-feedback"
+msgstr "Saya sangat menghargai analisis objektif dari Speech Analyzer. Alat ini membantu profesional seperti saya untuk <strong>mengidentifikasi dengan jelas masalah pada ritme, tata bahasa, dan kosakata</strong> sehingga kami bisa menyesuaikan diri. Ini adalah investasi yang layak untuk membangun keterampilan komunikasi yang lengkap — presisi untuk ujian dan tajam untuk pekerjaan."
+
+msgid "<span class=\"highlight\">Enjoy FLAT %(percents)s%% OFF</span>on Premium and unlock all the assessments <br>with detailed feedback"
+msgstr "<span class=\"highlight\">Nikmati FLAT %(percents)s%% OFF</span> untuk Premium dan buka semua penilaian <br>dengan umpan balik terperinci"
+
+msgid "24/7 AI tutor, one-on-one guidance"
+msgstr "Tutor AI 24\\/7, pendampingan satu-lawan-satu"
+
+msgid "Simulated speaking test room"
+msgstr "Ruang ujian speaking simulasi"
+
+msgid "Full detailed feedback on all 5 speaking dimensions"
+msgstr "Umpan balik lengkap dan terperinci pada semua 5 dimensi speaking"
+
+msgid "Unlimited corrections & improvements"
+msgstr "Koreksi dan peningkatan tanpa batas"
+
+msgid "Grammar corrections for inaccurate structures"
+msgstr "Koreksi tata bahasa untuk struktur yang tidak akurat"
+
+msgid "Predicted scores for IELTS, TOEFL, CEFR"
+msgstr "Perkiraan skor untuk IELTS, TOEFL, CEFR"
+
+msgid "Lifetime access option available"
+msgstr "Opsi akses seumur hidup tersedia"
