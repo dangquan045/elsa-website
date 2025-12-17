@@ -39,7 +39,6 @@ from elsawebsite.utils import (
     zoho, s3, email
 )
 from combo.models import Combo
-from elsawebsite.utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper, HubspotAPI, settings as hs_settings
@@ -169,8 +168,6 @@ class ZohoCODStageChange(SmsService):
             web_tracking_lead_source = ''
             if lead_id:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
-            Affiliate.crm_postback_lost(lead_source, lead_id, web_tracking_lead_source=web_tracking_lead_source,
-                                        membership=membership, price=amount, reason="")
 
     def post(self, request):
         token_hook = request.POST.get('Token-Hook', '')

@@ -6,7 +6,6 @@ from django.http import JsonResponse, HttpResponse
 from django.views import View
 from elsawebsite.utils import zoho
 from datetime import datetime, timezone, timedelta
-from elsawebsite.utils.affiliate_tracking import get_class_cpql
 import pytz
 import urllib.parse
 from elsawebsite.utils import s3
@@ -61,16 +60,6 @@ class WebhookZohoCrmReasonV2Change(View):
         if lead_source != settings.LEAD_SOURCE_ACCESSTRADE_CPQL:
             return HttpResponse(json.dumps(
                 {'message': "ignored"}), content_type='application/json', status=200)
-        if crm_reason_v2.startswith('E2'):
-            _ = get_class_cpql(lead_source)
-            res = _.close_order(lead_id, close='won', reason=crm_reason_v2)
-            return HttpResponse(json.dumps(
-                {'message': "processed"}), content_type='application/json', status=200)
-        if crm_reason_v2.startswith('C3'):
-            _ = get_class_cpql(lead_source)
-            _.close_order(lead_id, close='lost', reason=crm_reason_v2)
-            return HttpResponse(json.dumps(
-                {'message': "processed"}), content_type='application/json', status=200)
         return HttpResponse(json.dumps(
             {'message': "ignored"}), content_type='application/json', status=200)
 
@@ -84,7 +73,7 @@ class SubformPackages(View):
             except:
                 package_data = {}
         return JsonResponse(package_data)
-    
+
 class SearchIchannelsLeads(View):
     def get(self, request):
         try:
@@ -193,7 +182,7 @@ class SearchIchannelsLeads(View):
                             package_name = deal.get("Package", "").split(" x ")[1] if " x " in deal.get("Package") else deal.get("Package")
                             gno = urllib.parse.quote(package_name.strip()) if package_name.strip() in package_data else urllib.parse.quote(list(package_data.keys())[list(package_data.values()).index(package_name.strip())])
                             gname = urllib.parse.quote(deal.get("Package_Name", deal.get("Package_sold", "")))
-                        
+
                         cps_status = "0" # Undefined
                         datetime_str = deal.get("Created_Time")
                         deal_stage = deal.get("Stage")
@@ -230,7 +219,7 @@ class SearchIchannelsLeads(View):
         except Exception as e:
             raise e
             # return JsonResponse({"message": str(e)})
-    
+
     def format_iso_date(self, input_date: str):
         date_obj = datetime.strptime(input_date, "%Y-%m-%d")
         utc_date = date_obj.replace(tzinfo=pytz.UTC)

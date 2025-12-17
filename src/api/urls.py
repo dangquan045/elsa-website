@@ -54,7 +54,6 @@ urlpatterns = [
     # url(r"^check-shopee$", login_required(views.CheckMomo.as_view()), name="check-shopee"),
     url(r"^botcake-momo$", views_payment_integration.BotCakeMomo.as_view(), name="bot-cake-momo"),
     # -------------------------------
-    url(r"^rerun/affiliate_tracking$", views_cron.AffiliateRerunFailCase.as_view(), name="affiliate-tracking$"),
     url(r"^cron/cron-gsheet$", views_cron.GheetCron.as_view(), name="cron-gheet"),
     url(r"^cron/debug-cron-gsheet$", views_cron.GheetCronDebug.as_view(), name="cron-gheet-debug"),
     url(r"^cron/clean$", views_cron.CleanCron.as_view(), name="cron-clear"),
@@ -70,7 +69,6 @@ urlpatterns = [
     url(r"^cron/clear-crm-lead$", views_cron.ClearCRMLead.as_view(), name="clear-crm-lead"),
     url(r"^cron/clear-crm-lead-fake$", views_cron.ClearCRMLeadFake.as_view(), name="clear-crm-lead-fake"),
     url(r"^cron/convert-lead$", views_cron.ZohoFailedConversionCron.as_view(), name="cron-zoho-convert-lead"),
-    url(r"^cron/cpql$", views_cron.AccessTradeCPQLCron.as_view(), name="accesstrade-cpql"),
     url(r"^cron/insert-crm-lead-fake$", views_cron.CRMInsertLeadFake.as_view(), name="insert-crm-lead-fake"),
     url(r"^cron/yola-voucher-count$", views_cron.YolaVoucherCron.as_view(), name="yola-voucher-count"),
     url(r"^cron/clear-payment-fail$", views_cron.ClearPaymentFailCase.as_view(), name="clear_payment_fail"),

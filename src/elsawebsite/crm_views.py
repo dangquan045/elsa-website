@@ -25,7 +25,6 @@ from .payment.vietnam_payment import BasePaymentMultiVN
 from .utils import zoho, gsheet
 from helper import profile as pf
 from elsawebsite.utils import get_ip
-from .utils.affiliate_tracking import Affiliate
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from elsawebsite.utils.currency_format import currency_mapping
@@ -424,9 +423,8 @@ class BaseLeadView(BasePaymentMultiVN):
         is_fake = True
         crm_id = request_id
         user_ip = real_ip(request)
-        saving_lead_option = Affiliate.saving_lead_option(lead_source)
 
-        if not self.not_allow_cod or not saving_lead_option or saving_lead_option.get('send_lead_to_elsa_crm'):
+        if not self.not_allow_cod:
             try:
                 lead = self.check_phone_submit(phone, email)
                 if lead:
@@ -469,13 +467,11 @@ class BaseLeadView(BasePaymentMultiVN):
                 pf.send_email_async(subject_email, content_email, from_email, to_emails)
             except:
                 pass
-        if saving_lead_option and saving_lead_option.get('send_lead_to_aff'):
-            Affiliate.new_lead_postback(lead_source, crm_id, name, phone, email, membership, order_info, query_dict,
-                                        cookie, user_ip=user_ip)
-        lead = self.create_lead_database(name, phone, email, lead_source, membership,
-                                         facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-                                         **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,
-                                            'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
+
+        # lead = self.create_lead_database(name, phone, email, lead_source, membership,
+        #                                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+        #                                  **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,
+        #                                     'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
 
     def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}, wtls=None, user_ip=''):
         # global EXCHANGE_CRM_MEM
@@ -965,12 +961,7 @@ class PaymentCOD(BaseLeadView):
             logger.exception('/payment GET saving unique discount code ')
         try:
             payment_method = self.update_lead_cod(request)
-            lead_id = request.GET.get('record_id')
-            lead_source = request.GET.get('lead_source')
             country = request.GET.get('cod_country', 'VN')
-            Affiliate.new_order_postback(lead_source, lead_id,
-                                         web_tracking_lead_source=request.GET.get('web_tracking_lead_source'),
-                                         cookie=request.COOKIES)
             amt = request.GET.get('amt', 0)
             email = request.GET.get('email', '')
             phone = request.GET.get('phone', '')
