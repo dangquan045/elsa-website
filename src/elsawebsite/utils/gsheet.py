@@ -142,8 +142,6 @@ _sheets = {}
 
 
 def last_exception_handler(func_name, except_str, *args, **kwargs):
-    logger.exception('Gheet writing exception, saving the case to database')
-    # logger.warning(f'Gheet writing exception, saving the case to database: {traceback.format_exc()}')
     try:
         Gsheet.new(function=func_name, args_dumped=json.dumps(args), kwarg_dumped=json.dumps(kwargs),
                 reason=except_str[:100])
