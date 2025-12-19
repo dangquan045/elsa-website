@@ -217,10 +217,6 @@ class ModelFreeVoucherNullJaView(ModelFreeVoucherNullThView):
     phone_prefix = '+81'
 
 
-class ModelFreeVoucherAllView(ModelFreeVoucherView):
-    _models = get_model('covallv')
-
-
 class BaseListView(View):
     _models = None
     null = False

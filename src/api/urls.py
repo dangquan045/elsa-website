@@ -95,7 +95,6 @@ urlpatterns = [
     url(r"^voucher-free-null-th$", login_required(views_report.ModelFreeVoucherNullThView.as_view()), name="list-voucher-free-null-th"),
     url(r"^voucher-free-ja$", login_required(views_report.ModelFreeVoucherJaView.as_view()), name="list-voucher-free-ja"),
     url(r"^voucher-free-null-ja$", login_required(views_report.ModelFreeVoucherNullJaView.as_view()), name="list-voucher-free-null-ja"),
-    url(r"^voucher-free-all$", login_required(views_report.ModelFreeVoucherAllView.as_view()), name="list-voucher-free-all"),
     url(r"^free_phone_voucher", login_required(views_report.PhoneFreeVoucherView.as_view()), name="free_phone_voucher"),
     url(r"^free_phone$", views.PhoneVerification.as_view(), name="free_phone"),
     url(r"^free-phone-external-voucher$", views.PhoneVerificationExternalVoucher.as_view(), name="free_phone_external_voucher"),

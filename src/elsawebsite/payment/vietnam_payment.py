@@ -44,6 +44,7 @@ from elsawebsite.utils import payment_portal
 from elsawebsite.utils import zoho
 from elsawebsite.utils.payment_check import check_payoo_order
 from elsawebsite.utils.currency_format import currency_mapping
+from elsawebsite.utils.email import hidden_email
 from elsawebsite.payment.paypal_payment import NewPayPal
 
 logger = logging.getLogger(__name__)
@@ -1437,8 +1438,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                         price_reducing_code=price_reducing_code, package_dict=package_dict,
                                         lead_source=lead_source, order_id=order_no)
 
+            hidden_email = hidden_email(customer_email)
             self.save_payment(crm_id, lead_source, method.lower(),
-                              user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                              user_info={'name': customer_name, 'email': hidden_email, 'phone': phone,
                                          'type': _type, 'country': customer_country},
                               payment_info=payment_info,
                               discount_info={'voucher': voucher_list_and_external_code, 'membership': membership,
@@ -1637,8 +1639,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                     price_reducing_code='', package_dict=package_dict,
                                     lead_source=lead_source, order_id=order_no)
 
+        hidden_email = hidden_email(customer_email)
         self.save_payment(crm_id, lead_source, method.lower(),
-                            user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                            user_info={'name': customer_name, 'email': hidden_email, 'phone': phone,
                                         'type': _type, 'country': customer_country},
                             payment_info=payment_info,
                             discount_info={'voucher': [], 'membership': membership,

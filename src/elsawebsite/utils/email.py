@@ -352,3 +352,20 @@ def send_mail_v3_async(*args, **kwargs):
 @pf.run_async_in_thread  # to avoid customers have to wait to long
 def send_mail_v4_async(*args, **kwargs):
     return send_mail_v4(*args, **kwargs)
+
+def hidden_email(email):
+    if not email:
+        return ''
+    if '@' not in email:
+        return '***'
+
+    email_obj = email.split('@')
+    if len(email_obj) == 2:
+        name_part = email_obj[0]
+        domain_part = email_obj[1]
+        if len(name_part) > 6:
+            return f'{name_part[:3]}***{name_part[-3:]}@{domain_part}'
+        elif len(name_part) > 4:
+            return f'{name_part[0]}***{name_part[-1]}@{domain_part}'
+        else:
+            return f'***@{domain_part}'

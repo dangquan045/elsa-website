@@ -12,6 +12,7 @@ from oauth2client.service_account import ServiceAccountCredentials
 import time as tm
 
 from elsawebsite.utils.jsonb64encode import GET_GG_SERVICE_ACCOUNT_JSON
+from elsawebsite.utils.email import hidden_email
 from helper import profile as pf
 from api.models import Gsheet, DbGsheet
 from configuration.data import configuration, CONFIGURATION_DEV
@@ -253,6 +254,7 @@ def modify_prefix(discount_code, method):
 
 @pf.run_async_in_thread
 def save_to_db(rows, sheet_name, email):
+    email = hidden_email(email)
     try:
         DbGsheet.news(sheet_name, rows, email)
     except:
