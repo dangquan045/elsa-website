@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.views import View
 from django.db import connection, transaction
 
-from api.models import Gsheet, PaypalPayment, MojoPayment, HubSpotJob, HubSpotForm, ZohoFailedConversion
+from api.models import Gsheet, PaypalPayment, MojoPayment, ZohoFailedConversion
 from api.models_yola import YolaActivationCode
 from configuration.data import configuration, CONFIGURATION_DEV
 from discount.models import UniqueDiscountCode, GotitDiscountCode
@@ -20,11 +20,8 @@ from elsawebsite.discount_plan import DiscountSecond
 from elsawebsite.payment.local_payment import MojoReturn
 from elsawebsite.payment.paypal_payment import PayPal
 from elsawebsite.utils import email, s3, voucher_util, payment_portal, zoho
-from elsawebsite.utils.gsheet import GsheetWriter, post_to_tracking_hubspot
-from elsawebsite.utils.zoho import create_lead_handler, break_quantity_memberships
+from elsawebsite.utils.gsheet import GsheetWriter
 from helper import profile as pf
-from influencers.models import Influencer
-from third_parties.hubspot_tool.settings import HUBSPOT_API_KEY
 
 logger = logging.getLogger(__name__)
 
@@ -339,121 +336,6 @@ class PaypalCron(PayPal):
         return HttpResponse('[done]')
 
 
-class HubSpotCron(View):
-    form_guid = 'cbc3b7d3-b4f9-4dde-87c3-311e6b9e7dbc'
-    influencer_id = 'canhbuom-edu'
-    limit = 5
-
-    @staticmethod
-    def get_url(url, limit=None, after=None):
-        # print('get_url', url, limit, after)
-        try:
-            querystring = {"hapikey": HUBSPOT_API_KEY}
-            if limit:
-                querystring['limit'] = limit
-            if after:
-                querystring['after'] = after
-            headers = {'accept': 'application/json'}
-            response = requests.request("GET", url, headers=headers, params=querystring)
-            # print(response.text)
-            data = json.loads(response.text)
-        except Exception as e:
-            data = None
-            logger.exception('call hubspot api exception')
-
-        return data
-
-
-class HubSpotLeadCron(HubSpotCron):
-    action_flag = 1
-
-    def get(self, request):
-        logger.info('Start cronjob import lead from hubspot form')
-        row = HubSpotJob.get_last_run(self.action_flag)
-        after = None
-        limit = self.limit
-        action_args = {
-            'limit': limit,
-        }
-
-        if row:
-            latest_submitted_at = row.action_args['latest_submitted_at']
-            if row.finished:
-                last_run_time = datetime.utcfromtimestamp(latest_submitted_at / 1000)
-                action_args['latest_submitted_at'] = latest_submitted_at
-                current = HubSpotJob.new(action_args=action_args, action_flag=self.action_flag, action_time=last_run_time)
-            else:
-                last_run_time = row.action_time
-                current = row
-                limit = row.action_args['limit']
-                if 'after' in row.action_args:
-                    after = row.action_args['after']
-        else:
-            # first time
-            latest_submitted_at = 1652769073805
-            last_run_time = datetime.utcfromtimestamp(latest_submitted_at / 1000)
-            current = HubSpotJob.new(action_args=action_args, action_flag=self.action_flag, action_time=last_run_time)
-
-        try:
-            url = f"https://api.hubapi.com/form-integrations/v1/submissions/forms/{self.form_guid}"
-            rows = self.get_url(url, limit, after)
-            if rows and 'results' in rows:
-                last_run_time_ms = int(last_run_time.timestamp() * 1000)
-                finished = False
-                results = rows['results']
-
-                if len(results) > 0:
-                    if results[0]['submittedAt'] > latest_submitted_at:
-                        latest_submitted_at = results[0]['submittedAt']
-
-                    for data in results:
-                        if data['submittedAt'] <= last_run_time_ms:
-                            finished = True
-                            break
-
-                        self.handle_insert(data)
-                else:
-                    finished = True
-
-                if finished:
-                    action_args['latest_submitted_at'] = latest_submitted_at
-                    current.action_args = action_args
-                    current.finished = finished
-                    current.save()
-                    self.write_lead_to_sheet()
-                else:
-                    if 'paging' in rows:
-                        action_args['latest_submitted_at'] = latest_submitted_at
-                        action_args['after'] = rows['paging']['next']['after']
-                        current.action_args = action_args
-                        current.save()
-                        tm.sleep(5)
-                        self.handle_paging_next(request)
-        except Exception as e:
-            logger.exception('import lead from hubspot form exception')
-
-        return HttpResponse(json.dumps({
-            'job': 'finish',
-        }), content_type='application/json', status=200)
-
-    def handle_insert(self, row):
-        _email = None
-        for value in row['values']:
-            if value['name'] == 'email':
-                _email = value['value']
-                break
-
-        if _email:
-            submitted_at = datetime.utcfromtimestamp(int(row['submittedAt']) / 1000)
-
-            HubSpotForm.new(
-                form_guid=self.form_guid,
-                submitted_at=submitted_at,
-                page_url=row.get('pageUrl'),
-                values=row['values'],
-                email=_email,
-            )
-
 class ZohoFailedConversionCron(View):
     ALLOWED_FUNCTIONS = {
         'convert_lead_to_deal': zoho.convert_lead_to_deal,
@@ -489,164 +371,6 @@ class ZohoFailedConversionCron(View):
                 continue
 
         return HttpResponse(json.dumps({'job': 'finish', 'reprocessed': reprocessed}), content_type='application/json', status=200)
-
-    @pf.run_async_in_thread
-    def handle_paging_next(self, request):
-        HubSpotLeadCron().get(request)
-
-    @pf.run_async_in_thread
-    def write_lead_to_sheet(self):
-        try:
-            qs = HubSpotForm.objects.filter(is_write=False, page_url__icontains='canhbuom')
-            data = qs.order_by('submitted_at')[:5]
-            total = qs.count()
-            # print('write hubspot lead to sheet', len(data), total)
-            influencer = Influencer.objects.filter(influencer_id=self.influencer_id).first()
-
-            finished = []
-            if data and influencer:
-                for row in data:
-                    obj = {}
-                    for value in row.data['values']:
-                        obj[value['name']] = value['value']
-
-                    post_to_tracking_hubspot(
-                        gsheet_id=influencer.gsheet_id,
-                        worksheet=0,
-                        type_of_contact=obj.get('type_of_contact', ''),
-                        firstname=obj.get('firstname', ''),
-                        lastname=obj.get('lastname', ''),
-                        email=obj.get('email'),
-                        phone=obj.get('phone', ''),
-                        company=obj.get('company', ''),
-                        expected_number_of_learners=obj.get('expected_number_of_learners', ''),
-                        message=obj.get('message', ''),
-                        submitted_at=row.submitted_at.strftime("%Y-%m-%d"),
-                    )
-
-                    finished.append(row.id)
-
-                if len(finished) > 0:
-                    HubSpotForm.objects.filter(id__in=finished).update(is_write=True)
-
-                if len(data) < total:
-                    self.write_lead_to_sheet()
-
-        except Exception as e:
-            logger.exception('hubspot write lead to sheet get data exception')
-
-
-class HubSpotDealCron(HubSpotCron):
-    action_flag = 2
-
-    def get(self, request):
-        logger.info('Start cronjob import deal from hubspot form')
-        row = HubSpotJob.get_last_run(self.action_flag)
-        last_run_time = datetime.now()
-        action_args = {
-            'limit': self.limit,
-            'offset': 0
-        }
-        try:
-            if row and not row.finished:
-                action_args = {
-                    'limit': row.action_args['limit'],
-                    'offset': row.action_args['offset']
-                }
-                current = row
-            else:
-                current = HubSpotJob.new(action_args=action_args, action_flag=self.action_flag, action_time=last_run_time)
-
-            qs = HubSpotForm.objects.filter(is_deal=False, page_url__icontains='canhbuom').exclude(contact_id=0)
-            data = qs.order_by('submitted_at')[action_args['offset']:action_args['offset'] + action_args['limit']]
-            total = qs.count()
-            # print('import deal from hubspot', len(data), total, action_args, action_args['offset'], action_args['offset'] + action_args['limit'])
-            finished = False
-            if len(data) > 0:
-                self.handle_find_new_deal(data)
-                action_args['offset'] = action_args['offset'] + len(data)
-                if action_args['offset'] < total:
-                    current.action_args = action_args
-                    current.save()
-                    tm.sleep(5)
-                    self.handle_paging_next(request)
-                else:
-                    finished = True
-            else:
-                finished = True
-
-            if finished:
-                current.finished = True
-                current.save()
-        except Exception as e:
-            logger.exception('import deal from hubspot form exception')
-
-        return HttpResponse(json.dumps({
-            'job': 'finish',
-        }), content_type='application/json', status=200)
-
-    def handle_find_new_deal(self, data):
-        for row in data:
-            contact_id = row.contact_id
-            _email = row.email
-
-            if not contact_id:
-                url = f'https://api.hubapi.com/contacts/v1/contact/email/{_email}/profile'
-                response = self.get_url(url)
-                if response and 'vid' in response:
-                    contact_id = response.get('vid')
-                    HubSpotForm.update_contact_id(_email, contact_id)
-                if response and 'message' in response and response['message'] == 'contact does not exist':
-                    HubSpotForm.update_contact_id(_email, 0)
-
-            deals = []
-            if contact_id:
-                url = f'https://api.hubapi.com/crm-associations/v1/associations/{contact_id}/HUBSPOT_DEFINED/4'
-                response = self.get_url(url)
-                if response:
-                    deals = response.get('results', [])
-
-            if len(deals) > 0:
-                for deal_id in deals:
-                    url = f'https://api.hubapi.com/deals/v1/deal/{deal_id}'
-                    response = self.get_url(url)
-                    obj = {}
-                    if response:
-                        properties = response['properties']
-                        obj['dealname'] = properties['dealname']['value']
-                        obj['hs_forecast_amount'] = properties['hs_forecast_amount']['value']
-                        create_date = int(properties['createdate']['value'])
-                        obj['createdate'] = datetime.utcfromtimestamp(create_date / 1000).strftime("%Y-%m-%d")
-                        obj['email'] = _email
-                        obj['dealstage'] = properties['dealstage']['value']
-                        close_date = int(properties['closedate']['value'])
-                        obj['closedate'] = datetime.datetime.utcfromtimestamp(close_date / 1000).strftime("%Y-%m-%d")
-                        self.write_deal_to_sheet(obj)
-
-                HubSpotForm.convert_to_deal(_email, deals)
-
-            tm.sleep(5)
-
-    @pf.run_async_in_thread
-    def handle_paging_next(self, request):
-        HubSpotDealCron().get(request)
-
-    @pf.run_async_in_thread
-    def write_deal_to_sheet(self, obj):
-        try:
-            influencer = Influencer.objects.filter(influencer_id=self.influencer_id).first()
-            post_to_tracking_hubspot(
-                gsheet_id=influencer.gsheet_id,
-                worksheet=1,
-                email=obj.get('email'),
-                deal_name=obj.get('dealname'),
-                hs_forecast_amount=obj.get('hs_forecast_amount'),
-                create_date=obj.get('createdate'),
-                deal_stage=obj.get('dealstage'),
-                close_date=obj.get('closedate'),
-            )
-        except Influencer.DoesNotExist:
-            logger.warning(f'Influencer does not exist')
 
 
 class ClearCRMLead(View):
