@@ -58,7 +58,6 @@ urlpatterns = [
     url(r"^cron/debug-cron-gsheet$", views_cron.GheetCronDebug.as_view(), name="cron-gheet-debug"),
     url(r"^cron/clean$", views_cron.CleanCron.as_view(), name="cron-clear"),
     url(r"^cron/paypal$", views_cron.PaypalCron.as_view(), name="cron-paypal"),
-    url(r"^cron/mojo", views_cron.MojoCron.as_view(), name="cron-mojo"),
     url(r"^cron/cron-gotit-using$", views_cron.ClearUsingGotitVoucherCron.as_view(), name="clear-using-gotit"),
     url(r"^cron/cron-gotit-used$", views_cron.ClearUsedGotitVoucherCron.as_view(), name="clear-used-gotit"),
     url(r"^cron/cron-unique-discount-code$", views_cron.ClearUsingCron.as_view(), name="clear-using-flag"),

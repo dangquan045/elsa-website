@@ -8,7 +8,6 @@ from django.utils import timezone
 
 from api.models import SuccessPayment
 from elsawebsite.discount_plan import ORDER_DESCRIPTION
-from elsawebsite.payment.local_payment import XenditNotify
 from elsawebsite.payment.paypal_payment import PayPal
 from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
 from elsawebsite.utils.voucher_util import product_code_to_product_type
@@ -23,7 +22,6 @@ def get_success_payment_cases(method, start_time, _id=''):
         rows = SuccessPayment.objects.filter(method=method, created__gt=_start_time)
     x = BasePaymentMultiVN()
     y = PayPal()
-    z = XenditNotify()
     lang_map = {
         'TH': 'th',
         'ID': 'id'
@@ -44,8 +42,6 @@ def get_success_payment_cases(method, start_time, _id=''):
         if method == 'paypal':
             y.send_email(customer_name, customer_email, voucher_list, discount_code, customer_country,
                         is_auto_redeem=False)
-        elif method == 'xendit':
-            z.send_email(customer_name, customer_email, voucher_list, discount_code, 'ID')
         else:
             x.send_email(customer_name, customer_email, voucher_list,
                          discount_code, customer_country,
