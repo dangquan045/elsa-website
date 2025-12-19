@@ -653,58 +653,21 @@ class ClearCRMLead(View):
     @pf.run_async_in_thread
     def handle(self):
         try:
-            start_time = tm.time()
-            insert_query = """insert into zohoelsa_leadshistory (id, membership, name, email, phone, lead_source, address, "CRMID", deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, data)
-select id, membership, substring(name, 1, 30), email, substring(phone, 1, 11), substring(lead_source, 1, 30), substring(address, 1, 100), "CRMID", deal_id, substring(utm_source, 1, 100), substring(utm_campaign, 1, 100), substring(utm_term, 1, 100), substring(utm_content, 1, 100), substring(facebook_adset, 1, 100), discount_code, created, extra_col, data from zohoelsa_leads zl
-where zl.created <= %s"""
             delete_query = """DELETE from zohoelsa_leads zl
 where zl.created <= %s"""
             today = timezone.now()
-            previous_week = today - timedelta(days=7)
+            previous_week = today - timedelta(days=1)
             query_params = [previous_week.strftime('%Y-%m-%d')]
             with transaction.atomic():
                 with connection.cursor() as cursor:
-                    cursor.execute(insert_query, query_params)
                     cursor.execute(delete_query, query_params)
-            stop_time = tm.time()
-            last_run = stop_time - start_time
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'Timing: {last_run}s', bcc_to_admins=False)
         except:
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'exception: {traceback.format_exc()}',
-                            bcc_to_admins=False)
+            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLead', f'exception: {traceback.format_exc()}', bcc_to_admins=False)
 
     def get(self, request):
         self.handle()
         return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
 
-
-class ClearCRMLeadFake(View):
-    @pf.run_async_in_thread
-    def handle(self):
-        try:
-            start_time = tm.time()
-            insert_query = """insert into zohoelsa_leadsfakehistory (id, membership, name, email, phone, lead_source, address, crmid_fake, deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, extra_crmid, flag, data)
-select id, membership, substring(name, 1, 30), email, substring(phone, 1, 11), lead_source, address, crmid_fake, deal_id, utm_source, utm_campaign, utm_term, utm_content, facebook_adset, discount_code, created, extra_col, extra_crmid, flag, data from zohoelsa_leadsfake zl
-where zl.created <= %s"""
-            delete_query = """DELETE from zohoelsa_leadsfake zl
-where zl.flag = %s"""
-            today = timezone.now()
-            previous_week = today - timedelta(days=30)
-            query_params = [previous_week.strftime('%Y-%m-%d')]
-            with transaction.atomic():
-                with connection.cursor() as cursor:
-                    cursor.execute(insert_query, query_params)
-                    cursor.execute(delete_query, [True])
-            stop_time = tm.time()
-            last_run = stop_time - start_time
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'Timing: {last_run}s', bcc_to_admins=False)
-        except:
-            email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearCRMLeadFake', f'exception: {traceback.format_exc()}',
-                            bcc_to_admins=False)
-
-    def get(self, request):
-        self.handle()
-        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
 
 class ClearPaymentFailCase(View):
     @pf.run_async_in_thread
@@ -726,148 +689,6 @@ class ClearPaymentFailCase(View):
                     logger.exception('ClearPaymentFailCase: failed to delete ZohoFailedConversion old records')
         except:
             email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearPaymentFailCase', f'exception: {traceback.format_exc()}', bcc_to_admins=False)
-
-    def get(self, request):
-        self.handle()
-        return HttpResponse(json.dumps({'status': 'called'}), content_type='application/json', status=200)
-
-
-class CRMInsertLeadFake(View):
-    @pf.run_async_in_thread
-    def handle(self):
-        try:
-            insert_query = f"""
-                SELECT
-                    id, membership as package, name, email, phone, lead_source, utm_source, utm_campaign, utm_term, utm_content, discount_code as prefix, data->>'Amount' as amount, data->>'Discount_Code_Selling_Price' as discount_code, data->>'Package_Name' as package_name, data->>'order_info' as amount_dict
-                FROM zohoelsa_leadsfake zlf
-                WHERE zlf.flag = %s
-                LIMIT 10
-            """
-
-            with transaction.atomic():
-                with connection.cursor() as cursor:
-                    cursor.execute(insert_query, [False])
-                    leads = cursor.fetchall()
-                    if not leads:
-                        return HttpResponse("No records to export.")
-                    with open(os.path.join(settings.MAIN_DIR, 'packages.json'), 'r') as _data:
-                        try:
-                            package_data = json.load(_data)
-                        except:
-                            return None
-                    if not package_data:
-                        ValueError("No package data from json!")
-
-                    for lead in leads:
-                        SUBFORM_DATA = {
-                            "Order_Information" : []
-                        }
-                        if lead[14]:
-                            record_id = lead[0]
-                            order_info = json.loads(lead[14])
-                            membership = lead[1]
-                            quantity_dict = break_quantity_memberships(membership)
-
-                            for package_name, amount in order_info.get("amount_dict", {}).items():
-                                quantity = quantity_dict.get(package_name)
-                                _amount = amount / quantity
-                                pre_data = {
-                                    "Created_By": "ELSA VIETNAM",
-                                    "Package_Name": package_data.get(package_name),
-                                    "Price": round(_amount, 2),
-                                    "Quantity": quantity,
-                                    "Total_Amount": amount
-                                }
-                                SUBFORM_DATA["Order_Information"].append(pre_data)
-
-                            crm_insert_data = {
-                                "data": [{
-                                    "Package": lead[1][0:120],
-                                    "Last_Name": lead[2],
-                                    "Email": lead[3],
-                                    "Phone": lead[4],
-                                    "Lead_Source": lead[5],
-                                    "UTM_Source": lead[6],
-                                    "UTM_Campaign": lead[7],
-                                    "UTM_Term": lead[8],
-                                    "UTM_Content": lead[9],
-                                    "Discount_Code_Selling_Price": lead[10],
-                                    "Amount": int(float(lead[11])),
-                                    "Discount_Code": lead[12],
-                                    "Package_Name": lead[13][0:120],
-                                    **SUBFORM_DATA
-                                }]
-                            }
-
-                            try:
-                                crm_id = create_lead_handler(crm_insert_data)
-
-                                if crm_id:
-                                    update_query = f"""
-                                        UPDATE zohoelsa_leadsfake
-                                        SET flag = TRUE
-                                        WHERE id = %s
-                                    """
-                                    cursor.execute(update_query, [record_id])
-
-                            except Exception as e:
-                                logger.exception(f'create crm lead fail {lead[0]}')
-                                raise e
-
-        except Exception as e:
-            raise e
-
-    def get(self, request):
-        self.handle()
-        return HttpResponse(json.dumps({"message": "API called."}), status=200)
-
-class AccessTradeCPQLCron(View):
-
-    @staticmethod
-    def is_qualified(reason):
-        # https://elsacorp.atlassian.net/browse/WB-1743
-        if reason.startswith('E2'):
-            return True
-        return False
-
-    @pf.run_async_in_thread
-    def handle(self):
-        rows = AccessTradeCPQLModel.get_cron_check_records()
-        if len(rows) < 1:
-            return
-        for row in rows:
-            crm_id = row.crm_lead_id
-            if row.qualified == 0:
-                try:
-                    lead_info = zoho.get_lead_by_lead_id(crm_id)
-                    json_data = json.loads(lead_info)["data"][0]
-                    row.qualified = 1 if self.is_qualified(json_data.get('CRM_Reason_V2')) else 0
-                    row.re_checked = row.re_checked + 1
-                    row.save()
-                except Exception as e:
-                    logger.exception(f'get_lead_by_lead_id {crm_id}')
-                    row.re_checked = row.re_checked + 1
-                    if row.update_history is not None:
-                        row.update_history.update({
-                            'get_crm_data': str(e)
-                        })
-                    else:
-                        row.update_history = {
-                            'get_crm_data': str(e)
-                        }
-                    row.save()
-                    continue
-
-            close = 'won' if row.qualified == 1 else 'lost'
-            try:
-                AccessTradeCPQL.close_order(row.crm_lead_id, close=close, conversion_id=row.accesstrade_conversion_id)
-            except Exception as e:
-                logger.exception('AccessTradeCPQLCron')
-                row.update_history.update({
-                    'close_order': str(e)
-                })
-                row.save()
-                raise ValueError(f'AccessTradeCPQLCron {row.transaction_id}: {e}')
 
     def get(self, request):
         self.handle()

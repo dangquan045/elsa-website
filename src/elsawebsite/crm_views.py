@@ -19,7 +19,7 @@ from api.models import ChatbotLead, OrderVAT, TrackingLeadSource
 from combo.models import Combo
 from configuration.data import configuration
 from elsawebsite.discount_plan import DiscountSecond
-from zohoelsa.models import Leads, LeadsGlobal, LeadsFake
+from zohoelsa.models import Leads, LeadsGlobal
 from . import utils
 from .payment.vietnam_payment import BasePaymentMultiVN
 from .utils import zoho, gsheet
@@ -368,31 +368,14 @@ class BaseLeadView(BasePaymentMultiVN):
             CRMID=kwargs.get('CRMID', '')
         )
         try:
-            logger.info(f"Sync lead to database {lead.id}")
+            logger.info(f"Sync lead to database {lead.CRMID}")
             lead.save()
         except Exception as e:
-            logger.error(f"Fail sync lead to database {lead.id}")
+            logger.error(f"Fail sync lead to database {lead.CRMID}")
             capture_exception(e)
 
         return lead
 
-    @staticmethod
-    def create_lead_fake(crm_id_fake, name, phone, email, lead_source, membership,
-                         facebook_adset='', utm_source='', utm_campaign='', utm_content='', utm_term='',
-                         gclid_field='', extra_crmid='', **kwargs):
-        lead = LeadsFake(
-            crmid_fake=crm_id_fake, email=email, name=name, phone=phone, membership=membership, lead_source=lead_source,
-            utm_source=utm_source, facebook_adset=facebook_adset, utm_campaign=utm_campaign,
-            utm_content=utm_content, utm_term=utm_term, extra_crmid=extra_crmid,
-            data={** kwargs, 'gclid_field': gclid_field}
-        )
-        try:
-            logger.info(f"Sync lead fake to database {lead.id}")
-            lead.save()
-        except Exception as e:
-            logger.error(f"Fail sync lead fake to database {str(e)}")
-
-        return lead
 
     @staticmethod
     def create_lead_crm(*args, **kwargs):
@@ -420,11 +403,10 @@ class BaseLeadView(BasePaymentMultiVN):
                   facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
                   post_data={}, query_dict={}, order_info={}, cookie={}, request_id=None,
                   **kwargs):
-        is_fake = True
         crm_id = request_id
-        user_ip = real_ip(request)
 
         if not self.not_allow_cod:
+            user_ip = real_ip(request)
             try:
                 lead = self.check_phone_submit(phone, email)
                 if lead:
@@ -444,34 +426,18 @@ class BaseLeadView(BasePaymentMultiVN):
                     crm_id = self.create_lead_crm(name=name, phone=phone, email=email, lead_source=lead_source,
                                                 membership=membership, post_data=post_data, query_dict=query_dict,
                                                 order_info=order_info, cookie=cookie, **kwargs)
-                is_fake = False
             except Exception as e:
                 logger.exception(f'create crm lead fail - request_id {request_id}')
                 capture_exception(e)
-                is_fake = True
             self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
                                     wtls=request.POST.get('web_tracking_lead_source', ''),
                                     user_ip=real_ip(request))
-            # save lead to database
-        if is_fake:
-            lead_fake = self.create_lead_fake(crm_id, name, phone, email, lead_source, membership,
-                                              facebook_adset, utm_source, utm_campaign, utm_content, utm_term,
-                                              gclid_field, 'NEW', **{'CRMID': crm_id, **kwargs, 'post_data': post_data,
-                                                                     'query_dict': query_dict, 'cookie': cookie,
-                                                                     'order_info': order_info, 'user_ip': user_ip})
-            try:
-                subject_email, from_email = f'CRM ID {crm_id} nonzoho', settings.EMAIL_HOST_USER
-                content_email = 'Create zoho lead fail. A fake lead record is saved to database. ' \
-                                'Contact developer to get infomation.'
-                to_emails = ('cs@elsanow.io', 'hung.vu@elasnow.io', 'tomia@elsanow.io')
-                pf.send_email_async(subject_email, content_email, from_email, to_emails)
-            except:
-                pass
 
-        # lead = self.create_lead_database(name, phone, email, lead_source, membership,
-        #                                  facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
-        #                                  **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,
-        #                                     'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
+            lead = self.create_lead_database(name, phone, email, lead_source, membership,
+                                        facebook_adset, utm_source, utm_campaign, utm_content, utm_term, gclid_field,
+                                        **{'CRMID': crm_id, **kwargs, 'post_data': post_data, 'query_dict': query_dict,
+                                        'cookie': cookie, 'order_info': order_info, 'user_ip': user_ip})
+
 
     def save_exchange_info(self, request_id, crm_id, query_dict={}, cookie={}, wtls=None, user_ip=''):
         # global EXCHANGE_CRM_MEM

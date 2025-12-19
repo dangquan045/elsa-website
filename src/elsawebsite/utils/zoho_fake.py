@@ -1,15 +1,9 @@
 import datetime
 import time
-import random
-import uuid
-import json
 from functools import wraps
 from contextlib import contextmanager
 
-import requests
 import logging
-from zohoelsa.models import LeadsFake
-from elsawebsite.exception import RefreshTokenError
 
 logger = logging.getLogger(__name__)
 
@@ -19,59 +13,6 @@ __all__ = ['convert_lead_to_deal', 'update_payment_deal_on_zoho', 'update_deal_o
             'update_lead_payment_method', 'update_crm_field_deal', 'update_crm_field_lead', 'get_deal_from_deal_zoho',
             'get_lead_by_lead_id', 'get_client_info', 'get_lead_owner'
         ]
-
-
-def _save_unknown_record(record_id, crm_data, data={}):
-    try:
-        if not data:
-            lead = LeadsFake(
-                crmid_fake=record_id,
-                data=crm_data,
-                # extra_crmid=json.dumps(data)
-            )
-        else:
-            lead = LeadsFake(
-                crmid_fake=record_id,
-                data=crm_data,
-                email=data.get('email', ''),
-                name=data.get('name', ''),
-                phone=data.get('phone', ''),
-                membership=data.get('membership', ''),
-                lead_source=data.get('lead_source', ''),
-                utm_source=data.get('utm_source', ''),
-                facebook_adset=data.get('facebook_adset', ''),
-                utm_campaign=data.get('utm_campaign', ''),
-                utm_content=data.get('utm_content', ''),
-                utm_term=data.get('utm_term', ''),
-                extra_crmid='UPDATE',
-            )
-        lead.save()
-    except Exception as e:
-        logger.error(f"Fail sync lead fake to database {str(e)}")
-        return False
-
-
-def _fake_handler(record_id, crm_data, more_data={}):
-    try:
-        lead_fake = LeadsFake.objects.get(crmid_fake=record_id)
-        payload_temp = lead_fake.data
-        if payload_temp:
-            payload_temp.update({
-                int(time.time()): crm_data
-            })
-        else:
-            payload_temp = {int(time.time()): crm_data}
-        lead_fake.data = payload_temp
-        lead_fake.save()
-    except LeadsFake.DoesNotExist:
-        if more_data:
-            payload_temp = {int(time.time()): crm_data}
-            _save_unknown_record(record_id, payload_temp, data=more_data)
-        #  else: do not save record without name/phone/...
-    except Exception as e:
-        logger.exception(f'convert_lead_to_deal with NONZOHO lead_id {record_id}')
-        return False
-    return True
 
 
 def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_list, **kwargs):
@@ -101,7 +42,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             }
         ]
     }
-    return _fake_handler(record_id, data)
+    return True
 
 
 def update_payment_deal_on_zoho(record_id, voucher_list, method):
@@ -123,7 +64,7 @@ def update_payment_deal_on_zoho(record_id, voucher_list, method):
             }
         ]
     }
-    return _fake_handler(record_id, data)
+    return True
 
 
 def update_deal_on_zoho(record_id, voucher_list):
@@ -145,7 +86,7 @@ def update_deal_on_zoho(record_id, voucher_list):
             }
         ]
     }
-    return _fake_handler(record_id, data)
+    return True
 
 
 def get_contact_id_from_deal_zoho(record_id):
@@ -159,7 +100,7 @@ def get_contact_id_from_deal_zoho(record_id):
         "url": url
     }
     contact_id = ''
-    return _fake_handler(record_id, data)
+    return True
 
 
 def update_lead_street(record_id, street):
@@ -171,7 +112,7 @@ def update_lead_street(record_id, street):
         "data": [{"Street": street, }],
         "wf_trigger": "true"
     }
-    return _fake_handler(record_id, data)
+    return True
 
 
 def update_lead_address(record_id, street, date, city='', district='', ward=''):
@@ -190,7 +131,7 @@ def update_lead_address(record_id, street, date, city='', district='', ward=''):
         }],
         "wf_trigger": "true"
     }
-    return _fake_handler(record_id, data)
+    return True
 
 
 def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token=''):
@@ -208,7 +149,7 @@ def update_shipment_status(crm_id, delivery_status, reason='', zoho_access_token
             ],
             "wf_trigger": "true"
         }
-        return _fake_handler(crm_id, data)
+        return True
 
 
 def update_crm_fields(crm_id, field_value, _type="LEAD", data={}):
@@ -223,7 +164,7 @@ def update_crm_fields(crm_id, field_value, _type="LEAD", data={}):
         "trigger": "update_crm_fields"
     }
 
-    return _fake_handler(crm_id, crm_data, more_data=data)
+    return True
 
 
 def update_crm_field(crm_id, field, value, _type="LEAD", data={}):
@@ -240,7 +181,7 @@ def update_crm_field(crm_id, field, value, _type="LEAD", data={}):
         "wf_trigger": "true"
     }
 
-    return _fake_handler(crm_id, data)
+    return True
 
 
 def update_lead_payment_method(record_id, payment_method):

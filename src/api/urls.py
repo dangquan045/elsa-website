@@ -67,9 +67,7 @@ urlpatterns = [
     url(r"^cron/hubspot-lead$", views_cron.HubSpotLeadCron.as_view(), name="hubspot-lead"),
     url(r"^cron/hubspot-deal$", views_cron.HubSpotDealCron.as_view(), name="hubspot-deal"),
     url(r"^cron/clear-crm-lead$", views_cron.ClearCRMLead.as_view(), name="clear-crm-lead"),
-    url(r"^cron/clear-crm-lead-fake$", views_cron.ClearCRMLeadFake.as_view(), name="clear-crm-lead-fake"),
     url(r"^cron/convert-lead$", views_cron.ZohoFailedConversionCron.as_view(), name="cron-zoho-convert-lead"),
-    url(r"^cron/insert-crm-lead-fake$", views_cron.CRMInsertLeadFake.as_view(), name="insert-crm-lead-fake"),
     url(r"^cron/yola-voucher-count$", views_cron.YolaVoucherCron.as_view(), name="yola-voucher-count"),
     url(r"^cron/clear-payment-fail$", views_cron.ClearPaymentFailCase.as_view(), name="clear_payment_fail"),
     # -------------------------------
