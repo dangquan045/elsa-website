@@ -103,11 +103,6 @@ class Leads(LeadsAbstract):
 		]
 
 
-class LeadsHistory(LeadsAbstract):
-	class Meta:
-		pass
-
-
 # leads Fake when call CRM fail
 # TODO: using it to save all submitted data even if call CRM successful
 class LeadsFakeAbstract(models.Model):
@@ -175,20 +170,6 @@ class LeadsFakeAbstract(models.Model):
 			}
 		except:
 			return {}
-
-
-class LeadsFake(LeadsFakeAbstract):
-	class Meta:
-		pass
-		# indexes = [
-		# 	models.Index(fields=['email'], name='lead_fake_email_idx'),
-		# 	models.Index(fields=['crmid_fake'], name='lead_crmid_fake_idx'),
-		# ]
-
-
-class LeadsFakeHistory(LeadsFakeAbstract):
-	class Meta:
-		pass
 
 
 class LeadsGlobalAbstract(models.Model):

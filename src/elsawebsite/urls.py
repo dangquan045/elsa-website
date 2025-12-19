@@ -50,7 +50,6 @@ urlpatterns = [
     url(r'^sa/', include('speech_analyzer.urls')),
     url(r'^combo/', include('combo.urls')),
     url(r'^config/', include('configuration.urls')),
-    url(r'^zohoelsa/', include('zohoelsa.urls')),
     # url(r"^youglish$", views.Youglish.as_view(), name="youglish"),
     url(r'^promo/', include('elsawebsite.urls_promo')),
     url(r'^for-elsa-check-only/', include('elsawebsite.urls_promo_to_check')),
