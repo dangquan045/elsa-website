@@ -322,16 +322,6 @@ class FreeVoucher(FreeVoucherO):
         ]
 
 
-class FreeVoucherAll(FreeVoucherO):
-    sms_prefix = 'covallv'
-
-    class Meta:
-        indexes = [
-            models.Index(fields=['phone'], name='all_phone_idx'),
-            models.Index(fields=['email'], name='all_email_idx'),
-        ]
-
-
 def get_model(prefix):
     return FreeVoucher
 
