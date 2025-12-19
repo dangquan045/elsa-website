@@ -13,8 +13,6 @@ from django.conf import settings
 from django.utils import timezone
 import pytz
 import requests
-from instamojo_wrapper import Instamojo
-import xendit
 import time
 
 from elsawebsite.utils.vnpay import VNPAY
@@ -23,7 +21,7 @@ from elsawebsite.elsa_dw.paypal.auth import token_handler
 from helper import profile as pf
 from elsawebsite.utils import zoho, s3, voucher_util
 
-from payoo.models import PayooOrder, MomoOrder, PaypalOrder, MojoOrder, PayooOrder2, XenditOrder, PaymentOrder, \
+from payoo.models import PayooOrder, MomoOrder, PaypalOrder, PayooOrder2, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
     My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder, PaypalHongkongOrder, \
     PaypalBrazilOrder, PaypalJapanOrder, AfteeTaiwanOrder, PagSeguroOrder
@@ -204,16 +202,6 @@ class PayPalTweak(Tweak2):
     def break_info(combine):
         _ = base64.b64decode(combine.encode('utf-8')).decode('utf-8')
         return _.split('__')
-
-
-class MojoTweak(Tweak2):
-    _model = MojoOrder
-    _prefix = settings.INSTAMOJO_METHOD
-
-
-class XenditTweak(Tweak2):
-    _model = XenditOrder
-    _prefix = settings.XENDIT_METHOD
 
 
 class StripeSubTweak(Tweak2):
@@ -1718,92 +1706,6 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
         data['q'] = base64.b64encode(q.encode()).decode()
         data['amount'] = amount
     return data
-
-
-def get_mojo_client():
-    _ = dict(api_key=settings.MOJO_API_KEY,
-             auth_token=settings.MOJO_AUTH_TOKEN)
-    if settings.ENVIRON in ['DEV', 'STG']:
-        _.update(endpoint='https://test.instamojo.com/api/1.1/')
-    return Instamojo(**_)
-
-
-def get_mojo_payment(request_id):
-    api = get_mojo_client()
-    return api.payment_request_status(request_id)
-
-
-def generate_mojo_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                      data_type='LEAD', price_reducing_code='', lead_source=''):
-    amount = max(float(amount), 0)
-
-    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/mojo"
-    notify_url = f"{settings.DOMAIN}/payment/notify_mojo"
-
-    api = get_mojo_client()
-    response = api.payment_request_create(
-        amount=amount,
-        purpose=order_info,
-        send_email=True if email else False,
-        email=email,
-        buyer_name=name,
-        redirect_url=return_url,
-        webhook=notify_url,
-        allow_repeated_payments=False
-    )
-    order_id = response['payment_request']['id']  # saving? (order_id, membership?)
-    request_id = MojoTweak.combine_info(crm_id, membership, phone, email, discount_code,
-                                        price_reducing_code, data_type,
-                                        name, lead_source)
-
-    order_no = MojoTweak.create_order_no(order_id, session=request_id, )
-    # using new table?
-    return response['payment_request']['longurl']
-
-
-def get_xendit_client():
-    x = xendit.Xendit(api_key=settings.XENDIT_API_KEY)
-    return x.Invoice
-
-
-def get_xendit_payment(invoice_id):
-    Invoice = get_xendit_client()
-    return Invoice.get(
-        invoice_id=invoice_id,
-    ).__dict__
-
-
-def generate_xendit_url(crm_id, membership, amount, order_info, discount_code, email, phone, name,
-                        data_type='LEAD', price_reducing_code='', lead_source=''):
-    amount = max(float(amount), 0)
-
-    return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/xendit?crm_id={crm_id}"
-    notify_url = f"{settings.DOMAIN}/payment/notify_xendit"
-    # failure_redirect_url= f"{settings.DOMAIN}/payment/xendit-failure?crm_id={crm_id}"
-
-    Invoice = get_xendit_client()
-    invoice = Invoice.create(
-        external_id=crm_id,
-        amount=amount,
-        payer_email=email,
-        description=order_info,
-        should_send_email=True if email else False,  # email the customer when an invoice is created, paid, or expired
-        success_redirect_url=return_url,
-        # failure_redirect_url=failure_redirect_url,
-        # invoice_duration=86400, # seconds
-        # reminder_time_unit='hours',
-        # reminder_time=8,  # Signifies when a reminder notification will be sent before the invoice expires.
-    )
-    # print(invoice)
-    order_id = invoice.id  # saving? (order_id, membership?)
-    # crm_id = invoice['external_id']
-    request_id = XenditTweak.combine_info(order_id, membership, phone, email, discount_code,
-                                          price_reducing_code, data_type,
-                                          name, lead_source)
-
-    order_no = XenditTweak.create_order_no(crm_id, session=request_id, )
-    # using new table?
-    return invoice.invoice_url
 
 
 def generate_stripe_sub_order(amount_order, order_description, membership, name, phone, email, crm_id,

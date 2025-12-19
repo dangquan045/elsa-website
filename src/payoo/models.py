@@ -56,14 +56,6 @@ class PaypalOrder(PaymentOrder):
     pass
 
 
-class MojoOrder(PaymentOrder):
-    pass
-
-
-class XenditOrder(PaymentOrder):
-    pass
-
-
 class StripeSubOrder(PaymentOrder):
     pass
 

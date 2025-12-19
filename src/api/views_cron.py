@@ -12,12 +12,11 @@ from django.utils import timezone
 from django.views import View
 from django.db import connection, transaction
 
-from api.models import Gsheet, PaypalPayment, MojoPayment, ZohoFailedConversion
+from api.models import Gsheet, PaypalPayment, ZohoFailedConversion
 from api.models_yola import YolaActivationCode
 from configuration.data import configuration, CONFIGURATION_DEV
 from discount.models import UniqueDiscountCode, GotitDiscountCode
 from elsawebsite.discount_plan import DiscountSecond
-from elsawebsite.payment.local_payment import MojoReturn
 from elsawebsite.payment.paypal_payment import PayPal
 from elsawebsite.utils import email, s3, voucher_util, payment_portal, zoho
 from elsawebsite.utils.gsheet import GsheetWriter
@@ -174,50 +173,6 @@ class CleanCron(View):
             logger.exception(f'Cronjob: drop_inactive_replica')
         # logger.info(f'Finish cronjob: clearsessions {_}')
         return HttpResponse(json.dumps(_), content_type='application/json', status=200)
-
-
-class MojoCron(MojoReturn):
-    def get(self, request):
-        logger.info('Start mojo cronjob')
-        rows = MojoPayment.get_cases()
-        if len(rows) < 1:
-            return HttpResponse(json.dumps({
-                'job': 'finish',
-            }), content_type='application/json', status=200)
-        for row in rows:
-            row.handled = True
-            row.save()
-            try:
-                self.handle(row)
-            except Exception as e:
-                logger.exception('Paypal Cronjob')
-                raise ValueError(f'Paypal Cronjob {row.transaction_id}: {e}')
-
-        return HttpResponse(json.dumps({
-            'job': 'finish',
-        }), content_type='application/json', status=200)
-
-    def handle(self, row):
-        if row.voucher:
-            return HttpResponse('[done]')
-        payment_request_id = row.transaction_id
-        try:
-            voucher = voucher_util.get_voucher_list(payment_request_id)
-            if voucher:
-                row.voucher = ','.join(voucher)
-                row.save()
-                return HttpResponse('[done]')
-        except:
-            pass
-        payment_info = row.data.get('payment_info')
-        if payment_info and payment_info.get('success'):
-            if payment_info.get('payment_request', {}).get('status') != 'Completed':
-                payment_info = payment_portal.get_mojo_payment(payment_request_id)
-        voucher_list = self.handle_voucher(payment_request_id, payment_info)
-        if voucher_list:
-            row.voucher = ','.join(voucher_list)
-            row.save()
-        return HttpResponse('[done]')
 
 
 class PaypalCron(PayPal):

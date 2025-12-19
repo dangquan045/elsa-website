@@ -1190,54 +1190,6 @@ class DiscountAPIFundiin(DiscountMultiAPI):
         }
 
 
-class DiscountAPIMojo(DiscountMultiAPI):
-    default_currency = 'inr'
-    prefix_default = 'INFIN'
-    return_key = 'mojo_url'
-
-    @staticmethod
-    def generate_url_function(*args, **kwargs):
-        return payment_portal.generate_mojo_url(*args, **kwargs)
-
-    def generate_payment_params(self, is_valid, new_price, order_description, data):
-        if is_valid:
-            amt = new_price
-        else:
-            amt = data['price']
-
-        amt = two_decimal_number(amt)
-        crm_id = data["crm_id"]
-        if not crm_id:
-            crm_id = f"{settings.NON_ZOHO_PREFIX}{uuid.uuid4()}"
-        if data['web_tracking_lead_source']:
-            self.save_web_tracking_lead_source(crm_id, data['web_tracking_lead_source'],
-                                               **{key: data[key] for key in data if
-                                                  key not in ['crm_id', 'web_tracking_lead_source']})
-
-        membership = data.get('membership', '')
-        email = data.get('email', '')  # TODO: decide to ask for email or not
-        name = data.get('name', '')
-        phone = data.get('phone', '')
-        discount_code = data.get('discount_code') or self.prefix_default
-        _type = data.get('type', 'LEAD')
-        lead_source = data.get('lead_source', '')
-        pay_url = self.generate_url_function(crm_id, membership, amt, order_description,
-                                             discount_code, email, phone, name, _type, lead_source=lead_source,
-                                             )
-        self.mark_using_unique_internal_voucher(data['voucher'])
-        return {self.return_key: pay_url}
-
-
-class DiscountAPIXendit(DiscountAPIMojo):
-    default_currency = 'IDR'  # TODO: using IDR instead of Rp
-    prefix_default = 'INFID'
-    return_key = 'pay_url'
-
-    @staticmethod
-    def generate_url_function(*args, **kwargs):
-        return payment_portal.generate_xendit_url(*args, **kwargs)
-
-
 class MomoUrlDiscount(DiscountMultiAPI):
     http_method_names = ['get']
     payment_method = 'momo'

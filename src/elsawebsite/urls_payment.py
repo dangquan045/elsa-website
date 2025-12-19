@@ -3,18 +3,10 @@ from django.contrib.auth.decorators import login_required
 
 from api import views_fundiin
 from elsawebsite import crm_views, landing_views_vn
-from elsawebsite.payment import stripe_payment, local_payment, paypal_payment, vietnam_payment, voucher_discount_api
+from elsawebsite.payment import stripe_payment, paypal_payment, vietnam_payment, voucher_discount_api
 from elsawebsite import landing_views
 
 urlpatterns = [
-    # other country payment
-    url(r"^get-mojo-url$", local_payment.MojoUrl.as_view(), name="get-mojo-url"),
-    url(r"^get-xendit-url$", local_payment.XenditUrl.as_view(), name="get-xendit-url"),
-    url(r"^notify_mojo$", local_payment.MojoNotify.as_view(), name="notify_mojo_post"),
-    url(r"^notify_xendit$", local_payment.XenditNotify.as_view(), name="notify_xendit_post"),
-    url(r"^new-payment/thank-you/mojo", local_payment.MojoReturn.as_view(), name="return_mojo_get"),
-    url(r"^new-payment/thank-you/xendit", local_payment.XenditNotify.as_view(), name="return_xendit_get"),
-
     # Stripe
     url(r"^get-stripe-sub_order$", stripe_payment.StripeSubOrder.as_view(), name="get-stripe-sub_order"),
     url(r"^check-discount-stripe-onetime", stripe_payment.StripeOnetimeOrder.as_view(), name="check-discount-stripe"),
@@ -141,8 +133,6 @@ urlpatterns = [
     url(r"^check-discount-postpaid-momo$", voucher_discount_api.DiscountMomoPostPaid.as_view(),
         name="check-discount-postpaid-momo"),
     url(r"^check-discount-paypal$", voucher_discount_api.DiscountAPIPaypal.as_view(), name="check-discount-paypal"),
-    url(r"^check-discount-mojo$", voucher_discount_api.DiscountAPIMojo.as_view(), name="check-discount-mojo"),
-    url(r"^check-discount-xendit$", voucher_discount_api.DiscountAPIXendit.as_view(), name="check-discount-xendit"),
     url(r"^check-discount-qr$", voucher_discount_api.DiscountPayooQRCode.as_view(), name="check-discount-qr"),
     url(r"^check-discount-fundiin$", voucher_discount_api.DiscountAPIFundiin.as_view(), name="check-discount-fundiin"),
     url(r"^get-momo-url-discount$", voucher_discount_api.MomoUrlDiscount.as_view(), name="get-momo-url-discount"),
