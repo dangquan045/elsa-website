@@ -1438,9 +1438,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                         price_reducing_code=price_reducing_code, package_dict=package_dict,
                                         lead_source=lead_source, order_id=order_no)
 
-            hidden_email = hidden_email(customer_email)
+            _email = hidden_email(customer_email)
             self.save_payment(crm_id, lead_source, method.lower(),
-                              user_info={'name': customer_name, 'email': hidden_email, 'phone': phone,
+                              user_info={'name': customer_name, 'email': _email, 'phone': phone,
                                          'type': _type, 'country': customer_country},
                               payment_info=payment_info,
                               discount_info={'voucher': voucher_list_and_external_code, 'membership': membership,
@@ -1639,9 +1639,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                     price_reducing_code='', package_dict=package_dict,
                                     lead_source=lead_source, order_id=order_no)
 
-        hidden_email = hidden_email(customer_email)
+        _email = hidden_email(customer_email)
         self.save_payment(crm_id, lead_source, method.lower(),
-                            user_info={'name': customer_name, 'email': hidden_email, 'phone': phone,
+                            user_info={'name': customer_name, 'email': _email, 'phone': phone,
                                         'type': _type, 'country': customer_country},
                             payment_info=payment_info,
                             discount_info={'voucher': [], 'membership': membership,
