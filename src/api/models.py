@@ -484,48 +484,6 @@ class ElsaModel(models.Model):
         return cls.objects.update_or_create(defaults=model_data, **unique_data)
 
 
-class Referral(ElsaModel):
-    unique_fields = ['referral_id']
-    user_id = models.CharField(max_length=100)
-    referral_id = models.CharField(max_length=160, unique=True)
-
-    @classmethod
-    def new(cls, **kwargs):
-        fields = ['user_id', 'referral_id']
-        return cls._new(fields, **kwargs)
-
-    @classmethod
-    def get_or_create(cls, **kwargs):
-        fields = ['user_id', 'referral_id']
-        return cls._get_or_create(fields, **kwargs)
-
-    @classmethod
-    def get_referral_link(cls, user_id):
-        referral = cls.objects.get(user_id=user_id)
-        return referral.data.get('referral_link', '')
-
-
-class ReferralPayment(ElsaModel):
-    crm_id = models.CharField(max_length=160)
-    referral_id = models.CharField(max_length=160)
-
-    @classmethod
-    def new(cls, **kwargs):
-        fields = ['crm_id', 'referral_id']
-        return cls._new(fields, **kwargs)
-
-
-class PaypalPending(ElsaModel):
-    unique_fields = ['tx']
-    url = models.CharField(max_length=500, null=True)
-    email = models.CharField(max_length=160, null=True)
-    tx = models.CharField(max_length=160, unique=True, default='1')
-
-    @classmethod
-    def get_or_create(cls, **kwargs):
-        fields = ['url', 'email', 'tx']
-        return cls._get_or_create(fields, **kwargs)
-
 class PaymentFailCases(ElsaModel):
     unique_fields = ['tx']
     email = models.CharField(max_length=160, null=True)

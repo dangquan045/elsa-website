@@ -84,7 +84,6 @@ urlpatterns = [
     # url(r"^vip-waiting-email-tmp$", views_campaign.VipWaittingEmailTmp.as_view(), name="vip-waiting-email-tmp"),
     # url(r"^campaign/registration$", views_campaign.registerCampaign.as_view(), name="campaign-registration"),
     # url(r"^campaign/bonus-entry$", views_campaign.BonusEntry.as_view(), name="campaign-bonus-entry"),
-    # url(r"^campaign/referral-count$", views_campaign.ReferralCount.as_view(), name="campaign-referral-count"),
     # url(r"^campaign/invite-friend-email$", views_campaign.EmailInviteFriend.as_view(), name="invite-friend-email"),
     # url(r"^campaign/invite-friend-tmp$", views_campaign.EmailInviteFriendTmp.as_view(), name="invite-friend-tmp"),
     # url(r"^campaign/k12$", views_campaign.registerCampaignK12.as_view(), name="campaign-registration"),

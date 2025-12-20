@@ -9,7 +9,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from django.shortcuts import render
 
-from api.models import PaypalPending, PaypalPayment, Subscription, TrackingLeadSource, PaypalUnverified
+from api.models import PaypalPayment, Subscription, TrackingLeadSource, PaypalUnverified
 from discount.models import DiscountCode
 from elsawebsite.discount_plan import DiscountFirst, DiscountSecond, PACKAGES
 from elsawebsite.payment.base import BaseVoucherPayment
@@ -111,15 +111,6 @@ class NewPayPal(BaseVoucherPayment):
     def saving_unverified_payment(self, tx, url, paypal_data):
         customer_email = paypal_data.get('payer_email').replace('%40', '@')
         PaypalUnverified.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
-
-    @pf.run_async_in_thread
-    def saving_pending_payment(self, tx, url, paypal_data):
-        customer_email = paypal_data.get('payer_email', None)
-        if customer_email is None:
-            customer_email = paypal_data.get("payer", {}).get("email_address", "")
-        if customer_email:
-            email_address = customer_email.replace('%40', '@')
-            PaypalPending.get_or_create(tx=tx, url=url, email=customer_email, data=paypal_data)
 
     def is_match(self, paypal_data, amt, order_no, membership, currency, signature, is_notify=False):
         """
@@ -524,12 +515,6 @@ class PayPal(NewPayPal):
             # return self.fail_case(request)
 
         status = request.GET.get('st')
-        if status == 'Pending' or paypal_data.get('payment_status') == 'Pending':
-            # if settings.ENVIRON == 'PROD':
-            #     email.send_mail_async(settings.ADMIN_MAILS,
-            #                           'Pending Payment',
-            #                           f'Request: {request.META.get("RAW_URI")} \n \nData: {paypal_data}', bcc_to_admins=False)
-            self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
         if status != 'Completed' and paypal_data.get('payment_status') != 'Completed':
             return self.fail_case(request)
         # if not paypal_data or response_status != 'SUCCESS':
@@ -669,7 +654,7 @@ class PayPal(NewPayPal):
                           user_info={'name': name, 'email': customer_email, 'country': customer_country,
                                      'language': language},
                           payment_info={'data': paypal_data},
-                          discount_info={'voucher': voucher_list, 'membership': membership, 
+                          discount_info={'voucher': voucher_list, 'membership': membership,
                                          'amount': amt,
                                          'currency': currency,
                                          'usd': usd_amount,
@@ -720,7 +705,6 @@ class PaypalNotify(NewPayPal):
             email.send_mail_async([*settings.ADMIN_MAILS, "cs@elsanow.io"], f"Paypal case {paypal_data.get('case_type')}",
                                   f'{paypal_data}', bcc_to_admins=False)
         if paypal_data.get('payment_status') == 'Pending':
-            self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
             issue = 'pending'
         if paypal_data.get('payment_status') != 'Completed':
             return HttpResponse(f"payment_status invalid: {paypal_data.get('payment_status')}")
