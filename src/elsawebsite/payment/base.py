@@ -20,7 +20,7 @@ from elsawebsite.utils.s3 import Converter
 from elsawebsite.utils.voucher_util import product_code_to_product_type
 from helper import profile as pf
 
-from api.models import SuccessPayment, TrackingLeadSource, Referral, ReferralPayment, Subscription
+from api.models import SuccessPayment, TrackingLeadSource, Subscription
 from elsawebsite.utils import gsheet, voucher_util, payment_portal
 from elsawebsite.utils import email as email_sender
 
@@ -102,22 +102,6 @@ class BasePayment(View, Converter):
         if not web_tracking_lead_source:
             web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
             campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
-        if web_tracking_lead_source.startswith('REFERRAL_'):
-            referral_id = web_tracking_lead_source[9:]
-            campaign_info['lead_source'] = 'REFERRAL'
-            campaign_info['referral_id'] = referral_id
-            try:
-                referral_link = Referral.get_referral_link(referral_id)
-                ReferralPayment.new(crm_id=crm_id, referral_id=referral_id,
-                                    email=user_info.get('email'), phone=user_info.get('phone'),
-                                    membership=discount_info.get('membership'),
-                                    amount=discount_info.get('amount'),
-                                    currency=discount_info.get('currency', 'USD'),
-                                    voucher=discount_info.get('voucher', [''])[0],
-                                    referral_link=referral_link,
-                                    )
-            except:
-                logger.error('saving referral payment fail')
 
     @pf.run_async_in_thread
     def save_payment(self, crm_id, lead_source, method, user_info, payment_info, discount_info, campaign_info,

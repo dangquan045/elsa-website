@@ -17,7 +17,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 from django.template.loader import get_template
 
-from api.models import SuccessPayment, Referral, ReferralPayment, OrderVAT, PaymentFailCases
+from api.models import SuccessPayment, OrderVAT, PaymentFailCases
 from api.models_campaign import CampaignK12Registration, CampaignK12EntryIDs
 from api.models_yola import YolaActivationCode
 from combo.models import Combo, BasicProductType
@@ -1003,22 +1003,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             if not web_tracking_lead_source:
                 web_tracking_lead_source = self.get_web_tracking_lead_source(lead_id)
                 campaign_info['web_tracking_lead_source'] = web_tracking_lead_source
-            if web_tracking_lead_source.startswith('REFERRAL_'):
-                referral_id = web_tracking_lead_source[9:]
-                campaign_info['lead_source'] = 'REFERRAL'
-                campaign_info['referral_id'] = referral_id
-                try:
-                    referral_link = Referral.get_referral_link(referral_id)
-                    ReferralPayment.new(crm_id=crm_id, referral_id=referral_id,
-                                        email=user_info.get('email'), phone=user_info.get('phone'),
-                                        membership=discount_info.get('membership'),
-                                        amount=discount_info.get('amount'),
-                                        currency=discount_info.get('currency', 'USD'),
-                                        voucher=discount_info.get('voucher', [''])[0],
-                                        referral_link=referral_link,
-                                        )
-                except:
-                    logger.error('saving referral payment fail')
+
             user_info['crm_id'] = crm_id
             payment_info['method'] = method
             if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
@@ -2713,7 +2698,6 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
         _status = data_post.get(self._status_key, "")
         if _status == "PENDING":
             txd_id = data_post.get("id", "")
-            NewPayPal.saving_pending_payment(self, tx=txd_id, url=request.META.get("RAW_URI", request.path), paypal_data=data_post)
             logger.warning(f"Paypal pending reason: {data_post.get('status_details', {})}")
             return {}
         if _status != self._expected_status[0]:

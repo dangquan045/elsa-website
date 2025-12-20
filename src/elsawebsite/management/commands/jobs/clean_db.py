@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from zohoelsa.models import Leads, LeadsGlobal
 from api.models import ChatbotLead
-from api.models import Gsheet, PaypalPending
+from api.models import Gsheet
 from api.models import SuccessPayment
 from dhl.models import Shipment
 from payoo.models import PayooOrder
@@ -33,9 +33,6 @@ class Clean:
 
     def clean_unique_discount_code(self):
         UniqueDiscountCode.objects.filter(used=True).delete()
-
-    def clean_paypal_pending(self):
-        PaypalPending.objects.filter(updated__lt=timezone.now() - timedelta(weeks=8)).delete()
 
 
 class Command(BaseCommand):

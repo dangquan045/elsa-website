@@ -74,7 +74,6 @@ class CheckPaypal(NewPayPal):
             if paypal_data.get('payment_status') == 'Pending':
                 email.send_mail_async(settings.ADMIN_MAILS, 'b2b paypal case need to check payment_status',
                                       f'{paypal_data} {order_id}', bcc_to_admins=False)
-                self.saving_pending_payment(tx, request.META.get("RAW_URI", request.path), paypal_data)
                 obj.status = 'Pending'
                 obj.transaction_id = transaction_id
                 obj.save()

@@ -245,8 +245,9 @@ class StripeSubNotify(BaseStripePayment):
                                    price_reducing_code=price_reducing_code, method=method, lead_source=lead_source,
                                    package_dict=package_dict, country=customer_country, language=language, )
         notification_data = kwargs.get('notification_data', {})
+        _email = email_sender.hidden_email(customer_email)
         self.save_payment(crm_id, lead_source, method.lower(),
-                          user_info={'name': customer_name, 'email': customer_email, 'phone': phone,
+                          user_info={'name': customer_name, 'email': _email, 'phone': phone,
                                      'type': _type, 'country': customer_country, 'language':language},
                           payment_info={'data': payment_info, 'notification_data': notification_data,
                                         'web_order_no': order_no,
@@ -699,8 +700,9 @@ class StripeNotify(BaseStripePayment):
                                            membership, usd_amount, formatted_date=formatted_date, device=device,
                                            method=self._method, package_dict=package_dict, lead_source=lead_source,
                                            country=country, language=language,)
+                _email = email_sender.hidden_email(c_email)
                 self.save_payment(crm_id=crm_id, lead_source=lead_source, method=self._method,
-                                  user_info={'email': c_email, 'country': country, 'language': language},
+                                  user_info={'email': _email, 'country': country, 'language': language},
                                   payment_info={'data': payment_info,
                                                 'notification_data': body,
                                                 'web_order_no': order_no,
