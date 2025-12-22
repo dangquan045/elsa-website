@@ -537,6 +537,7 @@ class DiscountAPI(BaseLeadView):
                 obj = data
                 obj['price_reducing_code'] = data['voucher']
                 obj.pop('voucher', None)
+                obj.pop('email', None)
                 signature = PhoneVerificationExternalVoucher.send_sms_code(**data)
 
                 return {
