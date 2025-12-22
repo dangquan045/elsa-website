@@ -24,11 +24,11 @@ from . import utils
 from .payment.vietnam_payment import BasePaymentMultiVN
 from .utils import zoho, gsheet
 from helper import profile as pf
-from elsawebsite.utils import get_ip
 from elsawebsite.utils.zoho_helpers import email_validator, check_phone
 from elsawebsite.utils.redis import mem_cache as EXCHANGE_CRM_MEM
 from elsawebsite.utils.currency_format import currency_mapping
-from elsawebsite.utils import s3
+from elsawebsite.utils.email import hidden_email
+from elsawebsite.utils import s3, get_ip
 from elsawebsite.settings import CRM_DEAL_CACHE_KEY_PREFIX, CRM_LEAD_CACHE_KEY_PREFIX
 from .utils.province import get_vn_provinces
 from .utils.throttling import real_ip
@@ -1099,6 +1099,8 @@ class AjaxVat(BaseLeadView):
     def post(self, request):
         print("CALL AJAX VAT")
         data = request.POST.dict()
+        if 'email' in data:
+            data['email'] = hidden_email(data['email'])
         try:
             OrderVAT.update_or_create(**data)
             return HttpResponse(json.dumps({}), content_type='application/json')

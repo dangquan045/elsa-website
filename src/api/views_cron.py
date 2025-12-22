@@ -315,12 +315,18 @@ class ZohoFailedConversionCron(View):
                 kwargs_auth = json.loads(row.kwargs) if row.kwargs else {}
                 try:
                     func(*args, **kwargs_auth)
-                    row.mark_attempt(success=True)
+                    # Delete successful row instead of marking it as succeeded
+                    row_id = row.id
+                    try:
+                        row.delete()
+                    except Exception:
+                        logger.exception(f'Failed to delete ZohoFailedConversion id {row.id} after successful processing')
+                    reprocessed.append(row_id)
+                    continue
                 except Exception as e:
                     row.mark_attempt(success=False, reason=str(e))
                     logger.exception(f'ZohoFailedConversion cronjob failed running {row.function} for id {row.id}')
                     continue
-                reprocessed.append(row.id)
             except Exception as e:
                 logger.exception(f'Unexpected error processing ZohoFailedConversion id {row.id}\n{e}')
                 continue
@@ -359,13 +365,6 @@ class ClearPaymentFailCase(View):
             with transaction.atomic():
                 with connection.cursor() as cursor:
                     cursor.execute(delete_query, query_params)
-                # Also clear Zoho failed conversion cases older than 15 days
-                try:
-                    previous_15_days = today - timedelta(days=15)
-                    deleted_count, _ = ZohoFailedConversion.objects.filter(created__lte=previous_15_days).delete()
-                    logger.info(f'ClearPaymentFailCase: deleted {deleted_count} ZohoFailedConversion cases older than {previous_15_days}')
-                except Exception:
-                    logger.exception('ClearPaymentFailCase: failed to delete ZohoFailedConversion old records')
         except:
             email.send_mail(settings.ADMIN_MAILS, '[CRON] ClearPaymentFailCase', f'exception: {traceback.format_exc()}', bcc_to_admins=False)
 
