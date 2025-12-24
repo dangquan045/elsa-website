@@ -1099,8 +1099,6 @@ class AjaxVat(BaseLeadView):
     def post(self, request):
         print("CALL AJAX VAT")
         data = request.POST.dict()
-        if 'email' in data:
-            data['email'] = hidden_email(data['email'])
         try:
             OrderVAT.update_or_create(**data)
             return HttpResponse(json.dumps({}), content_type='application/json')
