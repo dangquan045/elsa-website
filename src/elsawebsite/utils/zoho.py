@@ -117,6 +117,8 @@ def break_quantity_memberships(membership):
 
 
 def break_quantity_package_sold(package_sold):
+    if not package_sold:
+        return {}
     _memberships = package_sold.split(' + ')
     memberships = {}
     for _ in _memberships:
@@ -593,6 +595,8 @@ def get_info_from_contact_zoho(contact_id):
 def package_sold_to_membership(package_sold, allow_multiple_package=True) -> str:
     membership = 'lifetime_membership'
     _package_solds = break_quantity_package_sold(package_sold)
+    if len(_package_solds) == 0:
+        return membership
     memberships = {}
     for package_sold in _package_solds:
         membership = zoho_helpers.QUANTITY_PACKAGES_NAME.get(package_sold.lower())
