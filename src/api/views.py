@@ -1685,24 +1685,27 @@ class PhoneVerification(BasePaymentMultiVN):
 class PhoneVerificationExternalVoucher(PhoneVerification):
     @staticmethod
     def send_sms_code(**kwargs):
-        phone = kwargs['phone']
-        discount_code = kwargs['discount_code']
-        membership = kwargs['membership']
-        # one number be sent sms only one time
-        sms_number = FreeVoucherPhoneLimit.get_sms_number(phone, discount_code, membership)
-        if not sms_number:
-            sms_number = random.randint(10000, 100000)
-            try:
-                format_phone = utils.SMS.format_vn_phone(phone)
-                if format_phone:
-                    utils.SMS.send_sms(format_phone, f"ELSA verification number {sms_number}")
-            except:
-                logger.exception('send sms error')
-            FreeVoucherPhoneLimit.new(campaign=discount_code,
-                                      sms_number=sms_number,
-                                      **kwargs)
-        signature = payment_portal.PayPalTweak.sign(f"{discount_code}_{sms_number}_{phone}_{membership}")
-        return signature
+        try:
+            phone = kwargs['phone']
+            discount_code = kwargs['discount_code']
+            membership = kwargs['membership']
+            # one number be sent sms only one time
+            sms_number = FreeVoucherPhoneLimit.get_sms_number(phone, discount_code, membership)
+            if not sms_number:
+                sms_number = random.randint(10000, 100000)
+                try:
+                    format_phone = utils.SMS.format_vn_phone(phone)
+                    if format_phone:
+                        utils.SMS.send_sms(format_phone, f"ELSA verification number {sms_number}")
+                except:
+                    logger.exception('send sms error')
+                FreeVoucherPhoneLimit.new(campaign=discount_code,
+                                        sms_number=sms_number,
+                                        **kwargs)
+            signature = payment_portal.PayPalTweak.sign(f"{discount_code}_{sms_number}_{phone}_{membership}")
+            return signature
+        except Exception as e:
+            raise e
 
     def gen_vouchers(self, phone, discount_code, membership, discount_second=None):
         row = FreeVoucherPhoneLimit.get(phone=phone, campaign=discount_code, membership=membership)
