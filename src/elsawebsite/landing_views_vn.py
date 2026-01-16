@@ -99,27 +99,6 @@ class CSR2(ShoppingCart):
                    "one_month_credit"]
 
 
-class ElsaVN(BaseLandingView):
-    get_template = 'vn/new_index.html'
-    lead_source = "LP1"
-    url = '/vn'
-    lang = 'vi'
-
-
-class NhatNgheTinh(ElsaVN):
-    payment_url = VN_AFFILIATE_PAYMENT
-    lead_source = "thaygiaoThuong"
-    url = '/NhatNgheTinh'
-
-
-# class ElsaVNCOD(BaseLandingView):
-#     template = 'vn/new_index_cod.html'
-#     lead_source = "Promo-BlackFri"
-#     prefix = 'VNFRIDAY'
-#     url = '/vn-blackfriday'
-#     # payment_url = '/new-payment-cod-blackfriday'
-
-
 class ElsaVNAT(BaseLandingView):
     get_template = 'vn/vn_at.html'
     lead_source = "AT"
@@ -159,14 +138,6 @@ class ElsaVNSPECIALNEWPRICE(BaseLandingView):
     memberships_lang = {
         'vi': memberships,
     }
-
-
-class ElsaBDLandng(BaseLandingView):
-    get_template = 'vn/vn_bd.html'
-    lead_source = 'LPBD'
-    url = '/bd'
-    prefix = 'BD'
-    lang = 'vi'
 
 
 class ElsaVNSPECIALGOOGLE(BaseLandingView):
@@ -213,22 +184,3 @@ class SpeakWithAI(BaseLandingView):
     lead_source = "LP10"
     url = '/noitienganhvoiai'
     lang = 'vi'
-
-
-class LearningEnglish(BaseLandingView):
-    get_template = 'vn/lp12_chuantienganh.html'
-    lead_source = "LP12"
-    url = '/chuantienganh'
-    lang = 'vi'
-
-
-class LandingPageShareASale(BaseLandingView):
-    get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "AFFSHAREASALE"
-    prefix = 'INFSHARE'
-    memberships = ("lifetime_membership", "one_year_credit", "one_month_credit", "three_months_credit")
-    url = '/shareasale'
-    extra_param = {
-        "show_lang": False
-    }
-    lang = 'en'

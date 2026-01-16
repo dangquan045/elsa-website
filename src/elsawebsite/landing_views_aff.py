@@ -102,25 +102,6 @@ class LandingPageInf(LandingPageByLanguage):
 
 
 @elsa_cache
-class LandingPageStudent(LandingPageInf):
-    lead_source = "Student"
-    prefix = 'STUDENTEN'
-    prefixes = {
-        'vi': 'STUDENTVN',
-        'en': 'STUDENTEN',
-        'ja': 'STUDENTJA',
-        'id': 'STUDENTID',
-        'hi': 'STUDENTIN'
-    }
-    url = '/student'
-    extra_param = {
-        "show_lang": False,
-        # "show_discount": "STUDENT",
-        # "show_discount_percent": "15",
-    }
-
-
-@elsa_cache
 class LandingPageBaseInf(LandingPageInf):
     get_template = 'vn/new_index_to_discount_affiliate-new.html'
     lead_source = "Affiliate_general"
@@ -151,34 +132,3 @@ class LandingPageBaseInf(LandingPageInf):
     extra_param = {
         "show_lang": False
     }
-
-
-# class LandingPageAffiliate(LandingPageInf):
-#     get_template = 'vn/new_index_to_discount-new.html'
-#     lead_source = "AFF"
-#     prefix = 'AFFEN'
-#     prefixes = {
-#         'vi': 'AFFVN',
-#         'en': 'AFFEN',
-#         'ja': 'AFFJA',
-#         'id': 'AFFID',
-#         'es': 'AFFES',
-#         'br': 'AFFBR',
-#     }
-#     url = '/aff'
-#
-#     def _get_template(self, request):
-#         return self.get_template
-
-
-@elsa_cache
-class LandingPageShareASale(LandingPageInf):
-    get_template = 'vn/new_index_to_discount_affiliate-new.html'
-    lead_source = "AFFSHAREASALE"
-    prefix = 'INFSHARE'
-    memberships = ("lifetime_membership", "one_year_credit", "one_month_credit", "three_months_credit")
-    url = '/shareasale'
-    extra_param = {
-        "show_lang": False
-    }
-    lang = 'en'

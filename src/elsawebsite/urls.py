@@ -83,24 +83,6 @@ urlpatterns = [
     url(r"^thankyou$", views.RegularPayment.as_view(), name="thankyou"),
     url(r"^unsubscribe$", views.unsubscribe, name="unsubscribe"),
 
-    # LANDING PAGE --------------------------------------------------------------------------------------
-    # url(r"^lp5-bame", landing_views_vn.FamilyPromotion.as_view(), name="lp5-bame"),
-    # url(r"^hoctienganhvoiai$", landing_views_vn.LearnWithAI.as_view(), name="hoctienganhvoiai"),
-    # url(r"^noitienganhvoiai$", landing_views_vn.SpeakWithAI.as_view(), name="noitienganhvoiai"),
-    url(r"^vn$", landing_views_vn.ElsaVN.as_view(), name="vn"),
-    # url(r"^vn-special$", landing_views_vn.ElsaVNSPECIAL.as_view(), name="vn-special"),
-    url(r"^bd$", landing_views_vn.ElsaBDLandng.as_view(), name="bd"),
-    # url(r"^vn-at$", landing_views_vn.ElsaVNAT.as_view(), name="vn-at"),
-    url(r"^chuantienganh$", landing_views_vn.LearningEnglish.as_view(), name="chuantienganh"),
-    # url(r"^nhatnghetinh$", landing_views_vn.NhatNgheTinh.as_view(), name="nhatnghetinh"),
-    # -----
-    # url(r"^op$", landing_views_vn.Adgo.as_view(), name="op"),
-    # url(r"^op1$", landing_views_vn.OnlinePayment.as_view(), name="onlinepayment1"),
-    # url(r"^vn-google$", landing_views_vn.ElsaVNSPECIALGOOGLE.as_view(), name="vn-google$"),
-    # -------
-    url(r"^student", landing_views_aff.LandingPageStudent.as_view(), name="student"),
-    url(r"^shareasale", landing_views_aff.LandingPageShareASale.as_view(), name="shareasale"),
-
     # ---- redirect
     url(r"^redeem$", RedeemPromoCodeRedirectTo.as_view(), name="redeem"),
     url(r"^ja/$", influencer_views.JapanHomePageView.as_view(), name="home-ja"),
