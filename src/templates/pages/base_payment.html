@@ -62,7 +62,7 @@
         }
         var content_type = 'vnlocal';
         if (is_global || method == 'stripe') content_type = 'global';
-        if (currency === 'THB' || currency === 'IDR' || currency === 'TWD') content_type = 'product'
+        if (['THB', 'IDR', 'TWD', 'JPY'].includes(currency)) content_type = 'product'
         if (is_trial) {
             fbq('track', 'StartTrial', {
                 value: 0,
@@ -78,6 +78,8 @@
                     event_id = 'Purchase_378771627757579_{{ order_no }}'
                 } else if (currency.toUpperCase() === 'HKD') {
                     event_id = 'Purchase_972997310730275_{{ order_no }}'
+                } else if (currency.toUpperCase() === 'JPY') {
+                    event_id = 'Purchase_1501640544379242_{{ order_no }}'
                 }
                 fbq('track', 'Purchase', {
                     value: amt,
