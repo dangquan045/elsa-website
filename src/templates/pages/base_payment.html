@@ -35,18 +35,19 @@
     {% if currency == "VND" %}
     fbq('init', '325175681738700');
     fbq('set', 'autoConfig', false, '325175681738700');
-    {% endif %}
-    {% if currency == "THB" %}
+    {% elif currency == "THB" %}
     fbq('init', '530603578891469');
-    {% endif %}
-    {% if currency == "IDR" %}
+    {% elif currency == "IDR" %}
     fbq('init', '743114263958892');
-    {% endif %}
-    {% if currency == "TWD" %}
+    {% elif currency == "TWD" %}
     fbq('init', '378771627757579');
-    {% endif %}
-    {% if currency == "HKD" %}
+    {% elif currency == "HKD" %}
     fbq('init', '972997310730275');
+    {% elif currency == "JPY" %}
+    fbq('init', '1501640544379242');
+    {% else %}
+    fbq('init', '325175681738700');
+    fbq('set', 'autoConfig', false, '325175681738700');
     {% endif %}
     fbq('track', 'PageView');
     fbq('track', 'CompletePayment');
