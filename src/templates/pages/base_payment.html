@@ -43,7 +43,7 @@
     fbq('init', '378771627757579');
     {% elif currency == "HKD" %}
     fbq('init', '972997310730275');
-    {% elif currency == "JPY" %}
+    {% elif currency == "JPY" and method != "stripe" %}
     fbq('init', '1501640544379242');
     {% else %}
     fbq('init', '325175681738700');
