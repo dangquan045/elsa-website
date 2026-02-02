@@ -70,7 +70,7 @@ body {
 #body-section {
     background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_desktop_1.svg);
     background-size: cover;
-    height: 770px;
+    /* height: 770px; */
 }
 
 .body-section-3, .body-section {
@@ -260,7 +260,9 @@ div#countdown-text {
 .plan-button-blue {
     background: linear-gradient(180deg, #29F4FF -46.11%, #5257FF 151.97%);
     border-radius: 20px;
-    padding: 0.5rem 3.75rem;
+    padding: 0.5rem 1.75rem;
+    width: 220px;
+    max-width: 100%;
     font-weight: 700;
     font-size: 0.9rem;
     line-height: 1.5rem;
@@ -279,7 +281,9 @@ div#countdown-text {
 .plan-button-white {
     background-color: white;
     border-radius: 20px;
-    padding: 0.5rem 3.75rem;
+    padding: 0.5rem 1.75rem;
+    width: 220px;
+    max-width: 100%;
     color: #3DB0FF;
     border: 3px solid #3DB0FF;
     font-weight: 700;
@@ -1201,7 +1205,7 @@ tr:first-child {
     #body-section {
         background: url(https://d1t11jpd823i7r.cloudfront.net/dlp/section_bg_mobile_1.svg);
         background-size: cover;
-        height: 800px;
+        /* height: 800px; */
     }
 
     #body-section-1 {

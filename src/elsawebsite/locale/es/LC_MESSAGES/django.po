@@ -3456,3 +3456,106 @@ msgstr "Puntuaciones previstas para IELTS, TOEFL, CEFR"
 
 msgid "Lifetime access option available"
 msgstr "Opción de acceso de por vida disponible"
+
+msgid "Explore ELSA Premium"
+msgstr "Descubre ELSA Premium"
+
+msgid "Why choose ELSA?"
+msgstr "¿Por qué elegir ELSA?"
+
+msgid "feature-title-1"
+msgstr "Plan de estudio personalizado"
+
+msgid "feature-sub-title-1"
+msgstr "Crea un plan de aprendizaje personalizado que sea perfecto para ti"
+
+msgid "feature-sub-title-2"
+msgstr "Convierte el aprendizaje en una experiencia divertida y gamificada"
+
+msgid "feature-sub-title-3"
+msgstr "Elige tu pronunciación e entonación preferidas"
+
+msgid "feature-sub-title-4"
+msgstr "Aprende inglés más fácilmente usando tu idioma nativo"
+
+msgid "feature-sub-title-5"
+msgstr "Enfócate en la comunicación práctica"
+
+msgid "feature-title-3"
+msgstr "Aprende inglés con tu voz de IA favorita"
+
+msgid "feature-title-2"
+msgstr "Diseño de lecciones basado en juegos"
+
+msgid "feature-desc-1"
+msgstr "Tu prueba diagnóstica inicial analizará tu nivel de inglés, y la IA creará automáticamente una ruta de aprendizaje adaptada a cada persona. Aprende habilidades de conversación en inglés práctico más rápido y de forma más eficaz."
+
+msgid "feature-desc-2"
+msgstr "Haz que aprender sea divertido y emocionante con lecciones interactivas y gamificadas con puntajes, niveles y clasificaciones, creando un entorno de aprendizaje motivador y estimulante."
+
+msgid "feature-desc-3"
+msgstr "Puedes elegir entre la pronunciación del inglés estadounidense (US) o británico (UK), y entre voces masculinas o femeninas según tu preferencia. Al aprender con una voz que se adapta a ti, te acostumbras a una pronunciación precisa y a una entonación natural, y mejoras tus habilidades de escucha y habla de manera más eficaz."
+
+msgid "feature-desc-4"
+msgstr "ELSA cuenta con un modo de tutor bilingüe que ofrece explicaciones en tu idioma nativo, ayudándote a comprender incluso los conceptos difíciles de forma sencilla y a acercarte al inglés con confianza. Incluso los principiantes pueden empezar con seguridad."
+
+msgid "feature-desc-5"
+msgstr "Cada lección en ELSA está diseñada con objetivos de comunicación claros. Al imaginar situaciones de conversación reales, los estudiantes mejoran eficazmente sus habilidades de conversación. Después de cada lección, reciben comentarios detallados sobre los errores de pronunciación, lo que garantiza una mejora efectiva."
+
+msgid "Learning with ELSA is so easy!"
+msgstr "¡Aprender con ELSA es muy fácil!"
+
+msgid "First survey"
+msgstr "Primera encuesta"
+
+msgid "elsa-flow-desc1"
+msgstr "Los estudiantes solo responden unas cuantas preguntas sencillas, y ELSA analizará tus necesidades y objetivos y creará automáticamente el mejor plan de aprendizaje para ti."
+
+msgid "elsa-flow-desc2"
+msgstr "Perfeccionarás tus habilidades prácticas de conversación en inglés mediante lecciones basadas en situaciones reales de comunicación, como la conversación cotidiana y los negocios."
+
+msgid "elsa-flow-desc3"
+msgstr "Los alumnos vivirán conversaciones en una variedad de situaciones cotidianas y laborales en formato de juego de roles, y adquirirán expresiones naturales en inglés."
+
+msgid "elsa-flow-desc4"
+msgstr "Después de cada lección, recibirás retroalimentación inmediata sobre tus errores de pronunciación y gramática, lo que te permitirá identificar rápidamente áreas de mejora y mejorar tus habilidades con rapidez."
+
+msgid "Practice based on real-life scenarios"
+msgstr "Práctica basada en situaciones reales"
+
+msgid "Interactive role-play practice"
+msgstr "Práctica de juegos de rol interactivos"
+
+msgid "Feedback"
+msgstr "Retroalimentación"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "Elige el plan de aprendizaje de ELSA que mejor se adapte a ti"
+
+msgid "Learning plan"
+msgstr "Plan de aprendizaje"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "Curso de preparación de exámenes (IELTS\\/ HarperCollins)"
+
+msgid "Business Course (Oxfords)"
+msgstr "Curso de negocios (Oxfords)"
+
+msgid "Create a learning path"
+msgstr "Crear una ruta de aprendizaje"
+
+msgid "Practical role-play"
+msgstr "Juego de rol práctico"
+
+msgid "AI Coach"
+msgstr "Entrenador de IA"
+
+msgid "No ads"
+msgstr "Sin anuncios"
+
+msgid "Premium Plan"
+msgstr "Plan Premium"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "Únete a 15 millones de estudiantes de ELSA en todo el mundo y"
+"¡empieza hoy tu viaje de aprendizaje de inglés!"

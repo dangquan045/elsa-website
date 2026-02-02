@@ -304,13 +304,6 @@ var loadPaymentSDK = function () {
 }
 
 var showModal = function () {
-    if ($("#js-elsa-signup").length == 0) {
-        trackingError({
-            errorMessage: 'Missing login/signup popup'
-        });
-        return;
-    }
-    $("#js-elsa-signup").modal('hide');
     var e = $(this).data("type");
     if (!e) {
         e = $(this).attr('data-type');

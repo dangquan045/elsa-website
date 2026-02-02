@@ -51,7 +51,7 @@
 {% elif query_json and query_json.for_qa_only %}
     <script defer src="{% static "assets/v2/scripts/pay_with_stripe_v2_guest_checkout.js" %}?v=0.14"></script>
 {% else %}
-    <script defer src="{% static "assets/v2/scripts/handle-payment-sdk.js" %}?v=1.0.4"></script>
+    <script defer src="{% static "assets/v2/scripts/handle-payment-sdk.js" %}?v=1.0.5"></script>
 {% endif %}
 
 <script defer src="/api/hmacapi.js"></script>

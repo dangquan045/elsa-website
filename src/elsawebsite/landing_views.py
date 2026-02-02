@@ -183,6 +183,8 @@ class BaseLandingView(View):
         prices = {
             "version": "catalog",
             "lang": lang,
+            "title": "",
+            "tagline": "",
             "country": country,
             "discount_code": "",
             "currency": "usd",
@@ -200,6 +202,7 @@ class BaseLandingView(View):
                 "onetime": {},
                 "subscription": {},
             },
+            "interface_all": {},
             "product_type": {},
             "interval": {
                 "onetime": {},
@@ -224,6 +227,8 @@ class BaseLandingView(View):
 
         catalogs = catalog_json_paywall.get('catalogs', [])
         prices['promo']['code'] = catalog_json_paywall.get('promo')
+        prices['title'] = catalog_json_paywall.get('site', {}).get('title', '')
+        prices['tagline'] = catalog_json_paywall.get('site', {}).get('tagline', '')
         for item in catalogs:
             variants = item.get('variants')
             if variants is not None:
@@ -232,6 +237,7 @@ class BaseLandingView(View):
                     _type = v['type']
                     prices[_type][source_package] = v['id']
                     prices['interface'][_type][source_package] = v['interface']
+                    prices['interface_all'][source_package] = v['interface']
                     prices['variant'][_type][source_package] = v
                     prices['promo'][_type][source_package] = {
                         'promotion_token': v.get('promotion_token', ''),

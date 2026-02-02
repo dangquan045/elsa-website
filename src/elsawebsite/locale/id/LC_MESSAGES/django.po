@@ -3733,3 +3733,106 @@ msgstr "Perkiraan skor untuk IELTS, TOEFL, CEFR"
 
 msgid "Lifetime access option available"
 msgstr "Opsi akses seumur hidup tersedia"
+
+msgid "Explore ELSA Premium"
+msgstr "Jelajahi ELSA Premium"
+
+msgid "Why choose ELSA?"
+msgstr "Mengapa memilih ELSA?"
+
+msgid "feature-title-1"
+msgstr "Rencana belajar yang dipersonalisasi"
+
+msgid "feature-sub-title-1"
+msgstr "Buat rencana belajar yang dipersonalisasi, tepat untuk Anda"
+
+msgid "feature-sub-title-2"
+msgstr "Ubah belajar menjadi pengalaman seru yang digamifikasi"
+
+msgid "feature-sub-title-3"
+msgstr "Pilih pelafalan dan intonasi sesuai preferensi Anda"
+
+msgid "feature-sub-title-4"
+msgstr "Belajar bahasa Inggris lebih mudah dengan menggunakan bahasa ibu Anda"
+
+msgid "feature-sub-title-5"
+msgstr "Fokus pada komunikasi praktis"
+
+msgid "feature-title-3"
+msgstr "Belajar bahasa Inggris dengan suara AI favorit Anda"
+
+msgid "feature-title-2"
+msgstr "Desain pelajaran berbasis gim"
+
+msgid "feature-desc-1"
+msgstr "Tes diagnostik awal Anda akan menganalisis tingkat bahasa Inggris Anda, dan AI akan otomatis membuat jalur pembelajaran yang disesuaikan untuk setiap individu. Pelajari keterampilan percakapan bahasa Inggris yang praktis dengan lebih cepat dan efektif."
+
+msgid "feature-desc-2"
+msgstr "Jadikan belajar menyenangkan dan seru dengan pelajaran interaktif yang digamifikasi, lengkap dengan skor, level, dan peringkat, sehingga tercipta lingkungan belajar yang memotivasi dan mengasyikkan."
+
+msgid "feature-desc-3"
+msgstr "Anda dapat memilih pelafalan bahasa Inggris Amerika (US) atau Britania (UK), serta suara laki-laki atau perempuan sesuai preferensi Anda. Dengan belajar menggunakan suara yang cocok untuk Anda, Anda akan terbiasa dengan pelafalan yang tepat dan intonasi yang alami, sehingga keterampilan menyimak dan berbicara meningkat lebih efektif."
+
+msgid "feature-desc-4"
+msgstr "ELSA memiliki mode tutor dwibahasa yang memberikan penjelasan dalam bahasa ibu Anda, membantu Anda memahami konsep sulit dengan cara yang mudah dipahami dan belajar bahasa Inggris dengan percaya diri. Bahkan pemula pun bisa mulai belajar dengan yakin."
+
+msgid "feature-desc-5"
+msgstr "Setiap pelajaran di ELSA dirancang dengan tujuan komunikasi yang jelas. Dengan membayangkan situasi percakapan nyata, siswa dapat meningkatkan keterampilan percakapan secara efektif. Setelah setiap pelajaran, siswa menerima umpan balik terperinci tentang kesalahan pelafalan, memastikan perbaikan yang efektif."
+
+msgid "Learning with ELSA is so easy!"
+msgstr "Belajar dengan ELSA itu mudah sekali!"
+
+msgid "First survey"
+msgstr "Survei awal"
+
+msgid "elsa-flow-desc1"
+msgstr "Pembelajar cukup menjawab beberapa pertanyaan sederhana, dan ELSA akan menganalisis kebutuhan serta tujuan Anda dan secara otomatis membuat rencana belajar terbaik untuk Anda."
+
+msgid "elsa-flow-desc2"
+msgstr "Melalui pelajaran yang didasarkan pada situasi komunikasi nyata, seperti percakapan sehari-hari dan bisnis, Anda akan mengasah keterampilan percakapan bahasa Inggris praktis Anda."
+
+msgid "elsa-flow-desc3"
+msgstr "Pembelajar akan mengalami percakapan dalam berbagai situasi sehari-hari dan kerja dalam format role-play, dan memperoleh ungkapan bahasa Inggris yang alami."
+
+msgid "elsa-flow-desc4"
+msgstr "Setelah setiap pelajaran, Anda akan menerima umpan balik langsung tentang kesalahan pengucapan dan tata bahasa, sehingga Anda cepat memahami area yang perlu ditingkatkan dan meningkatkan keterampilan dengan cepat."
+
+msgid "Practice based on real-life scenarios"
+msgstr "Latihan berbasis skenario kehidupan nyata"
+
+msgid "Interactive role-play practice"
+msgstr "Latihan role-play interaktif"
+
+msgid "Feedback"
+msgstr "Umpan balik"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "Pilih rencana belajar ELSA yang tepat untuk Anda"
+
+msgid "Learning plan"
+msgstr "Rencana belajar"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "Kursus persiapan ujian (IELTS\\/ HarperCollins)"
+
+msgid "Business Course (Oxfords)"
+msgstr "Kursus Bisnis (Oxfords)"
+
+msgid "Create a learning path"
+msgstr "Buat jalur pembelajaran"
+
+msgid "Practical role-play"
+msgstr "Role-play praktis"
+
+msgid "AI Coach"
+msgstr "Pelatih AI"
+
+msgid "No ads"
+msgstr "Tanpa iklan"
+
+msgid "Premium Plan"
+msgstr "Paket Premium"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "Bergabunglah dengan 15 juta pelajar ELSA di seluruh dunia dan"
+"mulai perjalanan belajar bahasa Inggris Anda hari ini!"

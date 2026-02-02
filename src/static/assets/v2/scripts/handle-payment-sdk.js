@@ -42,7 +42,7 @@ let ONETIME_PAYMENT = {
     token: null,
 };
 let PAYMENT_CONFIG = {
-    environment: ENVIRON === 'PROD' ? 'production' : 'development',
+    environment: ENVIRON === 'PROD' ? 'production' : (ENVIRON === 'STG' ? 'staging' :   'development'),
     product_id: null,
     order_id: null,
     email: null,

@@ -991,7 +991,7 @@ msgid "Learning English has never been<br/> this interesting."
 msgstr "Learning English has never been<br/> this interesting."
 
 msgid "Register now"
-msgstr "REGISTER NOW"
+msgstr "Register now"
 
 msgid "Learn to English clearly, fluently, and confidently like your own mother tongue."
 msgstr "Learn to speak English clearly, fluently, and confidently like your own mother tongue."
@@ -3601,3 +3601,112 @@ msgstr "Predicted scores for IELTS, TOEFL, CEFR"
 
 msgid "Lifetime access option available"
 msgstr "Lifetime access option available"
+
+msgid "Explore ELSA Premium"
+msgstr "Explore ELSA Premium"
+
+msgid "Why choose ELSA?"
+msgstr "Why choose ELSA?"
+
+msgid "feature-title-1"
+msgstr "Personalized Study Plan"
+
+msgid "feature-sub-title-1"
+msgstr "Create a personalized learning plan that's right for you"
+
+msgid "feature-sub-title-2"
+msgstr "Turn learning into a fun, gamified experience"
+
+msgid "feature-sub-title-3"
+msgstr "Choose your own pronunciation and intonation"
+
+msgid "feature-sub-title-4"
+msgstr "Learn English more easily using your native language"
+
+msgid "feature-sub-title-5"
+msgstr "Focus on practical communication"
+
+msgid "feature-title-5"
+msgstr "Practical conversations and thoughtful feedback"
+
+msgid "feature-title-4"
+msgstr "Bilingual Tutor Mode"
+
+msgid "feature-title-3"
+msgstr "Learn English with your favorite AI voice"
+
+msgid "feature-title-2"
+msgstr "Game-based lesson design"
+
+msgid "feature-desc-1"
+msgstr "Your initial diagnostic test will analyze your English level, and AI will automatically create a learning path tailored to each individual. Learn practical English conversation skills faster and more effectively."
+
+msgid "feature-desc-2"
+msgstr "Make learning fun and exciting with interactive, gamified lessons featuring scores, levels, and rankings, creating a motivating and exciting learning environment."
+
+msgid "feature-desc-3"
+msgstr "You can choose between American English (US) or British English (UK) pronunciation, and male or female voices to suit your preference.By learning with a voice that suits you, you can become accustomed to accurate pronunciation and natural intonation, and improve your listening and speaking skills more effectively."
+
+msgid "feature-desc-4"
+msgstr "ELSA has a bilingual tutor mode that provides explanations in your native language, helping you understand even difficult concepts in an easy-to-understand way and helping you to approach English with confidence. Even beginners can start learning with confidence."
+
+msgid "feature-desc-5"
+msgstr "Each lesson in ELSA is designed with clear communication goals in mind. Students can effectively improve their conversation skills by imagining real-life conversation situations. After each lesson, students receive detailed feedback on pronunciation errors, ensuring effective improvement."
+
+msgid "Learning with ELSA is so easy!"
+msgstr "Learning with ELSA is so easy!"
+
+msgid "First survey"
+msgstr "First survey"
+
+msgid "elsa-flow-desc1"
+msgstr "Learners simply answer a few simple questions and ELSA will analyze your needs and goals and automatically create the best learning plan for you."
+
+msgid "elsa-flow-desc2"
+msgstr "You will hone your practical English conversation skills through lessons based on real communication situations, such as everyday conversation and business."
+
+msgid "elsa-flow-desc3"
+msgstr "Learners will experience conversations in a variety of everyday and work situations in a role-play format, and acquire natural English expressions."
+
+msgid "elsa-flow-desc4"
+msgstr "After each lesson, you will receive immediate feedback on your pronunciation and grammar errors, allowing you to quickly understand areas for improvement and improve your skills quickly."
+
+msgid "Practice based on real-life scenarios"
+msgstr "Practice based on real-life scenarios"
+
+msgid "Interactive role-play practice"
+msgstr "Interactive role-play practice"
+
+msgid "Feedback"
+msgstr "Feedback"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "Choose the ELSA learning plan that's right for you"
+
+msgid "Learning plan"
+msgstr "Learning plan"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "Exam preparation course (IELTS/ HarperCollins)"
+
+msgid "Business Course (Oxfords)"
+msgstr "Business Course (Oxfords)"
+
+msgid "Create a learning path"
+msgstr "Create a learning path"
+
+msgid "Practical role-play"
+msgstr "Practical role-play"
+
+msgid "AI Coach"
+msgstr "AI Coach"
+
+msgid "No ads"
+msgstr "No ads"
+
+msgid "Premium Plan"
+msgstr "Premium Plan"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "Join 15 million ELSA learners worldwide and"
+"start your English learning journey today!"
