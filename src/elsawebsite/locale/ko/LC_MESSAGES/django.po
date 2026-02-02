@@ -3451,3 +3451,106 @@ msgstr "IELTS, TOEFL, CEFR 예상 점수"
 
 msgid "Lifetime access option available"
 msgstr "평생 이용 옵션 제공"
+
+msgid "Explore ELSA Premium"
+msgstr "ELSA 프리미엄 탐색하기"
+
+msgid "Why choose ELSA?"
+msgstr "왜 ELSA를 선택해야 할까요?"
+
+msgid "feature-title-1"
+msgstr "맞춤형 학습 계획"
+
+msgid "feature-sub-title-1"
+msgstr "나에게 딱 맞는 맞춤형 학습 계획을 만들어 보세요"
+
+msgid "feature-sub-title-2"
+msgstr "학습을 재미있는 게임화된 경험으로 바꿔 보세요"
+
+msgid "feature-sub-title-3"
+msgstr "원하는 발음과 억양을 선택하세요"
+
+msgid "feature-sub-title-4"
+msgstr "모국어를 활용해 영어를 더 쉽게 배우세요"
+
+msgid "feature-sub-title-5"
+msgstr "실용적인 의사소통에 집중하세요"
+
+msgid "feature-title-3"
+msgstr "마음에 드는 AI 보이스로 영어를 배우세요"
+
+msgid "feature-title-2"
+msgstr "게임 기반 수업 설계"
+
+msgid "feature-desc-1"
+msgstr "초기 진단 테스트가 당신의 영어 수준을 분석하고, AI가 개인별로 맞춤 학습 경로를 자동으로 생성합니다. 실용적인 영어 회화 실력을 더 빠르고 효과적으로 향상시키세요."
+
+msgid "feature-desc-2"
+msgstr "점수, 레벨, 랭킹이 포함된 인터랙티브한 게임화 수업으로 학습을 재미있고 흥미진진하게 만들고, 동기부여되는 학습 환경을 조성하세요."
+
+msgid "feature-desc-3"
+msgstr "미국식 영어(US)와 영국식 영어(UK) 발음 중에서 선택할 수 있으며, 취향에 맞게 남성\\/여성 보이스도 고를 수 있습니다. 나에게 맞는 보이스로 학습하면 정확한 발음과 자연스러운 억양에 익숙해지고, 듣기와 말하기 실력을 더욱 효과적으로 향상할 수 있습니다."
+
+msgid "feature-desc-4"
+msgstr "ELSA에는 모국어로 설명을 제공하는 이중 언어 튜터 모드가 있어, 어려운 개념도 쉽게 이해하고 영어를 자신 있게 배울 수 있습니다. 초보자도 안심하고 시작할 수 있습니다."
+
+msgid "feature-desc-5"
+msgstr "ELSA의 각 수업은 명확한 의사소통 목표를 바탕으로 설계되었습니다. 학습자는 실제 대화 상황을 상상하며 회화 실력을 효과적으로 향상시킬 수 있습니다. 각 수업 후에는 발음 오류에 대한 상세한 피드백을 제공하여 확실한 개선을 돕습니다."
+
+msgid "Learning with ELSA is so easy!"
+msgstr "ELSA와 함께라면 학습이 정말 쉬워요!"
+
+msgid "First survey"
+msgstr "첫 설문"
+
+msgid "elsa-flow-desc1"
+msgstr "학습자는 몇 가지 간단한 질문에만 답하면 됩니다. ELSA가 당신의 필요와 목표를 분석해 최적의 학습 계획을 자동으로 만들어 드립니다."
+
+msgid "elsa-flow-desc2"
+msgstr "일상 대화와 비즈니스 등 실제 의사소통 상황을 바탕으로 한 레슨을 통해 실용적인 영어 회화 실력을 다듬을 수 있습니다."
+
+msgid "elsa-flow-desc3"
+msgstr "학습자들은 역할극 형식으로 다양한 일상 및 직장 상황의 대화를 체험하며 자연스러운 영어 표현을 익힙니다."
+
+msgid "elsa-flow-desc4"
+msgstr "각 수업 후 발음과 문법 오류에 대한 즉각적인 피드백을 받아, 개선이 필요한 부분을 빠르게 파악하고 실력을 신속하게 향상시킬 수 있습니다."
+
+msgid "Practice based on real-life scenarios"
+msgstr "실생활 시나리오 기반 연습"
+
+msgid "Interactive role-play practice"
+msgstr "인터랙티브 역할극 연습"
+
+msgid "Feedback"
+msgstr "피드백"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "당신에게 맞는 ELSA 학습 플랜을 선택하세요"
+
+msgid "Learning plan"
+msgstr "학습 플랜"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "시험 대비 코스 (IELTS\\/ HarperCollins)"
+
+msgid "Business Course (Oxfords)"
+msgstr "비즈니스 코스 (Oxfords)"
+
+msgid "Create a learning path"
+msgstr "학습 경로 만들기"
+
+msgid "Practical role-play"
+msgstr "실전 역할극"
+
+msgid "AI Coach"
+msgstr "AI 코치"
+
+msgid "No ads"
+msgstr "광고 없음"
+
+msgid "Premium Plan"
+msgstr "프리미엄 플랜"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "전 세계 1,500만 명의 ELSA 학습자와 함께하고,"
+"오늘 바로 영어 학습 여정을 시작하세요!"

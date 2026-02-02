@@ -3568,3 +3568,106 @@ msgstr "IELTS、TOEFL、CEFR の予測スコア"
 
 msgid "Lifetime access option available"
 msgstr "生涯アクセスのオプションあり"
+
+msgid "Explore ELSA Premium"
+msgstr "ELSAプレミアムを体験しよう"
+
+msgid "Why choose ELSA?"
+msgstr "なぜELSAを選ぶのですか？"
+
+msgid "feature-title-1"
+msgstr "パーソナライズされた学習計画"
+
+msgid "feature-sub-title-1"
+msgstr "あなたに最適なパーソナライズ学習プランを作成しましょう"
+
+msgid "feature-sub-title-2"
+msgstr "学習を楽しいゲーム化体験に変えましょう"
+
+msgid "feature-sub-title-3"
+msgstr "自分に合った発音とイントネーションを選べます"
+
+msgid "feature-sub-title-4"
+msgstr "母語を活用して、もっと簡単に英語を学びましょう"
+
+msgid "feature-sub-title-5"
+msgstr "実践的なコミュニケーションに集中"
+
+msgid "feature-title-3"
+msgstr "お気に入りのAIボイスで英語を学ぼう"
+
+msgid "feature-title-2"
+msgstr "ゲームベースのレッスン設計"
+
+msgid "feature-desc-1"
+msgstr "最初の診断テストがあなたの英語レベルを分析し、AI が一人ひとりに合わせた学習パスを自動作成します。実践的な英会話スキルを、より速く、より効果的に身につけましょう。"
+
+msgid "feature-desc-2"
+msgstr "スコアやレベル、ランキングを備えたインタラクティブなゲーミフィケーション型レッスンで、学習を楽しくワクワクする体験に。やる気が高まる学習環境を実現します。"
+
+msgid "feature-desc-3"
+msgstr "アメリカ英語（US）またはイギリス英語（UK）の発音、さらに男性・女性のボイスから好みに合わせて選べます。自分に合った声で学ぶことで、正確な発音や自然なイントネーションに慣れ、リスニングとスピーキング力をより効果的に伸ばせます。"
+
+msgid "feature-desc-4"
+msgstr "ELSA には母語で解説してくれるバイリンガルチューターモードがあります。難しい概念もわかりやすく理解でき、英語学習に自信をもって取り組めます。初心者でも安心して始められます。"
+
+msgid "feature-desc-5"
+msgstr "ELSA の各レッスンは、明確なコミュニケーション目標に基づいて設計されています。実際の会話シーンを想像することで、会話力を効果的に伸ばせます。各レッスン後には発音ミスに関する詳細なフィードバックが届き、確実な改善につながります。"
+
+msgid "Learning with ELSA is so easy!"
+msgstr "ELSAなら学習はとっても簡単！"
+
+msgid "First survey"
+msgstr "最初のアンケート"
+
+msgid "elsa-flow-desc1"
+msgstr "学習者は数個の簡単な質問に答えるだけ。ELSAがあなたのニーズと目標を分析し、最適な学習プランを自動作成します。"
+
+msgid "elsa-flow-desc2"
+msgstr "日常会話やビジネスなどの実際のコミュニケーション場面に基づくレッスンを通して、実践的な英会話力を磨きます。"
+
+msgid "elsa-flow-desc3"
+msgstr "学習者は、ロールプレイ形式で多様な日常および職場の場面での会話を体験し、自然な英語表現を身につけます。"
+
+msgid "elsa-flow-desc4"
+msgstr "各レッスン後には発音や文法の誤りに関する即時フィードバックが届き、改善点を素早く把握して効率よくスキルを伸ばせます。"
+
+msgid "Practice based on real-life scenarios"
+msgstr "実生活の場面に基づく練習"
+
+msgid "Interactive role-play practice"
+msgstr "インタラクティブなロールプレイ練習"
+
+msgid "Feedback"
+msgstr "フィードバック"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "あなたに最適なELSAの学習プランを選びましょう"
+
+msgid "Learning plan"
+msgstr "学習プラン"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "試験対策コース（IELTS\\/ HarperCollins）"
+
+msgid "Business Course (Oxfords)"
+msgstr "ビジネスコース（Oxfords）"
+
+msgid "Create a learning path"
+msgstr "学習パスを作成する"
+
+msgid "Practical role-play"
+msgstr "実践的なロールプレイ"
+
+msgid "AI Coach"
+msgstr "AIコーチ"
+
+msgid "No ads"
+msgstr "広告なし"
+
+msgid "Premium Plan"
+msgstr "プレミアムプラン"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "世界中の1,500万人のELSA学習者に加わって、"
+"今日から英語学習の旅を始めましょう！"

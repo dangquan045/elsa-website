@@ -231,10 +231,11 @@
                     <div class="elsa-plan-chooser row" id="js-elsa-plan-summary">
                         <div class="col-12">
                         {% for membership in prices.base_prices %}
+                            {% with interface=prices.interface_all|get_item:membership %}
                             {% if 'lifetime_membership' in membership %}
                                 {% with title=content.pricing_boxes|get_item:membership %}
                                 <div class="item item-success plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
-                                    <h4 class="subtitle font-weight-semibold mb-2">{{ title.payment_box_package_name|default:'ELSA PRO pack for lifetime' }}</h4>
+                                    <h4 class="subtitle font-weight-semibold mb-2">{{ interface.package_name|default:title.payment_box_package_name }}</h4>
                                     <div class="price clearfix">
                                         <span class="sale-price text-success font-weight-bold float-left mr-2">
                                             {{ prices.discount_prices|get_item:membership|intcomma:False|currency:prices.currency }}
@@ -271,19 +272,17 @@
                                 {% endwith %}
                             {% else %}
                             <div class="item item-success plan-summary" data-type="{{membership}}" id="{{membership}}_summary">
-                                {% if content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' %}
-                                <h4 class="subtitle font-weight-semibold mb-2">{{ content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' }}</h4>
+                                <h4 class="subtitle font-weight-semibold mb-2">
+                                {% if interface.package_name %}
+                                    {{ interface.package_name }}
+                                {% elif content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' %}
+                                    {{ content.pricing_boxes|get_item:membership|get_item:'payment_box_package_name' }}
                                 {% elif content.pricing_boxes|get_item:membership|get_item:'discount_title' %}
-                                <h4 class="subtitle font-weight-semibold mb-2">{{content.pricing_boxes|get_item:membership|get_item:'discount_title'}}</h4>
-                                {% elif order_description|get_item:membership %}
-                                <h4 class="subtitle font-weight-semibold mb-2">
-                                    {{order_description|get_item:membership}}
-                                </h4>
+                                    {{content.pricing_boxes|get_item:membership|get_item:'discount_title'}}
                                 {% else %}
-                                <h4 class="subtitle font-weight-semibold mb-2">
                                     {{membership|to_package_description}}
-                                </h4>
                                 {% endif %}
+                                </h4>
                                 <div class="price clearfix">
 
                                 {% if prices.first_cycle_percent|get_item:membership %}
@@ -330,6 +329,7 @@
                                 {% endif %}
                             </div>
                             {% endif %}
+                            {% endwith %}
                         {% endfor %}
                         </div>
                     </div>

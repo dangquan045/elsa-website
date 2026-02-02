@@ -3496,3 +3496,106 @@ msgstr "ELSA Pro-Pläne"
 
 msgid "form-ads-text"
 msgstr "Fordern Sie jetzt Ihr Sonderangebot an!"
+
+msgid "Explore ELSA Premium"
+msgstr "ELSA Premium entdecken"
+
+msgid "Why choose ELSA?"
+msgstr "Warum ELSA wählen?"
+
+msgid "feature-title-1"
+msgstr "Personalisierter Lernplan"
+
+msgid "feature-sub-title-1"
+msgstr "Erstellen Sie einen auf Sie zugeschnittenen, personalisierten Lernplan"
+
+msgid "feature-sub-title-2"
+msgstr "Machen Sie Lernen zu einer unterhaltsamen, spielerischen Erfahrung"
+
+msgid "feature-sub-title-3"
+msgstr "Wählen Sie Ihre bevorzugte Aussprache und Intonation"
+
+msgid "feature-sub-title-4"
+msgstr "Lernen Sie Englisch leichter, indem Sie Ihre Muttersprache nutzen"
+
+msgid "feature-sub-title-5"
+msgstr "Fokus auf praktische Kommunikation"
+
+msgid "feature-title-3"
+msgstr "Lerne Englisch mit deiner liebsten KI-Stimme"
+
+msgid "feature-title-2"
+msgstr "Spielbasiertes Unterrichtsdesign"
+
+msgid "feature-desc-1"
+msgstr "Ihr anfänglicher Diagnosetest analysiert Ihr Englischniveau, und die KI erstellt automatisch einen auf jede Person zugeschnittenen Lernpfad. Lernen Sie praktische Englisch-Konversationsfähigkeiten schneller und effektiver."
+
+msgid "feature-desc-2"
+msgstr "Machen Sie Lernen mit interaktiven, gamifizierten Lektionen mit Punkten, Levels und Ranglisten unterhaltsam und spannend – so entsteht eine motivierende, mitreißende Lernumgebung."
+
+msgid "feature-desc-3"
+msgstr "Sie können zwischen amerikanischer (US) oder britischer (UK) Aussprache sowie männlichen oder weiblichen Stimmen wählen – ganz nach Ihrem Geschmack. Wenn Sie mit einer zu Ihnen passenden Stimme lernen, gewöhnen Sie sich an korrekte Aussprache und natürliche Intonation und verbessern Ihr Hör- und Sprechvermögen noch effektiver."
+
+msgid "feature-desc-4"
+msgstr "ELSA verfügt über einen zweisprachigen Tutorenmodus, der Erklärungen in Ihrer Muttersprache bietet. So verstehen Sie auch schwierige Konzepte leicht und gehen mit Selbstvertrauen an das Englische heran. Selbst Anfänger können sicher starten."
+
+msgid "feature-desc-5"
+msgstr "Jede Lektion in ELSA ist mit klaren Kommunikationszielen konzipiert. Indem Lernende reale Gesprächssituationen vorstellen, verbessern sie ihre Konversationsfähigkeiten effektiv. Nach jeder Lektion erhalten sie detailliertes Feedback zu Aussprachefehlern – für eine nachhaltige Verbesserung."
+
+msgid "Learning with ELSA is so easy!"
+msgstr "Mit ELSA lernen ist ganz einfach!"
+
+msgid "First survey"
+msgstr "Erste Umfrage"
+
+msgid "elsa-flow-desc1"
+msgstr "Lernende beantworten einfach ein paar kurze Fragen, und ELSA analysiert Ihre Bedürfnisse und Ziele und erstellt automatisch den besten Lernplan für Sie."
+
+msgid "elsa-flow-desc2"
+msgstr "Mit Lektionen auf Basis realer Kommunikationssituationen – etwa Alltagsgespräche und Business – schärfen Sie Ihre praktischen Englisch-Konversationsfähigkeiten."
+
+msgid "elsa-flow-desc3"
+msgstr "Lernende erleben Gespräche in verschiedenen Alltags- und Arbeitssituationen im Rollenspiel-Format und erwerben natürliche englische Ausdrücke."
+
+msgid "elsa-flow-desc4"
+msgstr "Nach jeder Lektion erhalten Sie sofortiges Feedback zu Ihren Aussprache- und Grammatikfehlern, sodass Sie Verbesserungsbereiche schnell erkennen und Ihre Fähigkeiten zügig ausbauen können."
+
+msgid "Practice based on real-life scenarios"
+msgstr "Übung basierend auf realen Alltagsszenarien"
+
+msgid "Interactive role-play practice"
+msgstr "Interaktive Rollenspielübungen"
+
+msgid "Feedback"
+msgstr "Feedback"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "Wählen Sie den ELSA-Lernplan, der zu Ihnen passt"
+
+msgid "Learning plan"
+msgstr "Lernplan"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "Prüfungsvorbereitungskurs (IELTS\\/ HarperCollins)"
+
+msgid "Business Course (Oxfords)"
+msgstr "Business-Kurs (Oxfords)"
+
+msgid "Create a learning path"
+msgstr "Einen Lernpfad erstellen"
+
+msgid "Practical role-play"
+msgstr "Praktisches Rollenspiel"
+
+msgid "AI Coach"
+msgstr "KI-Coach"
+
+msgid "No ads"
+msgstr "Keine Werbung"
+
+msgid "Premium Plan"
+msgstr "Premium-Plan"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "Schließen Sie sich weltweit 15 Millionen ELSA-Lernenden an und"
+"starten Sie noch heute Ihre Englischlernreise!"

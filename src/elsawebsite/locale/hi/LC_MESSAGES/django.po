@@ -3475,3 +3475,106 @@ msgstr "IELTS, TOEFL, CEFR के लिए अनुमानित स्क�
 
 msgid "Lifetime access option available"
 msgstr "आजीवन एक्सेस विकल्प उपलब्ध"
+
+msgid "Explore ELSA Premium"
+msgstr "ELSA प्रीमियम एक्सप्लोर करें"
+
+msgid "Why choose ELSA?"
+msgstr "ELSA ही क्यों चुनें?"
+
+msgid "feature-title-1"
+msgstr "व्यक्तिगत अध्ययन योजना"
+
+msgid "feature-sub-title-1"
+msgstr "आपके लिए उपयुक्त व्यक्तिगत लर्नিং प्लान बनाएं"
+
+msgid "feature-sub-title-2"
+msgstr "सीखने को मजेदार, गेमिफाइड अनुभव में बदलें"
+
+msgid "feature-sub-title-3"
+msgstr "अपनी पसंद की उच्चारण और स्वरों की शैली चुनें"
+
+msgid "feature-sub-title-4"
+msgstr "अपनी मातृभाषा का उपयोग करके अंग्रेज़ी आसानी से सीखें"
+
+msgid "feature-sub-title-5"
+msgstr "व्यावहारिक संचार पर ध्यान दें"
+
+msgid "feature-title-3"
+msgstr "अपनी पसंदीदा एआई आवाज़ के साथ अंग्रेज़ी सीखें"
+
+msgid "feature-title-2"
+msgstr "गेम-आधारित लेसन डिज़ाइन"
+
+msgid "feature-desc-1"
+msgstr "आपका प्रारंभिक डायग्नोस्टिक टेस्ट आपके अंग्रेज़ी स्तर का विश्लेषण करेगा, और एआई स्वतः ही प्रत्येक व्यक्ति के लिए अनुकूलित लर्निंग पाथ बनाएगा। व्यावहारिक अंग्रेज़ी बातचीत कौशल तेज़ी से और अधिक प्रभावी ढंग से सीखें।"
+
+msgid "feature-desc-2"
+msgstr "स्कोर, लेवल और रैंकिंग वाली इंटरैक्टিভ, गेमिफाइड कक्षाओं के साथ सीखना मजेदार और रोमांचक बनाएं, जो एक प्रेरक और उत्साहजनक सीखने का माहौल बनाती हैं।"
+
+msgid "feature-desc-3"
+msgstr "आप अमेरिकी अंग्रेज़ी (US) या ब्रिटिश अंग्रेज़ी (UK) के उच्चारण, और पुरुष या महिला आवाज़ों में से अपनी पसंद चुन सकते हैं। अपनी पसंद की आवाज़ के साथ सीखने से आप सही उच्चारण और स्वाभाविक स्वروں के अभ्यस्त हो जाते हैं, और अपनी सुनने व बोलने की क्षमताओं में अधिक प्रभावी सुधार करते हैं।"
+
+msgid "feature-desc-4"
+msgstr "ELSA में द्विभाषी ट्यूटर मोड है जो आपकी मातृभाषा में स्पष्टीकरण देता है, जिससे कठिन अवधारणाएँ भी आसानी से समझ आती हैं और आप आत्मविश्वास के साथ अंग्रेज़ी सीखना शुरू कर सकते हैं। शुरुआती भी आत्मविश्वास से सीखना शुरू कर सकते हैं।"
+
+msgid "feature-desc-5"
+msgstr "ELSA की हर कक्षा स्पष्ट संचार लक्ष्यों के साथ डिज़ाइन की गई है। वास्तविक जीवन की बातचीत की स्थितियों की कल्पना करके छात्र अपनी बातचीत कौशल को प्रभावी रूप से सुधार सकते हैं। प्रत्येक कक्षा के बाद उच्चारण त्रुटियों पर विस्तृत फीडबैक मिलता है, जिससे प्रभावी सुधार सुनिश्चित होता है।"
+
+msgid "Learning with ELSA is so easy!"
+msgstr "ELSA के साथ सीखना बहुत आसान है!"
+
+msgid "First survey"
+msgstr "पहला सर्वेक्षण"
+
+msgid "elsa-flow-desc1"
+msgstr "सीखने वालों को बस कुछ आसान प्रश्नों के उत्तर देने होते हैं, और ELSA आपकी जरूरतों और लक्ष्यों का विश्लेषण करके आपके लिए स्वतः सर्वोत्तम लर्नিং प्लान बना देगी।"
+
+msgid "elsa-flow-desc2"
+msgstr "दैनिक बातचीत और व्यवसाय जैसी वास्तविक संचार स्थितियों पर आधारित पाठों के माध्यम से आप अपनी व्यावहारिक अंग्रेज़ी बातचीत कौशल निखारेंगे।"
+
+msgid "elsa-flow-desc3"
+msgstr "सीखने वाले रोल-प्ले प्रारूप में रोज़मर्रा और कार्यस्थल की विभिन्न स्थितियों में बातचीत का अनुभव करेंगे और स्वाभाविक अंग्रेज़ी अभिव्यक्तियाँ सीखेंगे।"
+
+msgid "elsa-flow-desc4"
+msgstr "हर पाठ के बाद आपको उच्चारण और व्याकरण संबंधी त्रुटियों पर तुरंत प्रतिक्रिया मिलेगी, जिससे आप सुधार के क्षेत्रों को जल्दी समझकर अपनी कौशल जल्दी बढ़ा सकेंगे।"
+
+msgid "Practice based on real-life scenarios"
+msgstr "वास्तविक जीवन परिदृश्यों पर आधारित अभ्यास"
+
+msgid "Interactive role-play practice"
+msgstr "इंटरऐक्टিভ रोल‑प्ले अभ्यास"
+
+msgid "Feedback"
+msgstr "प्रतिक्रिया"
+
+msgid "Choose the ELSA learning plan that's right for you"
+msgstr "अपने लिए उपयुक्त ELSA लर्निंग प्लान चुनें"
+
+msgid "Learning plan"
+msgstr "लर्निंग प्लान"
+
+msgid "Exam preparation course (IELTS/ HarperCollins)"
+msgstr "परीक्षा तैयारी कोर्स (IELTS\\/ HarperCollins)"
+
+msgid "Business Course (Oxfords)"
+msgstr "बिजनेस कोर्स (Oxfords)"
+
+msgid "Create a learning path"
+msgstr "लर्नিং पाथ बनाएं"
+
+msgid "Practical role-play"
+msgstr "व्यावहारिक रोल‑প्ले"
+
+msgid "AI Coach"
+msgstr "एआई कोच"
+
+msgid "No ads"
+msgstr "कोई विज्ञापन नहीं"
+
+msgid "Premium Plan"
+msgstr "प्रीमियम प्लान"
+
+msgid "Join 15 million ELSA learners worldwide and start your English learning journey today!"
+msgstr "दुनिया भर में 1.5 करोड़ ELSA शिक्षार्थियों से जुड़ें और"
+"आज ही अपनी अंग्रेज़ी सीखने की यात्रा शुरू करें!"
