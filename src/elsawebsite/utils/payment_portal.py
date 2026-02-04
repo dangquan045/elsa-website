@@ -31,7 +31,33 @@ from observability.otel import capture_exception
 logger = logging.getLogger(__name__)
 
 __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params',
-           'PayooTweak', 'MomoTweak', 'get_payment_product']
+           'PayooTweak', 'MomoTweak', 'get_payment_product', 'encrypt_order_email_md5']
+
+
+def encrypt_order_email_md5(order_no, tweak_class):
+    try:
+        data_order = tweak_class.get_data(order_no)
+        if data_order and isinstance(data_order, dict):
+            # Get email from data, try common keys
+            email_raw = data_order.get('email') or ''
+            if email_raw:
+                # Hash email: lowercase, strip whitespace, then MD5
+                email_md5 = hashlib.md5(email_raw.strip().lower().encode('utf-8')).hexdigest()
+                data_order['email'] = email_md5
+
+                # Get the model and update the order
+                model = getattr(tweak_class, '_model', None)
+                if model:
+                    order_obj = model.get(order_no)
+                    if order_obj:
+                        order_obj.data = data_order
+                        order_obj.save()
+                        logger.info(f'Email encrypted and saved for order {order_no}')
+                        return True
+    except Exception as e:
+        logger.exception(f'Failed to encrypt email for order {order_no}: {e}')
+
+    return False
 
 
 class Tweak:
