@@ -1340,7 +1340,6 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                             'product_type': 'EXTERNAL_CODES'
                         }
 
-            logger.info(f'success_payment: package_dict={package_dict}, crm_id={crm_id}')
             lang = 'vi' if customer_country == 'VN' else 'en'
             if len(list(self.voucher_dict.keys())) > 1:
                 voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
@@ -1448,6 +1447,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     zoho.update_payment_deal_on_zoho(crm_id, voucher_list, method, before_external_voucher_vnd_amount, amount, order_no, currency_check, _ratio)
                 else:
                     # CRM: using vnd_amount before reduce by external vouchers
+                    logger.info(f'success_payment: package_dict={package_dict}, crm_id={crm_id}')
                     zoho.convert_lead_to_deal(crm_id, method, before_external_voucher_vnd_amount,
                                               customer_name, voucher_list_and_external_code,
                                               price_reducing_code=price_reducing_code, country_amount=amount, invoice_id=order_no, currency=currency_check, exchange_rate=_ratio, package_dict=package_dict, phone=phone, email=customer_email)

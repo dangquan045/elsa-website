@@ -886,7 +886,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         voucher_code = ', '.join(voucher_list)
         code = voucher_code
         membership_str = ""
-        SUBFORM_DATA = None
+        subform_data = []
 
         if len(voucher_code) > 125:
             code = f"{voucher_code[:125]}..."
@@ -926,7 +926,6 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 """
                 if len(package_dict) > 0:
                     _mem = []
-                    subform_data = []
                     if len(package_dict) == 1:
                         mem = next(iter(package_dict))
                         quantity = package_dict.get(mem, {}).get('quantity', 1)
@@ -972,7 +971,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             ]
         }
 
-        if subform_data is not None and len(subform_data) > 0:
+        if len(subform_data) > 0:
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": [], "Submit_Deal": True, "Payment_method": payment_method}]}, module="LEAD")
 
         time.sleep(1)
