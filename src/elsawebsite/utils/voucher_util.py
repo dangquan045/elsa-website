@@ -198,7 +198,6 @@ def post_to_dynamodb(tx, discount_percent, voucher_list, customer_email, discoun
         'discount_code': discount_code,
         'voucher': ', '.join(voucher_list),
         'discount_percent': str(discount_percent),
-        'customer_email': customer_email,
         'date': formatted_date
     }
     if package_dict:
