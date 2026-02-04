@@ -32,7 +32,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
     My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak, \
-    PaypalBrazilTweak, PaypalJapanTweak, AfteeTaiwanTweak, PagSeguroTweak
+    PaypalBrazilTweak, PaypalJapanTweak, AfteeTaiwanTweak, PagSeguroTweak, encrypt_order_email_md5
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -1782,6 +1782,9 @@ class MomoReturn(BasePaymentMultiVN):
                 'data': data_post,
                 'data_order': self._tweak.get_data(order_no),
             }
+
+            encrypt_order_email_md5(order_no, self._tweak)
+
             if is_upgrade:
                 vouchers = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
                 return render(request, self.page_template,
@@ -2092,6 +2095,7 @@ class PayooNotify(BasePaymentMultiVN):
                                                             quantity,
                                                             vnd_amount, currency.lower(),
                                                             device, method, payment_info, check_voucher_created=False)
+                    encrypt_order_email_md5(order_no, self._tweak)
                 voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
@@ -2120,6 +2124,7 @@ class PayooNotify(BasePaymentMultiVN):
                                             quantity,
                                             vnd_amount, currency.lower(),
                                             device, method, payment_info, check_voucher_created=False)
+        encrypt_order_email_md5(order_no, self._tweak)
 
         return voucher_list
 
@@ -2244,7 +2249,7 @@ class ShopeeNotify(BasePaymentMultiVN):
                                                     quantity,
                                                     vnd_amount, currency.lower(),
                                                     device, method, payment_info, check_voucher_created=False)
-
+            encrypt_order_email_md5(order_no, self._tweak)
             return HttpResponse(json.dumps({
                 "errcode": 0,
                 "debug_msg": 'success',
@@ -2578,7 +2583,7 @@ class My2C2PNotify(My2C2PReturn):
                                                 quantity,
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
-
+            encrypt_order_email_md5(order_no, self._tweak)
             if is_rerun:
                 try:
                     HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
@@ -2756,6 +2761,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                                                     quantity,
                                                     amount, self._default_currency.lower(),
                                                     device, method, payment_info, check_voucher_created=False)
+                encrypt_order_email_md5(order_no, self._tweak)
             except Exception as e:
                 raise e
 
@@ -2908,6 +2914,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
                                                 quantity,
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False, is_rerun=is_rerun)
+            encrypt_order_email_md5(order_no, self._tweak)
         return voucher_list
 
     def post(self, request):
@@ -3007,6 +3014,7 @@ class PagSeguroReturn(BasePaymentMultiVN):
                                                     quantity,
                                                     total_amount, self._default_currency.lower(),
                                                     device, method, payment_info, check_voucher_created=False)
+                encrypt_order_email_md5(order_no, self._tweak)
 
         return HttpResponse(content=transaction_data)
 

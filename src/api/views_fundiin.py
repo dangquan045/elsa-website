@@ -14,6 +14,7 @@ from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN
 from elsawebsite.utils import email
 from .models import ElsaModel
 from .views_report import BaseListView
+from elsawebsite.utils.payment_portal import encrypt_order_email_md5
 
 logger = logging.getLogger(__name__)
 FUNDIIN_DOMAIN = settings.FUNDIIN_DOMAIN
@@ -283,5 +284,6 @@ class FundiinPaymentView(BasePaymentMultiVN):
             if v:
                 order.voucher = ','.join(v)
                 order.save()
+            encrypt_order_email_md5(order_no, FundiinOrder)
         except:
             logger.exception('Fundiin - save voucher to db failed!')
