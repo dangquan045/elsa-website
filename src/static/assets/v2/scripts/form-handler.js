@@ -16,10 +16,9 @@ var elsaPackages = [
   'three_months_credit_premium',
   'one_year_credit_premium',
   'lifetime_membership_premium',
-  'one_month_credit_nova_premium',
-  'three_months_credit_nova_premium',
-  'one_year_credit_nova_premium',
-  'lifetime_membership_nova_premium',
+  'three_months_credit_bundle_elsa_pre_pro',
+  'one_year_credit_bundle_elsa_pre_pro',
+  'lifetime_membership_bundle_elsa_pre_pro',
 ];
 
 var isMembershipExist = function(packages, membership) {

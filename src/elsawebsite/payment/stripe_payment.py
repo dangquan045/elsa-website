@@ -288,6 +288,7 @@ class StripeSubNotify(BaseStripePayment):
             'bundle_elsa_professional': 'ELSA Premium',
             'elsa_pro': 'ELSA Pro',
             'elsa_speak': 'ELSA Pro',
+            'bundle_elsa_pre_pro': 'ELSA Pro',
             'speech_analyzer': 'Speech Analyzer',
             'ai_role_play': 'AI Role Play',
             'ai_role_play_sa': 'ELSA AI & Speech Analyzer',
@@ -752,6 +753,7 @@ class StripeNotify(BaseStripePayment):
                         'bundle_elsa_professional': 'Elsa Premium',
                         'elsa_pro': 'Elsa Pro',
                         'elsa_speak': 'Elsa Pro',
+                        'bundle_elsa_pre_pro': 'Elsa Pro',
                         'speech_analyzer': 'Speech Analyzer',
                         'ai_role_play': 'AI Role Play',
                         'ai_role_play_sa': 'ELSA AI & Speech Analyzer'

@@ -23,7 +23,7 @@ Truy cập trang web https://elsaspeak.com/app/kichhoat
 - Tài khoản kích hoạt thành công (kiểm tra lại tại thẻ “Hồ sơ”)
 Xem thêm hướng dẫn tại <a href="https://www.youtube.com/watch?v=_04qwjGza10">video hướng dẫn này</a>
 
-{% if not product_types or 'ELSA_SPEAK' in product_types %}
+{% if not product_types or 'ELSA_SPEAK' in product_types or 'BUNDLE_ELSA_PRE_PRO' in product_types %}
 Nếu bạn đã đăng ký ELSA PRO trực tiếp từ app và vẫn chưa hết hạn, bạn KHÔNG được kích hoạt mã ELSA PRO ngay. Bạn phải chờ thẻ thành viên hết hạn hết hạn => tắt chức năng đăng ký tự động (>Cancel automatic subscription: https://docs.google.com/document/d/13O_FuGKCCBDh4uvrzb3iuhcx5I_2r6no_aoUaOxL4lM/edit?usp=sharing) => sau đó mới kích hoạt mã.
 {% endif %}
 

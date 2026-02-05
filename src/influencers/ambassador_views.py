@@ -16,7 +16,7 @@ class AmbassadorView(LandingPageByCountry):
 		'BR': 'AMBBR',
 		'US': 'AMBUS',
 	}
-	memberships = ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit")
+	memberships = ("lifetime_membership", "one_year_credit", "three_months_credit", "one_month_credit", "lifetime_membership_bundle_elsa_pre_pro", "one_year_credit_bundle_elsa_pre_pro" "three_months_credit_bundle_elsa_pre_pro")
 	memberships_country = {
 		# 'EN': memberships,  # Global
 		'BR': memberships,

@@ -76,7 +76,7 @@ def get_product_type_mapping():
 
 def product_type_to_voucher_type(product_type):
     voucher_type = product_type
-    if product_type == 'ELSA_SPEAK':
+    if product_type == 'ELSA_SPEAK' or product_type == 'BUNDLE_ELSA_PRE_PRO':
         voucher_type = '1'
     return voucher_type
 
@@ -363,9 +363,9 @@ def product_code_convert(membership, product_type):
             if duration and product_type:
                 return duration, product_type
             else:
-                product_type = 'ELSA_SPEAK'
+                product_type = 'BUNDLE_ELSA_PRE_PRO'
         else:
-            product_type = 'ELSA_SPEAK'
+            product_type = 'BUNDLE_ELSA_PRE_PRO'
     return membership, product_type
 
 

@@ -100,7 +100,8 @@ const pro_products = [
 ]
 const pro_product_types = [
   'elsa_pro',
-  'elsa_speak'
+  'elsa_speak',
+  'bundle_elsa_pre_pro'
 ]
 var afterLoginCallback = async function () {
   let userTier = await getUserTier();
@@ -263,13 +264,13 @@ var initAccount = function () {
 // set the variant and store it in cookie for A/B testing
 var getVariant = function () {
     const abVariant = getCookie('ab_variant');
-  
+
     if (abVariant) {
       return abVariant;
     } else {
       const randomNum = Math.random();
       let variant;
-  
+
       if (randomNum < 0.2) {
         variant = 'A';
       } else if (randomNum < 0.4) {
@@ -281,32 +282,32 @@ var getVariant = function () {
       } else {
         variant = 'E';
       }
-  
+
       setCookie('ab_variant', variant, 30);
-  
+
       return variant;
     }
   }
-  
+
   var getCookie = function (name) {
     const cookies = document.cookie.split(';');
-  
+
     for (let i = 0; i < cookies.length; i++) {
       const cookie = cookies[i].trim();
       if (cookie.startsWith(name + '=')) {
         return cookie.substring(name.length + 1);
       }
     }
-  
+
     return null;
   }
-  
+
   var setCookie =  function (name, value, days) {
     const expires = new Date();
     expires.setTime(expires.getTime() + (days * 24 * 60 * 60 * 1000));
     document.cookie = `${name}=${value};expires=${expires.toUTCString()};path=/`;
   }
-  
+
   var showGuestModal = function () {
     var session_token = getSessionToken();
     if (session_token && !PAY_AS_GUEST) {
@@ -319,7 +320,7 @@ var getVariant = function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('faster_checkout', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('faster_checkout', localStorage.getItem("selected_package") || null);
   };
-  
+
   var showGuestEmailModal = function () {
     $("#guest-email-modal").modal("show");
     $("#checkout-as-guest-modal").modal("hide");
@@ -331,7 +332,7 @@ var getVariant = function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('email_input', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('email_input', localStorage.getItem("selected_package") || null);
   };
-  
+
   var showEmailError = function (field, message) {
     $(`#guest-${field}`).addClass('input-error');
     $(`.guest-${field}-error`).removeClass('hidden');
@@ -374,7 +375,7 @@ var getVariant = function () {
     if (window.sendAppsFlyerEvent) sendAppsFlyerEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
     if (window.sendGTMEvent) sendGTMEvent('continue_as_guest', localStorage.getItem("selected_package") || null);
   }
-  
+
   // to add variant params to the url
   var variantAdd = function (variant) {
     const url = new URL(window.location.href);
@@ -396,16 +397,16 @@ var getVariant = function () {
     $("#checkout-as-guest-modal").modal("hide");
     showLoginModal();
   }
-  
+
   var showSignupContainer = function () {
     $('.back').addClass('signup-back');
     $('.back').removeClass('login-back');
   }
-  
+
   var hideLoginModal = function () {
     $("#js-elsa-signup").modal("hide");
   }
-  
+
   $(document).ready(() => {
     initAccount();
 
@@ -414,7 +415,7 @@ var getVariant = function () {
 
       $('#change2-signup-btn').on('click', showSignupContainer);
       $('#change2-login-btn').on('click', showLoginPopup);
-  
+
       if (window.location.href.indexOf('variant=B') > -1) {
         $(".select-plan").on("click", showLoginModal);
         $(".checkout-as-guest-button").removeClass("hidden");
@@ -422,7 +423,7 @@ var getVariant = function () {
         $(".email-back").on("click", showLoginPopup);
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", hideLoginModal);
-  
+
       } else if (window.location.href.indexOf('variant=C') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
@@ -430,14 +431,14 @@ var getVariant = function () {
         $(".email-back").on("click", showGuestModal);
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", showGuestModal);
-  
+
       } else if (window.location.href.indexOf('variant=D') > -1) {
         $(".select-plan").on("click", showLoginModal);
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showCheckoutModal);
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", hideLoginModal);
-  
+
       } else if (window.location.href.indexOf('variant=E') > -1) {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showCheckoutModal);
@@ -478,7 +479,7 @@ var getVariant = function () {
         $(".email-back").on("click", showLoginPopup);
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", hideLoginModal);
-  
+
       } else if (variant === 'C') {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showGuestEmailModal);
@@ -486,14 +487,14 @@ var getVariant = function () {
         $(".email-back").on("click", showGuestModal);
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", showGuestModal);
-  
+
       } else if (variant === 'D') {
         $(".select-plan").on("click", showLoginModal);
         $(".checkout-as-guest-button").removeClass("hidden");
         $(".continue-as-guest").on("click", showCheckoutModal);
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", hideLoginModal);
-  
+
       } else if (variant === 'E') {
         $(".select-plan").on("click", showGuestModal);
         $(".continue-as-guest").on("click", showCheckoutModal);
@@ -514,7 +515,7 @@ var getVariant = function () {
         $("body").on("click", ".signup-back", showLoginPopup);
         $("body").on("click", ".login-back", hideLoginModal);
       }
-    
+
     }
 
     // click edit email in checkout page
@@ -523,7 +524,7 @@ var getVariant = function () {
         $('.edit-email').addClass('hidden');
         $('#email').removeClass('readonly');
     });
-  
+
     const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
     // click continue as guest in email input form
     $('#guest-email-modal .continue-to-checkout-submit').click(() => {
@@ -567,4 +568,3 @@ var getVariant = function () {
       }
     });
   });
-  
