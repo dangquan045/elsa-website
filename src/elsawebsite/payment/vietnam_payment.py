@@ -1005,6 +1005,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
 
             user_info['crm_id'] = crm_id
             payment_info['method'] = method
+            user_info['email'] = email_sender.hidden_email(user_info['email'])
             if user_info.get('type') == 'DEAL' and method.lower() == 'cod':
                 # one deal one payment
                 SuccessPayment.update_or_create(crm_id=crm_id, lead_source=lead_source, method=method,

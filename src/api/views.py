@@ -43,7 +43,7 @@ from elsawebsite.utils.throttling import real_ip
 from helper import profile as pf
 from third_parties.hubspot_tool import HubSpotTool, lead_source_mapper, HubspotAPI, settings as hs_settings
 from third_parties.hubspot_tool.exceptions import DuplicateDataError
-from influencers.models import Partnership, PartnershipNew
+from influencers.models import Partnership
 from elsawebsite.utils import gsheet
 
 HUBSPOT_ACCESS_TOKEN = hs_settings.HUBSPOT_ACCESS_TOKEN
@@ -1107,129 +1107,6 @@ class ShopeePayStatus(View):
         return HttpResponse(json.dumps(res), content_type='application/json', status=200)
 
 
-class PartnerRegistryNew(View):
-    email_template_folder = 'emails/affiliates'
-    receiver_email = "affiliates@elsanow.io"
-    email_subject = "Greetings from ELSA! We’ve got your application"
-    duplicate_email_subject = "[duplicate contact] New MQL from Channel Partner page"
-
-
-    def get_referrer(self, request):
-        url = request.META.get('HTTP_REFERER', '')
-        return url
-
-    def search_to_json(self, s):
-        try:
-            return dict(parse.parse_qsl(parse.urlsplit(s).query))
-        except:
-            return {}
-
-    def create_partnership(self, data, resp):
-        partner = PartnershipNew(
-            first_name=data.get("firstname"),
-            last_name=data.get("lastname"),
-            email=data.get("email"),
-            contact=data.get("contact"),
-            contact_type=data.get("contact_type"),
-            company_name=data.get("company_name"),
-            how_you_promote=data.get("how_you_promote") or '...',
-            social_media_link=data.get("social_media_link"),
-            website_link=data.get("website_link"),
-            country=data.get("country"),
-            why_elsa=data.get("why_elsa") or '...',
-            publisher_already=data.get("publisher_already") or 'No',
-            comments=data.get("comments") or '...',
-            hubspot_resp=json.dumps(resp)
-        )
-        partner.save()
-
-    def post(self, request):
-        request_data = request.body
-        json_data = None
-        try:
-            json_data = json.loads(request_data)
-        except json.JSONDecodeError as e:
-            json_data = request.POST
-        if not json_data:
-            return HttpResponse(status=400, content='No data!')
-
-        logger.info(f"Hubspot DEBUG: {json_data}")  # This line is used for debugging in the PROD invironment
-        contact_email = json_data.get("email")
-        name = json_data.get("name", None)
-        firstname = json_data.get("firstname")
-        lastname = json_data.get("lastname")
-        if not name:
-            name = firstname + " " + lastname
-
-        company_name = json_data.get("company_name")
-
-        if not contact_email or not name or not company_name:
-            json_resp = {
-                "success": False,
-                "error_code": "MISSING_IN_REQUEST",
-                "msg": "Missing \"email\", \"name\", \"company_name\""
-            }
-            return HttpResponse(status=400, content=json.dumps(json_resp))
-
-        contact=json_data.get("contact")
-        contact_type=json_data.get("contact_type")
-        how_you_promote=json_data.get("how_you_promote") or '...'
-        social_media_link=json_data.get("social_media_link")
-        website_link=json_data.get("website_link")
-        country=json_data.get("country")
-        why_elsa=json_data.get("why_elsa") or '...'
-        publisher_already=json_data.get("publisher_already") or 'No'
-        comments=json_data.get("comments") or '...'
-        # portal_type = json_data.get('type', 'Partnerships')
-
-
-        # promotion_package = json_data.get("promotion_package", "")
-        # _lead_source = json_data.get("lead_source", "Landing pages")  # set default to Landing pages if null
-        # lead_source = lead_source_mapper(_lead_source)
-        # sub_lead_source = json_data.get("sub_lead_source", "")
-        # website_url = json_data.get("website_url")
-        # fanpage_url = json_data.get("fanpage_url")
-        # distributor_experience = json_data.get("distributor_experience")
-
-
-        # ads params
-        referrer = self.get_referrer(request)
-        search = json_data.get('search', referrer)
-        query_dict = self.search_to_json(search)
-        self.create_partnership(json_data, {**query_dict, 'referrer': referrer, 'api_version': 'v2'})
-        self.send_email_to_b2bsupport(name, contact, company_name, contact_type, country, how_you_promote, contact_email, social_media_link, website_link, why_elsa, publisher_already, comments)
-        json_resp = {
-                "success": True,
-                "msg": "OK"
-            }
-        return HttpResponse(status=200, content=json.dumps(json_resp))
-
-    def send_email_to_b2bsupport(self, name, contact, company_name, contact_type, country, how_you_promote, contact_email, social_media_link, website_link, why_elsa, publisher_already, comments):
-        plaintext = get_template(f'{self.email_template_folder}/inquiry-submit-new.txt')
-        htmly = get_template(f'{self.email_template_folder}/inquiry-submit-new.html')
-        email_fill_dict = {
-            "name": name,
-            "company_name": company_name,
-            "country": country,
-            "contact": contact,
-            "contact_type": contact_type,
-            "how_you_promote": how_you_promote,
-            "social_media_link": social_media_link,
-            "website_link": website_link,
-            "why_elsa": why_elsa,
-            "publisher_already": publisher_already,
-            "comments": comments,
-            "email": contact_email,
-        }
-        text_content = plaintext.render(email_fill_dict)
-        html_content = htmly.render(email_fill_dict)
-        subject = self.email_subject
-        email.send_mail_v3_async(
-            to_addrs=[contact_email], subject=subject, text_body=text_content,
-            html_body=html_content
-        )
-
-
 class PartnerRegistry(View):
     email_template_folder = 'emails/affiliates'
     receiver_email = "b2bsupport@elsanow.io"
@@ -1255,7 +1132,7 @@ class PartnerRegistry(View):
         partner = Partnership(
             first_name=data.get("firstname"),
             last_name=data.get("lastname"),
-            email=data.get("email"),
+            email='',
             phone=data.get("phone_number") or data.get("phone"),
             company_name=data.get("company_name"),
             job_title=data.get("job_title") or '...',
