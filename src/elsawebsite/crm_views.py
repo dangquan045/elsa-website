@@ -56,10 +56,14 @@ class BaseLeadView(BasePaymentMultiVN):
 
     @pf.run_async_in_thread
     def save_web_tracking_lead_source_first_time(self, crm_id, wtls, **kwargs):
+        if 'email' in kwargs:
+            del kwargs['email']
         TrackingLeadSource.get_or_create(crm_id=crm_id, web_tracking_lead_source=wtls, **kwargs)
 
     @pf.run_async_in_thread
     def save_web_tracking_lead_source(self, crm_id, wtls, **kwargs):
+        if 'email' in kwargs:
+            del kwargs['email']
         TrackingLeadSource.saving(crm_id=crm_id, web_tracking_lead_source=wtls, **kwargs)
 
     def get_referrer(self, request):

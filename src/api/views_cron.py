@@ -185,6 +185,9 @@ class PaypalCron(PayPal):
             }), content_type='application/json', status=200)
         for row in rows:
             row.handled = True
+            # Remove email in data for privacy
+            if 'data' in row.data and 'payer_email' in row.data['data']:
+                row.data['data']['payer_email'] = ''
             row.save()
             try:
                 self.handle(row)
