@@ -168,11 +168,15 @@ const pro_products = [
     'one_year_credit',
     'six_months_credit',
     'three_months_credit',
-    'two_years_credit'
+    'two_years_credit',
+    'lifetime_membership_bundle_elsa_pre_pro',
+    'one_year_credit_bundle_elsa_pre_pro',
+    'three_months_credit_bundle_elsa_pre_pro'
 ]
 const pro_product_types = [
     'elsa_pro',
-    'elsa_speak'
+    'elsa_speak',
+    'bundle_elsa_pre_pro'
 ]
 var afterLoginCallback = async function () {
     let userTier = await getUserTier();

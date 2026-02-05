@@ -66,7 +66,8 @@ class InfluencerView(BaseLandingView):
 
     PRO_PRODUCT_TYPES = [
         'elsa_pro',
-        'elsa_speak'
+        'elsa_speak',
+        'bundle_elsa_pre_pro'
     ]
 
     PRO_PRODUCTS = [
@@ -75,7 +76,10 @@ class InfluencerView(BaseLandingView):
         'one_year_credit',
         'six_months_credit',
         'three_months_credit',
-        'two_years_credit'
+        'two_years_credit',
+        'lifetime_membership_bundle_elsa_pre_pro',
+        'one_year_credit_bundle_elsa_pre_pro',
+        'three_months_credit_bundle_elsa_pre_pro',
     ]
 
 

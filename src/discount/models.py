@@ -48,6 +48,14 @@ class DiscountCode(models.Model):
     two_years_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    # new ELSA Pro
+    lifetime_pre_pro_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    one_year_pre_pro_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    three_months_pre_pro_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    lifetime_pre_pro_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    one_year_pre_pro_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    three_months_pre_pro_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+
     one_month_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     three_months_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
@@ -172,6 +180,10 @@ class DiscountCode(models.Model):
             'one_month_credit': [self.one_month_percent, self.one_month_money],
             'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
             'two_years_credit': [self.two_years_percent, self.two_years_money],
+            # new ELSA Pro
+            'lifetime_membership_bundle_elsa_pre_pro': [self.lifetime_pre_pro_percent, self.lifetime_pre_pro_money],
+            'one_year_credit_bundle_elsa_pre_pro': [self.one_year_pre_pro_percent, self.one_year_pre_pro_money],
+            'three_months_credit_bundle_elsa_pre_pro': [self.three_months_pre_pro_percent, self.three_months_pre_pro_money],
         }
 
     def apply_discount(self, price, memberships):

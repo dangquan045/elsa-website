@@ -388,12 +388,12 @@
 																										<span>Mã kích hoạt tài khoản ELSA Premium của bạn:</span>
 																										{% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' in product_types %}
 																										<span>Mã kích hoạt tài khoản ELSA Premium của bạn:</span>
-																										{% elif product_types and 'SPEECH_ANALYZER' in product_types and 'ELSA_SPEAK' %}
+																										{% elif product_types and 'SPEECH_ANALYZER' in product_types %}
 																										<span class="center-sub-text">Mã kích hoạt tài khoản <a href="https://speechanalyzer.elsaspeak.com/" target="_blank">Speech Analyzer</a> của bạn:</span>
 																										{% else %}
 																										<span class="center-sub-text">Mã kích hoạt tài khoản ELSA Pro của bạn:</span>
 																										{% endif %}
-						
+
 																										</b></span>
 																								</b></font>
 																						</p>
@@ -480,7 +480,7 @@
 																						componentpaddingright="80px"
 																						componentpaddingtop="15px"
 																						style>
-				
+
 																						<div align="justify"
 																							style="text-align: justify;">
 																							<span>
@@ -595,8 +595,8 @@
 																														face="Arial, Helvetica"
 																														style="font-size: 20pt;">
 																														<b>{{voucher|split_voucher}}</b>
-																														
-														
+
+
 																													</font>
 																												</p>
 																											</div>
@@ -649,7 +649,7 @@
 														{% elif product_types and 'PREMIUM' in product_types %}
 														{% include "emails/vn-speech-analyzer/sa_part.html" %}
 														{% endif %}
-														{% if not product_types or 'ELSA_SPEAK' in product_types or 'PREMIUM' in product_types %}
+														{% if not product_types or 'ELSA_SPEAK' in product_types or 'PREMIUM' in product_types or 'BUNDLE_ELSA_PRE_PRO' in product_types %}
 														{% include "emails/vn-speech-analyzer/elsapro_part.html" %}
 														{% endif %}
 														<tr>
