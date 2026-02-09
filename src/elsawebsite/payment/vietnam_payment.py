@@ -1700,6 +1700,7 @@ class MomoReturn(BasePaymentMultiVN):
         if str(errorCode) == '0':
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 self._tweak.get_user_info_v2(order_id)
+            encrypt_order_email_md5(order_id, self._tweak)
             if lead_source == 'CB_Direct':
                 return redirect('https://m.me/elsaspeakvn?ref=thank-you')
             return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
@@ -1783,8 +1784,6 @@ class MomoReturn(BasePaymentMultiVN):
                 'data': data_post,
                 'data_order': self._tweak.get_data(order_no),
             }
-
-            encrypt_order_email_md5(order_no, self._tweak)
 
             if is_upgrade:
                 vouchers = self.success_payment_upgrade(order_no, crm_id, data_type, customer_name, self._country_code, customer_email, phone, lead_source, discount_code, membership, quantity, vnd_amount, currency.lower(), device, method, payment_info)
@@ -1944,6 +1943,7 @@ class PayooNotify(BasePaymentMultiVN):
             #                   {"error_message": "Your payment did not go through. Please try again"})
             crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
                 self._tweak.get_user_info_v2(order_no)
+            encrypt_order_email_md5(order_no, self._tweak)
             return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
                                 c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
         else:
@@ -2096,7 +2096,6 @@ class PayooNotify(BasePaymentMultiVN):
                                                             quantity,
                                                             vnd_amount, currency.lower(),
                                                             device, method, payment_info, check_voucher_created=False)
-                    encrypt_order_email_md5(order_no, self._tweak)
                 voucher_created = True
                 return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
             else:
@@ -2125,7 +2124,6 @@ class PayooNotify(BasePaymentMultiVN):
                                             quantity,
                                             vnd_amount, currency.lower(),
                                             device, method, payment_info, check_voucher_created=False)
-        encrypt_order_email_md5(order_no, self._tweak)
 
         return voucher_list
 
@@ -2177,6 +2175,7 @@ class ShopeeNotify(BasePaymentMultiVN):
                           {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
         crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
             self._tweak.get_user_info_v2(order_id)
+        encrypt_order_email_md5(order_id, self._tweak)
         return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
                             c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
 
@@ -2250,7 +2249,6 @@ class ShopeeNotify(BasePaymentMultiVN):
                                                     quantity,
                                                     vnd_amount, currency.lower(),
                                                     device, method, payment_info, check_voucher_created=False)
-            encrypt_order_email_md5(order_no, self._tweak)
             return HttpResponse(json.dumps({
                 "errcode": 0,
                 "debug_msg": 'success',
@@ -2455,6 +2453,7 @@ class My2C2PReturn(BasePaymentMultiVN):
         status = res.get('respCode')
         if order_id and status == '2000':
             data = self._tweak.get_data(order_id)
+            encrypt_order_email_md5(order_id, self._tweak)
             return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data.get('is_upgrade', False), membership=data['membership'])
@@ -2584,7 +2583,7 @@ class My2C2PNotify(My2C2PReturn):
                                                 quantity,
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False)
-            encrypt_order_email_md5(order_no, self._tweak)
+
             if is_rerun:
                 try:
                     HandlePaymentFailCases.update_status(self, tx=order_no, message=data_post.get('respDesc'))
@@ -2672,6 +2671,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
         if order_id:
             data = self._tweak.get_data(order_id)
             if data:
+                encrypt_order_email_md5(order_id, self._tweak)
                 currency = data.get('currency', self._default_currency)
                 if currency.lower() == 'mxn':
                     self._country_code = 'MX'
@@ -2762,7 +2762,6 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                                                     quantity,
                                                     amount, self._default_currency.lower(),
                                                     device, method, payment_info, check_voucher_created=False)
-                encrypt_order_email_md5(order_no, self._tweak)
             except Exception as e:
                 raise e
 
@@ -2852,6 +2851,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
         if order_id:
             data = self._tweak.get_data(order_id)
             if data:
+                encrypt_order_email_md5(order_id, self._tweak)
                 return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
@@ -2915,7 +2915,6 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
                                                 quantity,
                                                 amount, self._default_currency.lower(),
                                                 device, method, payment_info, check_voucher_created=False, is_rerun=is_rerun)
-            encrypt_order_email_md5(order_no, self._tweak)
         return voucher_list
 
     def post(self, request):
@@ -2950,6 +2949,7 @@ class PagSeguroReturn(BasePaymentMultiVN):
         if order_id:
             data = self._tweak.get_data(order_id)
             if data:
+                encrypt_order_email_md5(order_id, self._tweak)
                 return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
                                 c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
@@ -3015,7 +3015,6 @@ class PagSeguroReturn(BasePaymentMultiVN):
                                                     quantity,
                                                     total_amount, self._default_currency.lower(),
                                                     device, method, payment_info, check_voucher_created=False)
-                encrypt_order_email_md5(order_no, self._tweak)
 
         return HttpResponse(content=transaction_data)
 
