@@ -32,6 +32,7 @@
     }
 
     (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    var phone = '{{ phone }}';
     {% if currency == "VND" %}
     fbq('init', '325175681738700');
     fbq('set', 'autoConfig', false, '325175681738700');
@@ -40,9 +41,15 @@
     {% elif currency == "IDR" %}
     fbq('init', '743114263958892');
     {% elif currency == "TWD" %}
-    fbq('init', '378771627757579');
+    if(phone[0] === '0') {
+        phone = `+886${phone.slice(1)}`;
+    }
+    fbq('init', '378771627757579', {em: '{{ email }}', phone: phone});
     {% elif currency == "HKD" %}
-    fbq('init', '972997310730275');
+    if(phone[0] === '0') {
+        phone = `+852${phone.slice(1)}`;
+    }
+    fbq('init', '972997310730275', {em: '{{ email }}', phone: phone});
     {% elif currency == "JPY" and method != "stripe" %}
     fbq('init', '1501640544379242');
     {% else %}
