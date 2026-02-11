@@ -17,7 +17,14 @@
         s.parentNode.insertBefore(t, s)
     }(window, document, 'script',
         'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '325175681738700');
+    let _phone = '{{ phone }}';
+    if (_phone.startsWith('0')) {
+        _phone = '+84' + _phone.substring(1);
+    }
+    fbq('init', '325175681738700', {
+        em: '{{ email }}',
+        ph: _phone
+    });
     fbq('set', 'autoConfig', 'false', '325175681738700');
     fbq('track', 'PageView');
 </script>
