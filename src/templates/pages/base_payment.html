@@ -44,12 +44,12 @@
     if(phone[0] === '0') {
         phone = `+886${phone.slice(1)}`;
     }
-    fbq('init', '378771627757579', {em: '{{ email }}', phone: phone});
+    fbq('init', '378771627757579', {em: '{{ email }}', ph: phone});
     {% elif currency == "HKD" %}
     if(phone[0] === '0') {
         phone = `+852${phone.slice(1)}`;
     }
-    fbq('init', '972997310730275', {em: '{{ email }}', phone: phone});
+    fbq('init', '972997310730275', {em: '{{ email }}', ph: phone});
     {% elif currency == "JPY" and method != "stripe" %}
     fbq('init', '1501640544379242');
     {% else %}
