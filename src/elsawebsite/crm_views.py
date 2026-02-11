@@ -754,6 +754,13 @@ class BaseLeadView(BasePaymentMultiVN):
 
         return data
 
+    @staticmethod
+    def redirect_url(request):
+        redirect_url = 'https://vn.elsaspeak.com/'
+        if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
+            logger.warning(f'redirect url {redirect_url} is not safe')
+            redirect_url = '/'
+        return redirect_url
 class ExchangeCrm(View):
     def get(self, request):
         request_id = request.GET.get('id')
@@ -971,14 +978,6 @@ class PaymentDeal(BaseLeadView):
     allow_paypal = False
     allow_discount = True
 
-    @staticmethod
-    def redirect_url(request):
-        redirect_url = request.META.get('HTTP_REFERER', '/')
-        if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
-            logger.warning(f'redirect url {redirect_url} is not safe')
-            redirect_url = '/'
-        return redirect_url
-
     def get(self, request, deal_id):
         discount_code = request.GET.get('prefix', 'VNTEL').upper()
         redirect_url = self.redirect_url(request)
@@ -1000,6 +999,9 @@ class PaymentDeal(BaseLeadView):
                 if not email:
                     return HttpResponseRedirect(redirect_url)
                 discount_code = deal_info.get('Discount_Code_Selling_Price') or discount_code
+                if not discount_code.startswith('VN') and discount_code[-2:] != 'VN':
+                    logger.warning("Invalid VN discount code for deal id %s" % deal_id)
+                    return HttpResponseRedirect(redirect_url)
                 combo_obj = None
                 combo = deal_info.get('combo_id')
                 if combo:
@@ -1022,15 +1024,6 @@ class PaymentLead(BaseLeadView):
     # paypal_ID = '2PJCQ3AV6RLFA'
     allow_paypal = False
     allow_discount = True
-
-    @staticmethod
-    def redirect_url(request):
-        # TODO: save error to database for easy checking, redirect to an explain page
-        redirect_url = request.META.get('HTTP_REFERER', '/')
-        if not is_safe_url(redirect_url, allowed_hosts={'elsaspeak.com'}, require_https=True):
-            logger.warning(f'redirect url {redirect_url} is not safe')
-            redirect_url = '/'
-        return redirect_url
 
     def get(self, request, lead_id):
         discount_code = request.GET.get('prefix', 'VNTEL').upper()
@@ -1059,6 +1052,9 @@ class PaymentLead(BaseLeadView):
                 lead_source = json_data['Lead_Source'] or ''
                 site_code = json_data['Site_code'] or ''
                 discount_code = json_data.get('Discount_Code_Selling_Price') or discount_code
+                if not discount_code.startswith('VN') and discount_code[-2:] != 'VN':
+                    logger.warning("Invalid VN discount code for lead id %s" % lead_id)
+                    return HttpResponseRedirect(redirect_url)
                 combo_obj = None
                 combo = json_data.get('combo_id')
                 if combo:
