@@ -2901,8 +2901,7 @@ class AfteeTaiwanReturn(BasePaymentMultiVN):
                 is_upgrade = False
             customer_email = payer_email
             if customer.get('email') != payer_email:
-                logger.warning(f'{self._method} :: customer email mismatch: {customer.get("email")} != {payer_email}')
-                return ['Customer email does not match payer email!']
+                customer_email = customer.get("email")
 
             customer_name = name
             customer_country = self._country_code
