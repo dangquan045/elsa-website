@@ -34,7 +34,10 @@
     (window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     var phone = '{{ phone }}';
     {% if currency == "VND" %}
-    fbq('init', '325175681738700');
+    if(phone[0] === '0') {
+        phone = `84${phone.slice(1)}`;
+    }
+    fbq('init', '325175681738700', {em: '{{ email }}', ph: phone, country: 'vn'});
     fbq('set', 'autoConfig', false, '325175681738700');
     {% elif currency == "THB" %}
     fbq('init', '530603578891469');
@@ -42,14 +45,14 @@
     fbq('init', '743114263958892');
     {% elif currency == "TWD" %}
     if(phone[0] === '0') {
-        phone = `+886${phone.slice(1)}`;
+        phone = `886${phone.slice(1)}`;
     }
-    fbq('init', '378771627757579', {em: '{{ email }}', ph: phone});
+    fbq('init', '378771627757579', {em: '{{ email }}', ph: phone, country: 'tw'});
     {% elif currency == "HKD" %}
     if(phone[0] === '0') {
-        phone = `+852${phone.slice(1)}`;
+        phone = `852${phone.slice(1)}`;
     }
-    fbq('init', '972997310730275', {em: '{{ email }}', ph: phone});
+    fbq('init', '972997310730275', {em: '{{ email }}', ph: phone, country: 'hk'});
     {% elif currency == "JPY" and method != "stripe" %}
     fbq('init', '1501640544379242');
     {% else %}
