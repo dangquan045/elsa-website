@@ -19,11 +19,12 @@
         'https://connect.facebook.net/en_US/fbevents.js');
     let _phone = '{{ phone }}';
     if (_phone.startsWith('0')) {
-        _phone = '+84' + _phone.substring(1);
+        _phone = '84' + _phone.substring(1);
     }
     fbq('init', '325175681738700', {
         em: '{{ email }}',
-        ph: _phone
+        ph: _phone,
+        country: 'vn'
     });
     fbq('set', 'autoConfig', 'false', '325175681738700');
     fbq('track', 'PageView');
