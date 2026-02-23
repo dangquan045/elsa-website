@@ -894,7 +894,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             "Payment_method": payment_method,
             "Deal_Name": deal_name,
             "Phone_number": phone,
-            "Email": email,
+            # "Email": email,
             "Amount": int(amount),
             "Code": str(code),
             "voucher_code": str(voucher_code),
