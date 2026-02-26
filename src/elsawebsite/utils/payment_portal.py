@@ -24,7 +24,7 @@ from elsawebsite.utils import zoho, s3, voucher_util
 from payoo.models import PayooOrder, MomoOrder, PaypalOrder, PayooOrder2, PaymentOrder, \
     StripeSubOrder, StripeOnetimeOrder, ShopeeOrder, PaypalVietnamOrder, My2P2CVietnamOrder, VietnamOrder, \
     My2P2CIndoOrder, PaypalTaiwanOrder, PaypalIndoOrder, PaypalSeaOrder, PaypalHongkongOrder, \
-    PaypalBrazilOrder, PaypalJapanOrder, AfteeTaiwanOrder, PagSeguroOrder
+    PaypalBrazilOrder, PaypalJapanOrder, AfteeTaiwanOrder, PagSeguroOrder, PaypalUSOrder
 
 from observability.otel import capture_exception
 
@@ -402,6 +402,10 @@ class PaypalBrazilTweak(VNTweak):
 
 class PaypalJapanTweak(VNTweak):
     _model = PaypalJapanOrder
+    _prefix = settings.PAYPAL_VIETNAM_METHOD
+
+class PaypalUSTweak(VNTweak):
+    _model = PaypalUSOrder
     _prefix = settings.PAYPAL_VIETNAM_METHOD
 
 
@@ -1013,7 +1017,23 @@ def generate_japan_paypal_params(crm_id, membership, amount, currency, order_des
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path=None, locale='ja-JP', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/paypal-jp', locale='ja-JP', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+    )
+
+def generate_us_paypal_params(crm_id, membership, amount, currency, order_description,
+                                   discount_code, email, phone, name,
+                                   data_type='LEAD', price_reducing_code='', lead_source='',
+                                   check_external_vouchers=[], combo=False, **kwargs):
+    is_upgrade = kwargs.get('is_upgrade', False)
+    user_id = kwargs.get('user_id', '')
+    site_code = kwargs.get('site_code', '')
+    return _generate_paypal_params(
+        PaypalUSTweak,
+        crm_id, membership, amount, currency, order_description,
+        discount_code, email, phone, name,
+        data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
+        check_external_vouchers=check_external_vouchers, combo=combo,
+        return_path='payment/thank-you/paypal-us', locale='en-US', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
     )
 
 def generate_brazil_paypal_params(crm_id, membership, amount, currency, order_description,
