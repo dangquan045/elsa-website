@@ -1793,7 +1793,7 @@ class RequestAPIKey(LandingPageB2BView):
             cross_object = {
                 "country": country,
                 "lead_source": "Website / Landing page",
-                "hs_lead_status": "NEW",
+                "hs_lead_status": "New",
             }
             company_obj, json_resp = self.hubspot_new_company_and_contact(hubspot_tool=hubspot_tool,
                                                                           company_name=company_name,
