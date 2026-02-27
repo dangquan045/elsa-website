@@ -23,7 +23,7 @@
                     {% endif %}
                     {% if discount_percent and discount_percent != 0 %}
                         {% if not name|get_item:'hide_discount' %}
-                        <p class="discount inf-flex inf-align-center a">
+                        <p class="discount inf-flex inf-align-center">
                             <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                         </p>
                         {% endif %}
@@ -61,7 +61,7 @@
                     {% elif discount_percent and discount_percent != 0 %}
                         <p class="discount inf-flex inf-align-center">
                             {% if not name|get_item:'hide_discount' %}
-                            <span>{{ discount_percent|floatformat:"0" }}% {% trans 'offs' %}</span>
+                            <span>{{ discount_percent|floatformat:"0" }}% {% trans 'off' %}</span>
                             {% endif %}
                         </p>
                         <p class="price">
