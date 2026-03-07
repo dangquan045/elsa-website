@@ -174,6 +174,8 @@ class GetOrderInfo(View):
                 '<option value="paypal_tw">Paypal Taiwan</option>' \
                 '<option value="paypal_br">Paypal Brazil</option>' \
                 '<option value="paypal_jp">Paypal Japan</option>' \
+                '<option value="paypal_us">Paypal US</option>' \
+                '<option value="aftee_tw">Paypal Japan</option>' \
                 '<option value="stripe_onetime">Stripe Onetime</option>' \
                 '<option value="stripe_subscription">Stripe Subscription</option>' \
               '</select></div>' \
@@ -197,6 +199,10 @@ class GetOrderInfo(View):
             self._model = payment_portal.PaypalBrazilTweak
         elif method == "paypal_jp":
             self._model = payment_portal.PaypalJapanTweak
+        elif method == "paypal_us":
+            self._model = payment_portal.PaypalUSTweak
+        elif method == "aftee_tw":
+            self._model = payment_portal.AfteeTaiwanTweak
         elif method == "momo":
             self._model = payment_portal.MomoTweak
         elif method == "payoo":

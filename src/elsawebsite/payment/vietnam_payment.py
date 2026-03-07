@@ -32,7 +32,7 @@ from elsawebsite.utils.gotit_api import gotit_mark_used_voucher
 from elsawebsite.utils.payment_portal import ShopeeTweak, generate_redirect_shopee_signature, \
     generate_shopee_signature_check, covert_time_delta, PaypalVietnamTweak, My2C2PVietnamTweak, VNPayTweak, \
     My2C2PIndoTweak, PaypalTaiwanTweak, PaypalIndoTweak, PaypalSeaTweak, PaypalHongkongTweak, \
-    PaypalBrazilTweak, PaypalJapanTweak, AfteeTaiwanTweak, PagSeguroTweak, encrypt_order_email_md5
+    PaypalBrazilTweak, PaypalJapanTweak, AfteeTaiwanTweak, PagSeguroTweak, PaypalUSTweak, encrypt_order_email_md5
 from elsawebsite.utils.sodexo_api import sodexo_mark_used_vouchers
 from elsawebsite.utils.vnpay import VNPAY
 from elsawebsite.utils.voucher_util import OXFORD_BOOKS, product_code_to_product_type
@@ -558,7 +558,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         elif country == 'JP':
             plaintext_file = f'{self.email_template_folder}/voucher-jp.txt'
             htmly_file = f'{self.email_template_folder}/voucher-jp.html'
-        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA' or country == 'All' or country == 'MX':
+        elif country == 'PH' or country == 'SG' or country == 'MY' or country == 'LA' or country == 'All' or country == 'MX' or country == 'US':
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-sea.html'
         else:
@@ -580,7 +580,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'TH':
             page_template = 'pages/payment/new-th.html'
-        elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG' or country == 'MX':
+        elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG' or country == 'MX' or country == 'US':
             page_template = 'pages/payment/thank-you-sea.html'
         elif country == 'TW' or country == 'HK':
             page_template = 'pages/payment/new-tw.html'
@@ -870,7 +870,7 @@ class BasePaymentViewVN(BaseVoucherPayment):
         )
 
     def _render(self, request, order_id, discount_code, vnd_amount, crm_id, method, c_email='', c_phone='', c_name='', country='VN', is_upgrade=False, **kwargs):
-        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'HKD' if country == 'HK' else 'BRL' if country == 'BR' else 'JPY' if country == 'JP' else 'VND'
+        _currency = 'IDR' if country == 'ID' else 'THB' if country == 'TH' else 'TWD' if country == 'TW' else 'HKD' if country == 'HK' else 'BRL' if country == 'BR' else 'JPY' if country == 'JP' else 'USD' if country == 'US' else 'VND'
         extra_error_message = ''
         if c_phone and country == 'VN':
             format_phone = utils.SMS.format_vn_phone(c_phone)
@@ -1181,6 +1181,20 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 except:
                     logger.exception('payment convert hkd to vnd 1')
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'jpy':
+                try:
+                    _ratio = configuration().get('JPYVND') or settings.CRM_JPY_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert jpy to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
+            elif currency_check == 'usd':
+                try:
+                    _ratio = configuration().get('USDVND') or settings.CRM_USD_VND_RATIO
+                    vnd_amount = int(amount * _ratio)
+                except:
+                    logger.exception('payment convert usd to vnd 1')
+                    vnd_amount = self.convert_usd_to_vnd(usd_amount)
             elif currency_check == 'brl':
                 try:
                     _ratio = configuration().get('BRLVND') or settings.CRM_BRL_VND_RATIO
@@ -1190,6 +1204,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     vnd_amount = self.convert_usd_to_vnd(usd_amount)
             else:
                 if currency_check != 'usd':
+                    logger.info(f'{crm_id} convert other currency to vnd, currency: {currency_check}')
                     try:
                         currency_rate = currency_check.upper() + 'VND'
                         _ratio = configuration().get(currency_rate)
@@ -1491,6 +1506,13 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 vnd_amount = int(amount * _ratio)
             except:
                 logger.exception('payment convert jpy to vnd')
+                vnd_amount = self.convert_usd_to_vnd(usd_amount)
+        elif currency_check == 'usd':
+            try:
+                _ratio = configuration().get('USDVND') or settings.CRM_USD_VND_RATIO
+                vnd_amount = int(amount * _ratio)
+            except:
+                logger.exception('payment convert usd to vnd')
                 vnd_amount = self.convert_usd_to_vnd(usd_amount)
         elif currency_check == 'sgd':
             try:
@@ -2704,7 +2726,6 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
 
         _status = data_post.get(self._status_key, "")
         if _status == "PENDING":
-            txd_id = data_post.get("id", "")
             logger.warning(f"Paypal pending reason: {data_post.get('status_details', {})}")
             return {}
         if _status != self._expected_status[0]:
@@ -2821,6 +2842,13 @@ class PaypalJapanReturn(PaypalVietnamReturn):
     _default_currency = 'JPY'
     _default_discount_code = 'JPTELJP'
     _thank_you_slug = 'paypal-jp'
+
+class PaypalUSReturn(PaypalVietnamReturn):
+    _tweak = PaypalUSTweak
+    _country_code = 'US'
+    _default_currency = 'USD'
+    _default_discount_code = 'USTELUS'
+    _thank_you_slug = 'paypal-us'
 
 class PaypalHongkongReturn(PaypalVietnamReturn):
     _tweak = PaypalHongkongTweak

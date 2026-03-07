@@ -526,6 +526,10 @@ class BaseLeadView(BasePaymentMultiVN):
                 _ratio = global_configuration.get('HKDVND') or settings.CRM_HKD_VND_RATIO
             elif currency_check == 'jpy':
                 _ratio = global_configuration.get('JPYVND') or settings.CRM_JPY_VND_RATIO
+            elif currency_check == 'brl':
+                _ratio = global_configuration.get('BRLVND') or settings.CRM_BRL_VND_RATIO
+            elif currency_check == 'usd':
+                _ratio = global_configuration.get('USDVND') or settings.CRM_USD_VND_RATIO
             elif currency_check == 'sgd':
                 _ratio = global_configuration.get('SGDVND') or settings.CRM_SGD_VND_RATIO
             else:
