@@ -35,6 +35,7 @@ __all__ = ['generate_momo_url', 'generate_payoo_order', 'generate_payoo_params',
 
 
 def encrypt_order_email_md5(order_no, tweak_class):
+    # Ex order_no: 3360854000678529798_payoo_93dd -> crm_id: 3360854000678529798
     try:
         data_order = tweak_class.get_data(order_no)
         if data_order and isinstance(data_order, dict):
@@ -43,16 +44,28 @@ def encrypt_order_email_md5(order_no, tweak_class):
             if email_raw:
                 # Hash email: lowercase, strip whitespace, then MD5
                 email_md5 = hashlib.md5(email_raw.strip().lower().encode('utf-8')).hexdigest()
-                data_order['email'] = email_md5
 
-                # Get the model and update the order
+                # Extract crm_id from order_no (first part before underscore)
+                crm_id = order_no.split('_')[0]
+
+                # Get the model and update all orders with same crm_id
                 model = getattr(tweak_class, '_model', None)
                 if model:
-                    order_obj = model.get(order_no)
-                    if order_obj:
-                        order_obj.data = data_order
-                        order_obj.save()
-                        logger.info(f'Email encrypted and saved for order {order_no}')
+                    # Get all orders from the model
+                    all_orders = model.filter() if hasattr(model, 'filter') else model.objects.all()
+                    updated_count = 0
+
+                    for order_obj in all_orders:
+                        # Check if order_no starts with the crm_id
+                        if order_obj.order_no.startswith(crm_id + '_'):
+                            order_data = order_obj.data if isinstance(order_obj.data, dict) else {}
+                            order_data['email'] = email_md5
+                            order_obj.data = order_data
+                            order_obj.save()
+                            updated_count += 1
+
+                    if updated_count > 0:
+                        logger.info(f'Email encrypted and saved for {updated_count} orders with crm_id {crm_id}')
                         return True
     except Exception as e:
         logger.exception(f'Failed to encrypt email for order {order_no}: {e}')

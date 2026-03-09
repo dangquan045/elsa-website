@@ -293,6 +293,8 @@ def create_rows_post_to_gsheet_payoo(tx, discount_percent, voucher_list, custome
                          phone, method, formatted_date='', month='', price_reducing_code='',
                          package_dict=None, lead_source='', order_id='', **kwargs):
     rows = []
+    _customer_email = hidden_email(customer_email)
+    _phone = str(phone)[:-3] + 'xxx' if len(str(phone)) > 3 else str(phone)
     if not order_id:
         order_id = tx
     if package_dict is None:
@@ -312,7 +314,7 @@ def create_rows_post_to_gsheet_payoo(tx, discount_percent, voucher_list, custome
             amount = package_dict[package]['amount']
             currency = package_dict[package]['currency']
             usd_ratio = package_dict[package]['usd_ratio']
-            row = [tx, _membership, _voucher, parse.unquote(customer_email), formatted_date, str(phone), int(month),
+            row = [tx, _membership, _voucher, parse.unquote(_customer_email), formatted_date, _phone, int(month),
                    (discount_percent * .01), prefix, _amt, _amt, method, price_reducing_code, lead_source,
                    amount, currency, usd_ratio, order_id]
             if 'external_vouchers' in package_dict[package]:
@@ -332,7 +334,7 @@ def create_rows_post_to_gsheet_payoo(tx, discount_percent, voucher_list, custome
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         prefix = modify_prefix(discount_code, method)
-        row = [tx, membership, voucher, parse.unquote(customer_email), formatted_date, str(phone), int(month),
+        row = [tx, membership, voucher, parse.unquote(_customer_email), formatted_date, _phone, int(month),
                (discount_percent * .01), prefix, amt, amt, method, price_reducing_code, lead_source]
         rows.append(row)
     return rows
@@ -362,6 +364,8 @@ def create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, c
             _ = formatted_date.split("-")
             if len(_) > 2:
                 month = _[1]
+    _customer_email = hidden_email(customer_email)
+    _phone = str(phone)[:-3] + 'xxx' if len(str(phone)) > 3 else str(phone)
     if len(package_dict) > 0:
         prefix = modify_prefix(discount_code, method)
         for package in package_dict:
@@ -371,7 +375,7 @@ def create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, c
             amount = package_dict[package]['amount']
             currency = package_dict[package]['currency']
             usd_ratio = package_dict[package]['usd_ratio']
-            row = [_membership, _voucher, parse.unquote(customer_email), formatted_date, phone, int(month), (discount_percent * .01),
+            row = [_membership, _voucher, parse.unquote(_customer_email), formatted_date, _phone, int(month), (discount_percent * .01),
                    prefix, _amt, _amt, '', method, price_reducing_code, lead_source,
                    amount, currency, usd_ratio, order_id]
             if 'external_vouchers' in package_dict[package]:
@@ -391,7 +395,7 @@ def create_rows_post_to_rev_tracking_payoo(tx, discount_percent, voucher_list, c
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         prefix = modify_prefix(discount_code, method)
-        row = [membership, voucher, parse.unquote(customer_email), formatted_date, phone, int(month), (discount_percent * .01),
+        row = [membership, voucher, parse.unquote(_customer_email), formatted_date, _phone, int(month), (discount_percent * .01),
                prefix, amt, amt, '', method, price_reducing_code, lead_source]
         rows.append(row)
     return rows
@@ -425,6 +429,7 @@ def create_rows_post_to_gsheet_paypal(tx, discount_percent, voucher_list, custom
     if discount_code.startswith('LP18'):
         discount_code = f'TELVI{discount_code[4:]}'
     month = str(datetime.datetime.now().month)
+    _customer_email = hidden_email(customer_email)
     if formatted_date:
         _ = formatted_date.split("-")
         if len(_) > 2:
@@ -437,7 +442,7 @@ def create_rows_post_to_gsheet_paypal(tx, discount_percent, voucher_list, custom
             amount = package_dict[package]['amount']
             currency = package_dict[package]['currency']
             usd_ratio = package_dict[package]['usd_ratio']
-            row = [tx, _membership, discount_percent, discount_code, _voucher, parse.unquote(customer_email),
+            row = [tx, _membership, discount_percent, discount_code, _voucher, parse.unquote(_customer_email),
                    formatted_date, month, "", _amt, price_reducing_code, method, lead_source,
                    amount, currency, usd_ratio]
             rows.append(row)
@@ -445,7 +450,7 @@ def create_rows_post_to_gsheet_paypal(tx, discount_percent, voucher_list, custom
         # for voucher in voucher_list:
         voucher = ', '.join(voucher_list)
         row = [tx, membership, discount_percent, discount_code,
-               voucher, parse.unquote(customer_email), formatted_date, month, "", amt, price_reducing_code, method, lead_source]
+               voucher, parse.unquote(_customer_email), formatted_date, month, "", amt, price_reducing_code, method, lead_source]
         rows.append(row)
     return rows
 
@@ -482,6 +487,7 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
     else:
         device = 'iOS'
     customer_email = parse.unquote(customer_email)
+    _customer_email = hidden_email(customer_email)
     if len(package_dict) > 0:
         for package in package_dict:
             _voucher = ', '.join(package_dict[package]['vouchers'])
@@ -490,7 +496,7 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
             amount = package_dict[package]['amount']
             currency = package_dict[package]['currency']
             usd_ratio = package_dict[package]['usd_ratio']
-            row = [_membership, _voucher, customer_email, formatted_date, int(month),
+            row = [_membership, _voucher, _customer_email, formatted_date, int(month),
                    (discount_percent * .01), discount_code, _amt, _amt, device,
                    price_reducing_code, method, lead_source,
                    amount, currency, usd_ratio,
@@ -498,7 +504,7 @@ def create_rows_post_to_rev_tracking_paypal(tx, discount_percent, voucher_list, 
             rows.append(row)
     else:
         voucher = ', '.join(voucher_list)
-        row = [membership, voucher, customer_email, formatted_date, int(month),
+        row = [membership, voucher, _customer_email, formatted_date, int(month),
                (discount_percent * .01), discount_code, amt, gross_revenue, device,
                price_reducing_code, method, lead_source,
                '', '', '',
