@@ -5,12 +5,14 @@
 {% load ui_filters %}
 <div class="pricing-boxes inf-flex inf-justify-center {% if number_of_plans == 4 %} inf-flex-wrap {% endif %}">
     {% for membership in package_of_discount_code %}
-        {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership %}
+        {% with name=extra_info.package_name|get_item:membership order=extra_info.package_box_class|get_item:membership price=prices.base_prices|get_item:membership discount_percent=prices.discount_percent|get_item:membership discount_prices=prices.discount_prices|get_item:membership first_cycle_prices=prices.first_cycle_prices|get_item:membership first_cycle_percent=prices.first_cycle_percent|get_item:membership package=order_description|get_item:membership interface=prices.interface_all|get_item:membership %}
             {% if price %}
                 {% if membership|startswith:'lifetime_membership' %}
                 <div class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if discount_percent and discount_percent != 0 %}{% else %}no-offer-box{% endif %}">
                     <p class="package {% if discount_percent and discount_percent == 0 %} no-offer {% endif %}">
-                        {% if name and name|get_item:LANGUAGE_CODE %}
+                        {% if interface.package_name %}
+                            {{ interface.package_name }}
+                        {% elif name and name|get_item:LANGUAGE_CODE %}
                             {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
                         {% else %}
                             {{ order_description|get_item:membership|default:''|safe }}
@@ -32,13 +34,15 @@
                         </p>
                     {% endif %}
                     <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
-                        <p class="select-btn-text">{% trans 'SELECT' %}</p>
+                        <p class="select-btn-text">{% if interface.button_text %}{{ interface.button_text }}{% else %}{% trans 'SELECT' %}{% endif %}</p>
                     </a>
                 </div>
                 {% else %}
                 <div class="pricing-box inf-flex inf-align-center {% if number_of_plans == 4 or number_of_plans == 2 %} inf-box-w-4 {% else %} inf-box-w-3 {% endif %} {{ order }} {% if first_cycle_percent and first_cycle_percent != 0 %}{% else %}no-offer-box{% endif %}">
                     <p class="package {% if first_cycle_percent and first_cycle_percent == 0 %} no-offer {% endif %}">
-                        {% if name and name|get_item:LANGUAGE_CODE %}
+                        {% if interface.package_name %}
+                            {{ interface.package_name }}
+                        {% elif name and name|get_item:LANGUAGE_CODE %}
                             {{ name|get_item:LANGUAGE_CODE|default:''|safe }}
                         {% else %}
                             {{ order_description|get_item:membership|default:''|safe }}
@@ -70,13 +74,7 @@
                     {% endif %}
                     <a href="javascript:void(0);" onclick="selectInfPackage('{{ membership }}')" id="{{ membership }}" class="select-btn select-plan select-package ga-pricing-track">
                         <p class="select-btn-text">
-                            {% if name and name|get_item:LANGUAGE_CODE %}
-                                {{ name|get_item:LANGUAGE_CODE|default:''|safe }}ではじめる
-                            {% elif order_description and order_description|get_item:membership %}
-                                {{ order_description|get_item:membership|default:''|safe }}ではじめる
-                            {% else %}
-                                {% trans 'SELECT' %}
-                            {% endif %}
+                            {% if interface.button_text %}{{ interface.button_text }}{% else %}{% trans 'SELECT' %}{% endif %}
                         </p>
                     </a>
                 </div>
