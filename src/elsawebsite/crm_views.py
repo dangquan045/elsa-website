@@ -286,12 +286,13 @@ class BaseLeadView(BasePaymentMultiVN):
         _email = request.POST.get('email', '')
         name = request.POST.get('name', '')
         phone = request.POST.get('phone', '')
+        country = request.POST.get('country', '')
         site_code = request.POST.get('site_code', '')
         lead_source = request.POST.get('lead_source', self.lead_source_default)
         discount_code = request.POST.get('discount_code', self.prefix_default)
         _email = settings.DEFAULT_USER_EMAIL if not re.match(r"(^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$)", _email) else _email
 
-        if lead_source.strip() == "LP24B" or lead_source.strip() == 'Assessment-Test':
+        if not country:
             validating_result = self.validate_form_name(name)
             valid_phone = utils.SMS.format_vn_phone(phone)
             if not validating_result.get('validate_status'):
