@@ -408,7 +408,7 @@ class InfluencerView(BaseLandingView):
                 'country': country,
                 'LANGUAGE_CODE': language_code,
                 'lang': language_code,
-                'paypay_client_id': settings.PAYPAY_CLIENT_ID,
+                'paypay_client_id': settings.PAYPAL_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 # ----
                 'currency': self.currency,
@@ -537,7 +537,7 @@ class JapanHomePageView(BaseLandingView):
                 'country': self.country,
                 'LANGUAGE_CODE': self.user_language,
                 'lang': self.user_language,
-                'paypay_client_id': settings.PAYPAY_CLIENT_ID,
+                'paypay_client_id': settings.PAYPAL_CLIENT_ID,
                 'merchant_id': settings.MERCHANT_ID,
                 'domain': settings.DOMAIN,
                 # ----

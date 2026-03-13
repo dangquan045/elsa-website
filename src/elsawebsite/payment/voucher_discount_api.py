@@ -976,6 +976,7 @@ class DiscountAPIPaypalUSOrder(DiscountAPIPaypalUS):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             account='US',
                                                              )
 
 

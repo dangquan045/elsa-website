@@ -1,3 +1,4 @@
+{% load ui_filters %}
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:v="urn:schemas-microsoft-com:vml">
 
 <head>
@@ -338,7 +339,7 @@
                                       <tr>
                                         <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:15px;padding-bottom:15px;padding-right:80px;padding-left:80px;">
                                           <div componentpaddingbottom="15px" componentpaddingleft="80px" componentpaddingright="80px" componentpaddingtop="15px" style>
-                                            <p style="font-size:16px; color:#000000;padding:0px;margin: 0;line-height: 24px; text-align: justify;">Congratulations! Now you have completed the payment. You are about to find a path to learning English with foreign teachers using AI technology with ELSA, the 5th most popular English practice application in the world.</p>
+                                            <p style="font-size:16px; color:#000000;padding:0px;margin: 0;line-height: 24px; text-align: justify;">Congratulations! Your payment was successful. Get ready to transform your English speaking skills with our advanced AI technology.</p>
                                           </div>
                                         </td>
                                       </tr>
@@ -372,22 +373,26 @@
                                       <tr>
                                         <td class="paddingcomp" style="border:0px;padding:7px 15px;line-height:19pt;border-top:0px none ;   border-bottom:0px none ;padding-top:7px;padding-bottom:7px;padding-right:120px;padding-left:120px;">
                                           <div componentpaddingbottom="7px" componentpaddingleft="120px" componentpaddingright="120px" componentpaddingtop="7px">
-                                            <span>
-                                              <table align="center" bgcolor="#dcdcdc" border="0" style="border-collapse:collapse;font-size:12px;border: 0px; margin: 0px auto; background: linear-gradient(291.66deg, #713FF4 25.14%, #CD55FF 104.99%);
-                                              " width="95%">
-                                                <tbody>
-                                                  <tr>
-                                                    <td style="border:0px;padding:7px;line-height: 19pt; text-align: left; padding: 15px; border: 0px solid rgb(0, 0, 0);">
-                                                      <div style>
-                                                        {% for elsa_voucher in voucher_list %}
-                                                        <p style="font-weight:bold;font-size:24px; color:#fff;padding:0px;margin: 0;text-align: center; line-height: 32px;">{{elsa_voucher}}</p>
-                                                        {%endfor%}
-                                                      </div>
-                                                    </td>
-                                                  </tr>
-                                                </tbody>
-                                              </table>
-                                            </span>
+                                            <table align="center" border="0" style="border-collapse:collapse;font-size:12px;border: 0px; margin: 0px auto;" width="95%">
+                                              <tbody>
+                                                {% for elsa_voucher in voucher_list %}
+                                                <tr>
+                                                  <td style="border:0px;padding:7px;line-height: 19pt; text-align: left; padding: 15px; border: 0px solid rgb(0, 0, 0);background: linear-gradient(291.66deg, #713FF4 25.14%, #CD55FF 104.99%);">
+                                                    <div>
+                                                      <p style="font-weight:bold;font-size:24px; color:#fff;padding:0px;margin: 0;text-align: center; line-height: 32px;">{{ elsa_voucher|split_voucher }}</p>
+                                                    </div>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td style="border:0px;border: 0px solid rgb(0, 0, 0);">
+                                                    <div style>
+                                                      <p style="font-weight:bold;font-size:18px;padding:0px;margin: 0;text-align: center; line-height: 32px;">({{ elsa_voucher|split_description }})</p>
+                                                    </div>
+                                                  </td>
+                                                </tr>
+                                                {%endfor%}
+                                              </tbody>
+                                            </table>
                                           </div>
                                         </td>
                                       </tr>

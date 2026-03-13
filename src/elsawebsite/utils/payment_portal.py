@@ -821,12 +821,12 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
     }
 
 
-def create_paypal_order(data):
+def create_paypal_order(data, account='SEA'):
     paypal_api_url = f"{settings.PAYPAL_BASE_URL}/v2/checkout/orders"
 
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {token_handler.get_cached_paypal_access_token()}",
+        "Authorization": f"Bearer {token_handler.get_cached_paypal_access_token(account)}",
     }
 
     try:
@@ -836,7 +836,7 @@ def create_paypal_order(data):
             order_id = response.json().get("id")
             return order_id
         else:
-            logger.error(f"Order creation failed. Error: {response.text}")
+            logger.error(f"Order creation failed (account={account}). Error: {response.text}")
             return None
     except Exception as e:
         logger.error(e)
@@ -846,7 +846,8 @@ def create_paypal_order(data):
 def _generate_paypal_params(tweak_cls, crm_id, membership, amount, currency, order_description,
                             discount_code, email, phone, name,
                             data_type='LEAD', price_reducing_code='', lead_source='',
-                            check_external_vouchers=None, combo=False, return_path=None, locale='vi-VN', **kwargs):
+                            check_external_vouchers=None, combo=False, return_path=None, locale='vi-VN',
+                            account='SEA', **kwargs):
 
     if check_external_vouchers is None:
         check_external_vouchers = []
@@ -911,7 +912,7 @@ def _generate_paypal_params(tweak_cls, crm_id, membership, amount, currency, ord
     if return_url:
         payload["payment_source"]["paypal"]["experience_context"]["return_url"] = return_url
 
-    paypal_order_id = create_paypal_order(data=payload)
+    paypal_order_id = create_paypal_order(data=payload, account=account)
     return {'id': paypal_order_id}
 
 
@@ -1036,7 +1037,7 @@ def generate_japan_paypal_params(crm_id, membership, amount, currency, order_des
 def generate_us_paypal_params(crm_id, membership, amount, currency, order_description,
                                    discount_code, email, phone, name,
                                    data_type='LEAD', price_reducing_code='', lead_source='',
-                                   check_external_vouchers=[], combo=False, **kwargs):
+                                   check_external_vouchers=[], combo=False, account='US', **kwargs):
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
@@ -1046,7 +1047,8 @@ def generate_us_paypal_params(crm_id, membership, amount, currency, order_descri
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path='payment/thank-you/paypal-us', locale='en-US', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/paypal-us', locale='en-US', account=account,
+        is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
     )
 
 def generate_brazil_paypal_params(crm_id, membership, amount, currency, order_description,
