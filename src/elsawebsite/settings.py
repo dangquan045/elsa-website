@@ -189,6 +189,7 @@ CORS_ORIGIN_WHITELIST = [
 
 CORS_ORIGIN_REGEX_WHITELIST = [
     r"^https://[a-z]{2}-stag\.elsaspeak\.com$",
+    r"^https://[a-z]{2}-staging\.elsaspeak\.com$",
     r"^https://\w+\.elsaspeak\.com$",
     r"^https://\w+\.elsaspeak\.biz$",
     r"^https://\w+\.elsanow\.io$",
@@ -434,9 +435,11 @@ TELESALE_LOGIN_PASSWORD = os.getenv('TELESALE_LOGIN_PASSWORD')
 PAYPAL_URL = os.getenv('PAYPAL_URL') or os.getenv('SANDBOX_PAYPAL_URL')
 PAYPAL_BASE_URL = os.getenv('PAYPAL_BASE_URL')
 PAYPAL_IDENTITY_TOKEN = os.getenv('PAYPAL_IDENTITY_TOKEN') or os.getenv('SANDBOX_PAYPAL_IDENTITY_TOKEN')
-PAYPAY_CLIENT_ID = os.getenv('PAYPAY_CLIENT_ID')
+PAYPAL_CLIENT_ID = os.getenv('PAYPAL_CLIENT_ID')
+PAYPAL_SECRET_KEY = os.getenv('PAYPAL_SECRET_KEY')
 SEA_PAYPAL_CLIENT_ID = os.getenv('SEA_PAYPAL_CLIENT_ID')
 SEA_PAYPAL_SECRET_KEY = os.getenv('SEA_PAYPAL_SECRET_KEY')
+
 PAYPAL_METHOD = 'paypal'
 
 PAGSEGURO_METHOD = 'pagseguro'
