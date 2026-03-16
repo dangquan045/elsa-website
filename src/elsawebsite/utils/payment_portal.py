@@ -911,6 +911,8 @@ def _generate_paypal_params(tweak_cls, crm_id, membership, amount, currency, ord
     # Only add return_url when we have one
     if return_url:
         payload["payment_source"]["paypal"]["experience_context"]["return_url"] = return_url
+    if account == 'US':
+        payload["payment_source"]["paypal"]["experience_context"]["brand_name"] = "ELSA"
 
     paypal_order_id = create_paypal_order(data=payload, account=account)
     return {'id': paypal_order_id}
