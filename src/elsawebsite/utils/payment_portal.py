@@ -834,6 +834,7 @@ def create_paypal_order(data, account='SEA'):
 
         if response.status_code == 200:
             order_id = response.json().get("id")
+            logger.info(f"Order created successfully (account={account}). Order ID: {order_id}")
             return order_id
         else:
             logger.error(f"Order creation failed (account={account}). Error: {response.text}")
