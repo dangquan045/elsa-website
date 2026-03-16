@@ -2684,6 +2684,7 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     _status_key = 'status'
     _expected_status = ["COMPLETED"]
     _thank_you_slug = 'vietnam-paypal'
+    _paypal_account = 'SEA'
 
     def get(self, request):
         order_id = request.GET.get(self._order_no_key)
@@ -2791,8 +2792,9 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
     def post(self, request):
         data_request = request.POST.dict() or json.loads(request.body)
         try:
+            account = getattr(self, '_paypal_account', 'SEA')
             logger.info(f'PayPal-Vietnam capture order_id: {data_request.get("order_id")}')
-            response = payment_portal.paypal_capture_order(data_request.get("order_id"))
+            response = payment_portal.paypal_capture_order(data_request.get("order_id"), account=account)
             extend_obj = self.process(request, response, data_request)
             response.update(extend_obj)
             logger.info(f"Paypal-Vietnam capture result: {response}")
@@ -2846,6 +2848,7 @@ class PaypalJapanReturn(PaypalVietnamReturn):
 class PaypalUSReturn(PaypalVietnamReturn):
     _tweak = PaypalUSTweak
     _country_code = 'US'
+    _paypal_account = 'US'
     _default_currency = 'USD'
     _default_discount_code = 'USTELUS'
     _thank_you_slug = 'paypal-us'

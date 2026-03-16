@@ -919,17 +919,17 @@ def _generate_paypal_params(tweak_cls, crm_id, membership, amount, currency, ord
     return {'id': paypal_order_id}
 
 
-def paypal_capture_order(order_id):
+def paypal_capture_order(order_id, account='SEA'):
     paypal_api_url = f"{settings.PAYPAL_BASE_URL}/v2/checkout/orders/{order_id}/capture"
 
     headers = {
         "Content-Type": "application/json",
-        "Authorization": f"Bearer {token_handler.get_cached_paypal_access_token()}",
+        "Authorization": f"Bearer {token_handler.get_cached_paypal_access_token(account)}",
     }
 
     try:
         response = requests.post(paypal_api_url, headers=headers)
-        logger.info(f"PayPal capture order id: {order_id}")
+        logger.info(f"PayPal capture order id: {order_id} (account={account})")
         if response.status_code == 201:
             return response.json()
         else:
