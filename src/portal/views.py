@@ -13,7 +13,7 @@ from api.views_payment_integration import BotCakeMomo
 from django.conf import settings
 from elsawebsite.utils import zoho
 from payoo.models import MomoOrder
-from elsawebsite.payment.vietnam_payment import MomoFix, PaypalVietnamReturn, PaypalIndoReturn, PaypalHongkongReturn, PaypalTaiwanReturn, PaypalSingaporeReturn, PaypalMalaysiaReturn, PaypalPhilippinesReturn, PaypalJapanReturn
+from elsawebsite.payment.vietnam_payment import MomoFix, PaypalVietnamReturn, PaypalUSReturn, PaypalIndoReturn, PaypalHongkongReturn, PaypalTaiwanReturn, PaypalSingaporeReturn, PaypalMalaysiaReturn, PaypalPhilippinesReturn, PaypalJapanReturn
 from api.models import Gsheet
 from elsawebsite.utils.gsheet import GsheetReport
 
@@ -218,7 +218,8 @@ class RerunPayPalLocal(View):
             'SG': PaypalSingaporeReturn(),
             'MY': PaypalMalaysiaReturn(),
             'PH': PaypalPhilippinesReturn(),
-            'TH': PaypalVietnamReturn()
+            'TH': PaypalVietnamReturn(),
+            'US': PaypalUSReturn(),
         }
         return _.get(local_name)
 
