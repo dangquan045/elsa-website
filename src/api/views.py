@@ -984,7 +984,7 @@ class HubspotAddNewContact(LandingPageB2BView):
 
         contact_email = json_data.get('email')
         name = json_data.get('name', '')
-        organization_name = json_data.get('organization_name', '')
+        organization_name = json_data.get('organization_name') or json_data.get('company') or ''
         number_of_learners = json_data.get('number_of_learners', '')
         number_of_employees = json_data.get('number_of_employees', '')
         number_of_students = json_data.get('number_of_students', '')
@@ -1015,7 +1015,9 @@ class HubspotAddNewContact(LandingPageB2BView):
             "company_size": company_size,
             "number_of_learners": number_of_learners,
             "number_of_employees": number_of_employees,
-            "number_of_students": number_of_students
+            "number_of_students": number_of_students,
+            "company_name": organization_name,
+            "jobtitle": job_title or json_data.get('jobtitle', ''),
         }
 
         cross_object = {
