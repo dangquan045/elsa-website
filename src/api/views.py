@@ -9,10 +9,12 @@ from datetime import datetime
 from urllib import parse
 import time
 import hubspot.crm as b2bcrm
+import pylibmagic
 import magic
 import requests
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
+from django.shortcuts import render
 from django.shortcuts import render
 from django.template.loader import get_template
 from django.views import View
@@ -981,6 +983,7 @@ class HubspotAddNewContact(LandingPageB2BView):
         name = json_data.get('name', '')
         organization_name = json_data.get('organization_name') or json_data.get('company') or ''
         number_of_learners = json_data.get('number_of_learners', '')
+        numemployees = json_data.get('numemployees', '')
         number_of_employees = json_data.get('number_of_employees', '')
         number_of_students = json_data.get('number_of_students', '')
         company_size = json_data.get('organization_size', '')
@@ -1009,9 +1012,9 @@ class HubspotAddNewContact(LandingPageB2BView):
             "need": need,
             "company_size": company_size,
             "number_of_learners": number_of_learners,
+            "numemployees": numemployees,
             "number_of_employees": number_of_employees,
             "number_of_students": number_of_students,
-            "company_name": organization_name,
             "jobtitle": job_title or json_data.get('jobtitle', ''),
         }
 
@@ -1036,7 +1039,7 @@ class HubspotAddNewContact(LandingPageB2BView):
             return HttpResponse(content=json.dumps({"success": True, "msg": "Contact added"}))
         except Exception as e:
             logger.exception(e)
-            return HttpResponse(status=400, content=json.dumps({"success": False, "msg": "There was an error occurred. Please try again later."}))
+            return HttpResponse(status=400, content=json.dumps({"success": False, "msg": str(e)}))
 
 
 class ConvertLeadAPI(View):
