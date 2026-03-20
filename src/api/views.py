@@ -1,7 +1,6 @@
 import base64
 import csv
 import hashlib
-import hmac
 import json
 import logging
 import random
@@ -10,17 +9,13 @@ from datetime import datetime
 from urllib import parse
 import time
 import hubspot.crm as b2bcrm
-import pylibmagic
 import magic
 import requests
 from django.conf import settings
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import render, redirect
-from django.template import Template, RequestContext
+from django.shortcuts import render
 from django.template.loader import get_template
 from django.views import View
-from django.utils.decorators import method_decorator
-from ratelimit.decorators import ratelimit
 
 from api.models_cache import HtmlCacheKeys
 from api.models import CodID, get_model, FreeVoucherPhoneLimit
@@ -33,7 +28,7 @@ from discount.models import DiscountCode
 from elsawebsite import utils
 from elsawebsite.discount_plan import DiscountSecond, DiscountFirst, PACKAGES, ORDER_DESCRIPTION
 from elsawebsite.payment.vietnam_payment import BasePaymentMultiVN, MultiMembership
-from elsawebsite.utils import fpt, voucher_util, payment_portal, get_country
+from elsawebsite.utils import fpt, voucher_util, payment_portal, get_country, set_lang
 from elsawebsite.utils import (
     send_to_fpt_cod, Shipment,
     zoho, s3, email
@@ -1948,7 +1943,7 @@ class ElsaGlobalConfig(View):
 
 class GetIP(View):
     def get(self, request):
-        return JsonResponse({'ip': real_ip(request), 'country': get_country(request)})
+        return JsonResponse({'ip': real_ip(request), 'country': get_country(request), 'language': set_lang(request)})
 
 
 class ClearMemCache(View):
