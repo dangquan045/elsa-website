@@ -1430,7 +1430,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
             now = datetime.datetime.now()
             formatted_date = now.strftime("%Y-%m-%d")
             month = now.strftime("%m")
-            self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list_and_external_code, customer_email, discount_code,
+            if customer_country == 'US':
+                self.post_to_rev_tracking_global(order_no, discount_percent, voucher_list_and_external_code, customer_email, discount_code,
+                                  membership, before_external_voucher_usd_amount, formatted_date=formatted_date, device=device,
+                                  package_dict=package_dict, country=customer_country, language='us')
+            else:
+                self.post_to_rev_tracking_vietnam(crm_id, discount_percent, voucher_list_and_external_code, customer_email, discount_code,
                                               membership, before_external_voucher_usd_amount, device, phone, method,
                                               formatted_date=formatted_date, month=month,
                                               price_reducing_code=price_reducing_code, package_dict=package_dict,
