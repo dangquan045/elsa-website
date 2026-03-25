@@ -1962,3 +1962,17 @@ class ClearMemCache(View):
 
         s3.del_cache_key(cache_key)
         return JsonResponse({'status': 'OK', 'message': f'{cache_key} is removed'})
+
+
+class getSiteInfo(View):
+    def get(self, request):
+        site_id = request.GET.get('site_id', '')
+        country = request.GET.get('country', '')
+        language = request.GET.get('language', '')
+        if not site_id or not country or not language:
+            return JsonResponse({'error': 'site_id, country, and language are required'})
+        url = f'{settings.BE_HOST}/product-catalog/v1/site/{site_id}/paywall?country={country}&language={language}'
+        response = requests.get(url)
+        if response.status_code != 200:
+            return JsonResponse({'error': 'Failed to get site info'})
+        return JsonResponse(response.json())
