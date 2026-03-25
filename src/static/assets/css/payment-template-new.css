@@ -198,7 +198,7 @@ hr {
     border: 1px solid #C4C4C4;
     box-sizing: border-box;
     border-radius: 5px;
-    margin: 0 0 10px 64px;
+    margin: 0 0 10px 15px;
 }
 
 .method input {
@@ -313,7 +313,7 @@ li {
     border: 1px solid #c4c4c4;
     background: #FFFFFF;
     border-radius: 5px;
-    margin: 0px 24px 32px 48px;
+    margin: 0 0 32px 48px;
 }
 
 .customer-info .row, .total-summary .row, .vat-info .row {

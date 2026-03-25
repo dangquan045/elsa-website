@@ -1,5 +1,5 @@
 {% load static %}
-{% load i18n %} 
+{% load i18n %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,7 +66,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah&display=swap" rel="stylesheet">
-    <link href="{% static "assets/css/payment-template-new.css" %}?v=20240607" rel="stylesheet">
+    <link href="{% static "assets/css/payment-template-new.css" %}?v=20260325" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" rel="stylesheet" />
 
     <script src="{% static "assets/v2/scripts/vendor.js" %}"></script>
@@ -127,7 +127,7 @@
         $(document).ready(function () {
             $("input[name$='method']").click(function () {
                 var test = $(this).val();
-    
+
                 $("div.none").hide();
                 $("div.option" + test).show();
             });
