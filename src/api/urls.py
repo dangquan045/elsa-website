@@ -140,4 +140,5 @@ urlpatterns = [
     url(r"^get-order-info$", views_internal.GetOrderInfo.as_view(), name="get-order-info"),
     url(r"^ja$", influencer_views.JapanHomePageView.as_view(), name="ja"),
     url(r"^get-ichannels-orders$", views_crm.SearchIchannelsLeads.as_view(), name="get-ichannels-orders"),
+    url(r"^get-site-info$", views.getSiteInfo.as_view(), name="get-site-info"),
 ]
