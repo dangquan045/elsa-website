@@ -1969,10 +1969,17 @@ class getSiteInfo(View):
         site_id = request.GET.get('site_id', '')
         country = request.GET.get('country', '')
         language = request.GET.get('language', '')
-        if not site_id or not country or not language:
-            return JsonResponse({'error': 'site_id, country, and language are required'})
-        url = f'{settings.BE_HOST}/product-catalog/v1/site/{site_id}/paywall?country={country}&language={language}'
-        response = requests.get(url)
+        if not site_id:
+            return JsonResponse({'error': 'site_id is required'})
+        url = f'{settings.BE_HOST}/product-catalog/v1/site/{site_id}/paywall'
+        query = {}
+        if country:
+            query['country'] = country
+        if language:
+            query['language'] = language
+        if query:
+            url += '?' + '&'.join([f'{key}={value}' for key, value in query.items()])
+        response = requests.get(url, params=query)
         if response.status_code != 200:
-            return JsonResponse({'error': 'Failed to get site info'})
+            return JsonResponse({'error': 'Failed to get site info', 'status_code': response.status_code, 'response': response.json()})
         return JsonResponse(response.json())
