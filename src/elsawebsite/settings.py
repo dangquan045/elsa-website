@@ -198,6 +198,8 @@ CORS_ORIGIN_REGEX_WHITELIST = [
 CORS_ALLOW_HEADERS = [
     "x-session-token",
     "authorization",
+    "content-type",
+    "accept",
 ]
 
 ROOT_URLCONF = "elsawebsite.urls"
