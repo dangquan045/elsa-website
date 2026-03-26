@@ -387,18 +387,51 @@ class BaseLeadView(BasePaymentMultiVN):
         return zoho.create_lead_crm(*args, **kwargs)
 
     @staticmethod
-    def update_lead_package(lead, membership, order_info={}):
+    def update_lead_package(lead, membership, order_info={}, post_data=None, query_dict=None, cookie=None, lead_source=''):
+        post_data = post_data or {}
+        query_dict = query_dict or {}
+        cookie = cookie or {}
+        user_agent = cookie.get("user_agent", "")
+        if len(user_agent) > 255:
+            user_agent = user_agent[0:255]
+
+        tracking_parameters = {
+            "Lead_Source": post_data.get("lead_source") or order_info.get("Lead_Source") or lead_source,
+            "UTM_Medium_1": query_dict.get("utm_medium") or post_data.get("utm_medium") or "",
+            "UTM_Source": query_dict.get("utm_source") or post_data.get("utm_source") or "",
+            "Source_List": query_dict.get("utm_source") or post_data.get("utm_source") or "",
+            "UTM_Campaign": query_dict.get("utm_campaign") or post_data.get("utm_campaign") or "",
+            "UTM_Content": query_dict.get("utm_content") or post_data.get("utm_content") or "",
+            "UTM_Term": query_dict.get("utm_term") or post_data.get("utm_term") or "",
+            "campaign_id": query_dict.get("campaign_id", "") or query_dict.get("campaignid", ""),
+            "adset_id": query_dict.get("adset_id", "") or query_dict.get("adgroupid", ""),
+            "ads_id": query_dict.get("ads_id", "") or query_dict.get("adid", ""),
+            "placement": query_dict.get("placement", ""),
+            "G_Keyword": query_dict.get("keyword", ""),
+            "G_Matchtype": query_dict.get("matchtype", ""),
+            "GCLID_Field": query_dict.get("gclid", ""),
+            "FBCLID_Field": cookie.get("_fbc", ""),
+            "fbp": cookie.get("_fbp", ""),
+            "ga": cookie.get("_ga", ""),
+            "gid": cookie.get("_gid", ""),
+            "browser_id": cookie.get("browser_id", ""),
+            "visits": cookie.get("visits", ""),
+            "user_agent": user_agent,
+            "user_ip": cookie.get("user_ip", ""),
+            "assess_status": query_dict.get("status", ""),
+            "blog_author": post_data.get("blog_author") or query_dict.get("blog_author", ""),
+            "Referrer_URL": post_data.get("referrer-url", ""),
+        }
+
         try:
-            # if lead.membership != membership:
-            if 1:
-                zoho.update_crm_fields(lead.CRMID, order_info, _type="LEAD")
-                lead.membership = membership
-                data = lead.data
-                data.update({
-                   'order_info': order_info
-                })
-                lead.data = data
-                lead.save()
+            zoho.update_crm_fields(lead.CRMID, {**order_info, **tracking_parameters}, _type="LEAD")
+            lead.membership = membership
+            data = lead.data
+            data.update({
+                'order_info': order_info
+            })
+            lead.data = data
+            lead.save()
         except:
             pass
 
@@ -419,7 +452,15 @@ class BaseLeadView(BasePaymentMultiVN):
                     self.save_exchange_info(request_id, crm_id, query_dict=query_dict, cookie=cookie,
                                             wtls=request.POST.get('web_tracking_lead_source', ''),
                                             user_ip=real_ip(request))
-                    self.update_lead_package(lead, membership, order_info=order_info)
+                    self.update_lead_package(
+                        lead,
+                        membership,
+                        order_info=order_info,
+                        post_data=post_data,
+                        query_dict=query_dict,
+                        cookie=cookie,
+                        lead_source=lead_source,
+                    )
                     return
             except:
                 pass
@@ -801,7 +842,15 @@ class AjaxPayment(BaseLeadView):
         user_ip = real_ip(request)
         lead = self.check_phone_submit(phone, email)
         if lead:
-            self.update_lead_package(lead, membership, order_info=order_info)
+            self.update_lead_package(
+                lead,
+                membership,
+                order_info=order_info,
+                post_data=post_data,
+                query_dict=query_dict,
+                cookie=cookie,
+                lead_source=lead_source,
+            )
             return self.crm_response(lead.CRMID)
             # save lead to database
         lead = self.create_lead_database(name, phone, email, lead_source, membership,
