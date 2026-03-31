@@ -1,0 +1,270 @@
+{% load ui_filters %}
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>ELSA Family - Activation Code</title>
+    <style media="all" type="text/css">
+    /* -------------------------------------
+    GLOBAL RESETS
+------------------------------------- */
+
+    body {
+      font-family: Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.5;
+      -ms-text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    table {
+      border-collapse: collapse;
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+      width: 100%;
+    }
+
+    table td {
+      font-family: Helvetica, sans-serif;
+      font-size: 16px;
+      vertical-align: top;
+    }
+    /* -------------------------------------
+    BODY & CONTAINER
+------------------------------------- */
+
+    body {
+      background-color: #f1f1f1;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      margin: 0 auto !important;
+      max-width: 650px;
+      padding: 0;
+      padding-top: 24px;
+      width: 100%;
+      background: #f1f1f1;
+    }
+
+    .content {
+      box-sizing: border-box;
+      display: block;
+      margin: 0 auto;
+      max-width: 650px;
+      padding: 0;
+    }
+    /* -------------------------------------
+    HEADER, FOOTER, MAIN
+------------------------------------- */
+
+    .main {
+      background: #ffffff;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .wrapper {
+      box-sizing: border-box;
+      padding: 30px;
+    }
+    /* -------------------------------------
+    TYPOGRAPHY
+------------------------------------- */
+
+    p {
+      font-family: Helvetica, sans-serif;
+      font-size: 16px;
+      font-weight: normal;
+      margin: 0;
+      margin-bottom: 16px;
+    }
+
+    a {color: #3CADFF;text-decoration: underline;}
+    .text-center {text-align: center;}
+    .text-right {text-align: right;}
+    .mt0 {margin-top: 0;}
+    .mb0 {margin-bottom: 0;}
+    .c-title {color: #3CADFF;font-size: 24px;text-align: center;}
+
+    /* -------------------------------------
+    PRESERVE THESE STYLES IN THE HEAD
+------------------------------------- */
+    .footer table td {font-size: 14px; padding: 5px 0; color: #656488;}
+    @media all {
+      .ExternalClass {
+        width: 100%;
+      }
+      .ExternalClass,
+      .ExternalClass p,
+      .ExternalClass span,
+      .ExternalClass font,
+      .ExternalClass td,
+      .ExternalClass div {
+        line-height: 100%;
+      }
+      .apple-link a {
+        color: inherit !important;
+        font-family: inherit !important;
+        font-size: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+        text-decoration: none !important;
+      }
+      #MessageViewBody a {
+        color: inherit;
+        text-decoration: none;
+        font-size: inherit;
+        font-family: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+      }
+    }
+
+    /* Family activation steps: 2×2 desktop, stack to 1×4 on narrow viewports */
+    @media only screen and (max-width: 600px) {
+      table.family-steps-table {
+        width: 100% !important;
+      }
+      td.family-step-cell {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border: none !important;
+        padding: 0 0 24px 0 !important;
+        box-sizing: border-box;
+      }
+      td.family-step-cell-last {
+        padding-bottom: 0 !important;
+      }
+      td.family-step-cell > div {
+        text-align: center !important;
+      }
+    }
+    </style>
+  </head>
+  <body>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
+      <tr>
+        <td class="container">
+          <div class="content">
+            <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main">
+              <!-- START MAIN CONTENT AREA -->
+               <tr>
+                <td>
+                  <div style="padding: 16px;"><img src="https://content-media.elsanow.co/_extras_/email/logo.png" alt="ELSA" style="display: block; width: 120px; margin: 0 auto;"></div>
+                  <div class="banner">
+                    <img style="display: block; width: 100%;" src="https://d1t11jpd823i7r.cloudfront.net/email/email-voucher-family-vn.png" alt="ELSA Family">
+                  </div>
+                </td>
+               </tr>
+              <tr>
+                <td class="wrapper">
+                  <h1 style="color: #5041AA; font-size: 32px; text-align: center; margin: 0 0 1em;">Chào mừng bạn đến với ELSA Family!<br>Mã kích hoạt gói của bạn đã sẵn sàng</h1>
+                  <p>Chào bạn {{ name }},</p>
+                  <p>Cảm ơn bạn đã đăng ký gói ELSA Family. Với gói này, bạn và gia đình có thể cùng nhau nâng tầm kỹ năng tiếng Anh một cách tiết kiệm và hiệu quả nhất.</p>
+                  <p>Gói ELSA Family 1 Năm gồm <strong>{{ family_member_count }}</strong> thành viên. Thời hạn sử dụng sẽ bắt đầu tính từ ngày bạn kích hoạt mã thành công</p>
+                  <h2 class="c-title">Mã kích hoạt của bạn</h2>
+                  <table style="max-width: 510px;margin-left: auto; margin-right: auto;" border="0" cellpadding="0" cellspacing="0">
+                    {% for voucher in voucher_list %}
+                    <tr>
+                      <td style="background: linear-gradient(291.66deg, #713FF4 25.14%, #CD55FF 104.99%); height: 72px; font-size: 24px; color: #fff; text-align: center; vertical-align: middle; font-weight: bold;">{{ voucher|split_voucher }}</td>
+                    </tr>
+                    {% if voucher|split_description != '' %}
+                    <tr>
+                      <td><span style="display: block; margin: 5px 0; text-align: center; font-size: 20px;font-weight: 600;">({{ voucher|split_description }})</span></td>
+                    </tr>
+                    {% endif %}
+                    <tr>
+                      <td style="height: 20px;">&nbsp;</td>
+                    </tr>
+                    {% endfor %}
+                  </table>
+                  <p>Nếu là người dùng mới, học viên vui lòng tải nhanh ứng dụng và đăng ký tài khoản ELSA Speak:</p>
+                  <p><img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/icon-download.png" alt="" width="24" height="24"> Tải ELSA Speak cho hệ điều hành Android: <a href="https://vnelsaspeak.onelink.me/CAwv/xotknp6s">Tại đây</a></p>
+                  <p><img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/icon-download.png" alt="" width="24" height="24"> Tải ELSA Speak cho hệ điều hành IOS: <a href="https://vnelsaspeak.onelink.me/CAwv/xotknp6s">Tại đây</a></p>
+                  <h2 class="c-title">Hướng dẫn kích hoạt:</h2>
+                  <p>(Xem hướng dẫn qua video <a href="https://www.youtube.com/watch?v=Fp0R1MzSteI">tại đây</a> hoặc xem hướng dẫn chi tiết dưới đây)</p>
+
+                  <table class="family-steps-table" border="0" cellpadding="0" cellspacing="0" width="100%">
+                    <tbody>
+                      <tr>
+                        <td class="family-step-cell" width="50%" style="border-right: 1px solid #BEC4D0; border-bottom: 1px solid #BEC4D0; padding: 0 20px 20px 0;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">1</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://d1t11jpd823i7r.cloudfront.net/email/vn-family-step1-qr.png" alt="QR Code" width="150"></figure>
+                          <div style="word-break: break-all;">Truy cập vào đường link sau:<br><a href="https://accounts.elsaspeak.com/">https://accounts.elsaspeak.com/</a></div>
+                        </td>
+                        <td class="family-step-cell" width="50%" style="border-left: 1px solid #BEC4D0; border-bottom: 1px solid #BEC4D0; padding: 0 0 20px 20px;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">2</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://d1t11jpd823i7r.cloudfront.net/email/vn-family-step2-login.png" alt="Login" width="200"></figure>
+                          <div>Đăng nhập tài khoản ELSA của bạn.</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="family-step-cell" width="50%" style="border-right: 1px solid #BEC4D0; padding: 20px 20px 0 0;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">3</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://d1t11jpd823i7r.cloudfront.net/email/vn-family-step3-redeem.png" alt="Redeem voucher" width="261"></figure>
+                          <div>Nhập mã voucher trên để trở thành Chủ nhóm (Family Owner).</div>
+                        </td>
+                        <td class="family-step-cell family-step-cell-last" width="50%" style="border-left: 1px solid #BEC4D0; padding: 20px 0 0 20px;">
+                          <p><span style="display: block; line-height: 1.4; width: 25px;height: 25px;background: #8692A7;border-radius: 15px;text-align: center;margin: 0 auto;color: #fff;font-size: 18px;font-weight: bold;">4</span></p>
+                          <figure style="margin: 0 0 1em;text-align: center;"><img src="https://d1t11jpd823i7r.cloudfront.net/email/vn-family-step4-familyplan.png" alt="Family Plan" width="261"></figure>
+                          <div>Vào tab Family Plan để thêm thành viên.</div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="height: 30px;">&nbsp;</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <p><strong>Lưu ý:</strong><br>Thời hạn sử dụng gói của cả nhóm sẽ bắt đầu tính từ thời điểm bạn kích hoạt mã này. Sau khi kích hoạt, bạn có thể mời các thành viên khác ngay tại mục Quản lý gia đình trên website.</p>
+
+                  <h2 class="c-title">Sau khi kích hoạt thành công</h2>
+                  <p>Cảm ơn Quý học viên đã tin tưởng vào ELSA. Nếu cần thêm bất kì sự hỗ trợ nào, vui lòng liên hệ với ELSA Speak thông qua: <a href="mailto:support@elsanow.io">support@elsanow.io</a>. Vui lòng không trả lời/reply qua thư này.</p>
+                  <p>Chúc Quý học viên học tập tốt cùng ELSA!</p>
+                  <p class="mb0">Trân trọng,<br>Đội ngũ ELSA.</p>
+                </td>
+              </tr>
+
+              <!-- END MAIN CONTENT AREA -->
+            </table>
+
+            <!-- START FOOTER -->
+            <div class="footer">
+              <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                <tr><td colspan="4">&nbsp;</td></tr>
+                <tr>
+                  <td style="width: 40px">&nbsp;</td>
+                  <td>
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-email.png" alt="" width="24" height="24"> <strong>Email:</strong> <a style="color: inherit;" href="mailto:support@elsanow.io">support@elsanow.io</a>
+                  </td>
+                  <td rowspan="2">
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-clock.png" alt="" width="24" height="24"> <strong>Working Hours (GMT+7):</strong><br>
+                    <span><span style="display: inline-block; width: 24px; margin-right: 5px;">&nbsp;</span> 09:00 AM - 18:00 PM<br><span style="display: inline-block; width: 24px; margin-right: 5px;">&nbsp;</span> (Monday - Friday)</span>
+                  </td>
+                  <td style="width: 40px">&nbsp;</td>
+                </tr>
+                <tr>
+                  <td style="width: 40px">&nbsp;</td>
+                  <td>
+                    <img style="display: inline-block;vertical-align: middle;margin-right: 5px;" src="https://content-media.elsanow.co/_extras_/email/ic_outline-phone.png" alt="" width="24" height="24"> <strong>Customer Care: 1900 633 413</strong>
+                  </td>
+                  <td style="width: 40px">&nbsp;</td>
+                </tr>
+                <tr><td colspan="4">&nbsp;</td></tr>
+              </table>
+            </div>
+
+            <!-- END FOOTER -->
+
+<!-- END CENTERED WHITE CONTAINER --></div>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

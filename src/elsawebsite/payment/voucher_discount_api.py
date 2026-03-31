@@ -207,6 +207,7 @@ class DiscountAPI(BaseLeadView):
         if self.gen_payment_params:
             # or if method is not payoo (default) - that means you chose method
             if data['method'] == 'payoo':
+                logger.info(f'FAMILY PLAN: generate_payoo_params')
                 payoo_params = payment_portal.generate_payoo_params(new_price, order_description, data['membership'],
                                                                     data['name'], data['phone'], data['email'], data['crm_id'],
                                                                     data['discount_code'],
@@ -218,8 +219,11 @@ class DiscountAPI(BaseLeadView):
                                                                     is_upgrade=data['is_upgrade'],
                                                                     user_id=data.get('user_id', ''),
                                                                     site_code=data.get('site_code', ''),
+                                                                    mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                                    multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                                     )
             if data['method'] == 'qr-code' or data['method'] == 'qr':
+                logger.info(f'FAMILY PLAN: generate_payoo_qr')
                 payoo_qr = {
                     'payoo_qr': payment_portal.generate_payoo_qr(new_price,
                                                                  order_description, data["membership"], data['name'],
@@ -233,6 +237,8 @@ class DiscountAPI(BaseLeadView):
                                                                  is_upgrade=data['is_upgrade'],
                                                                  user_id=data.get('user_id', ''),
                                                                  site_code=data.get('site_code', ''),
+                                                                 mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                                 multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                                  )
                 }
             if data['method'] == 'momo':
@@ -247,6 +253,8 @@ class DiscountAPI(BaseLeadView):
                                                                  is_upgrade=data['is_upgrade'],
                                                                  user_id=data.get('user_id', ''),
                                                                  site_code=data.get('site_code', ''),
+                                                                 mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                                 multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                                  )
                 }
             if data['method'] == 'shopee-qr':
@@ -262,6 +270,8 @@ class DiscountAPI(BaseLeadView):
                                                                       is_upgrade=data['is_upgrade'],
                                                                       user_id=data.get('user_id', ''),
                                                                       site_code=data.get('site_code', ''),
+                                                                      mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                                      multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                                       )
                 }
             if data['method'] == 'shopee-mobile':
@@ -277,6 +287,8 @@ class DiscountAPI(BaseLeadView):
                                                                           is_upgrade=data['is_upgrade'],
                                                                           user_id=data.get('user_id', ''),
                                                                           site_code=data.get('site_code', ''),
+                                                                          mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                                          multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                                           )
                 }
             if data['method'] == settings.VNPAY_METHOD:
@@ -294,6 +306,8 @@ class DiscountAPI(BaseLeadView):
                                                      is_upgrade=data['is_upgrade'],
                                                      user_id=data.get('user_id', ''),
                                                      site_code=data.get('site_code', ''),
+                                                     mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                     multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                      )
                 }
             if data['method'] == settings.MOMO_POSTPAID_METHOD:
@@ -574,8 +588,43 @@ class DiscountAPI(BaseLeadView):
                 **self.generate_payment_params(False, data['price'], order_description, data)
             }
 
+    @staticmethod
+    def _get_paywall_mode_multiple_onetime(site_code, country='VN', language='vi'):
+        """Fetch product catalog paywall and return mode_multiple_onetime and multiple_onetime_type."""
+        if not site_code:
+            return {'mode_multiple_onetime': '', 'multiple_onetime_type': ''}
+        url = (
+            f'{settings.PRODUCT_CATALOG_URL}/v1/site/{site_code}/paywall'
+            f'?country={country}&language={language}&reset_cache=true'
+        )
+        try:
+            res = requests.get(url, timeout=(4, 8))
+            if res.status_code != 200:
+                logger.warning('Product catalog paywall request failed: %s %s', res.status_code, url)
+                return {'mode_multiple_onetime': '', 'multiple_onetime_type': ''}
+            payload = res.json()
+            site = payload.get('site') or {}
+            mode = payload.get('mode_multiple_onetime') or site.get('mode_multiple_onetime')
+            otype = payload.get('multiple_onetime_type') or site.get('multiple_onetime_type')
+            if mode is not None and not isinstance(mode, str):
+                mode = str(mode).lower() if mode else ''
+            return {
+                'mode_multiple_onetime': mode if mode is not None else '',
+                'multiple_onetime_type': otype if otype is not None else '',
+            }
+        except Exception as e:
+            logger.warning('Product catalog paywall fetch failed: %s', e, exc_info=True)
+            return {'mode_multiple_onetime': '', 'multiple_onetime_type': ''}
+
     def get_data(self, data_dict, request):
         parsed_url = urlparse(request.META.get('HTTP_REFERER', 'Direct'))
+
+        site_code = data_dict.get('site_code', '')
+        country = get_country(request)
+        country_param = country.upper() if country else 'VN'
+        language = (request.LANGUAGE_CODE or 'vi').lower()
+        paywall_mode = self._get_paywall_mode_multiple_onetime(site_code, country=country_param, language=language)
+
         data = {
             'voucher': data_dict.get('voucher', ''),
             # TODO: raise error on staging if missing discount_code
@@ -593,7 +642,7 @@ class DiscountAPI(BaseLeadView):
             'order_no': data_dict.get('order_no', ''),
             'session_token': data_dict.get('session_token', ''),
             'user_id': data_dict.get('user_id', ''),
-            'site_code': data_dict.get('site_code', ''),
+            'site_code': site_code,
             'pay_with_account': data_dict.get('pay_with_account', ''),
             'web_tracking_lead_source': data_dict.get('web_tracking_lead_source', data_dict.get('lead_source', '')),
             'query_dict': self.get_query_dict(request),
@@ -603,8 +652,10 @@ class DiscountAPI(BaseLeadView):
             'external_vouchers': [],
             'domain': f'{parsed_url.scheme}://{parsed_url.netloc}',
             'combo': int(data_dict.get('combo', 0)),
-            'country': get_country(request),
+            'country': country,
             'language': request.LANGUAGE_CODE,
+            'mode_multiple_onetime': paywall_mode['mode_multiple_onetime'],
+            'multiple_onetime_type': paywall_mode['multiple_onetime_type'],
         }
         if data_dict.getlist('external_vouchers[]'):
             external_vouchers = data_dict.getlist('external_vouchers[]', [])
@@ -637,10 +688,11 @@ class DiscountMultiAPI(DiscountAPI):
         :param data: Dictionary object (mutable)
         :return:
         """
+
         discount_first = self.get_first_discount_multiple_membership_info_dict(data['membership'],
                                                                                discount_code=data['discount_code'],
                                                                                currency=data['currency'])
-        print(f'discount_first={discount_first}')
+
         if data['currency'] == 'usd':
             amount_order = discount_first['usd']
         else:
@@ -648,7 +700,7 @@ class DiscountMultiAPI(DiscountAPI):
         if not data['price']:
             data['price'] = amount_order
 
-        if abs(float(amount_order) - float(data['price'])) / float(amount_order) > 0.01:
+        if abs(float(amount_order) - float(data['price'])) / float(amount_order) > 0.02:
             return False
         if amount_order:
             data['price'] = amount_order
@@ -787,6 +839,8 @@ class DiscountAPIPaypalThailandOrder(DiscountAPIPaypalThailand):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 
@@ -812,6 +866,8 @@ class DiscountAPIPaypalTaiwanOrder(DiscountAPIPaypalTaiwan):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 class DiscountAPIPaypalBrazilOrder(DiscountAPIPaypalBrazil):
     def generate_payment_params(self, is_valid, new_price, order_description, data):
@@ -838,6 +894,8 @@ class DiscountAPIPaypalBrazilOrder(DiscountAPIPaypalBrazil):
                                                             is_upgrade=data['is_upgrade'],
                                                             user_id=data.get('user_id', ''),
                                                             site_code=data.get('site_code', ''),
+                                                            mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                            multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                             )
 
         if data['method'] == settings.PAGSEGURO_METHOD:
@@ -852,6 +910,8 @@ class DiscountAPIPaypalBrazilOrder(DiscountAPIPaypalBrazil):
                                                             is_upgrade=data['is_upgrade'],
                                                             user_id=data.get('user_id', ''),
                                                             site_code=data.get('site_code', ''),
+                                                            mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                            multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                             )
         return {
             **paypal_order,
@@ -880,6 +940,8 @@ class DiscountAPIPaypalHongkongOrder(DiscountAPIPaypalHongkong):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 class DiscountAPIPaypalIndoOrder(DiscountAPIPaypalIndo):
@@ -905,6 +967,8 @@ class DiscountAPIPaypalIndoOrder(DiscountAPIPaypalIndo):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 class DiscountAPIPaypalSeaOrder(DiscountAPIPaypalSea):
@@ -929,6 +993,8 @@ class DiscountAPIPaypalSeaOrder(DiscountAPIPaypalSea):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 class DiscountAPIPaypalJapanOrder(DiscountAPIPaypalJapan):
@@ -953,6 +1019,8 @@ class DiscountAPIPaypalJapanOrder(DiscountAPIPaypalJapan):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 class DiscountAPIPaypalUSOrder(DiscountAPIPaypalUS):
@@ -977,6 +1045,8 @@ class DiscountAPIPaypalUSOrder(DiscountAPIPaypalUS):
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
                                                              account='US',
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 
@@ -1005,6 +1075,8 @@ class DiscountAPI2C2PVietnam(DiscountMultiAPI):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 
@@ -1033,6 +1105,8 @@ class DiscountAPI2C2PIndo(DiscountMultiAPI):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 class DiscountAPIAFTEE(DiscountMultiAPI):
@@ -1061,6 +1135,8 @@ class DiscountAPIAFTEE(DiscountMultiAPI):
                                                              is_upgrade=data['is_upgrade'],
                                                              user_id=data.get('user_id', ''),
                                                              site_code=data.get('site_code', ''),
+                                                             mode_multiple_onetime=data.get('mode_multiple_onetime', False),
+                                                             multiple_onetime_type=data.get('multiple_onetime_type', ''),
                                                              )
 
 

@@ -506,6 +506,8 @@ class AfteeTaiwanTweak(VNTweak):
         is_upgrade = kwargs.get('is_upgrade', False)
         user_id = kwargs.get('user_id', '')
         site_code = kwargs.get('site_code', '')
+        mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+        multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
         session = AfteeTaiwanTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                                 discount_code, price_reducing_code,
                                                 lead_source)
@@ -530,6 +532,8 @@ class AfteeTaiwanTweak(VNTweak):
                                                 "is_upgrade": is_upgrade,
                                                 "user_id": user_id,
                                                 "site_code": site_code,
+                                                "mode_multiple_onetime": mode_multiple_onetime,
+                                                "multiple_onetime_type": multiple_onetime_type,
                                             }
                                             )
         return_url = f"{settings.DOMAIN}/payment/thank-you/aftee-tw?order_no={order_no}"
@@ -632,8 +636,10 @@ def no_accent_vietnamese(s):
 def generate_vnpay_params(crm_id, membership, amount, currency, order_description,
                           discount_code, email, phone, name,
                           data_type='LEAD', price_reducing_code='', lead_source='',
-                          check_external_vouchers=[], combo=False, user_ip=''):
+                          check_external_vouchers=[], combo=False, user_ip='', **kwargs):
     # Not support external voucher for now since the currency is differ from VND and this method is used outside VN
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     session = VNPayTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
                                       discount_code, price_reducing_code,
                                       lead_source)
@@ -655,6 +661,8 @@ def generate_vnpay_params(crm_id, membership, amount, currency, order_descriptio
                                              "data_type": data_type,
                                              "order_description": order_description,
                                              "method": settings.VNPAY_METHOD,
+                                             "mode_multiple_onetime": mode_multiple_onetime,
+                                             "multiple_onetime_type": multiple_onetime_type,
                                          })
     order_type = '190004' #  Thẻ học trực tuyến/Thẻ hội viên
     order_desc = no_accent_vietnamese(order_description)
@@ -689,6 +697,8 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     session = My2C2PVietnamTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
@@ -713,6 +723,8 @@ def generate_vietnam_2c2p_params(crm_id, membership, amount, currency, order_des
                                              "is_upgrade": is_upgrade,
                                              "user_id": user_id,
                                              "site_code": site_code,
+                                             "mode_multiple_onetime": mode_multiple_onetime,
+                                             "multiple_onetime_type": multiple_onetime_type,
                                          })
     header_data = {
       "alg": "HS256",
@@ -759,6 +771,8 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     session = My2C2PIndoTweak.combine_info(crm_id, membership, name, phone, email,  data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
@@ -783,6 +797,8 @@ def generate_indo_2c2p_params(crm_id, membership, amount, currency, order_descri
                                              "is_upgrade": is_upgrade,
                                              "user_id": user_id,
                                              "site_code": site_code,
+                                             "mode_multiple_onetime": mode_multiple_onetime,
+                                             "multiple_onetime_type": multiple_onetime_type,
                                          })
     header_data = {
       "alg": "HS256",
@@ -855,6 +871,8 @@ def _generate_paypal_params(tweak_cls, crm_id, membership, amount, currency, ord
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
 
     session = tweak_cls.combine_info(crm_id, membership, name, phone, email, data_type,
                                      discount_code, price_reducing_code, lead_source)
@@ -879,6 +897,8 @@ def _generate_paypal_params(tweak_cls, crm_id, membership, amount, currency, ord
                                             "is_upgrade": is_upgrade,
                                             "user_id": user_id,
                                             "site_code": site_code,
+                                            "mode_multiple_onetime": mode_multiple_onetime,
+                                            "multiple_onetime_type": multiple_onetime_type,
                                         }
                                         )
 
@@ -947,13 +967,16 @@ def generate_thailand_paypal_params(crm_id, membership, amount, currency, order_
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalVietnamTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path='payment/thank-you/vietnam-paypal', locale='th-TH', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/vietnam-paypal', locale='th-TH', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -964,13 +987,16 @@ def generate_taiwan_paypal_params(crm_id, membership, amount, currency, order_de
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalTaiwanTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path='payment/thank-you/taiwan-paypal', locale='zh-TW', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/taiwan-paypal', locale='zh-TW', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_indo_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -980,13 +1006,16 @@ def generate_indo_paypal_params(crm_id, membership, amount, currency, order_desc
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalIndoTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path='payment/thank-you/indo-paypal', locale='id-ID', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/indo-paypal', locale='id-ID', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_sea_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -996,13 +1025,16 @@ def generate_sea_paypal_params(crm_id, membership, amount, currency, order_descr
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalSeaTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path=None, locale='vi-VN', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path=None, locale='vi-VN', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_hongkong_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -1012,13 +1044,16 @@ def generate_hongkong_paypal_params(crm_id, membership, amount, currency, order_
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalHongkongTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path=None, locale='en-HK', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path=None, locale='en-HK', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_japan_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -1028,13 +1063,16 @@ def generate_japan_paypal_params(crm_id, membership, amount, currency, order_des
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalJapanTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path='payment/thank-you/paypal-jp', locale='ja-JP', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/paypal-jp', locale='ja-JP', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_us_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -1044,6 +1082,8 @@ def generate_us_paypal_params(crm_id, membership, amount, currency, order_descri
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalUSTweak,
         crm_id, membership, amount, currency, order_description,
@@ -1051,7 +1091,8 @@ def generate_us_paypal_params(crm_id, membership, amount, currency, order_descri
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
         return_path='payment/thank-you/paypal-us', locale='en-US', account=account,
-        is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 def generate_brazil_paypal_params(crm_id, membership, amount, currency, order_description,
@@ -1061,13 +1102,16 @@ def generate_brazil_paypal_params(crm_id, membership, amount, currency, order_de
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     return _generate_paypal_params(
         PaypalBrazilTweak,
         crm_id, membership, amount, currency, order_description,
         discount_code, email, phone, name,
         data_type=data_type, price_reducing_code=price_reducing_code, lead_source=lead_source,
         check_external_vouchers=check_external_vouchers, combo=combo,
-        return_path='payment/thank-you/paypal-br', locale='pt-BR', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code
+        return_path='payment/thank-you/paypal-br', locale='pt-BR', is_upgrade=is_upgrade, user_id=user_id, site_code=site_code,
+        mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type
     )
 
 
@@ -1078,6 +1122,8 @@ def generate_pagseguro_params(crm_id, membership, amount, currency, order_descri
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     session = PagSeguroTweak.combine_info(crm_id, membership, name, phone, email, data_type,
                                               discount_code, price_reducing_code,
                                               lead_source)
@@ -1102,6 +1148,8 @@ def generate_pagseguro_params(crm_id, membership, amount, currency, order_descri
                                              "is_upgrade": is_upgrade,
                                              "user_id": user_id,
                                              "site_code": site_code,
+                                             "mode_multiple_onetime": mode_multiple_onetime,
+                                             "multiple_onetime_type": multiple_onetime_type,
                                          }
                                          )
     return_url = f"{settings.DOMAIN}/payment/thank-you/pagseguro?order_no={order_no}"
@@ -1195,6 +1243,8 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
     site_code = kwargs.get('site_code', '')
     return_url = f"{settings.DOMAIN}/payment/new-payment/thank-you/momo"
     notify_url = f"{settings.DOMAIN}/notify_momo"
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
 
     request_id = MomoTweak.combine_info(crm_id, membership, phone, email, discount_code, price_reducing_code, data_type,
                                         name,
@@ -1219,6 +1269,8 @@ def generate_momo_url(crm_id, membership, amount, order_description, discount_co
                                              "is_upgrade": is_upgrade,
                                              "user_id": user_id,
                                              "site_code": site_code,
+                                             "mode_multiple_onetime": mode_multiple_onetime,
+                                             "multiple_onetime_type": multiple_onetime_type,
                                          }
                                          )
 
@@ -1287,6 +1339,8 @@ def generate_postpaid_momo_url(crm_id, membership, amount, order_description, di
                                              "is_upgrade": all_data.get('is_upgrade', False),
                                              "user_id": all_data.get('user_id'),
                                              "site_code": all_data.get('site_code'),
+                                             "mode_multiple_onetime": all_data.get('mode_multiple_onetime', False),
+                                             "multiple_onetime_type": all_data.get('multiple_onetime_type', ''),
                                          }
                                          )
     request_id = order_id
@@ -1367,6 +1421,8 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
 
     order_no = PayooTweak.create_order_no(crm_id, session,
                                           data={
@@ -1388,6 +1444,8 @@ def generate_payoo_order(amount, order_description, membership, name, phone, ema
                                               "is_upgrade": is_upgrade,
                                               "user_id": user_id,
                                               "site_code": site_code,
+                                              "mode_multiple_onetime": mode_multiple_onetime,
+                                              "multiple_onetime_type": multiple_onetime_type,
                                           })
 
     customer_info = '<customer>' \
@@ -1444,6 +1502,8 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     message_code = {
         0: 'Thành công',
         -1: 'Tạo mã thất bại',
@@ -1495,6 +1555,8 @@ def generate_payoo_qr(amount, order_description, membership, name, phone, email,
                                               "is_upgrade": is_upgrade,
                                               "user_id": user_id,
                                               "site_code": site_code,
+                                              "mode_multiple_onetime": mode_multiple_onetime,
+                                              "multiple_onetime_type": multiple_onetime_type,
                                           })
 
     request_data = {
@@ -1634,6 +1696,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
     is_upgrade = kwargs.get('is_upgrade', False)
     user_id = kwargs.get('user_id', '')
     site_code = kwargs.get('site_code', '')
+    mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+    multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
     amount_order = max(int(_amount), 0) * 100
     message_code = {
         0: 'Thành công',
@@ -1678,6 +1742,8 @@ def generate_shopee_payment(crm_id, membership, amount, order_description, disco
                                               "is_upgrade": is_upgrade,
                                               "user_id": user_id,
                                               "site_code": site_code,
+                                              "mode_multiple_onetime": mode_multiple_onetime,
+                                              "multiple_onetime_type": multiple_onetime_type,
                                           })
     mobile_params = {}
     if method == 'mobile':

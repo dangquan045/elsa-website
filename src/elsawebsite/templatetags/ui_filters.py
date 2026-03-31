@@ -1,6 +1,7 @@
 import logging
 import os
 import random
+import re
 from decimal import Decimal
 from django import template
 from django.conf import settings
@@ -328,6 +329,14 @@ def remove_description(string):
   Removes the part of the string after the first opening parenthesis.
   """
   return string[:string.find("(")] if "(" in string else string
+
+
+@register.filter()
+def family_member_count(membership):
+    match = re.match(r'^x(\d+):(.+)$', membership)
+    if match:
+        return int(match.group(1))
+    return 1
 
 @register.filter()
 def random_brazil_phone_number(string=''):

@@ -1,0 +1,36 @@
+
+Chào bạn {{ name }},
+
+Cảm ơn bạn đã đăng ký gói ELSA Family. Với gói này, bạn và gia đình có thể cùng nhau nâng tầm kỹ năng tiếng Anh một cách tiết kiệm và hiệu quả nhất.
+
+Gói ELSA Family 1 Năm gồm {{ family_member_count }} thành viên. Thời hạn sử dụng sẽ bắt đầu tính từ ngày bạn kích hoạt mã thành công.
+
+Dưới đây là mã kích hoạt của bạn:
+
+{% for voucher in voucher_list %}
+    {{ voucher }}
+{% endfor %}
+
+Nếu là người dùng mới, học viên vui lòng tải nhanh ứng dụng và đăng ký tài khoản ELSA Speak:
+- Tải ELSA Speak cho hệ điều hành Android: https://vnelsaspeak.onelink.me/CAwv/xotknp6s
+- Tải ELSA Speak cho hệ điều hành IOS: https://vnelsaspeak.onelink.me/CAwv/xotknp6s
+
+Hướng dẫn kích hoạt:
+(Xem hướng dẫn qua video tại đây: https://www.youtube.com/watch?v=Fp0R1MzSteI hoặc xem hướng dẫn chi tiết dưới đây)
+
+1. Truy cập vào đường link sau: https://accounts.elsaspeak.com/
+2. Đăng nhập tài khoản ELSA của bạn.
+3. Nhập mã voucher trên để trở thành Chủ nhóm (Family Owner).
+4. Vào tab Family Plan để thêm thành viên.
+
+Lưu ý:
+Thời hạn sử dụng gói của cả nhóm sẽ bắt đầu tính từ thời điểm bạn kích hoạt mã này. Sau khi kích hoạt, bạn có thể mời các thành viên khác ngay tại mục Quản lý gia đình trên website.
+
+Sau khi kích hoạt thành công
+
+Cảm ơn Quý học viên đã tin tưởng vào ELSA. Nếu cần thêm bất kì sự hỗ trợ nào, vui lòng liên hệ với ELSA Speak thông qua: support@elsanow.io. Vui lòng không trả lời/reply qua thư này.
+
+Chúc Quý học viên học tập tốt cùng ELSA!
+
+Trân trọng,
+Đội ngũ ELSA.
