@@ -395,8 +395,13 @@ class BaseVoucherPayment(BasePayment):
                     # TODO: Monitoring dashboard (doc/sentry link/alert/inhouse log tool)
                     logger.exception('Handle second discount')
 
+            data_order = (payment_info or {}).get('data_order', {}) or {}
+            mode_multiple_onetime = data_order.get('mode_multiple_onetime', False)
+            multiple_onetime_type = data_order.get('multiple_onetime_type', '') or ''
             self.voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                              usd_amount)
+                                                              usd_amount,
+                                                              mode_multiple_onetime=mode_multiple_onetime,
+                                                              multiple_onetime_type=multiple_onetime_type)
             voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang='en')
             self.voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
             voucher_list_bogo = self.list_from_dict(self.voucher_dict_bogo, add_membership_info=True, lang='en')

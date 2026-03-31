@@ -356,12 +356,15 @@ class BasePaymentViewVN(BaseVoucherPayment):
 
     @staticmethod
     def _gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
-                          discount_second=None, lead_source='', site_code=''):
+                          discount_second=None, lead_source='', site_code='',
+                          mode_multiple_onetime=False, multiple_onetime_type=''):
+
         prefix = discount_code
         if method == settings.STRIPE_METHOD:
             voucher_dict = {}
         else:
-            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt, site_code=site_code)
+            voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, prefix, amt, site_code=site_code,
+                                                         mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type)
         buy1get1 = BUY1GET1.check_buy1get1(discount_code, membership, quantity, method=method)
         # prefix = gsheet.modify_prefix(prefix, method=method)
         for item in buy1get1:
@@ -456,10 +459,12 @@ class BasePaymentViewVN(BaseVoucherPayment):
                 dict_1[membership].extend(dict_2[membership])
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt, method='', price_reducing_code='',
-                         discount_second=None, lead_source=''):
+                         discount_second=None, lead_source='', site_code='',
+                         mode_multiple_onetime=False, multiple_onetime_type='', **kwargs):
         return self._gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
                                       method=method, price_reducing_code=price_reducing_code,
-                                      discount_second=discount_second, lead_source=lead_source)
+                                      discount_second=discount_second, lead_source=lead_source, site_code=site_code,
+                                      mode_multiple_onetime=mode_multiple_onetime, multiple_onetime_type=multiple_onetime_type)
 
     @pf.run_async_in_thread
     def handle_mark_used_gotit_voucher(self, voucher, bill_number, total_bill):
@@ -562,12 +567,17 @@ class BasePaymentViewVN(BaseVoucherPayment):
             plaintext_file = f'{self.email_template_folder}/voucher-en.txt'
             htmly_file = f'{self.email_template_folder}/voucher-sea.html'
         else:
-            plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
-            htmly_file = f'{self.email_template_folder}/voucher-vn.html'
-            if is_upgrade:
+            mode_multiple_onetime = kwargs.get('mode_multiple_onetime', False)
+            multiple_onetime_type = kwargs.get('multiple_onetime_type', '')
+            if mode_multiple_onetime and multiple_onetime_type == 'group':
+                plaintext_file = f'{self.email_template_folder}/voucher-family-vn.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-family-vn.html'
+            elif is_upgrade:
                 plaintext_file = f'{self.email_template_folder}/voucher-upgrade-vn.txt'
                 htmly_file = f'{self.email_template_folder}/voucher-upgrade-vn.html'
             else:
+                plaintext_file = f'{self.email_template_folder}/voucher-vn.txt'
+                htmly_file = f'{self.email_template_folder}/voucher-vn.html'
                 membership = kwargs.get("membership", "")
                 if "lifetime_membership_ai_role_play_sa" in membership:
                     plaintext_file = f'{self.email_template_folder}/cb-notify-vn.txt'
@@ -686,8 +696,13 @@ class BasePaymentViewVN(BaseVoucherPayment):
             discount_second.mark_unique_code_used(membership=membership, method=method,
                                                   price=amount, prefix=discount_code, lead_source=lead_source)
             lang = 'vi' if customer_country == 'VN' else 'en'
+            data_order = payment_info.get('data_order', {}) or {}
+            mode_multiple_onetime = data_order.get('mode_multiple_onetime', False)
+            multiple_onetime_type = data_order.get('multiple_onetime_type', '') or ''
             self.voucher_dict = voucher_util.gen_voucher_list(membership, quantity, discount_percent, discount_code,
-                                                              before_external_voucher_usd_amount)
+                                                              before_external_voucher_usd_amount,
+                                                              mode_multiple_onetime=mode_multiple_onetime,
+                                                              multiple_onetime_type=multiple_onetime_type)
             voucher_list = self.list_from_dict(self.voucher_dict, add_membership_info=True, lang=lang)
             # BOGO set on discount code
             self.voucher_dict_bogo = self.gen_voucher_bogo(membership, quantity, discount_code, method=self._method)
@@ -767,7 +782,10 @@ class BasePaymentViewVN(BaseVoucherPayment):
                                 **self.external_codes,
                                 membership=membership,
                                 package_name=ORDER_DESCRIPTION.get('vi', {}).get(membership, membership),
-                                product_types=self.get_product_types(package_dict))
+                                product_types=self.get_product_types(package_dict),
+                                mode_multiple_onetime=mode_multiple_onetime,
+                                multiple_onetime_type=multiple_onetime_type,
+                                family_member_count=voucher_util.get_group_slot(membership))
                 if phone and customer_country == 'VN':
                     for _membership, _voucher_list in self.voucher_dict.items():
                         fpt.send_to_fpt(customer_name, customer_email, _voucher_list,
@@ -1087,7 +1105,9 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
         return True
 
     def gen_voucher_list(self, membership, quantity, discount_percent, discount_code, amt,
-                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='', currency='vnd', is_upgrade=False, is_rerun=False):
+                         price_reducing_code='', method='momo/payoo', lead_source='', discount_second=None, site_code='',
+                         currency='vnd', is_upgrade=False, is_rerun=False,
+                         mode_multiple_onetime=False, multiple_onetime_type=''):
         voucher_list = {}
         code = None
         if not discount_second and price_reducing_code:
@@ -1121,10 +1141,12 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                     usd_amount_order = amt
 
                 gen_voucher_list = self._gen_voucher_list(name, memberships[name],
-                                                       _discount_percent, discount_code,
-                                                       usd_amount_order, method=method,
-                                                       price_reducing_code=price_reducing_code,
-                                                       discount_second=discount_second, site_code=site_code)
+                                                         _discount_percent, discount_code,
+                                                         usd_amount_order, method=method,
+                                                         price_reducing_code=price_reducing_code,
+                                                         discount_second=discount_second, site_code=site_code,
+                                                         mode_multiple_onetime=mode_multiple_onetime,
+                                                         multiple_onetime_type=multiple_onetime_type)
             voucher_list.update(gen_voucher_list)
         try:
             if self.convert_to_usd(total_amt, currency) > float(amt):
@@ -1139,6 +1161,7 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
     def success_payment(self, order_no, crm_id, _type, customer_name, customer_country, customer_email, phone,
                         lead_source, discount_code, price_reducing_code, membership, quantity, amount, currency, device,
                         method, payment_info, check_voucher_created=True, is_rerun=False):
+        logger.info(f'FAMILY PLAN: success_payment')
         voucher_created = False
         if check_voucher_created:
             try:
@@ -1251,11 +1274,16 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                 discount_second.mark_unique_code_used(membership=membership, method=method,
                                                       price=amount, prefix=discount_code, lead_source=lead_source)
                 logger.info(f'VN - generate voucher for {membership} with {before_external_voucher_usd_amount} usd, currency {currency}')
+                mode_multiple_onetime = data_order.get('mode_multiple_onetime', False)
+                multiple_onetime_type = data_order.get('multiple_onetime_type', '') or ''
                 self.voucher_dict = self.gen_voucher_list(membership, quantity, discount_percent, discount_code,
                                                           before_external_voucher_usd_amount,
                                                           price_reducing_code=price_reducing_code,
                                                           method=method.lower(), lead_source='',
-                                                          discount_second=discount_second, site_code=site_code, currency=currency, is_upgrade=is_upgrade, is_rerun=is_rerun)
+                                                          discount_second=discount_second, site_code=site_code,
+                                                          mode_multiple_onetime=mode_multiple_onetime,
+                                                          multiple_onetime_type=multiple_onetime_type,
+                                                          currency=currency, is_upgrade=is_upgrade, is_rerun=is_rerun)
                 # self.voucher_dict = {'one_year_credit_bundle_elsa_professional': ['THTELHFRGGNTFHA2Q']}
                 self.retrieve_external_code(discount_code, lead_source, membership, order_no)
 
@@ -1321,10 +1349,14 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                             _amount = float(_[product]['price'])
                         ratio, usd_amount_order = self.ratio_convert_to_usd(_amount,
                                                                             combo.combo_currency)
+                        mode_multiple_onetime = data_order.get('mode_multiple_onetime', False)
+                        multiple_onetime_type = data_order.get('multiple_onetime_type', '') or ''
                         voucher_dict = voucher_util.gen_voucher_list(product, int(_[product]['quantity']),
                                                                      _[product]['discount_percent'],
                                                                      combo.combo_prefix or 'VNTEL',
-                                                                     usd_amount_order, site_code=site_code)
+                                                                     usd_amount_order, site_code=site_code,
+                                                                     mode_multiple_onetime=mode_multiple_onetime,
+                                                                     multiple_onetime_type=multiple_onetime_type)
                         self.voucher_dict.update(voucher_dict)
                         package_dict[product] = {
                             'quantity': int(_[product]['quantity']),
@@ -1388,7 +1420,10 @@ class BasePaymentMultiVN(MultiMembership, BasePaymentViewVN):
                                 **self.external_codes,
                                 membership=membership,
                                 package_name=ORDER_DESCRIPTION.get(lang, {}).get(membership, membership),
-                                product_types=product_types)
+                                product_types=product_types,
+                                mode_multiple_onetime=data_order.get('mode_multiple_onetime', False),
+                                multiple_onetime_type=data_order.get('multiple_onetime_type', ''),
+                                family_member_count=voucher_util.get_group_slot(membership))
                 if 'BUNDLE_ELSA_PROFESSIONAL' in product_types:
                     self.send_email_presale(customer_name, customer_email, discount_code, customer_country)
 
@@ -1773,7 +1808,7 @@ class MomoReturn(BasePaymentMultiVN):
         # logger.debug("device: ", device)
 
         page_template = self.page_template
-        errorCode = data_post.get(self.code_result_key, '')
+        errorCode = data_post.get('errorCode', '0')
         order_no = data_post.get('orderId', '')
         amount = data_post.get('amount', '')
 
@@ -2088,7 +2123,9 @@ class PayooNotify(BasePaymentMultiVN):
                         return render(request, 'pages/payoo.html', {'error_message': 'NOTIFY_RECEIVED'})
                     return render(request, 'pages/payoo.html', {'error_message': 'Invalid signature'})
             try:
+                logger.info(f'FAMILY PLAN: check_voucher_created {order_no}')
                 voucher_created = voucher_util.check_voucher_created(order_no)
+                logger.info(f'FAMILY PLAN: voucher_created {voucher_created}')
             except Exception as e:
                 logger.exception("/notify_payoo: check_voucher_created {}".format(order_no))
                 voucher_created = False

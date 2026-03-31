@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import logging
+import re
 import time
 from decimal import Decimal
 import boto3
@@ -279,10 +280,11 @@ def get_session_token():
 
 
 def get_voucher_new(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
-                    prevent_multiple_free=False, product_type='ELSA_SPEAK', site_code=''):
+                    prevent_multiple_free=False, product_type='ELSA_SPEAK', site_code='', group_slot=1):
     payload = {
         "name": "automated_voucher",
         "type": "subscription",
+        "group_slot": group_slot,
         "value": str(membership),
         "number_of_uses": 1,
         "allow_multiple": True,
@@ -374,10 +376,34 @@ def product_code_to_product_type(membership, product_type):
     return product_type
 
 
+def get_group_slot(membership):
+
+    match = re.match(r'^x(\d+):(.+)$', membership)
+    if match:
+        return int(match.group(1))
+    return 1
+
+
 def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt, expire_at='30180914', is_new=False,
-                     prevent_multiple_free=False, product_type=None, site_code=''):
+                     prevent_multiple_free=False, product_type=None, site_code='',
+                     mode_multiple_onetime=False, multiple_onetime_type=''):
+
+    logger.info(f'FAMILY PLAN: gen_voucher_list')
+
     convert_membership, convert_discount_code = prefix_convert(membership, discount_code)
     convert_membership, convert_product_type = product_code_convert(membership, product_type)
+
+    group_slot = 1
+    if mode_multiple_onetime and multiple_onetime_type == 'group':
+        # apply family plan
+        group_slot = get_group_slot(membership)
+        amt = 0
+
+    logger.info(f'FAMILY PLAN: membership {membership}')
+    logger.info(f'FAMILY PLAN: mode_multiple_onetime {mode_multiple_onetime}')
+    logger.info(f'FAMILY PLAN: multiple_onetime_type {multiple_onetime_type}')
+    logger.info(f'FAMILY PLAN: group_slot {group_slot}')
+
     try:
         save_reserved_voucher(convert_membership, quantity, discount_percent, convert_discount_code, amt,
                               prevent_multiple_free=prevent_multiple_free, product_type=convert_product_type, site_code=site_code)
@@ -392,7 +418,8 @@ def gen_voucher_list(membership, quantity, discount_percent, discount_code, amt,
                                         is_new=is_new,
                                         prevent_multiple_free=prevent_multiple_free,
                                         product_type=convert_product_type,
-                                        site_code=site_code)
+                                        site_code=site_code,
+                                        group_slot=group_slot)
         }
     except Exception as e:
         logger.warning('Voucher service unavailable, try to get reserved vouchers')

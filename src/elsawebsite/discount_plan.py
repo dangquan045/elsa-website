@@ -12,6 +12,7 @@ ORDER_DESCRIPTION = {
 ...
 """
 import logging
+import re
 
 from discount.models import DiscountCode, UniqueDiscountCode
 import copy
@@ -117,13 +118,23 @@ class DiscountFirst:
             return None
         return cls(discount_code)
 
+    def get_membership_for_description(self, membership):
+
+        match = re.match(r'^x(\d+):(.+)$', membership)
+        if match:
+            return match.group(2)
+        return membership
+
     def get(self, membership):
         lang = self.plan['lang']
-        if membership in ORDER_DESCRIPTION.get(lang, {}):
-            order_description = ORDER_DESCRIPTION.get(lang, {}).get(membership, membership.replace('_', ''))
+
+        # Try to get membership from family plan (x[...]:{membership})
+        description_membership = self.get_membership_for_description(membership)
+        if description_membership in ORDER_DESCRIPTION.get(lang, {}):
+            order_description = ORDER_DESCRIPTION.get(lang, {}).get(description_membership, description_membership.replace('_', ''))
         else:
-            order_description = ORDER_DESCRIPTION['en'].get(membership, membership.replace('_', ''))
-            logging.warning(f'Order description unavailable lang={lang} membership={membership} plan={self.plan}'
+            order_description = ORDER_DESCRIPTION['en'].get(description_membership, description_membership.replace('_', ''))
+            logging.warning(f'Order description unavailable lang={lang} membership={description_membership} plan={self.plan}'
                             f'ORDER_DESCRIPTION={ORDER_DESCRIPTION.get(lang)}')
         if not self.plan['discount_prices'].get(membership):
             logging.warning(f'Missing membership {membership} on {self.plan} | '
