@@ -906,6 +906,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         if 'package_dict' in kwargs:
             try:
                 package_dict = kwargs.get('package_dict')
+                total_amount = sum(x.get('amount', 0) for x in package_dict.values())
                 package_data = s3.get_subform_packages()
                 if not package_data:
                     package_data = {}
@@ -924,7 +925,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                     ...
                 }
                 """
-                if len(package_dict) > 0:
+                if len(package_dict) > 0 and int(total_amount) != int(amount):
                     _mem = []
                     if len(package_dict) == 1:
                         mem = next(iter(package_dict))
