@@ -2889,6 +2889,7 @@ class PaypalJapanReturn(PaypalVietnamReturn):
 
 class PaypalUSReturn(PaypalVietnamReturn):
     _tweak = PaypalUSTweak
+    _method = 'paypal-global'
     _country_code = 'US'
     _paypal_account = 'US'
     _default_currency = 'USD'

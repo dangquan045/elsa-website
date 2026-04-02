@@ -419,7 +419,7 @@ class PaypalJapanTweak(VNTweak):
 
 class PaypalUSTweak(VNTweak):
     _model = PaypalUSOrder
-    _prefix = settings.PAYPAL_VIETNAM_METHOD
+    _prefix = 'paypal-global'
 
 
 class PagSeguroTweak(VNTweak):
