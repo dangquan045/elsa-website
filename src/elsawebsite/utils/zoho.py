@@ -887,6 +887,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
         code = voucher_code
         membership_str = ""
         subform_data = []
+        update_subform_data = False
 
         if len(voucher_code) > 125:
             code = f"{voucher_code[:125]}..."
@@ -926,6 +927,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 }
                 """
                 if len(package_dict) > 0 and int(total_amount) != int(amount):
+                    update_subform_data = True
                     _mem = []
                     if len(package_dict) == 1:
                         mem = next(iter(package_dict))
@@ -972,7 +974,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             ]
         }
 
-        if len(subform_data) > 0:
+        if update_subform_data and len(subform_data) > 0:
             crm_update_record(record_id=record_id, data={"data": [{"Order_Information": [], "Submit_Deal": True, "Payment_method": payment_method}]}, module="LEAD")
 
         time.sleep(1)
@@ -987,7 +989,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
                 if resp.status_code == 200:
                     resp_json = json.loads(resp.text)
                     deal_id = resp_json['data'][0]['details']['Deals']['id']
-                    update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
+                    update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data if update_subform_data else [], **kwargs)
                     return True
                 return False
             except Exception:
@@ -1039,7 +1041,7 @@ def convert_lead_to_deal(record_id, payment_method, amount, deal_name, voucher_l
             elif getattr(response, 'status_code', None) == 200:
                 try:
                     deal_id = json.loads(response.text)['data'][0]['details']['Deals']['id']
-                    update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data, **kwargs)
+                    update_deal_on_zoho(deal_id, voucher_list, subform_data=subform_data if update_subform_data else [], **kwargs)
                     logger.info(f"lead record {record_id} is converted. Status: 200")
                 except Exception:
                     logger.exception(f"Failed to parse convert_lead response for {record_id} even though server returned 200. Response text: {getattr(response, 'text', '')}")
