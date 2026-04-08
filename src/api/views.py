@@ -1788,7 +1788,6 @@ class RequestAPIKey(LandingPageB2BView):
             contact_kwargs = {
                 "user_plan": plan,
                 "detail_inquiry": detail_inquiry,
-                "hubspot_owner_id": "146382441"  # Gretchen Nguyen
             }
             cross_object = {
                 "country": country,
