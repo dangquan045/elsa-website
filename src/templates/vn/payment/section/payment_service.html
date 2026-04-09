@@ -440,14 +440,14 @@
                     var tempCity = '';
                     var tempCityCode = '';
                     if (tempChoose) {
-                        objTemp = tempChoose
-                        tempCity = tempChoose.text;
-                        tempCityCode = tempChoose.id
+                        objTemp = tempChoose;
+                        tempCity = tempChoose?.text;
+                        tempCityCode = tempChoose?.id;
 
                     } else {
-                        objTemp = listTemp[0]
-                        tempCity = listTemp[0]['text']
-                        tempCityCode = listTemp[0]['id']
+                        objTemp = listTemp[0];
+                        tempCity = listTemp[0]?.text;
+                        tempCityCode = listTemp[0]?.id;
                     }
                     $("#city").val(tempCity);
                     $("#city_code").val(tempCityCode);
@@ -457,7 +457,7 @@
                     $("#select2-city").trigger({
                         type: 'select2:select',
                         params: {
-                                data: objTemp
+                            data: objTemp
                         }
                     });
                 } else {
