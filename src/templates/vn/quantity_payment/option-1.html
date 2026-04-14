@@ -1,10 +1,10 @@
 {% load static %}
-{% load i18n %} 
+{% load i18n %}
 <!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
 	<title>ELSA</title>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="Description" content="">
 <meta name="Keywords" content="">
 <meta name="robots" content="index, follow" />
@@ -33,7 +33,7 @@
 	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-	})(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+	})(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
 {% endblock %}
 <!-- End Google Tag Manager -->
 </head>
@@ -41,9 +41,7 @@
 <body class="">
 	<!-- Google Tag Manager -->
 	{% block gtag_code_2 %}
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MT2PTLR"
-		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PV9MWL5"
 		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	{% endblock %}
 		<!-- End Google Tag Manager -->
@@ -53,7 +51,7 @@
 		</div>
 	</header>
 	<main class="pd-134">
-		
+
 		<div class="container clr">
 			<ul class="tab-bar">
 				<li class="active" data-section="1">1. Đăng ký Elsa Pro</li>
@@ -62,12 +60,12 @@
 			<div class="columns col-4 col-right">
 				<div class="wrap-col wrap-col wrap-col-right">
 					<div class="cart-info">
-						
+
 						<div>
 							<h3 class="section-title">Giỏ hàng của bạn</h3>
 							<button class="collapsible" style="right: 10px; position: absolute;top: 23px;"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
 						</div>
-						
+
 						<!-- <div class="package-list">
 							<select>
 								<option value="package-1">Gói Elsa Pro/6 tháng 489,000 Đ</option>
@@ -75,7 +73,7 @@
 								<option value="package-3">Gói Elsa Pro/1 tháng 99,000 Đ</option>
 							</select>
 						</div> -->
-						
+
 						<!-- <table width="100%" collapse="collapse" style="margin-bottom: 15px; border-collapse: initial;">
 							<tbody>
 								<tr>
@@ -277,7 +275,7 @@
 										<span class="price-package">300,000 Đ</span>
 									</label>
 								</div> -->
-								
+
 							</div>
 						</div>
 						{% endif %}
@@ -368,7 +366,7 @@
 									<div class="payment-info">
 										<div class="bank-list">
 											<div class="tab">
-												<a href="" class="active" data-tab="1">Vietcombank</a>	
+												<a href="" class="active" data-tab="1">Vietcombank</a>
 												<a href="" data-tab="2">ACB bank</a>
 											</div>
 											<div class="content tab-content tab-1 active">
@@ -463,7 +461,7 @@
 											$('#acb-info').hide();
 											$('#cod_district').prop('disabled', true);
 											$('#cod_ward').prop('disabled', true);
-											
+
 											$('#cod_city').keyup(function () {
 												if (this.value.length > 0) {
 													$('#cod_district').prop('disabled', false);
@@ -551,11 +549,11 @@
 				content.style.maxHeight = null;
 			} else {
 				content.style.maxHeight = content.scrollHeight + "px";
-			} 
+			}
 		}
 	  });
 	}
-	
+
 	function getParam(p) {
 		var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
 		return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
@@ -626,7 +624,7 @@
 			});
 		}
 	}
-	
+
 	$('#pay-btn').on('click', payment.Order);
 
 	//TODO list membership need show: one_month_credit,three_months_credit,six_months_credit,one_year_credit,lifetime_membership
@@ -649,7 +647,7 @@
 				choosePackage = o
 			}
 		}
-		
+
 	}
 	payment.changeMethod = function (plan) {
 		let tempMethod = {...method}
@@ -711,7 +709,7 @@
 				icon: "warning"
 			});
 		}
-		
+
 
 		$("#discount-button").click(function () {
 			payment.price = calculateTotalMoney(0);
@@ -763,7 +761,7 @@
 						}
                         let message = data['is_valid'];
                         message = message.replace('Applied', 'Áp dụng thành công!')
-            
+
 						total_amount_discount = data['new_price'] - payment.price;
 						if (total_amount_discount == 0) {
                             message = 'Rất tiếc, mã giảm giá không giảm trên gói học này!'
@@ -789,7 +787,7 @@
                         $('#apply-discount-message').text(message);
                         $('#apply-discount-message').css("color", "red");
                         $('#apply-discount-message').show();
-						// $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));	
+						// $('#total_pay').text(parseInt(payment.pay_price).toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
 					}
 					$('#discount-30').text(total_amount_discount.toLocaleString('it-IT', {style: 'currency', currency: 'VND'}));
 					update_total_money();
@@ -797,7 +795,7 @@
             );
         });
 	});
-	
+
 	payment.tooglePackage = function (list_plan) {
 		for (let plan of list_plan) {
 			$(`.pg_${plan}`).show()
@@ -806,7 +804,7 @@
 	payment.showPackageNextStep = function (list_plan) {
 		if (list_plan) {
 			let tempPlan = list_plan.split(',')
-			payment.tooglePackage(tempPlan)	
+			payment.tooglePackage(tempPlan)
 		} else {
 			let tempPlan = ['one_year_credit','lifetime_membership']
 			payment.tooglePackage(tempPlan)
@@ -824,7 +822,7 @@
 	handleQRResponse = function(result) {
 		if (result.is_error === false) {
 					var alert_text = 'Vui lòng đợi trong giây lát...';
-					
+
 					var linkQR = ""
 					var obj_need = {}
 					try {
@@ -852,9 +850,9 @@
 						text: alert_text,
 						icon: "success"
 					});
-					
+
 					$('.swal-text').html(
-						'<center><img style="width:250px;height:250px"src = "'+linkQR+'"></img></center><br> \n' + 
+						'<center><img style="width:250px;height:250px"src = "'+linkQR+'"></img></center><br> \n' +
 						'<div style="text-align:center"><span>Lưu ý: Mã QR này sẽ hết hạn sau 10 phút kể từ lúc tạo</span><br> \n' +
 						'<span>Số hoá đơn: '+payment.orderInformation.record_id+'</span></div>')
 				} else {
@@ -881,7 +879,7 @@
 				handleQRResponse(result);
 			}
 		});
-	}	
+	}
 </script>
-	
+
 </html>

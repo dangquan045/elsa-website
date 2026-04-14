@@ -27,7 +27,7 @@
         {% elif 'tuyen-dung' in request.path%}
             <title>Vị trí đang tuyển tại công ty Elsa</title>
             <meta name="description" content="Danh sách các vị trí đang tuyển tại công ty Elsa, ứng tuyển ngay.">
-        {% elif 'tin-tuc-khuyen-mai-elsa' in request.path%} 
+        {% elif 'tin-tuc-khuyen-mai-elsa' in request.path%}
             <title>Tin tức và khuyến mãi mới nhất - ElsaSpeak.com</title>
             <meta name="description" content="Tổng hợp các tin tức mới nhất, các thông tin cùng nhiều chương trình khuyến mãi khác nhau được chúng tôi cập nhật mỗi ngày.">
         {% elif 'ban-tin-elsa' in request.path%}
@@ -36,7 +36,7 @@
         {% elif 'khuyen-mai' in request.path%}
             <title>Cá́c tin tức khuyến mãi mới nhất - ElsaSpeak.com</title>
             <meta name="description" content="Tổng hợp các tin tức khuyến mãi mới nhất từ ElsaSpeak giúp bạn có cơ hội nhận được nhiều ưu đãi cùng những chương trình khuyến mãi khác nhau.">
-        {% elif 'tinh-nang-cap-nhat' in request.path%}    
+        {% elif 'tinh-nang-cap-nhat' in request.path%}
             <title>Các tính năng mới cập nhật - ElsaSpeak.com</title>
             <meta name="description" content="Tổng hợp các tính năng mới nhất của Elsaspeak được cập nhật liên tục để bạn không bỏ lỡ những điều thú vị và hữu ích mà chúng tôi mang lại.">
         {% elif 'dang-ky-elsa-pro' in request.path%}
@@ -101,7 +101,7 @@
             j.src =
                 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
             f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-PLTDG4D');
+        })(window, document, 'script', 'dataLayer', 'GTM-PV9MWL5');
     </script>
     <!-- End Google Tag Manager -->
     <!-- build:css ./assets/styles/style.css -->
@@ -256,7 +256,7 @@
     {%endif%}
     <link rel="canonical" href="https://elsaspeak.com{{request.path}}" />
     {% endif %}
-    
+
 </head>
 
 <body class="">
@@ -298,8 +298,8 @@
                             {% endif %}
 
                         </li>
-                        <li 
-                            class="nav-item dropdown 
+                        <li
+                            class="nav-item dropdown
                             {%if  'gioi-thieu' in request.path or 'lien-he' in request.path or 'tuyen-dung' in request.path or 'introduce' in request.path or 'contact' in request.path or 'career' in request.path %} active {%endif%}">
                             <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
                                 aria-haspopup="true"
@@ -361,7 +361,7 @@
                                 {% endif %}
                             </div>
                         </li>
-                        <li 
+                        <li
                             class="nav-item dropdown">
                             <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
                                 aria-haspopup="true"
@@ -423,7 +423,7 @@
                                 {% endif %}
                             </div>
                         </li>
-                        <li 
+                        <li
                             class="nav-item dropdown">
                             <a class="nav-link" href="#" id="navbarCompanyDropdown" role="button" data-toggle="dropdown"
                                 aria-haspopup="true"
@@ -472,7 +472,7 @@
                                     </a>
                                 {% endif %}
                             </div>
-                        </li>    
+                        </li>
                         {% if LANGUAGE_CODE == 'vi' %}
                             <li class="nav-item"><a  class="nav-link" href="/vi/dang-ky-elsa-pro/" hreflang="vi-vn">{% trans "Pro Memberships" %}</a></li>
                         {% elif LANGUAGE_CODE == 'ja' %}
@@ -540,7 +540,7 @@
             </div>
         </div>
     </nav>
-    
+
 
     {% block content %}
     {% endblock %}
