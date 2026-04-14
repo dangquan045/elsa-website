@@ -13,7 +13,7 @@
                         value: amt,
                         currency: currency.toUpperCase(),
                         content_category: method
-                    }) 
+                    })
                 }
             }
             {% if amt and currency %}
@@ -298,16 +298,16 @@ j=d.createElement(s),dl=l!='dataLayer1'?'&l='+l:'';j.async=true;j.src=
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+})(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
 <!-- End Google Tag Manager -->
 {%endblock%}
 {%block content%}
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WQNZLV3"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PLTDG4D"
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PV9MWL5"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->   
+<!-- End Google Tag Manager (noscript) -->
 <nav class="navbar">
     <div class="navbar__logo">
         <a href="https://elsaspeak.com"><img src="{% static "assets/v2/images/logo.svg" %}" alt=""></a>
@@ -402,7 +402,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             {% endif %}
 
             {% for voucher in voucher_list %}
-                
+
                 <input type="hidden" id="code-detail-{{voucher|split_voucher}}" value="{{ voucher|split_voucher }}"/>
                 <a class="center-button-1" id="tap-label-{{voucher|split_voucher}}">{{ voucher|split_voucher }}</a><br>
                 <script type="text/javascript">

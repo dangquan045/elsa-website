@@ -36,45 +36,45 @@
 
     <!-- <link rel="stylesheet" href="{% static '/assets/v2/styles/countdown.css'%}"> -->
     <style>
-        
+
         .time-caption {
             color: #20af57!important;
         }
-        
+
         .time-divider {
             position: absolute;
             top: 20%;
             right: 0;
             font-size: 3rem;
         }
-        
+
         .time-digit {
             font-weight: bold;
             font-size: 4rem !important;
         }
-        
+
         .time-caption {
             margin: -5%;
             font-size: 1.5rem;
         }
-        
+
         .elsa-sale-badge {
             width: 100px !important;
             height: 100px !important;
         }
-        
+
         .elsa-sale-badge-left {
             left: 0 !important;
             transform: translate(-50%, -45%) !important;
         }
-        
+
         @media (max-width: 450px) {
             .count-down {
                 width: 100% !important;
                 padding-bottom: 20px;
             }
         }
-        
+
         .elsa-sale-badge-left {
             left: 0 !important;
             transform: translate(-10%, -45%) !important;
@@ -135,13 +135,13 @@
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-        })(window,document,'script','dataLayer','GTM-PLTDG4D');</script>
+        })(window,document,'script','dataLayer','GTM-PV9MWL5');</script>
     <!-- End Google Tag Manager -->
     <!-- optimize hreflang -->
 
     <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/" />
     <style>
-    
+
         .hide {
             display: None !important;
         }
@@ -342,14 +342,14 @@
                         {%else%}
                         <div class="col-12 col-lg-6 order-lg-3 order-2 package_one_year_credit">
                             {%endif%}
-                            
+
                             <div class="item item-3 bg-white wow fadeInRight" data-wow-delay="0.5s">
                                 {% if prices.discount_percent.one_year_credit %}
                                 <div class="elsa-sale-badge font-weight-bold text-uppercase bg-info">
-                                        
+
                                         <span class="rate">{{prices.discount_percent.one_year_credit}}%</span>
                                         オフ
-                                        
+
                                 </div>
                                 {%endif%}
                                 <div class="elsa-pricing-info">
@@ -371,7 +371,7 @@
                                                 </font></font></a>
                                         </div>
                                 </div>
-                                
+
                             </div>
                         </div>
                     </div>
@@ -459,26 +459,26 @@
                             <div class="text">
                             	自分の<br>
                             	ネイティブ度も
-                                <br>即時確認	
+                                <br>即時確認
                             </div>
                         </div>
                     </div>
                     <div class="col-4">
                         <div class="item bg-danger h-100 text-white font-weight-bold">
                             <div class="text">
-                                
+
                                 毎日5分の<br>
                                 ゲーム形式の<br>
-                                レッスン	
+                                レッスン
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </section>
-    
+
     <section class="elsa-section section-guide" style="background:#EDF7F1;">
         <div class="container" style="margin-bottom: 30px;">
             <div class="row">
@@ -509,8 +509,8 @@
             </div>
         </div>
     </section>
-    
-    
+
+
     <section class="elsa-section section-guide" style="background:#EDF7F1;">
         <div class="container" style="margin-bottom: 70px;">
             <div class="row">
@@ -533,9 +533,9 @@
             </div>
         </div>
     </section>
-    
-    
-    
+
+
+
 
     <section class="elsa-section section-guide">
         <div class="container" style="margin-bottom: 70px;">
@@ -657,7 +657,7 @@
                                     </div>
                                     {% if prices.discount_percent.lifetime_membership %}
                                     <div class="text font-weight-semibold mt-1">
-                                       
+
                                         <span class="text-success"> {{prices.discount_percent.lifetime_membership}}%</span>
                                         セール
                                     </div>
@@ -684,7 +684,7 @@
                                     </div>
                                     {% if prices.discount_percent.one_year_credit %}
                                     <div class="text font-weight-semibold mt-1">
-                                         
+
                                         <span class="text-info"> {{prices.discount_percent.one_year_credit}}%</span>
                                         セール
                                     </div>
@@ -693,7 +693,7 @@
                             </div>
                             {% endwith %}
                         </div>
-                        
+
                         <div class="clearfix mt-4"></div>
                         <!-- <div class="elsa-payment-method" id="elsa-payment-method">
                             <div class="card elsa-card">
@@ -718,7 +718,7 @@
                         {% include "vn/payment/section/paypal_new_form.html" %}
                         <div id="paypal-button-container"></div>
                     </div>
-                    
+
                 </div>
             </div>
         </div>
@@ -771,7 +771,7 @@
         var WEB_TRACKING_LEAD_SOURCE = "{{web_tracking_lead_source|default:''}}";
         var locale = 'ja-JP';
     </script>
-    
+
     <script src="{% static 'assets/v2/scripts/vendor.js' %}"></script>
     <script src="{% static 'assets/v2/scripts/paypal_smart_button.js' %}"></script>
     <!-- <script src="{% static '/assets/v2/scripts/countdown.js'%}"></script> -->
