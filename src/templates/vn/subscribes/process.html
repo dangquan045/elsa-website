@@ -89,16 +89,6 @@
             }
         }
     </style>
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-123524315-15"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-		gtag('config', 'UA-123524315-15');
-	</script>
-    <!-- End Google Analytics -->
 	<!-- Google Tag Manager -->
     <script>
         (function(w, d, s, l, i) {
@@ -148,23 +138,6 @@
 	</script>
 	<noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1932551870109661&ev=PageView&noscript=1"/></noscript>
 	<!-- End Facebook Pixel Code -->
-
-    <script>
-        /**
-         * Function that tracks a click on an outbound link in Analytics
-         * This function takes a valid URL string as an argument, and uses that URL string
-         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-         * using 'navigator.sendBeacon' in browser that support it.
-         */
-        var trackOutboundLink = function (url) {
-            ga('send', 'event', 'outbound', 'click', url, {
-                'transport': 'beacon',
-                'hitCallback': function () {
-                    document.location = url;
-                }
-            });
-        }
-    </script>
     {% if captcha %}
         <script src="https://www.google.com/recaptcha/api.js"></script>
     {% endif %}

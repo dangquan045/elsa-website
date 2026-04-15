@@ -929,12 +929,9 @@
 
 	{% include "vn/payment/section/login_api_form.html" %}
 
-
 	<!-- Modal -->
 
 	{% include "vn/payment/section/upgrade_payment_form.html" %}
-
-
 
 	{% if LANGUAGE_CODE != 'es' and LANGUAGE_CODE != 'br' %}
 	{% if lead_source != 'AFF' %}
@@ -1187,7 +1184,6 @@
         }
     </style>
     <script>
-
 
         function getParam(p) {
             var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
