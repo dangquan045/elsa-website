@@ -60,7 +60,6 @@
     <meta name="author" content="ELSA Corporation">
     <!-- <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png"> -->
 
-
     <meta name="google-site-verification" content="j2PnwBs_EA6cE0-wHWFHQv172AGGFNgE-gA4Z60812U" />
     <meta name="google-site-verification" content="CV5TWcJpnpC1jod1KPy0Zcoh-Ew18Btf_vkw7GJrFjM" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -113,41 +112,6 @@
     <link href="{% static 'assets/v2/assets/styles/custom.css' %}" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700&amp;subset=vietnamese" rel="stylesheet">
     <!-- endbuild -->
-    <!-- Google Analytics -->
-    <script>
-        (function(i, s, o, g, r, a, m) {
-            i['GoogleAnalyticsObject'] = r;
-            i[r] = i[r] || function() {
-                (i[r].q = i[r].q || []).push(arguments)
-            }, i[r].l = 1 * new Date();
-            a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0];
-            a.async = 1;
-            a.src = g;
-            m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
-
-        ga('create', 'UA-123524315-1', 'auto');
-        ga('send', 'pageview');
-    </script>
-    <!-- End Google Analytics -->
-
-    <script>
-        /**
-         * Function that tracks a click on an outbound link in Analytics
-         * This function takes a valid URL string as an argument, and uses that URL string
-         * as the event label. Setting the transport method to 'beacon' lets the hit be sent
-         * using 'navigator.sendBeacon' in browser that support it.
-         */
-        var trackOutboundLink = function(url) {
-            ga('send', 'event', 'outbound', 'click', url, {
-                'transport': 'beacon',
-                'hitCallback': function() {
-                    document.location = url;
-                }
-            });
-        }
-    </script>
 
     <!-- Favicon and touch icons -->
     <link rel="shortcut icon" href="{% static 'assets/ico.ico/favicon.ico' %}">
@@ -540,7 +504,6 @@
             </div>
         </div>
     </nav>
-
 
     {% block content %}
     {% endblock %}

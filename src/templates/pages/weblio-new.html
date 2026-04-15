@@ -18,7 +18,6 @@
     <meta propery="og:title" content="Elsa Super Sale!">
     <!-- <meta property="og:image" content="assets/img/backgrounds/facebook_banner-01.png"> -->
 
-
     <meta name="google-site-verification" content="NVLqfTxnXh5Q-F2WGtNz3J_HiAvvdZaiDhk9bRfA-rM" />
     <meta name="robots" content="INDEX,FOLLOW" />
     <meta name="revisit-after" content="1 days" />
@@ -113,21 +112,7 @@
     <noscript>
         <img alt height="1" width="1" src="https://www.facebook.com/tr?id=&ev=PageView&noscript=1" />
     </noscript>
-    <!-- End Facebook Pixel Code -->
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122933283-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'UA-122933283-1');
-    </script>
-    <!-- optimize hreflang -->
+    <!-- End Facebook Pixel Code --><!-- optimize hreflang -->
 
     <link rel="alternate" hreflang="ja-jp" href="https://elsaspeak.com/ja/promembership/" />
     <style>
@@ -428,11 +413,9 @@
 
     {% include "vn/payment/section/login_api_form.html" %}
 
-
     <!-- Modal -->
 
     {% include "vn/payment/section/upgrade_payment_form.html" %}
-
 
     <input type="hidden" name="paypal_code" value="{{paypal_ID}}">
     <input type="hidden" name="discount_code" value="{{discount_code}}">
