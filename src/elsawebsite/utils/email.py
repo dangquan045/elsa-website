@@ -18,18 +18,11 @@ def send_mail(to_addrs, subject, body, content_type="text/plain", bcc_to_admins=
         to = [{"email": to_addr} for to_addr in to_addrs]
     else:
         to = [{"email": to_addrs}]
-    if not bcc_to_admins:
+    bcc_list = [{"email": email[1], "name": email[0]} for email in settings.ADMINS]
+    if not bcc_to_admins or not bcc_list:
         data['personalizations'] = [{"to": to}]
     else:
-        data['personalizations'] = [{
-            "to": to,
-            "bcc": [
-                {
-                    "email": email[1],
-                    "name": email[0]
-                } for email in settings.ADMINS
-            ],
-        }]
+        data['personalizations'] = [{"to": to, "bcc": bcc_list}]
     ELSA_EMAIL = "support@elsaspeak.io"
     ELSA_EMAIL_NAME = "ELSA"
     EMAIL_SENDER_TEMPLATE = {
@@ -63,18 +56,11 @@ def send_mail_v2(to_addrs, subject, text_body, html_body, tracking_category=(), 
     else:
         to = [{"email": to_addrs}]
 
-    if not bcc_to_admins:
+    bcc_list = [{"email": email[1], "name": email[0]} for email in settings.ADMINS]
+    if not bcc_to_admins or not bcc_list:
         data['personalizations'] = [{"to": to}]
     else:
-        data['personalizations'] = [{
-            "to": to,
-            "bcc": [
-                {
-                    "email": email[1],
-                    "name": email[0]
-                } for email in settings.ADMINS
-            ],
-        }]
+        data['personalizations'] = [{"to": to, "bcc": bcc_list}]
     ELSA_EMAIL = "support@elsaspeak.io"
     ELSA_EMAIL_NAME = "ELSA"
     EMAIL_SENDER_TEMPLATE = {
@@ -125,45 +111,24 @@ def send_mail_v3(to_addrs, subject, text_body, html_body, tracking_category=(), 
         if to_addrs == 'b2bsupport@elsanow.io':
             cc_to_b2bsupport = False
 
-    if not bcc_to_admins:
+    bcc_list = [{"email": email[1], "name": email[0]} for email in settings.ADMINS]
+    use_bcc = bcc_to_admins and bool(bcc_list)
+    if not use_bcc:
         if not cc_to_b2bsupport:
             data['personalizations'] = [{"to": to}]
         else:
             data['personalizations'] = [{
                 "to": to,
-                "cc": [
-                    {
-                        "email": 'b2bsupport@elsanow.io',
-                        "name": 'B2B SUPPORT'
-                    }
-                ],
+                "cc": [{"email": 'b2bsupport@elsanow.io', "name": 'B2B SUPPORT'}],
             }]
     else:
         if not cc_to_b2bsupport:
-            data['personalizations'] = [{
-                "to": to,
-                "bcc": [
-                    {
-                        "email": email[1],
-                        "name": email[0]
-                    } for email in settings.ADMINS
-                ],
-            }]
+            data['personalizations'] = [{"to": to, "bcc": bcc_list}]
         else:
             data['personalizations'] = [{
                 "to": to,
-                "bcc": [
-                    {
-                        "email": email[1],
-                        "name": email[0]
-                    } for email in settings.ADMINS
-                ],
-                "cc": [
-                    {
-                        "email": 'b2bsupport@elsanow.io',
-                        "name": 'B2B SUPPORT'
-                    }
-                ],
+                "bcc": bcc_list,
+                "cc": [{"email": 'b2bsupport@elsanow.io', "name": 'B2B SUPPORT'}],
             }]
     ELSA_EMAIL = from_addr
     ELSA_EMAIL_NAME = "ELSA"
