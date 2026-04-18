@@ -205,7 +205,8 @@ class DiscountAPI(BaseLeadView):
         # if self.gen_payment_params or is_valid:
         # refactor for gotit voucher - remove gen payment param from check discount - gen only with pay button
         if self.gen_payment_params:
-            logger.info(f'FAMILY PLAN: [gen_params] crm_id={data["crm_id"]} method={data["method"]} site_code={data.get("site_code", "")!r} mode_multiple_onetime={data.get("mode_multiple_onetime", "")!r} multiple_onetime_type={data.get("multiple_onetime_type", "")!r}')
+            if data.get('discount_code') == 'FAMILYVN':
+                logger.info(f'FAMILY PLAN: [gen_params] crm_id={data["crm_id"]} method={data["method"]} site_code={data.get("site_code", "")!r} mode_multiple_onetime={data.get("mode_multiple_onetime", "")!r} multiple_onetime_type={data.get("multiple_onetime_type", "")!r}')
             # or if method is not payoo (default) - that means you chose method
             if data['method'] == 'payoo':
                 logger.info(f'FAMILY PLAN: generate_payoo_params')
@@ -593,7 +594,6 @@ class DiscountAPI(BaseLeadView):
     def _get_paywall_mode_multiple_onetime(site_code, country='VN', language='vi'):
         """Fetch product catalog paywall and return mode_multiple_onetime and multiple_onetime_type."""
         if not site_code:
-            logger.info(f'FAMILY PLAN: [catalog] site_code is empty, skipping catalog call')
             return {'mode_multiple_onetime': '', 'multiple_onetime_type': ''}
         url = (
             f'{settings.PRODUCT_CATALOG_URL}/v1/site/{site_code}/paywall'
@@ -605,7 +605,6 @@ class DiscountAPI(BaseLeadView):
                 logger.warning('Product catalog paywall request failed: %s %s', res.status_code, url)
                 return {'mode_multiple_onetime': '', 'multiple_onetime_type': ''}
             payload = res.json()
-            logger.info(f'FAMILY PLAN: [catalog] site_code={site_code!r} status={res.status_code} mode={payload.get("mode_multiple_onetime")} type={payload.get("multiple_onetime_type")}')
             site = payload.get('site') or {}
             mode = payload.get('mode_multiple_onetime') or site.get('mode_multiple_onetime')
             otype = payload.get('multiple_onetime_type') or site.get('multiple_onetime_type')
@@ -668,7 +667,8 @@ class DiscountAPI(BaseLeadView):
                     'vouchers': list(set(external_vouchers)),
                     'total_amount': 0,
                 })
-        logger.info(f'FAMILY PLAN: [get_data] crm_id={data["crm_id"]} site_code={data["site_code"]!r} mode_multiple_onetime={data["mode_multiple_onetime"]!r} multiple_onetime_type={data["multiple_onetime_type"]!r}')
+        if data.get('discount_code') == 'FAMILYVN':
+            logger.info(f'FAMILY PLAN: [get_data] crm_id={data["crm_id"]} site_code={data["site_code"]!r} mode_multiple_onetime={data["mode_multiple_onetime"]!r} multiple_onetime_type={data["multiple_onetime_type"]!r}')
         return data
 
     def post(self, request):
