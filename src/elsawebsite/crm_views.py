@@ -145,7 +145,8 @@ class BaseLeadView(BasePaymentMultiVN):
                                 f"Vui lòng đăng ký lại thông tin hoặc liên hệ "
                                 f"EMAIL: <a href='mailto:support@elsanow.io'>support@elsanow.io</a>"
                                 f" hoặc gọi SDT: <a href='tel:0904065063'>0904 065 063</a>")
-        logger.info(f'FAMILY PLAN: [render] crm_id={crm_id} site_code_param={site_code!r} site_code_post={request.POST.get("site_code", "")!r}')
+        if discount_code == 'FAMILYVN':
+            logger.info(f'FAMILY PLAN: [render] crm_id={crm_id} site_code_param={site_code!r} site_code_post={request.POST.get("site_code", "")!r}')
         return render(request, self.post_template,
                       {
                           'environ': settings.ENVIRON,
@@ -317,7 +318,8 @@ class BaseLeadView(BasePaymentMultiVN):
             url = self.invalid_data_redirect_url(request, membership, lead_source, discount_code, tmp)
             return HttpResponseRedirect(url)
 
-        logger.info(f'FAMILY PLAN: [new-payment] crm_id={request_id} site_code={site_code!r} email={_email}')
+        if discount_code == 'FAMILYVN':
+            logger.info(f'FAMILY PLAN: [new-payment] crm_id={request_id} site_code={site_code!r} email={_email}')
         return self.render(request, name, _email, phone, membership, lead_source, discount_code, currency, request_id, site_code,
                            crm_type='LEAD', combo_obj=combo_obj,
                            global_configuration=global_configuration)
