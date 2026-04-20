@@ -173,7 +173,7 @@ class BaseLeadView(BasePaymentMultiVN):
                           'allow_payoo_qr': self.allow_payoo_qr,
                           'is_upgrade': self.is_upgrade,
                           'unused_money': self.unused_money,
-                          'site_code': request.POST.get('site_code', ''),
+                          'site_code': request.POST.get('site_code', site_code),
                           'user_id': request.POST.get('user_id', ''),
                           'session_token': request.POST.get('session_token', ''),
                           'display_discount': {
