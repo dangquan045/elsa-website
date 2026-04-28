@@ -1,5 +1,6 @@
 import base64
 import json
+import time
 from typing import Dict, Optional
 from django.conf import settings
 from django.shortcuts import render, redirect
@@ -427,6 +428,7 @@ class InfluencerView(BaseLandingView):
                 'universal_signin_integrated_templates': universal_signin_integrated_templates,
                 'auth_data': auth_data,
                 'selected_package': request.GET.get("selected_package"),
+                'timestamp': int(time.time())
                 # 'login_url': login_api(),
                 # 'signup_url': signup_api(),
             }
