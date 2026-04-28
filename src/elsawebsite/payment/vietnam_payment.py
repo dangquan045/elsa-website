@@ -592,6 +592,8 @@ class BasePaymentViewVN(BaseVoucherPayment):
             page_template = 'pages/payment/new-th.html'
         elif country == 'LA' or country == 'PH' or country == 'MY' or country == 'SG' or country == 'MX' or country == 'US':
             page_template = 'pages/payment/thank-you-sea.html'
+        elif country == 'GLOBAL':
+            page_template = 'pages/payment/thank-you-global.html'
         elif country == 'TW' or country == 'HK':
             page_template = 'pages/payment/new-tw.html'
         elif country == 'BR':
@@ -999,6 +1001,30 @@ class BasePaymentViewVN(BaseVoucherPayment):
                           "product_types": ", ".join(product_types),
                           "package_dict": package_dict,
                           "is_upgrade": is_upgrade,
+                      })
+
+    def _render_without_voucher(self, request, **kwargs):
+        page_template = self.get_template('GLOBAL')
+        c_name = 'quý khách hàng'
+        customer_email = 'EMAIL'
+        return render(request, page_template,
+                      {
+                          "voucher_list": [], "customer_email": customer_email, 'name': c_name,
+                          "discount_code": "", "is_auto_redeem": False,
+                          "amt": 0, "currency": "",
+                          "facebook_pixel": ["325175681738700"],
+                          "data_layer_id": "", "data_layer_amount": 0,
+                          "method": "",
+                          "lead_source_config": {
+                              "titok_pixel": "C9UUI5BC77UDNJM2SIKG"
+                          },
+                          "order_no": "",
+                          "message": "",
+                          "email": "",
+                          "phone": "",
+                          "product_types": "",
+                          "package_dict": {},
+                          "is_upgrade": False
                       })
 
 
@@ -1723,8 +1749,7 @@ class Fundiin(BasePaymentMultiVN):
 
         order_no = request.GET.get('o', '')
         if order_no != '':
-            message = f"Đăng ký trả góp thành công. Yêu cầu của bạn [Mã đơn: {order_no}] đang được xử lý. " \
-                      f"Chúng tôi sẽ gửi thông tin kích hoạt qua email và số điện thoại của bạn sau khi bạn thanh toán thành công"
+            message = f"Đăng ký trả góp thành công. Yêu cầu của bạn đang được xử lý.<br>Chúng tôi sẽ gửi thông tin kích hoạt qua email và số điện thoại của bạn sau khi bạn thanh toán thành công"
         else:
             message = "Đăng ký trả góp không thành công. Hãy liên hệ bộ phân chăm sóc để được hỗ trợ"
         return render(request, page_template, {
@@ -1753,20 +1778,23 @@ class MomoReturn(BasePaymentMultiVN):
         # page_template = self.get_template(country)
         fail_template = self.get_fail_template(country)
         data_get = request.GET.dict()
-        if not self.check_signature(data_get):
-            return render(request, fail_template,
-                          {"error_message": "Your payment did not go through. Please try again"})
-        errorCode = data_get.get(self.code_result_key, '')
+        # if not self.check_signature(data_get):
+        #     return render(request, fail_template,
+        #                   {"error_message": "Your payment did not go through. Please try again"})
+        errorCode = data_get.get(self.code_result_key) or data_get.get('resultCode') or ''
         order_id = data_get.get('orderId', '')
         amount = data_get.get('amount', '')
         if str(errorCode) == '0':
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
-                self._tweak.get_user_info_v2(order_id)
-            encrypt_order_email_md5(order_id, self._tweak)
-            if lead_source == 'CB_Direct':
-                return redirect('https://m.me/elsaspeakvn?ref=thank-you')
-            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+            try:
+                crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                    self._tweak.get_user_info_v2(order_id)
+                encrypt_order_email_md5(order_id, self._tweak)
+                if lead_source == 'CB_Direct':
+                    return redirect('https://m.me/elsaspeakvn?ref=thank-you')
+                return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
                                 c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
+            except:
+                return self._render_without_voucher(request)
         else:
             message = data_get.get("message", "")
             return render(request, fail_template,
@@ -1979,35 +2007,15 @@ class PayooNotify(BasePaymentMultiVN):
         transaction_status = request.GET.get('status', '')
         total_amount = request.GET.get('totalAmount', '')
 
-        # crm_id, session = payment_portal.PayooTweak.get_crm_id_and_session(order_no)
-        # session = request.GET.get('session', '').strip().replace(' ', '+') or session
-        # checksum = request.GET.get('checksum', '')
-        # payoo_key = settings.PAYOO_KEY
-        # string_check = '%s%s.%s.%s' % (payoo_key, session, order_no, transaction_status)
-        # payoo_checksum = hashlib.sha512(string_check.encode()).hexdigest()
-
-        # if checksum != payoo_checksum:
-        #     logger.warning('Thankyou payoo wrong checksum {checksum} compare with '
-        #                    '{payoo_checksum} generated from {string_check}')
-        #     return render(request, fail_template,
-        #                   {"error_message": "Your payment did not go through. Please try again"})
-
         if transaction_status == '1':
-            # _ = payment_portal.PayooTweak.break_info(session)
-            # try:
-            #     membership, phone, customer_email, discount_code, price_reducing_code, data_type, name = _[:7]
-            #     lead_source = _[7]
-            #     if lead_source == 'CB_Direct':
-            #         return redirect('https://m.me/elsaspeakvn?ref=thank-you')
-            # except (ValueError, IndexError):
-            #     logger.info(f'Old payoo payment {_}')
-            #     return render(request, fail_template,
-            #                   {"error_message": "Your payment did not go through. Please try again"})
-            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
-                self._tweak.get_user_info_v2(order_no)
-            encrypt_order_email_md5(order_no, self._tweak)
-            return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
+            try:
+                crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                    self._tweak.get_user_info_v2(order_no)
+                encrypt_order_email_md5(order_no, self._tweak)
+                return self._render(request, order_no, discount_code, total_amount, crm_id, self._method.lower(),
                                 c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
+            except:
+                return self._render_without_voucher(request)
         else:
             error_msg = "Your payment did not go through"
             if request.GET.get('errormsg'):
@@ -2233,15 +2241,18 @@ class ShopeeNotify(BasePaymentMultiVN):
             data = f'{data[0]}&{data_rest[-1]}'
         else:
             data = data[0]
-        check_signature = generate_redirect_shopee_signature(data, key)
-        if parse.unquote(signature) != check_signature:
-            return render(request, fail_template,
-                          {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
-        crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
-            self._tweak.get_user_info_v2(order_id)
-        encrypt_order_email_md5(order_id, self._tweak)
-        return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
-                            c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
+        # check_signature = generate_redirect_shopee_signature(data, key)
+        # if parse.unquote(signature) != check_signature:
+        #     return render(request, fail_template,
+        #                   {"error_message": "Thanh toán không thể xác thực, vui lòng thực hiện lại."})
+        try:
+            crm_id, membership, phone, payer_email, discount_code, price_reducing_code, data_type, name, lead_source, is_upgrade = \
+                self._tweak.get_user_info_v2(order_id)
+            encrypt_order_email_md5(order_id, self._tweak)
+            return self._render(request, order_id, discount_code, amount, crm_id, self._method.lower(),
+                                c_email=payer_email, c_phone=phone, is_upgrade=is_upgrade, membership=membership)
+        except:
+            return self._render_without_voucher(request)
 
     def process(self, request, data):
         data_post = json.loads(data)
@@ -2516,11 +2527,14 @@ class My2C2PReturn(BasePaymentMultiVN):
         order_id = res.get(self._order_no_key)
         status = res.get('respCode')
         if order_id and status == '2000':
-            data = self._tweak.get_data(order_id)
-            encrypt_order_email_md5(order_id, self._tweak)
-            return self._render(request, order_id, data['discount_code'],
-                                data['actual_amount'], data['crm_id'], self._method.lower(),
-                                c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data.get('is_upgrade', False), membership=data['membership'])
+            try:
+                data = self._tweak.get_data(order_id)
+                encrypt_order_email_md5(order_id, self._tweak)
+                return self._render(request, order_id, data['discount_code'],
+                                    data['actual_amount'], data['crm_id'], self._method.lower(),
+                                    c_email=data['email'], c_phone=data['phone'], country=self._country_code, is_upgrade=data.get('is_upgrade', False), membership=data['membership'])
+            except:
+                return self._render_without_voucher(request)
         else:
             # country = get_ip(request)
             country = self._country_code
@@ -2743,6 +2757,11 @@ class PaypalVietnamReturn(BasePaymentMultiVN):
                 return self._render(request, order_id, data['discount_code'],
                                 data['actual_amount'], data['crm_id'], self._method.lower(),
                                 c_email=data['email'], c_phone=data['phone'], c_name=data['name'], country=self._country_code, is_upgrade=data['is_upgrade'], membership=data['membership'])
+            else:
+                return self._render_without_voucher(request)
+        payer_id = request.GET.get('PayerID')
+        if payer_id:
+            return self._render_without_voucher(request)
         return render(request, fail_template, {"error_message": "Your payment did not go through. Please try again"})
 
     def process(self, request, data_post, form_data, is_rerun=False):
