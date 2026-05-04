@@ -1029,7 +1029,7 @@ class HubspotAddNewContact(LandingPageB2BView):
         try:
             contact = hubspotAPI.create_or_update_contact(company_name=organization_name, client_email=contact_email, client_full_name=name, client_phone_number=phone_number, job_title=job_title, message=note, ads_kwargs=ads_kwargs, contact_kwargs=contact_kwargs, cross_object=cross_object)
             country_locale = 'Global'
-            mail_subject = "Request Confirmation - Your ELSA demo is on its way!"
+            mail_subject = "Thanks for reaching out to ELSA for Enterprise"
             if "japan" in country.lower() or phone_number.startswith("81"):
                 country_locale = "Japan"
                 mail_subject = "この度は、ELSA Speakにお問い合わせを頂きありがとうございます"
