@@ -48,9 +48,11 @@
   "lifetime_membership_bundle_elsa_pre_pro": "Bundle Pro Lifetime Membership",
   "one_year_credit_bundle_elsa_pre_pro": "Bundle Pro 1 Year",
   "three_months_credit_bundle_elsa_pre_pro": "Bundle Pro 3 Months",
+  "x1:three_months_credit_premium": "Premium 3M",
   "x2:three_months_credit_premium": "Premium 3M x2",
   "x4:three_months_credit_premium": "Premium 3M x4",
   "x6:three_months_credit_premium": "Premium 3M x6",
+  "x1:one_year_credit_premium": "Premium 1Y x1",
   "x2:one_year_credit_premium": "Premium 1Y x2",
   "x4:one_year_credit_premium": "Premium 1Y x4",
   "x6:one_year_credit_premium": "Premium 1Y x6"
