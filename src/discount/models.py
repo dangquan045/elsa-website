@@ -59,11 +59,17 @@ class DiscountCode(models.Model):
     one_month_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     three_months_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    x2_one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    x4_one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
+    x6_one_year_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
     lifetime_membership_premium_percent = models.DecimalField(max_digits=5, decimal_places=2, validators=[validate_percent], default=0)
 
     one_month_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     three_months_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     one_year_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    x2_one_year_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    x4_one_year_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    x6_one_year_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     lifetime_membership_premium_money = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     # IF YOU WANT TO SET ALLOW METHODS (USING SPACE FOR MULTIPLE VALUES): USING FIELD allow_methods
@@ -171,12 +177,19 @@ class DiscountCode(models.Model):
             # --------
             'one_month_credit_premium': [self.one_month_premium_percent, self.one_month_premium_money],
             'three_months_credit_premium': [self.three_months_premium_percent, self.three_months_premium_money],
+            'x1:three_months_credit_premium': [self.three_months_premium_percent, self.three_months_premium_money],
             'one_year_credit_premium': [self.one_year_premium_percent, self.one_year_premium_money],
+            'x1:one_year_credit_premium': [self.one_year_premium_percent, self.one_year_premium_money],
+            'x2:one_year_credit_premium': [self.x2_one_year_premium_percent, self.x2_one_year_premium_money],
+            'x4:one_year_credit_premium': [self.x4_one_year_premium_percent, self.x4_one_year_premium_money],
+            'x6:one_year_credit_premium': [self.x6_one_year_premium_percent, self.x6_one_year_premium_money],
             'lifetime_membership_premium': [self.lifetime_membership_premium_percent, self.lifetime_membership_premium_money],
             # --------
             'one_year_credit': [self.one_year_percent, self.one_year_money],
+            'x1:one_year_credit': [self.one_year_percent, self.one_year_money],
             'six_months_credit': [self.six_months_percent, self.six_months_money],
             'three_months_credit': [self.three_month_percent, self.three_month_money],
+            'x1:three_months_credit': [self.three_month_percent, self.three_month_money],
             'one_month_credit': [self.one_month_percent, self.one_month_money],
             'lifetime_membership': [self.lifetime_percent, self.lifetime_money],
             'two_years_credit': [self.two_years_percent, self.two_years_money],
@@ -221,10 +234,11 @@ class DiscountCode(models.Model):
     @classmethod
     def get(cls, code):
         try:
-            # return cls.objects.get(code=code)
             return cls.objects.get(code__iexact=code)
         except cls.DoesNotExist:
             return None
+        except cls.MultipleObjectsReturned:
+            return cls.objects.filter(code__iexact=code).first()
 
     @classmethod
     def count_apply(cls, code):
