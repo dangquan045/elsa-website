@@ -1,8 +1,10 @@
 {
   "one_month_credit": "ELSA Pro 1 Month",
   "three_months_credit": "ELSA Pro 3 Months",
+  "x1:three_months_credit": "Pro 3M x1",
   "six_months_credit": "ELSA Pro 6 Months",
   "one_year_credit": "ELSA Pro 1 Year",
+  "x1:one_year_credit": "Pro 1Y x1",
   "two_years_credit": "ELSA Pro 2 Years",
   "lifetime_membership": "ELSA Pro Lifetime Membership",
   "oxford_starter": "Oxford Starter",
