@@ -184,6 +184,7 @@ class DiscountCode(models.Model):
             'x4:one_year_credit_premium': [self.x4_one_year_premium_percent, self.x4_one_year_premium_money],
             'x6:one_year_credit_premium': [self.x6_one_year_premium_percent, self.x6_one_year_premium_money],
             'lifetime_membership_premium': [self.lifetime_membership_premium_percent, self.lifetime_membership_premium_money],
+            'x1:lifetime_membership_premium': [self.lifetime_membership_premium_percent, self.lifetime_membership_premium_money],
             # --------
             'one_year_credit': [self.one_year_percent, self.one_year_money],
             'x1:one_year_credit': [self.one_year_percent, self.one_year_money],
